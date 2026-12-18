@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B3C5D">
+<title>День 2. Трудовой договор — интерактивная игра | Курс директоров ТиПО</title>
+<style>
+:root{--navy:#0B3C5D;--navy2:#072840;--teal:#0FA3B1;--teal-soft:#E6F6F8;--gold:#D9A521;--gold-soft:#FDF6E3;--cream:#FFF8EC;--ink:#1A2B3C;--muted:#5C6F82;--line:#DCE4EC;--green:#2E9E6B;--green-soft:#E8F6EF;--red:#C9453F;--red-soft:#FDEDEC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#EAF4F6,#FFF8EC 60%,#F4F7FA);min-height:100vh;line-height:1.5}
+h1,h2,h3{font-family:'Montserrat','Noto Sans',-apple-system,'Segoe UI',Arial,sans-serif;margin-top:0}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.topnav{margin-bottom:10px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#11587A);color:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 12px 28px rgba(11,60,93,.22)}
+.hero:after{content:"📄";position:absolute;right:20px;top:10px;font-size:72px;opacity:.2}
+.hero:before{content:"";position:absolute;right:-50px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,165,33,.28),transparent 70%)}
+.kicker{display:inline-block;background:rgba(217,165,33,.22);border:1px solid rgba(217,165,33,.6);color:#FDE69E;padding:5px 13px;border-radius:30px;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+h1{font-size:clamp(23px,5vw,36px);margin:12px 0 8px;max-width:680px;line-height:1.2;color:#fff}
+.hero p{margin:0;max-width:660px;color:#E4F1F4}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 4px 18px rgba(11,60,93,.08)}
+.panel h2{color:var(--navy)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{display:inline-block;background:var(--teal-soft);color:var(--navy);padding:6px 12px;border-radius:30px;font-weight:700;font-size:13px}
+.pill.gold{background:var(--gold-soft);color:#8A6708}
+button{border:0;border-radius:13px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--gold);color:#fff;box-shadow:0 4px 0 #A87C12}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #A87C12}
+.secondary{background:var(--teal-soft);color:var(--navy)}
+.hidden{display:none!important}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.track{height:10px;background:#E8EEF2;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#5FCBD5);transition:width .3s}
+.typetag{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.qtitle{font-size:clamp(18px,4vw,23px);line-height:1.35;margin:12px 0 16px;color:var(--navy)}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#F7FAFB;border:2px solid var(--line);color:var(--ink);padding:13px 14px;border-radius:14px;font-weight:500;line-height:1.4;font-size:16px}
+.option .letter{flex:0 0 28px;height:28px;border-radius:8px;background:#DDEEF1;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.option:disabled{cursor:default;opacity:1}
+.option.sel{border-color:var(--teal);background:var(--teal-soft)}
+.option.correct{border-color:#5DBE93;background:var(--green-soft)}
+.option.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.tf{grid-template-columns:1fr 1fr}
+.hint-small{font-size:13px;color:var(--muted);margin:0 0 10px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pair{width:100%;text-align:left;background:#F7FAFB;border:2px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px;line-height:1.35}
+.pair.r{background:var(--cream)}
+.pair.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pair.done{border-color:#5DBE93;background:var(--green-soft);cursor:default}
+.pair.bad{border-color:#E58A8A;background:var(--red-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--navy);color:#fff;vertical-align:middle}
+.sortitem{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#F7FAFB}
+.sortitem .txt{font-weight:600;margin-bottom:8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{background:#fff;border:2px solid var(--teal);color:var(--navy);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.cat.pick{background:var(--teal);color:#fff}
+.sortitem.correct{border-color:#5DBE93;background:var(--green-soft)}
+.sortitem.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.sortitem .ans{font-size:14px;margin-top:8px;font-weight:700}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ord li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#F7FAFB}
+.ord li .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold-soft);color:#8A6708;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ord li .t{flex:1;font-weight:500}
+.ord li button{padding:6px 11px;font-size:15px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.ord li button:disabled{opacity:.3}
+.ord li.correct{border-color:#5DBE93;background:var(--green-soft)}
+.ord li.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.feedback{margin-top:16px;padding:14px 15px;border-radius:14px;background:#F1F6F8;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-soft);border-left:5px solid var(--green)}
+.feedback.bad{background:var(--red-soft);border-left:5px solid var(--red)}
+.feedback.part{background:var(--gold-soft);border-left:5px solid var(--gold)}
+.feedback .src{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.result{text-align:center}
+.medal{font-size:60px}
+.score{font-size:46px;font-weight:800;color:var(--navy);font-family:'Montserrat',Arial,sans-serif}
+.review{text-align:left;margin-top:16px;display:grid;gap:8px}
+.review div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px}
+.review div.ok{background:var(--green-soft)}
+.review div.no{background:var(--red-soft)}
+.review div.pt{background:var(--gold-soft)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 6px}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:560px){.wrap{padding:10px}.hero{padding:20px 16px}.hero:after{font-size:50px;right:10px}.panel{padding:16px}.actions button{flex:1}.option{font-size:15px;padding:12px}.pairs{gap:6px}.pair{font-size:14px;padding:9px}.tf{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topnav"><a href="../">← К странице дня</a></div>
+<header class="hero">
+  <span class="kicker">День 02 · Интерактивная игра · Трудовой кодекс РК</span>
+  <h1>Трудовой договор: кадровый практикум руководителя</h1>
+  <p>Сроки и содержание трудового договора, документы при приёме, испытательный срок, основания прекращения, совмещение и совместительство.</p>
+</header>
+
+<section id="intro" class="panel">
+  <h2>Ваша задача</h2>
+  <p>Вы — руководитель организации ТиПО. Пройдите 15 раундов разных форматов по статьям 27–37, 49–57 и 111 Трудового кодекса РК и проверьте, насколько уверенно вы применяете нормы о трудовом договоре.</p>
+  <div class="meta" id="introMeta"></div>
+  <p class="small">В каждом раунде сразу после ответа появится разбор со ссылкой на статью НПА. Баллы считаются автоматически; в заданиях на соответствие, сортировку и порядок можно получить часть баллов. В конце — итог и разбор всех раундов. Игру можно пройти заново.</p>
+  <button class="primary" id="start">Начать игру →</button>
+</section>
+
+<section id="game" class="panel hidden" aria-live="polite">
+  <div class="progressrow"><span id="counter"></span><span id="points">Баллы: 0</span></div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div><span class="typetag" id="typetag"></span><span class="pill gold" id="topic"></span></div>
+  <h2 class="qtitle" id="question"></h2>
+  <div id="area"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions">
+    <button class="secondary hidden" id="check">Проверить</button>
+    <button class="primary hidden" id="next">Следующий раунд →</button>
+  </div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div class="medal" id="medal">🏆</div>
+  <h2>Игра завершена!</h2>
+  <div class="score" id="finalscore"></div>
+  <h3 id="grade"></h3>
+  <p id="summary"></p>
+  <button class="primary" id="restart">Пройти заново ↻</button>
+  <div class="review" id="review"></div>
+</section>
+
+<footer>Курс директоров организаций ТиПО · День 02 · Трудовой кодекс РК, статьи 27–37, 49–57, 111</footer>
+</div>
+<script>
+const ROUNDS = [{"t": "single", "a": "ТК РК, ст. 31", "q": "С какого возраста по общему правилу допускается заключение трудового договора?", "o": ["С 14 лет", "С 15 лет", "С 16 лет", "С 18 лет"], "c": 2, "e": "По общему правилу трудовой договор заключается с 16 лет. С 15 лет — при получении основного среднего или общего среднего образования, с 14 лет — для лёгкой работы в свободное от учёбы время (с согласия законного представителя)."}, {"t": "tf", "a": "ТК РК, ст. 27", "q": "Верно ли: если в гражданско-правовом договоре есть хотя бы один отличительный признак трудового договора, он признаётся трудовым?", "c": true, "e": "Верно. Отличительные признаки трудового договора: выполнение работы по определённой квалификации, специальности, профессии или должности; личное выполнение с подчинением трудовому распорядку; получение регулярной заработной платы. Подменять трудовой договор договором ГПХ запрещено."}, {"t": "single", "a": "ТК РК, ст. 28", "q": "Сколько обязательных условий (элементов) должен содержать трудовой договор?", "o": ["7", "10", "13", "15"], "c": 2, "e": "Статья 28 перечисляет 13 обязательных элементов: реквизиты сторон, трудовая функция, место работы, срок договора, дата начала работы, режим рабочего времени и отдыха, оплата труда, характеристика условий труда (для тяжёлых/вредных работ), права и обязанности работника и работодателя, порядок изменения и прекращения, ответственность сторон, дата заключения и порядковый номер."}, {"t": "multi", "a": "ТК РК, ст. 30", "q": "На какой срок может быть заключён трудовой договор? Выберите все варианты, предусмотренные статьёй 30.", "o": ["На неопределённый срок", "На определённый срок не менее одного года", "На определённый срок не менее трёх месяцев", "На время выполнения определённой работы, замещения отсутствующего работника или сезонной работы"], "c": [0, 1, 3], "e": "Договор заключается на неопределённый срок; на определённый срок не менее одного года; на время выполнения определённой работы, на время замещения временно отсутствующего работника, на время сезонной работы. Срока «не менее трёх месяцев» в статье 30 нет (исключение из правила одного года — например, субъекты малого предпринимательства)."}, {"t": "single", "a": "ТК РК, ст. 30", "q": "Сколько раз можно продлить трудовой договор, заключённый на определённый срок, прежде чем он будет считаться заключённым на неопределённый срок?", "o": ["Не более 1 раза", "Не более 2 раз", "Не более 3 раз", "Количество продлений не ограничено"], "c": 1, "e": "Срочный договор (не менее одного года) может продлеваться не более двух раз; при дальнейшем продолжении трудовых отношений он считается заключённым на неопределённый срок. Если в последний рабочий день ни одна из сторон не потребовала прекращения, договор считается продлённым на тот же срок."}, {"t": "multi", "a": "ТК РК, ст. 32", "q": "Какие документы работник представляет для заключения трудового договора? Выберите все верные.", "o": ["Удостоверение личности или паспорт", "Документ об образовании, специальных знаниях или профессиональной подготовке", "Справка об отсутствии судимости — при трудоустройстве в сфере образования с участием несовершеннолетних", "Справка о составе семьи", "Характеристика с предыдущего места работы"], "c": [0, 1, 2], "e": "Статья 32 называет удостоверение личности (паспорт), документ об образовании, документ о трудовой деятельности, медицинское освидетельствование (для обязанных лиц). Справка об отсутствии судимости обязательна при работе в сферах образования, воспитания и др. с участием несовершеннолетних. Справку о составе семьи и характеристику работодатель требовать не вправе (п. 6 ст. 32)."}, {"t": "case", "a": "ТК РК, ст. 32 п. 4", "q": "Преподаватель другого колледжа устраивается в ваш колледж по совместительству. Какой дополнительный документ он должен представить?", "o": ["Справку с основного места работы о характере и условиях труда", "Копию трудовой книжки, заверенную нотариусом", "Разрешение основного работодателя на совместительство", "Справку о доходах за последний год"], "c": 0, "e": "При заключении трудового договора о работе по совместительству с другим работодателем работник представляет справку о характере и условиях труда по основному месту работы."}, {"t": "single", "a": "ТК РК, ст. 33", "q": "В какой форме заключается трудовой договор?", "o": ["В устной форме при свидетелях", "В письменной форме не менее чем в двух экземплярах либо в форме электронного документа с ЭЦП", "Только в форме электронного документа", "В любой форме по усмотрению работодателя"], "c": 1, "e": "Трудовой договор заключается в письменной форме не менее чем в двух экземплярах и подписывается сторонами; допускается форма электронного документа, удостоверенного ЭЦП. Допуск к работе — только после заключения трудового договора."}, {"t": "match", "a": "ТК РК, ст. 30, 33, 36, 46", "q": "Сопоставьте срок или правило с его значением.", "p": [["Рассмотрение уведомления об изменении условий трудового договора", "5 рабочих дней"], ["Уведомление работника об изменении условий труда по производственным причинам", "15 календарных дней"], ["Ответ на уведомление о расторжении по соглашению сторон", "3 рабочих дня"], ["Стандартный испытательный срок, не более", "3 месяца"]], "e": "Уведомление об изменении условий договора рассматривается другой стороной в течение 5 рабочих дней (ст. 33). При изменении условий труда по причинам экономического, технологического характера или реорганизации работник уведомляется не позднее чем за 15 календарных дней (ст. 46). На уведомление о расторжении по соглашению сторон отвечают в течение 3 рабочих дней (ст. 50). Испытательный срок — не более 3 месяцев (ст. 36)."}, {"t": "sort", "a": "ТК РК, ст. 36", "q": "Распределите, какой испытательный срок может быть установлен.", "cats": ["Не более 3 месяцев", "До 6 месяцев", "Испытание не устанавливается"], "items": [["Преподаватель специальных дисциплин", 0], ["Директор колледжа (руководитель организации)", 1], ["Главный бухгалтер", 1], ["Заместитель руководителя организации", 1], ["Работник, принятый на сезонную работу", 2]], "e": "Испытательный срок не может превышать 3 месяца. Для руководителей организаций и их заместителей, главных бухгалтеров и их заместителей, руководителей филиалов и представительств он может быть увеличен до 6 месяцев. На сезонные работы испытательный срок не устанавливается."}, {"t": "tf", "a": "ТК РК, ст. 36–37", "q": "Верно ли: если условие об испытательном сроке не указано в трудовом договоре, работник всё равно считается принятым с испытанием на 3 месяца?", "c": false, "e": "Неверно. Испытание действует, только если условие об испытательном сроке прямо указано в трудовом договоре. Если срок испытания истёк и работодатель не уведомил о расторжении, работник считается прошедшим испытание."}, {"t": "case", "a": "ТК РК, ст. 37, ст. 52 п. 1 пп. 7", "q": "Мастер производственного обучения принят с испытательным сроком 3 месяца. Через 2 месяца выяснилось, что он не справляется с работой. Как работодатель может расторгнуть договор?", "o": ["Устно сообщить работнику в день увольнения", "Письменно уведомить работника с указанием причин, послуживших основанием для расторжения", "Дождаться окончания испытательного срока и уволить без объяснений", "Расторгнуть договор по соглашению сторон без уведомления"], "c": 1, "e": "При отрицательном результате работы в период испытательного срока работодатель вправе расторгнуть договор, письменно уведомив работника и указав причины, послужившие основанием. Если срок истёк без уведомления — работник считается прошедшим испытание."}, {"t": "sort", "a": "ТК РК, ст. 49, 52, 56, 57", "q": "Распределите основания прекращения трудового договора по группам.", "cats": ["По инициативе работодателя", "По инициативе работника", "По обстоятельствам, не зависящим от воли сторон"], "items": [["Сокращение численности или штата работников", 0], ["Отрицательный результат работы в период испытательного срока", 0], ["Работник письменно уведомил работодателя об увольнении за один месяц", 1], ["Вступление в законную силу приговора суда, исключающего продолжение работы", 2], ["Восстановление на работе работника, ранее выполнявшего эту работу", 2]], "e": "Статья 49 перечисляет основания прекращения договора. Основания расторжения по инициативе работодателя — ст. 52 (сокращение штата, отрицательный результат испытания и др.). Порядок увольнения по инициативе работника — ст. 56. Обстоятельства, не зависящие от воли сторон, — ст. 57."}, {"t": "single", "a": "ТК РК, ст. 56", "q": "За какой срок работник по общему правилу обязан письменно уведомить работодателя о расторжении трудового договора по своей инициативе?", "o": ["Не менее чем за 3 рабочих дня", "Не менее чем за 14 календарных дней", "Не менее чем за один месяц", "Не менее чем за два месяца"], "c": 2, "e": "Работник уведомляет работодателя не менее чем за один месяц; в договоре может быть установлен более длительный срок. До истечения срока договор можно расторгнуть с письменного согласия работодателя. В течение срока уведомления работник вправе его отозвать."}, {"t": "match", "a": "ТК РК, ст. 111, ст. 68", "q": "Сопоставьте понятие с его определением.", "p": [["Совмещение должностей", "Дополнительная работа по другой вакантной должности у того же работодателя без освобождения от основной работы"], ["Расширение зоны обслуживания", "Дополнительная работа в течение установленной продолжительности рабочего дня (смены)"], ["Совместительство", "Другая регулярная оплачиваемая работа на условиях трудового договора в свободное от основной работы время"]], "e": "Совмещение, расширение зоны обслуживания и замещение временно отсутствующего работника выполняются у того же работодателя наряду с основной работой; размер доплаты устанавливается по соглашению сторон (ст. 111). Совместительство — отдельный трудовой договор о другой работе в свободное от основной работы время; суммарная ежедневная работа не должна превышать норму более чем на 4 часа (ст. 68)."}];
+const TYPE_NAMES = {single:"Выбор ответа", tf:"Верно или неверно?", multi:"Выберите все верные", match:"Найдите пары", sort:"Распределите по группам", order:"Расставьте по порядку", case:"Ситуация"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let idx = 0, score = 0, log = [], answered = false, state = {};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fmt(x){return (Math.round(x*100)/100).toString().replace(".",",");}
+
+$("introMeta").innerHTML = '<span class="pill">' + ROUNDS.length + ' раундов</span><span class="pill">' + new Set(ROUNDS.map(r=>r.t)).size + ' видов заданий</span><span class="pill gold">Мгновенная проверка</span><span class="pill">Разбор со статьёй НПА</span><span class="pill">Работает офлайн</span>';
+
+function startGame(){
+  idx=0; score=0; log=[];
+  $("intro").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+  answered=false; state={};
+  const r = ROUNDS[idx];
+  $("counter").textContent = "Раунд " + (idx+1) + " из " + ROUNDS.length;
+  $("points").textContent = "Баллы: " + fmt(score);
+  $("bar").style.width = (idx/ROUNDS.length*100) + "%";
+  $("typetag").textContent = TYPE_NAMES[r.t] || "";
+  $("topic").textContent = r.a;
+  $("question").textContent = r.q;
+  const fb=$("feedback"); fb.className="feedback"; fb.innerHTML="";
+  $("next").classList.add("hidden"); $("check").classList.add("hidden");
+  const area=$("area"); area.innerHTML="";
+  if(r.t==="single"||r.t==="case"||r.t==="tf") renderSingle(r, area);
+  else if(r.t==="multi") renderMulti(r, area);
+  else if(r.t==="match") renderMatch(r, area);
+  else if(r.t==="sort") renderSort(r, area);
+  else if(r.t==="order") renderOrder(r, area);
+}
+
+function renderSingle(r, area){
+  const opts = r.t==="tf" ? ["Верно","Неверно"] : r.o;
+  const correct = r.t==="tf" ? (r.c ? 0 : 1) : r.c;
+  state.correct = correct;
+  const box=document.createElement("div"); box.className="options" + (r.t==="tf"?" tf":"");
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="option";
+    b.innerHTML = '<span class="letter">' + (r.t==="tf" ? (i===0?"✓":"✗") : "ABCD"[i]) + '</span><span>' + esc(o) + '</span>';
+    b.onclick=()=>{
+      if(answered) return; answered=true;
+      const ok = i===correct;
+      [...box.children].forEach((x,j)=>{x.disabled=true; if(j===correct) x.classList.add("correct");});
+      if(!ok) b.classList.add("wrong");
+      finish(ok?1:0, ok);
+    };
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+}
+
+function renderMulti(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Отметьте все подходящие варианты и нажмите «Проверить»."; area.appendChild(hint);
+  const box=document.createElement("div"); box.className="options";
+  state.sel=new Set();
+  r.o.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="option";
+    b.innerHTML='<span class="letter">☐</span><span>'+esc(o)+'</span>';
+    b.onclick=()=>{ if(answered) return; if(state.sel.has(i)){state.sel.delete(i); b.classList.remove("sel"); b.querySelector(".letter").textContent="☐";} else {state.sel.add(i); b.classList.add("sel"); b.querySelector(".letter").textContent="☑";} };
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    const cs=new Set(r.c); let good=0, bad=0;
+    [...box.children].forEach((x,i)=>{
+      x.disabled=true; x.classList.remove("sel");
+      const chosen=state.sel.has(i), right=cs.has(i);
+      if(right) x.classList.add("correct");
+      if(chosen && !right) x.classList.add("wrong");
+      if(chosen && right) good++; if(chosen && !right) bad++;
+      x.querySelector(".letter").textContent = right ? "✓" : (chosen ? "✗" : "☐");
+    });
+    const pts=Math.max(0,(good-bad)/cs.size);
+    finish(pts, pts===1);
+  };
+}
+
+function renderMatch(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Нажмите элемент слева, затем подходящий ответ справа."; area.appendChild(hint);
+  const grid=document.createElement("div"); grid.className="pairs";
+  const L=document.createElement("div"); L.className="col"; const R=document.createElement("div"); R.className="col";
+  grid.appendChild(L); grid.appendChild(R); area.appendChild(grid);
+  const n=r.p.length; state.left=null; state.done=0; state.matched=0; state.mistakes=0;
+  r.p.forEach((p,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="pair l"; b.textContent=p[0]; b.dataset.i=i;
+    b.onclick=()=>{ if(answered||b.classList.contains("done")) return; L.querySelectorAll(".pair").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); state.left=b; };
+    L.appendChild(b); });
+  shuffle(r.p.map((p,i)=>i)).forEach(i=>{ const b=document.createElement("button"); b.type="button"; b.className="pair r"; b.textContent=r.p[i][1]; b.dataset.i=i;
+    b.onclick=()=>{
+      if(answered||b.classList.contains("done")||!state.left) return;
+      const li=+state.left.dataset.i;
+      if(li===i){
+        state.left.classList.remove("sel"); state.left.classList.add("done"); b.classList.add("done");
+        state.left.disabled=true; b.disabled=true;
+        const num=state.matched+1; state.left.insertAdjacentHTML("afterbegin",'<span class="chip">'+num+'</span>'); b.insertAdjacentHTML("afterbegin",'<span class="chip">'+num+'</span>');
+        state.matched++; state.left=null;
+      } else {
+        state.mistakes++; b.classList.add("bad"); const lb=state.left; lb.classList.add("bad");
+        setTimeout(()=>{b.classList.remove("bad"); lb.classList.remove("bad");},350);
+      }
+      if(state.matched===n){ answered=true; const pts=Math.max(0,1-state.mistakes/n); finish(pts, state.mistakes===0); }
+    };
+    R.appendChild(b); });
+}
+
+function renderSort(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Для каждого пункта выберите группу, затем нажмите «Проверить»."; area.appendChild(hint);
+  state.pick=r.items.map(()=>null);
+  r.items.forEach((it,i)=>{
+    const d=document.createElement("div"); d.className="sortitem"; d.dataset.i=i;
+    d.innerHTML='<div class="txt">'+esc(it[0])+'</div>';
+    const c=document.createElement("div"); c.className="cats";
+    r.cats.forEach((cn,ci)=>{ const b=document.createElement("button"); b.type="button"; b.className="cat"; b.textContent=cn;
+      b.onclick=()=>{ if(answered) return; state.pick[i]=ci; c.querySelectorAll(".cat").forEach(x=>x.classList.remove("pick")); b.classList.add("pick"); };
+      c.appendChild(b); });
+    d.appendChild(c); area.appendChild(d);
+  });
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    let ok=0;
+    area.querySelectorAll(".sortitem").forEach(d=>{
+      const i=+d.dataset.i; const right=state.pick[i]===r.items[i][1]; if(right) ok++;
+      d.classList.add(right?"correct":"wrong");
+      d.querySelectorAll(".cat").forEach(x=>x.disabled=true);
+      d.insertAdjacentHTML("beforeend",'<div class="ans">'+(right?"✓ Верно":"✗ Правильно: "+esc(r.cats[r.items[i][1]]))+'</div>');
+    });
+    finish(ok/r.items.length, ok===r.items.length);
+  };
+}
+
+function renderOrder(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Меняйте пункты местами стрелками ▲▼, затем нажмите «Проверить»."; area.appendChild(hint);
+  let cur=shuffle(r.items.map((x,i)=>i));
+  if(cur.every((v,i)=>v===i) && cur.length>1) cur=cur.reverse();
+  const ul=document.createElement("ol"); ul.className="ord"; area.appendChild(ul);
+  function draw(){
+    ul.innerHTML="";
+    cur.forEach((v,pos)=>{
+      const li=document.createElement("li");
+      li.innerHTML='<span class="n">'+(pos+1)+'</span><span class="t">'+esc(r.items[v])+'</span>';
+      const up=document.createElement("button"); up.type="button"; up.textContent="▲"; up.setAttribute("aria-label","Выше"); up.disabled=pos===0||answered;
+      up.onclick=()=>{ [cur[pos-1],cur[pos]]=[cur[pos],cur[pos-1]]; draw(); };
+      const dn=document.createElement("button"); dn.type="button"; dn.textContent="▼"; dn.setAttribute("aria-label","Ниже"); dn.disabled=pos===cur.length-1||answered;
+      dn.onclick=()=>{ [cur[pos+1],cur[pos]]=[cur[pos],cur[pos+1]]; draw(); };
+      li.appendChild(up); li.appendChild(dn); ul.appendChild(li);
+    });
+  }
+  draw();
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    let ok=0;
+    [...ul.children].forEach((li,pos)=>{ const right=cur[pos]===pos; if(right) ok++; li.classList.add(right?"correct":"wrong"); li.querySelectorAll("button").forEach(b=>b.disabled=true); });
+    if(ok!==cur.length){ const p=document.createElement("p"); p.className="hint-small"; p.style.marginTop="10px"; p.innerHTML="<b>Правильный порядок:</b> "+r.items.map((x,i)=>(i+1)+") "+esc(x)).join("; "); area.appendChild(p); }
+    finish(ok/cur.length, ok===cur.length);
+  };
+}
+
+function finish(pts, full){
+  const r=ROUNDS[idx];
+  pts=Math.round(pts*100)/100;
+  score+=pts;
+  log.push({q:r.q, pts, full, a:r.a});
+  $("points").textContent="Баллы: "+fmt(score);
+  $("bar").style.width=((idx+1)/ROUNDS.length*100)+"%";
+  const fb=$("feedback");
+  const head = full ? "✅ Верно! +1 балл" : (pts>0 ? "🟡 Частично верно: +" + fmt(pts) + " балла" : "❌ Неверно");
+  fb.className="feedback show " + (full?"good":(pts>0?"part":"bad"));
+  fb.innerHTML="<b>"+head+"</b><br>"+esc(r.e)+'<br><span class="src">📖 '+esc(r.a)+'</span>';
+  const nx=$("next"); nx.classList.remove("hidden");
+  nx.textContent = idx===ROUNDS.length-1 ? "Показать результат →" : "Следующий раунд →";
+  setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"nearest"}),50);
+}
+
+$("next").onclick=()=>{
+  if(idx<ROUNDS.length-1){ idx++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else showResult();
+};
+
+function showResult(){
+  $("game").classList.add("hidden"); $("result").classList.remove("hidden");
+  const total=ROUNDS.length, pct=score/total*100;
+  $("finalscore").textContent=fmt(score)+" / "+total;
+  let medal="🏆", grade, sum;
+  if(pct>=90){medal="🏆"; grade="Отлично! Вы уверенно владеете темой"; sum="Такой результат — хороший знак перед тестированием. Повторите только те нормы, где были ошибки.";}
+  else if(pct>=70){medal="🥈"; grade="Хорошо! Осталось закрепить отдельные нормы"; sum="Посмотрите разбор раундов ниже и перечитайте соответствующие статьи конспекта.";}
+  else if(pct>=50){medal="🥉"; grade="Неплохо, но тему стоит повторить"; sum="Вернитесь к конспекту дня, обратите внимание на сроки и цифры, затем пройдите игру заново.";}
+  else {medal="📘"; grade="Нужно повторить материал"; sum="Изучите конспект, видео- и аудиоразбор дня и попробуйте ещё раз — с каждым прохождением будет легче.";}
+  $("medal").textContent=medal; $("grade").textContent=grade; $("summary").textContent=sum+" Результат: "+Math.round(pct)+"%.";
+  $("review").innerHTML="<h3>Разбор раундов</h3>"+log.map((l,i)=>'<div class="'+(l.full?"ok":(l.pts>0?"pt":"no"))+'"><b>Раунд '+(i+1)+'.</b> '+esc(l.q)+' — <b>'+fmt(l.pts)+'</b> б. <span class="small">('+esc(l.a)+')</span></div>').join("");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("start").onclick=startGame;
+$("restart").onclick=startGame;
+</script>
+</body>
+</html>

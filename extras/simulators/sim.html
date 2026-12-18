@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Симулятор тестирования — Курс директоров организаций ТиПО</title>
+<style>
+:root{
+  --deep:#0B3C5D;--deep2:#0E5C80;--tq:#0FA3B1;--tq2:#DDF5F7;
+  --gold:#D9A521;--gold2:#F6E3A8;--cream:#FFF8EC;--ink:#13293D;
+  --muted:#5b6b7a;--ok:#1E9E5A;--okbg:#E3F6EA;--bad:#D64545;--badbg:#FDE8E8;
+  --r:18px;
+  --fh:"Montserrat","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f:"Noto Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--cream);line-height:1.5;font-size:16px}
+header.top{background:linear-gradient(135deg,var(--deep) 0%,var(--deep2) 55%,var(--tq) 100%);color:#fff;padding:14px 16px 16px;position:relative}
+.top-in{max-width:900px;margin:0 auto}
+.kicker{font:700 11px/1.2 var(--fh);letter-spacing:.07em;color:var(--gold2);text-transform:uppercase}
+header.top h1{font:800 clamp(18px,4.8vw,26px)/1.2 var(--fh);margin:4px 0 4px}
+header.top p{margin:0;opacity:.92;font-size:13px}
+.band{height:8px;background:linear-gradient(90deg,var(--gold),var(--tq),var(--gold))}
+main{max-width:900px;margin:0 auto;padding:14px 12px 32px}
+.card{background:#fff;border:2px solid var(--gold2);border-radius:var(--r);padding:16px;margin:0 0 14px;box-shadow:0 6px 18px rgba(11,60,93,.08)}
+h2{font:800 20px/1.25 var(--fh);color:var(--deep);margin:0 0 10px}
+h3{font:700 16px/1.3 var(--fh);color:var(--deep);margin:14px 0 8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.tag{display:inline-block;font:700 12px var(--fh);padding:4px 10px;border-radius:99px;background:var(--tq2);color:var(--deep)}
+.tag.gold{background:#FFF4D6;color:#7A5400;border:1px solid var(--gold2)}
+.tag.ok{background:var(--okbg);color:#116B3B}
+.tag.bad{background:var(--badbg);color:#9B1C1C}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--tq);color:#fff;font:700 15px var(--fh);padding:12px 16px;min-height:46px;cursor:pointer;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.99)}
+.btn:focus-visible,.opt:focus-visible,.nav-pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.deep{background:var(--deep);color:#fff}
+.btn.gold{background:var(--gold);color:var(--deep)}
+.btn.sec{background:#fff;color:var(--deep);border:2px solid var(--tq)}
+.btn.danger{background:#fff;color:var(--bad);border:2px solid #f0b6b6}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.sm{min-height:38px;padding:8px 12px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.muted{color:var(--muted);font-size:14px}
+
+/* Mode selection */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.mode-card{background:#fff;border:2px solid var(--gold2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.mode-card.exam{border-color:var(--deep);background:linear-gradient(180deg,#F5FAFC,#fff)}
+.mode-card.train{border-color:var(--tq);background:linear-gradient(180deg,#F2FBFC,#fff)}
+.mode-card h3{margin:0;font-size:17px}
+.mode-card p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+
+/* Sticky quiz bar */
+.qbar{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--gold2);padding:8px 12px;margin:-14px -12px 12px}
+.qbar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timer{font:800 15px var(--fh);padding:5px 11px;border-radius:10px;background:var(--deep);color:#fff;font-variant-numeric:tabular-nums}
+.timer.warn{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}
+.bar{height:8px;background:var(--tq2);border-radius:99px;overflow:hidden;margin-top:6px;width:100%}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--gold));width:0;transition:width .25s}
+
+/* Navigator */
+.nav-wrap{margin-bottom:12px}
+.nav-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:9px 14px;font:700 14px var(--fh);color:var(--deep);cursor:pointer}
+.nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;padding:10px 4px 2px}
+.nav-grid.collapsed{display:none}
+.nav-pill{height:34px;border-radius:9px;border:2px solid #d4e3ea;background:#fff;color:var(--deep);font:700 13px var(--fh);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nav-pill.cur{border-color:var(--gold);background:#FFF3CF;box-shadow:0 0 0 2px rgba(217,165,33,.3)}
+.nav-pill.done{background:var(--deep);color:#fff;border-color:var(--deep)}
+.nav-pill.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.nav-pill.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+/* Question & options */
+.q-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.q-text{font:700 clamp(16px,4.2vw,19px)/1.4 var(--fh);color:var(--deep);margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #cfe3ea;border-radius:14px;padding:12px 13px;margin:8px 0;font:500 15px/1.4 var(--f);color:var(--ink);cursor:pointer;min-height:48px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--tq);background:#FAFEFF}
+.opt .ltr{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tq2);color:var(--deep);font:800 13px var(--fh);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--deep);background:#EDF6FA}
+.opt.sel .ltr{background:var(--deep);color:#fff}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .ltr{background:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad .ltr{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:2px solid var(--bad)}
+.fb b.hd{display:block;font:800 15px var(--fh);margin-bottom:4px}
+
+.q-foot{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.q-foot .btn{flex:1}
+
+/* Results */
+.verdict{border-radius:16px;padding:18px 16px;text-align:center;margin-bottom:14px}
+.verdict.pass{background:var(--okbg);border:2px solid var(--ok)}
+.verdict.fail{background:var(--badbg);border:2px solid var(--bad)}
+.verdict .big{font:800 clamp(28px,8vw,40px)/1.1 var(--fh);color:var(--deep)}
+.verdict .st{font:800 18px var(--fh);margin:6px 0 4px}
+.verdict.pass .st{color:#126E3C}
+.verdict.fail .st{color:#A31F1F}
+
+.blocks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.blk-card{border-radius:14px;padding:13px;border:2px solid var(--gold2);background:#fff}
+.blk-card.ok{border-color:var(--ok);background:#F5FCF8}
+.blk-card.bad{border-color:var(--bad);background:#FFF6F6}
+.blk-card b{display:block;font:800 14.5px var(--fh);color:var(--deep);margin-bottom:4px}
+
+.law-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f5}
+.law-row:last-child{border-bottom:0}
+.law-name{flex:1;font-size:14px;font-weight:600}
+.law-bar{width:90px;height:8px;background:#e9eff3;border-radius:99px;overflow:hidden;flex:none}
+.law-bar>i{display:block;height:100%;background:var(--tq)}
+.law-sc{font:800 13.5px var(--fh);min-width:68px;text-align:right;color:var(--deep)}
+
+/* Review */
+.rev-item{border:2px solid #e3ecef;border-left:6px solid var(--ok);border-radius:14px;padding:13px 14px;margin:10px 0;background:#fff}
+.rev-item.wrong{border-left-color:var(--bad)}
+.rev-q{font:700 15px/1.35 var(--fh);color:var(--deep);margin:0 0 8px}
+.rev-ans{font-size:14px;margin:4px 0}
+.rev-exp{font-size:13.5px;color:#273b4d;background:#F7FAFC;border-radius:10px;padding:9px 11px;margin-top:8px;border:1px solid #e1ecf2}
+
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:10px 12px 24px}
+.hidden{display:none!important}
+@media (max-width:480px){
+  .card{padding:13px}
+  .opt{padding:11px 11px;font-size:14.5px}
+  .law-bar{width:64px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="kicker">Курс директоров организаций ТиПО · Встроенный симулятор НЦТ ТиПО</div>
+    <h1 id="hdrTitle">Загрузка теста…</h1>
+    <p id="hdrSub"></p>
+  </div>
+</header>
+<div class="band"></div>
+
+<main>
+  <!-- Error screen -->
+  <div id="errBox" class="card hidden">
+    <h2>Тест не найден</h2>
+    <p class="muted" id="errMsg">Не удалось загрузить данные выбранного теста.</p>
+    <p><a class="btn sec" href="../itogovye_testy.html">← Ко всем тестам</a></p>
+  </div>
+
+  <!-- Start screen -->
+  <section id="startScreen" class="hidden">
+    <div class="card">
+      <div class="tags" id="startTags"></div>
+      <p id="startDesc" style="margin:6px 0 4px"></p>
+      <div class="modes">
+        <div class="mode-card exam">
+          <h3>⏱ Экзамен (с таймером)</h3>
+          <p id="examDesc">Реальный режим НЦТ: обратный отсчёт времени, свободный переход по вопросам, ответы и подробный разбор ошибок — после завершения теста.</p>
+          <button class="btn deep" id="btnStartExam">Начать экзамен</button>
+        </div>
+        <div class="mode-card train">
+          <h3>💡 Тренировка (подсказка сразу)</h3>
+          <p>Без ограничения времени: сразу после выбора варианта показывается правильный ответ и пояснение со ссылкой на статью НПА.</p>
+          <button class="btn" id="btnStartTrain">Начать тренировку</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <a class="btn sec sm" href="../itogovye_testy.html">← Ко всем тестам</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz screen -->
+  <section id="quizScreen" class="hidden">
+    <div class="qbar">
+      <div class="qbar-in">
+        <span class="tag" id="qProgress">1 / 48</span>
+        <span class="tag gold" id="qAnswered">Отвечено: 0</span>
+        <span class="grow"></span>
+        <span class="timer hidden" id="timerEl">96:00</span>
+        <button class="btn danger sm" id="btnFinishTop">Завершить</button>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+    </div>
+
+    <div class="nav-wrap">
+      <button class="nav-toggle" id="navToggle" type="button">
+        <span>Навигатор по вопросам</span>
+        <span id="navArrow">▾</span>
+      </button>
+      <div class="nav-grid collapsed" id="navGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-meta" id="qMeta"></div>
+      <div class="q-text" id="qText"></div>
+      <div id="optsBox"></div>
+      <div id="fbBox" class="fb hidden"></div>
+      <div class="q-foot">
+        <button class="btn sec" id="btnPrev">← Назад</button>
+        <button class="btn deep" id="btnNext">Далее →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result screen -->
+  <section id="resultScreen" class="hidden">
+    <div class="card">
+      <div class="verdict" id="verdictBox">
+        <div class="big" id="resBig">0 / 48 (0 %)</div>
+        <div class="st" id="resStatus"></div>
+        <div class="muted" id="resNote"></div>
+      </div>
+
+      <div id="blocksSection" class="hidden">
+        <h3>Вердикт по блокам НЦТ (порог 50 % по каждому блоку)</h3>
+        <div class="blocks-grid" id="blocksGrid"></div>
+      </div>
+
+      <div id="lawsSection" class="hidden">
+        <h3>Разбивка по нормативным правовым актам (6 НПА)</h3>
+        <div id="lawsList"></div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <button class="btn gold" id="btnRestart">🔄 Пройти заново (перемешать ответы)</button>
+        <a class="btn sec" href="../itogovye_testy.html">← Ко всем тестам</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Разбор ответов</h2>
+        <div class="row">
+          <button class="btn sm deep" id="fltAll">Все вопросы</button>
+          <button class="btn sm sec" id="fltErr">Только ошибки</button>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+<div class="foot">Курс директоров организаций ТиПО · Сагидуллина Надежда Юрьевна</div>
+
+<script>
+(function(){
+  const LAW_LABELS = {
+    edu: "Закон РК «Об образовании»",
+    tk: "Трудовой кодекс РК",
+    anti: "Закон «О противодействии коррупции»",
+    ped: "Закон «О статусе педагога»",
+    goso_tipo: "Приказ МП РК № 348 (ГОСО ТиПО, прил. 5–6)",
+    p385_tipo: "Приказ МП РК № 385 (Типовые правила ТиПО, прил. 3–4)"
+  };
+  const LETTERS = ["A", "B", "C", "D"];
+
+  const params = new URLSearchParams(location.search);
+  const testId = (params.get("id") || "").replace(/[^a-z0-9_]/gi, "");
+
+  const $ = id => document.getElementById(id);
+
+  function showErr(msg){
+    $("hdrTitle").textContent = "Ошибка загрузки";
+    $("errMsg").textContent = msg;
+    $("errBox").classList.remove("hidden");
+  }
+
+  if(!testId){
+    showErr("Не указан идентификатор теста. Выберите тест на странице итогового тестирования.");
+    return;
+  }
+
+  const sc = document.createElement("script");
+  sc.src = "data/" + testId + ".js";
+  sc.onload = () => {
+    if(!window.TEST_DATA || !Array.isArray(window.TEST_DATA.questions)){
+      showErr("Файл теста повреждён или пуст.");
+      return;
+    }
+    initApp(window.TEST_DATA);
+  };
+  sc.onerror = () => showErr("Не удалось найти файл теста: data/" + testId + ".js");
+  document.head.appendChild(sc);
+
+  function shuffleOpts(questions){
+    return questions.map(q => {
+      const idx = [0,1,2,3];
+      for(let i = idx.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      return {
+        ...q,
+        opts: idx.map(k => q.opts[k]),
+        ans: idx.indexOf(q.ans)
+      };
+    });
+  }
+
+  function initApp(rawData){
+    let data = rawData;
+    let questions = rawData.questions;
+    let mode = "exam"; // "exam" | "train"
+    let cur = 0;
+    let answers = [];
+    let timerId = null;
+    let secLeft = 0;
+    let startedAt = 0;
+    let reviewFilter = "all";
+
+    document.title = data.title + " — Курс директоров организаций ТиПО";
+    $("hdrTitle").textContent = data.title;
+    $("hdrSub").textContent = data.subtitle || "";
+
+    const total = questions.length;
+    const isFull = data.type === "full";
+    $("startTags").innerHTML = [
+      '<span class="tag">📝 ' + total + ' вопросов</span>',
+      '<span class="tag">⏱ ' + data.timeLimitMin + ' минут</span>',
+      '<span class="tag gold">✅ Порог ' + data.passPercent + ' %' + (isFull ? ' по каждому блоку' : '') + '</span>'
+    ].join("");
+    $("startDesc").textContent = isFull
+      ? "Полноценный симулятор по формату НЦТ ТиПО: Блок 1 (24 вопроса по 4 основным законам РК) и Блок 2 (24 вопроса по ГОСО ТиПО № 348 прил. 5–6, Типовым правилам ТиПО № 385 прил. 3–4 и дуальному обучению). Для успешной сдачи необходимо набрать не менее 50 % (от 12 баллов) в каждом блоке отдельно."
+      : "Тематический тренажёр на 20 уникальных вопросов строго по конспекту курса и действующим нормам НПА. Для успешного прохождения необходимо набрать не менее 50 % (от 10 правильных ответов).";
+    $("examDesc").textContent = "Реальный режим с таймером на " + data.timeLimitMin + " мин: можно переходить между вопросами, менять ответ до сдачи; при истечении времени тест завершается автоматически.";
+
+    $("startScreen").classList.remove("hidden");
+
+    function startQuiz(selectedMode, doShuffle){
+      mode = selectedMode;
+      questions = doShuffle ? shuffleOpts(rawData.questions) : rawData.questions.map(q => ({...q, opts:[...q.opts]}));
+      cur = 0;
+      answers = new Array(questions.length).fill(null);
+      startedAt = Date.now();
+      clearInterval(timerId);
+
+      $("startScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("quizScreen").classList.remove("hidden");
+
+      if(mode === "exam"){
+        secLeft = data.timeLimitMin * 60;
+        $("timerEl").classList.remove("hidden", "warn");
+        updateTimerText();
+        timerId = setInterval(() => {
+          secLeft--;
+          updateTimerText();
+          if(secLeft <= 0){
+            clearInterval(timerId);
+            finishQuiz(true);
+          }
+        }, 1000);
+      } else {
+        $("timerEl").classList.add("hidden");
+      }
+
+      buildNav();
+      renderQuestion();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function updateTimerText(){
+      const m = Math.floor(Math.max(0, secLeft) / 60);
+      const s = Math.max(0, secLeft) % 60;
+      $("timerEl").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+      if(secLeft <= 300) $("timerEl").classList.add("warn");
+    }
+
+    function buildNav(){
+      const g = $("navGrid");
+      g.innerHTML = "";
+      questions.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "nav-pill";
+        b.textContent = String(i + 1);
+        b.addEventListener("click", () => {
+          cur = i;
+          renderQuestion();
+        });
+        g.appendChild(b);
+      });
+    }
+
+    function updateNav(){
+      const pills = $("navGrid").children;
+      let answeredCount = 0;
+      for(let i = 0; i < pills.length; i++){
+        const p = pills[i];
+        p.className = "nav-pill";
+        if(answers[i] !== null){
+          answeredCount++;
+          if(mode === "train"){
+            p.classList.add(answers[i] === questions[i].ans ? "ok" : "bad");
+          } else {
+            p.classList.add("done");
+          }
+        }
+        if(i === cur) p.classList.add("cur");
+      }
+      $("qProgress").textContent = "Вопрос " + (cur + 1) + " / " + questions.length;
+      $("qAnswered").textContent = "Отвечено: " + answeredCount + " / " + questions.length;
+      $("barFill").style.width = Math.round((answeredCount / questions.length) * 100) + "%";
+    }
+
+    function renderQuestion(){
+      const q = questions[cur];
+      const userAns = answers[cur];
+      const lawLabel = LAW_LABELS[q.law] || "";
+      const meta = [];
+      if(isFull) meta.push('<span class="tag gold">Блок ' + q.block + '</span>');
+      if(lawLabel) meta.push('<span class="tag">' + lawLabel + '</span>');
+      $("qMeta").innerHTML = meta.join("");
+      $("qText").textContent = (cur + 1) + ". " + q.q;
+
+      const box = $("optsBox");
+      box.innerHTML = "";
+      q.opts.forEach((txt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt";
+        btn.innerHTML = '<span class="ltr">' + LETTERS[idx] + '</span><span></span>';
+        btn.querySelector("span:last-child").textContent = txt;
+
+        if(mode === "train" && userAns !== null){
+          btn.disabled = true;
+          if(idx === q.ans) btn.classList.add("ok");
+          else if(idx === userAns) btn.classList.add("bad");
+        } else if(userAns === idx){
+          btn.classList.add("sel");
+        }
+
+        btn.addEventListener("click", () => {
+          if(mode === "train" && answers[cur] !== null) return;
+          answers[cur] = idx;
+          renderQuestion();
+        });
+        box.appendChild(btn);
+      });
+
+      const fb = $("fbBox");
+      if(mode === "train" && userAns !== null){
+        const isOk = userAns === q.ans;
+        fb.className = "fb " + (isOk ? "ok" : "bad");
+        fb.innerHTML = '<b class="hd">' + (isOk ? '✅ Верно!' : '❌ Неверно. Правильный ответ: ' + LETTERS[q.ans]) + '</b><div class="exp-txt"></div>';
+        fb.querySelector(".exp-txt").textContent = q.exp;
+      } else {
+        fb.className = "fb hidden";
+      }
+
+      $("btnPrev").disabled = cur === 0;
+      $("btnNext").textContent = cur === questions.length - 1 ? "Завершить тест ✓" : "Далее →";
+      updateNav();
+    }
+
+    function finishQuiz(autoTime){
+      const unanswered = answers.filter(a => a === null).length;
+      if(!autoTime && unanswered > 0){
+        if(!confirm("Осталось без ответа вопросов: " + unanswered + ". Завершить тест сейчас?")) return;
+      }
+      clearInterval(timerId);
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.remove("hidden");
+
+      const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+      const em = Math.floor(elapsedSec / 60);
+      const es = elapsedSec % 60;
+
+      let totalOk = 0;
+      const byBlock = {1:{ok:0,tot:0}, 2:{ok:0,tot:0}};
+      const byLaw = {};
+
+      questions.forEach((q, i) => {
+        const ok = answers[i] === q.ans;
+        if(ok) totalOk++;
+        if(q.block && byBlock[q.block]){
+          byBlock[q.block].tot++;
+          if(ok) byBlock[q.block].ok++;
+        }
+        if(!byLaw[q.law]) byLaw[q.law] = {ok:0, tot:0};
+        byLaw[q.law].tot++;
+        if(ok) byLaw[q.law].ok++;
+      });
+
+      const pct = Math.round((totalOk / questions.length) * 100);
+      let passed = pct >= data.passPercent;
+
+      if(isFull){
+        const b1Pass = byBlock[1].ok >= Math.ceil(byBlock[1].tot * data.passPercent / 100);
+        const b2Pass = byBlock[2].ok >= Math.ceil(byBlock[2].tot * data.passPercent / 100);
+        passed = b1Pass && b2Pass;
+
+        $("blocksSection").classList.remove("hidden");
+        $("blocksGrid").innerHTML = [1, 2].map(bId => {
+          const st = byBlock[bId];
+          const bp = Math.round((st.ok / st.tot) * 100);
+          const bMin = Math.ceil(st.tot * data.passPercent / 100);
+          const ok = st.ok >= bMin;
+          const bName = bId === 1 ? "Блок 1 · Основной (законодательство РК)" : "Блок 2 · Специальный ТиПО (ГОСО № 348 и Приказ № 385)";
+          return '<div class="blk-card ' + (ok ? 'ok' : 'bad') + '">' +
+            '<b>' + bName + '</b>' +
+            '<div style="font:800 18px var(--fh);color:var(--deep)">' + st.ok + ' / ' + st.tot + ' (' + bp + ' %)</div>' +
+            '<div style="margin-top:4px"><span class="tag ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✅ Порог пройден (≥ ' + bMin + ')' : '❌ Недобор (нужно ≥ ' + bMin + ')') + '</span></div>' +
+          '</div>';
+        }).join("");
+
+        $("lawsSection").classList.remove("hidden");
+        const lawOrder = ["edu","tk","anti","ped","goso_tipo","p385_tipo"];
+        $("lawsList").innerHTML = lawOrder.filter(k => byLaw[k]).map(k => {
+          const st = byLaw[k];
+          const lp = Math.round((st.ok / st.tot) * 100);
+          return '<div class="law-row">' +
+            '<div class="law-name">' + LAW_LABELS[k] + '</div>' +
+            '<div class="law-bar"><i style="width:' + lp + '%;background:' + (lp >= 50 ? 'var(--ok)' : 'var(--bad)') + '"></i></div>' +
+            '<div class="law-sc">' + st.ok + '/' + st.tot + ' (' + lp + '%)</div>' +
+          '</div>';
+        }).join("");
+      } else {
+        $("blocksSection").classList.add("hidden");
+        $("lawsSection").classList.add("hidden");
+      }
+
+      try {
+        const lsKey = "tipo_sim_" + (data.id || testId);
+        const prev = JSON.parse(localStorage.getItem(lsKey) || "null");
+        const bestPct = prev && typeof prev.bestPct === "number" ? Math.max(prev.bestPct, pct) : pct;
+        const everPassed = Boolean((prev && prev.passed) || passed);
+        localStorage.setItem(lsKey, JSON.stringify({
+          id: data.id || testId,
+          lastPct: pct,
+          bestPct: bestPct,
+          ok: totalOk,
+          tot: questions.length,
+          passed: everPassed,
+          lastPassed: passed,
+          ts: Date.now()
+        }));
+      } catch(e) {}
+      const vb = $("verdictBox");
+      vb.className = "verdict " + (passed ? "pass" : "fail");
+      $("resBig").textContent = totalOk + " / " + questions.length + " (" + pct + " %)";
+      $("resStatus").textContent = passed ? "✅ ТЕСТ СДАН" : "❌ ПОРОГ НЕ ПРОЙДЕН";
+      $("resNote").textContent = (autoTime ? "Время вышло · " : "") + "Затрачено времени: " + em + " мин " + es + " сек · Ошибок и пропусков: " + (questions.length - totalOk);
+
+      const errCount = questions.length - totalOk;
+      $("fltAll").textContent = "Все вопросы (" + questions.length + ")";
+      $("fltErr").textContent = "Только ошибки (" + errCount + ")";
+      reviewFilter = errCount > 0 ? "err" : "all";
+      renderReview();
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function renderReview(){
+      $("fltAll").className = "btn sm " + (reviewFilter === "all" ? "deep" : "sec");
+      $("fltErr").className = "btn sm " + (reviewFilter === "err" ? "deep" : "sec");
+
+      const list = $("reviewList");
+      list.innerHTML = "";
+      let shown = 0;
+
+      questions.forEach((q, i) => {
+        const ua = answers[i];
+        const ok = ua === q.ans;
+        if(reviewFilter === "err" && ok) return;
+        shown++;
+
+        const div = document.createElement("div");
+        div.className = "rev-item" + (ok ? "" : " wrong");
+
+        const head = document.createElement("div");
+        head.className = "rev-q";
+        head.textContent = (i + 1) + ". " + q.q;
+        div.appendChild(head);
+
+        const a1 = document.createElement("div");
+        a1.className = "rev-ans";
+        a1.innerHTML = ok
+          ? '<span style="color:var(--ok);font-weight:700">✅ Ваш ответ:</span> '
+          : '<span style="color:var(--bad);font-weight:700">❌ Ваш ответ:</span> ';
+        const s1 = document.createElement("span");
+        s1.textContent = ua === null ? "Без ответа" : (LETTERS[ua] + ") " + q.opts[ua]);
+        a1.appendChild(s1);
+        div.appendChild(a1);
+
+        if(!ok){
+          const a2 = document.createElement("div");
+          a2.className = "rev-ans";
+          a2.innerHTML = '<span style="color:var(--ok);font-weight:700">✔ Правильный ответ:</span> ';
+          const s2 = document.createElement("span");
+          s2.textContent = LETTERS[q.ans] + ") " + q.opts[q.ans];
+          a2.appendChild(s2);
+          div.appendChild(a2);
+        }
+
+        const ex = document.createElement("div");
+        ex.className = "rev-exp";
+        ex.textContent = "Пояснение: " + q.exp;
+        div.appendChild(ex);
+
+        list.appendChild(div);
+      });
+
+      if(shown === 0){
+        list.innerHTML = '<p class="muted" style="text-align:center;padding:12px 0">Ошибок нет — отличный результат!</p>';
+      }
+    }
+
+    $("btnStartExam").addEventListener("click", () => startQuiz("exam", false));
+    $("btnStartTrain").addEventListener("click", () => startQuiz("train", false));
+    $("btnPrev").addEventListener("click", () => { if(cur > 0){ cur--; renderQuestion(); } });
+    $("btnNext").addEventListener("click", () => {
+      if(cur < questions.length - 1){ cur++; renderQuestion(); window.scrollTo({top:0, behavior:"smooth"}); }
+      else finishQuiz(false);
+    });
+    $("btnFinishTop").addEventListener("click", () => finishQuiz(false));
+    $("btnRestart").addEventListener("click", () => startQuiz(mode, true));
+    $("fltAll").addEventListener("click", () => { reviewFilter = "all"; renderReview(); });
+    $("fltErr").addEventListener("click", () => { reviewFilter = "err"; renderReview(); });
+    $("navToggle").addEventListener("click", () => {
+      const g = $("navGrid");
+      const open = g.classList.toggle("collapsed");
+      $("navArrow").textContent = open ? "▾" : "▴";
+    });
+  }
+})();
+</script>
+</body>
+</html>

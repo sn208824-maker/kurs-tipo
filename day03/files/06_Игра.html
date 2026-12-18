@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B3C5D">
+<title>День 3. Рабочее время и время отдыха — интерактивная игра | Курс директоров ТиПО</title>
+<style>
+:root{--navy:#0B3C5D;--navy2:#072840;--teal:#0FA3B1;--teal-soft:#E6F6F8;--gold:#D9A521;--gold-soft:#FDF6E3;--cream:#FFF8EC;--ink:#1A2B3C;--muted:#5C6F82;--line:#DCE4EC;--green:#2E9E6B;--green-soft:#E8F6EF;--red:#C9453F;--red-soft:#FDEDEC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#EAF4F6,#FFF8EC 60%,#F4F7FA);min-height:100vh;line-height:1.5}
+h1,h2,h3{font-family:'Montserrat','Noto Sans',-apple-system,'Segoe UI',Arial,sans-serif;margin-top:0}
+.wrap{max-width:860px;margin:auto;padding:18px}
+.topnav{margin-bottom:10px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#11587A);color:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 12px 28px rgba(11,60,93,.22)}
+.hero:after{content:"⏱️";position:absolute;right:20px;top:10px;font-size:72px;opacity:.2}
+.hero:before{content:"";position:absolute;right:-50px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(217,165,33,.28),transparent 70%)}
+.kicker{display:inline-block;background:rgba(217,165,33,.22);border:1px solid rgba(217,165,33,.6);color:#FDE69E;padding:5px 13px;border-radius:30px;font-weight:700;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+h1{font-size:clamp(23px,5vw,36px);margin:12px 0 8px;max-width:680px;line-height:1.2;color:#fff}
+.hero p{margin:0;max-width:660px;color:#E4F1F4}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px;box-shadow:0 4px 18px rgba(11,60,93,.08)}
+.panel h2{color:var(--navy)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{display:inline-block;background:var(--teal-soft);color:var(--navy);padding:6px 12px;border-radius:30px;font-weight:700;font-size:13px}
+.pill.gold{background:var(--gold-soft);color:#8A6708}
+button{border:0;border-radius:13px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--gold);color:#fff;box-shadow:0 4px 0 #A87C12}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #A87C12}
+.secondary{background:var(--teal-soft);color:var(--navy)}
+.hidden{display:none!important}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.track{height:10px;background:#E8EEF2;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#5FCBD5);transition:width .3s}
+.typetag{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.qtitle{font-size:clamp(18px,4vw,23px);line-height:1.35;margin:12px 0 16px;color:var(--navy)}
+.options{display:grid;gap:10px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#F7FAFB;border:2px solid var(--line);color:var(--ink);padding:13px 14px;border-radius:14px;font-weight:500;line-height:1.4;font-size:16px}
+.option .letter{flex:0 0 28px;height:28px;border-radius:8px;background:#DDEEF1;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.option:disabled{cursor:default;opacity:1}
+.option.sel{border-color:var(--teal);background:var(--teal-soft)}
+.option.correct{border-color:#5DBE93;background:var(--green-soft)}
+.option.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.tf{grid-template-columns:1fr 1fr}
+.hint-small{font-size:13px;color:var(--muted);margin:0 0 10px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pair{width:100%;text-align:left;background:#F7FAFB;border:2px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:12px;font-weight:500;font-size:15px;line-height:1.35}
+.pair.r{background:var(--cream)}
+.pair.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pair.done{border-color:#5DBE93;background:var(--green-soft);cursor:default}
+.pair.bad{border-color:#E58A8A;background:var(--red-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--navy);color:#fff;vertical-align:middle}
+.sortitem{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#F7FAFB}
+.sortitem .txt{font-weight:600;margin-bottom:8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{background:#fff;border:2px solid var(--teal);color:var(--navy);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700}
+.cat.pick{background:var(--teal);color:#fff}
+.sortitem.correct{border-color:#5DBE93;background:var(--green-soft)}
+.sortitem.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.sortitem .ans{font-size:14px;margin-top:8px;font-weight:700}
+.ord{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ord li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#F7FAFB}
+.ord li .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold-soft);color:#8A6708;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ord li .t{flex:1;font-weight:500}
+.ord li button{padding:6px 11px;font-size:15px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.ord li button:disabled{opacity:.3}
+.ord li.correct{border-color:#5DBE93;background:var(--green-soft)}
+.ord li.wrong{border-color:#E58A8A;background:var(--red-soft)}
+.feedback{margin-top:16px;padding:14px 15px;border-radius:14px;background:#F1F6F8;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-soft);border-left:5px solid var(--green)}
+.feedback.bad{background:var(--red-soft);border-left:5px solid var(--red)}
+.feedback.part{background:var(--gold-soft);border-left:5px solid var(--gold)}
+.feedback .src{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.result{text-align:center}
+.medal{font-size:60px}
+.score{font-size:46px;font-weight:800;color:var(--navy);font-family:'Montserrat',Arial,sans-serif}
+.review{text-align:left;margin-top:16px;display:grid;gap:8px}
+.review div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px}
+.review div.ok{background:var(--green-soft)}
+.review div.no{background:var(--red-soft)}
+.review div.pt{background:var(--gold-soft)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 6px}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:560px){.wrap{padding:10px}.hero{padding:20px 16px}.hero:after{font-size:50px;right:10px}.panel{padding:16px}.actions button{flex:1}.option{font-size:15px;padding:12px}.pairs{gap:6px}.pair{font-size:14px;padding:9px}.tf{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topnav"><a href="../">← К странице дня</a></div>
+<header class="hero">
+  <span class="kicker">День 03 · Интерактивная игра · Трудовой кодекс РК</span>
+  <h1>Рабочее время и время отдыха: игра-навигатор</h1>
+  <p>Нормальная и сокращённая продолжительность, режимы работы, ночное время, сверхурочные, перерывы и отпуска, в том числе 56 дней для педагогов.</p>
+</header>
+
+<section id="intro" class="panel">
+  <h2>Ваша задача</h2>
+  <p>Пройдите 15 раундов разных форматов по статьям 68–99 Трудового кодекса РК и статье 12 Закона «О статусе педагога». Следите за цифрами: часы, минуты, дни — именно в них чаще всего прячутся ловушки.</p>
+  <div class="meta" id="introMeta"></div>
+  <p class="small">В каждом раунде сразу после ответа появится разбор со ссылкой на статью НПА. Баллы считаются автоматически; в заданиях на соответствие, сортировку и порядок можно получить часть баллов. В конце — итог и разбор всех раундов. Игру можно пройти заново.</p>
+  <button class="primary" id="start">Начать игру →</button>
+</section>
+
+<section id="game" class="panel hidden" aria-live="polite">
+  <div class="progressrow"><span id="counter"></span><span id="points">Баллы: 0</span></div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div><span class="typetag" id="typetag"></span><span class="pill gold" id="topic"></span></div>
+  <h2 class="qtitle" id="question"></h2>
+  <div id="area"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions">
+    <button class="secondary hidden" id="check">Проверить</button>
+    <button class="primary hidden" id="next">Следующий раунд →</button>
+  </div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div class="medal" id="medal">🏆</div>
+  <h2>Игра завершена!</h2>
+  <div class="score" id="finalscore"></div>
+  <h3 id="grade"></h3>
+  <p id="summary"></p>
+  <button class="primary" id="restart">Пройти заново ↻</button>
+  <div class="review" id="review"></div>
+</section>
+
+<footer>Курс директоров организаций ТиПО · День 03 · Трудовой кодекс РК, статьи 68–99</footer>
+</div>
+<script>
+const ROUNDS = [{"t": "single", "a": "ТК РК, ст. 68", "q": "Какова нормальная продолжительность рабочего времени?", "o": ["Не более 36 часов в неделю", "Не более 40 часов в неделю", "Не более 44 часов в неделю", "Не более 48 часов в неделю"], "c": 1, "e": "Нормальная продолжительность рабочего времени не должна превышать 40 часов в неделю. В трудовом договоре может быть предусмотрена меньшая продолжительность с оплатой как за нормальную."}, {"t": "match", "a": "ТК РК, ст. 69", "q": "Сопоставьте категорию работников с установленной для неё сокращённой продолжительностью рабочего времени.", "p": [["Работники от 14 до 16 лет", "Не более 24 часов в неделю"], ["Работники от 16 до 18 лет", "Не более 36 часов в неделю (несовершеннолетние)"], ["Работники с инвалидностью I и II групп", "Не более 36 часов в неделю (лица с инвалидностью)"], ["Все остальные работники (нормальная продолжительность)", "Не более 40 часов в неделю"]], "e": "Для работников 14–16 лет — не более 24 часов в неделю; 16–18 лет — не более 36 часов; для занятых на тяжёлых, вредных и опасных работах — не более 36 часов; для лиц с инвалидностью I и II групп — не более 36 часов в неделю."}, {"t": "multi", "a": "ТК РК, ст. 70", "q": "Кому работодатель обязан установить неполное рабочее время по их письменному заявлению? Выберите все верные.", "o": ["Беременной женщине", "Одному из родителей, имеющему ребёнка в возрасте до трёх лет", "Работнику, ухаживающему за больным членом семьи по медицинскому заключению", "Любому работнику старше 50 лет"], "c": [0, 1, 2], "e": "По письменному заявлению неполное рабочее время обязательно устанавливается беременной женщине, одному из родителей (усыновителей), имеющему ребёнка до 3 лет, и работнику, осуществляющему уход за больным членом семьи. Это не ограничивает продолжительность отпуска, стаж и другие права."}, {"t": "single", "a": "ТК РК, ст. 73", "q": "За какой срок графики сменности доводятся до сведения работников до введения их в действие?", "o": ["Не позднее чем за 3 календарных дня", "Не позднее чем за 10 календарных дней", "Не позднее чем за 15 рабочих дней", "Не позднее чем за один месяц"], "c": 1, "e": "Графики сменности доводятся до сведения работников не позднее чем за десять календарных дней до введения их в действие. Работа в течение двух рабочих смен подряд запрещается."}, {"t": "single", "a": "ТК РК, ст. 76", "q": "Какой период считается ночным временем?", "o": ["С 21:00 до 05:00", "С 22:00 до 06:00", "С 23:00 до 07:00", "С 00:00 до 06:00"], "c": 1, "e": "Ночным считается время с 22 до 6 часов. Каждый час работы в ночное время оплачивается не ниже чем в полуторном размере (ст. 110)."}, {"t": "multi", "a": "ТК РК, ст. 76", "q": "Кого запрещено привлекать к работе в ночное время? Выберите все верные.", "o": ["Работников, не достигших 18 лет", "Беременных женщин, представивших справку о беременности", "Женщин, имеющих детей до 7 лет (без их письменного согласия их привлекать нельзя)", "Всех работников старше 55 лет"], "c": [0, 1], "e": "К работе в ночное время не допускаются работники до 18 лет и беременные женщины, представившие справку. Женщины, имеющие детей до 7 лет, и некоторые другие категории привлекаются только с их письменного согласия."}, {"t": "sort", "a": "ТК РК, ст. 77", "q": "Распределите ситуации, связанные со сверхурочной работой.", "cats": ["Можно без согласия работника", "Только с письменного согласия работника", "Привлекать запрещено"], "items": [["Предотвращение чрезвычайной ситуации или аварии", 0], ["Продолжение работы при неявке сменяющего работника, если работа не допускает перерыва", 0], ["Производственная необходимость выполнить срочный заказ", 1], ["Привлечение беременной женщины", 2], ["Привлечение 17-летнего работника", 2]], "e": "Без согласия сверхурочная работа допускается, в частности, для предотвращения или ликвидации ЧС и аварий, устранения нарушений систем жизнеобеспечения, при неявке сменщика на непрерывных работах, для оказания экстренной медицинской помощи. В остальных случаях нужно письменное согласие. Запрещено привлекать к сверхурочным беременных женщин, лиц до 18 лет и лиц с инвалидностью."}, {"t": "match", "a": "ТК РК, ст. 78", "q": "Сопоставьте ограничение сверхурочных работ с его значением.", "p": [["В течение суток для каждого работника, не более", "2 часов"], ["В течение суток на тяжёлых, вредных и опасных работах, не более", "1 часа"], ["В течение месяца, не более", "12 часов"], ["В течение года, не более", "120 часов"]], "e": "Сверхурочные работы не должны превышать для каждого работника двух часов в течение суток (на тяжёлых, вредных и опасных работах — одного часа), а также 12 часов в месяц и 120 часов в год."}, {"t": "tf", "a": "ТК РК, ст. 81", "q": "Верно ли: перерыв для отдыха и приёма пищи должен быть не менее 30 минут и включается в рабочее время?", "c": false, "e": "Неверно во второй части. Перерыв для отдыха и приёма пищи — не менее получаса, но в рабочее время он не включается. А вот специальные перерывы для обогрева и перерывы для кормления ребёнка включаются в рабочее время."}, {"t": "case", "a": "ТК РК, ст. 82", "q": "Сотрудница колледжа имеет ребёнка в возрасте 1 года. Как часто и какой продолжительности ей предоставляются перерывы для кормления ребёнка?", "o": ["Не реже чем через каждые 3 часа, не менее 30 минут каждый", "Не реже чем через каждые 2 часа, не менее 15 минут каждый", "Один раз в смену, не менее 1 часа", "Не реже чем через каждые 4 часа, не менее 20 минут каждый"], "c": 0, "e": "Женщинам, имеющим детей до полутора лет, предоставляются перерывы для кормления ребёнка не реже чем через каждые 3 часа работы: на одного ребёнка — не менее 30 минут, на двух и более детей — не менее 1 часа. Перерывы включаются в рабочее время, средняя зарплата сохраняется."}, {"t": "single", "a": "ТК РК, ст. 83", "q": "Какова минимальная продолжительность ежедневного (междусменного) отдыха?", "o": ["Не менее 8 часов", "Не менее 10 часов", "Не менее 12 часов", "Не менее 16 часов"], "c": 2, "e": "Продолжительность ежедневного (междусменного) отдыха между окончанием работы и её началом в следующий день (смену) не может быть менее 12 часов."}, {"t": "match", "a": "ТК РК, ст. 88, 89; Закон «О статусе педагога», ст. 12", "q": "Сопоставьте вид отпуска с его продолжительностью.", "p": [["Основной оплачиваемый ежегодный трудовой отпуск (общая норма)", "Не менее 24 календарных дней"], ["Оплачиваемый ежегодный трудовой отпуск педагога", "56 календарных дней"], ["Основной отпуск гражданского служащего", "Не менее 30 календарных дней"], ["Дополнительный отпуск за вредные условия труда или инвалидность I–II группы", "Не менее 6 календарных дней"]], "e": "Основной оплачиваемый ежегодный трудовой отпуск — не менее 24 календарных дней (ст. 88 ТК РК). Педагогам гарантирован оплачиваемый ежегодный трудовой отпуск 56 календарных дней (ст. 12 Закона «О статусе педагога»). Дополнительные отпуска за вредные условия и инвалидам I–II групп — не менее 6 календарных дней (ст. 89 ТК РК)."}, {"t": "single", "a": "ТК РК, ст. 92", "q": "Не позднее какого срока должна быть произведена оплата отпуска?", "o": ["Не позднее чем за 3 рабочих дня до его начала", "Не позднее чем за 3 календарных дня до его начала", "В первый день отпуска", "В течение 5 рабочих дней после окончания отпуска"], "c": 0, "e": "Оплата ежегодного трудового отпуска производится не позднее чем за три рабочих дня до его начала. При разделении отпуска одна из частей должна быть не менее 14 календарных дней."}, {"t": "multi", "a": "ТК РК, ст. 95", "q": "Кого запрещено отзывать из оплачиваемого ежегодного трудового отпуска? Выберите все верные.", "o": ["Работников, не достигших 18 лет", "Беременных женщин", "Работников, занятых на тяжёлых, вредных и опасных работах", "Всех работников, проработавших менее одного года"], "c": [0, 1, 2], "e": "Отзыв из отпуска допускается только с письменного согласия работника. Не допускается отзыв работников до 18 лет, беременных женщин и работников, занятых на тяжёлых работах, работах с вредными и (или) опасными условиями труда."}, {"t": "case", "a": "ТК РК, ст. 97, 99", "q": "У работника колледжа родился ребёнок. На какой отпуск без сохранения заработной платы он вправе рассчитывать в связи с этим событием на основании уведомления?", "o": ["До 5 календарных дней", "До 10 календарных дней", "До 14 календарных дней", "До 30 календарных дней"], "c": 0, "e": "По уведомлению работника работодатель обязан предоставить отпуск без сохранения заработной платы до пяти календарных дней при регистрации брака, рождении ребёнка, смерти близких родственников. Для сравнения: отпуск по беременности и родам — 126 календарных дней (70 до и 56 после родов)."}];
+const TYPE_NAMES = {single:"Выбор ответа", tf:"Верно или неверно?", multi:"Выберите все верные", match:"Найдите пары", sort:"Распределите по группам", order:"Расставьте по порядку", case:"Ситуация"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let idx = 0, score = 0, log = [], answered = false, state = {};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fmt(x){return (Math.round(x*100)/100).toString().replace(".",",");}
+
+$("introMeta").innerHTML = '<span class="pill">' + ROUNDS.length + ' раундов</span><span class="pill">' + new Set(ROUNDS.map(r=>r.t)).size + ' видов заданий</span><span class="pill gold">Мгновенная проверка</span><span class="pill">Разбор со статьёй НПА</span><span class="pill">Работает офлайн</span>';
+
+function startGame(){
+  idx=0; score=0; log=[];
+  $("intro").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+  answered=false; state={};
+  const r = ROUNDS[idx];
+  $("counter").textContent = "Раунд " + (idx+1) + " из " + ROUNDS.length;
+  $("points").textContent = "Баллы: " + fmt(score);
+  $("bar").style.width = (idx/ROUNDS.length*100) + "%";
+  $("typetag").textContent = TYPE_NAMES[r.t] || "";
+  $("topic").textContent = r.a;
+  $("question").textContent = r.q;
+  const fb=$("feedback"); fb.className="feedback"; fb.innerHTML="";
+  $("next").classList.add("hidden"); $("check").classList.add("hidden");
+  const area=$("area"); area.innerHTML="";
+  if(r.t==="single"||r.t==="case"||r.t==="tf") renderSingle(r, area);
+  else if(r.t==="multi") renderMulti(r, area);
+  else if(r.t==="match") renderMatch(r, area);
+  else if(r.t==="sort") renderSort(r, area);
+  else if(r.t==="order") renderOrder(r, area);
+}
+
+function renderSingle(r, area){
+  const opts = r.t==="tf" ? ["Верно","Неверно"] : r.o;
+  const correct = r.t==="tf" ? (r.c ? 0 : 1) : r.c;
+  state.correct = correct;
+  const box=document.createElement("div"); box.className="options" + (r.t==="tf"?" tf":"");
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="option";
+    b.innerHTML = '<span class="letter">' + (r.t==="tf" ? (i===0?"✓":"✗") : "ABCD"[i]) + '</span><span>' + esc(o) + '</span>';
+    b.onclick=()=>{
+      if(answered) return; answered=true;
+      const ok = i===correct;
+      [...box.children].forEach((x,j)=>{x.disabled=true; if(j===correct) x.classList.add("correct");});
+      if(!ok) b.classList.add("wrong");
+      finish(ok?1:0, ok);
+    };
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+}
+
+function renderMulti(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Отметьте все подходящие варианты и нажмите «Проверить»."; area.appendChild(hint);
+  const box=document.createElement("div"); box.className="options";
+  state.sel=new Set();
+  r.o.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="option";
+    b.innerHTML='<span class="letter">☐</span><span>'+esc(o)+'</span>';
+    b.onclick=()=>{ if(answered) return; if(state.sel.has(i)){state.sel.delete(i); b.classList.remove("sel"); b.querySelector(".letter").textContent="☐";} else {state.sel.add(i); b.classList.add("sel"); b.querySelector(".letter").textContent="☑";} };
+    box.appendChild(b);
+  });
+  area.appendChild(box);
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    const cs=new Set(r.c); let good=0, bad=0;
+    [...box.children].forEach((x,i)=>{
+      x.disabled=true; x.classList.remove("sel");
+      const chosen=state.sel.has(i), right=cs.has(i);
+      if(right) x.classList.add("correct");
+      if(chosen && !right) x.classList.add("wrong");
+      if(chosen && right) good++; if(chosen && !right) bad++;
+      x.querySelector(".letter").textContent = right ? "✓" : (chosen ? "✗" : "☐");
+    });
+    const pts=Math.max(0,(good-bad)/cs.size);
+    finish(pts, pts===1);
+  };
+}
+
+function renderMatch(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Нажмите элемент слева, затем подходящий ответ справа."; area.appendChild(hint);
+  const grid=document.createElement("div"); grid.className="pairs";
+  const L=document.createElement("div"); L.className="col"; const R=document.createElement("div"); R.className="col";
+  grid.appendChild(L); grid.appendChild(R); area.appendChild(grid);
+  const n=r.p.length; state.left=null; state.done=0; state.matched=0; state.mistakes=0;
+  r.p.forEach((p,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="pair l"; b.textContent=p[0]; b.dataset.i=i;
+    b.onclick=()=>{ if(answered||b.classList.contains("done")) return; L.querySelectorAll(".pair").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); state.left=b; };
+    L.appendChild(b); });
+  shuffle(r.p.map((p,i)=>i)).forEach(i=>{ const b=document.createElement("button"); b.type="button"; b.className="pair r"; b.textContent=r.p[i][1]; b.dataset.i=i;
+    b.onclick=()=>{
+      if(answered||b.classList.contains("done")||!state.left) return;
+      const li=+state.left.dataset.i;
+      if(li===i){
+        state.left.classList.remove("sel"); state.left.classList.add("done"); b.classList.add("done");
+        state.left.disabled=true; b.disabled=true;
+        const num=state.matched+1; state.left.insertAdjacentHTML("afterbegin",'<span class="chip">'+num+'</span>'); b.insertAdjacentHTML("afterbegin",'<span class="chip">'+num+'</span>');
+        state.matched++; state.left=null;
+      } else {
+        state.mistakes++; b.classList.add("bad"); const lb=state.left; lb.classList.add("bad");
+        setTimeout(()=>{b.classList.remove("bad"); lb.classList.remove("bad");},350);
+      }
+      if(state.matched===n){ answered=true; const pts=Math.max(0,1-state.mistakes/n); finish(pts, state.mistakes===0); }
+    };
+    R.appendChild(b); });
+}
+
+function renderSort(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Для каждого пункта выберите группу, затем нажмите «Проверить»."; area.appendChild(hint);
+  state.pick=r.items.map(()=>null);
+  r.items.forEach((it,i)=>{
+    const d=document.createElement("div"); d.className="sortitem"; d.dataset.i=i;
+    d.innerHTML='<div class="txt">'+esc(it[0])+'</div>';
+    const c=document.createElement("div"); c.className="cats";
+    r.cats.forEach((cn,ci)=>{ const b=document.createElement("button"); b.type="button"; b.className="cat"; b.textContent=cn;
+      b.onclick=()=>{ if(answered) return; state.pick[i]=ci; c.querySelectorAll(".cat").forEach(x=>x.classList.remove("pick")); b.classList.add("pick"); };
+      c.appendChild(b); });
+    d.appendChild(c); area.appendChild(d);
+  });
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    let ok=0;
+    area.querySelectorAll(".sortitem").forEach(d=>{
+      const i=+d.dataset.i; const right=state.pick[i]===r.items[i][1]; if(right) ok++;
+      d.classList.add(right?"correct":"wrong");
+      d.querySelectorAll(".cat").forEach(x=>x.disabled=true);
+      d.insertAdjacentHTML("beforeend",'<div class="ans">'+(right?"✓ Верно":"✗ Правильно: "+esc(r.cats[r.items[i][1]]))+'</div>');
+    });
+    finish(ok/r.items.length, ok===r.items.length);
+  };
+}
+
+function renderOrder(r, area){
+  const hint=document.createElement("p"); hint.className="hint-small"; hint.textContent="Меняйте пункты местами стрелками ▲▼, затем нажмите «Проверить»."; area.appendChild(hint);
+  let cur=shuffle(r.items.map((x,i)=>i));
+  if(cur.every((v,i)=>v===i) && cur.length>1) cur=cur.reverse();
+  const ul=document.createElement("ol"); ul.className="ord"; area.appendChild(ul);
+  function draw(){
+    ul.innerHTML="";
+    cur.forEach((v,pos)=>{
+      const li=document.createElement("li");
+      li.innerHTML='<span class="n">'+(pos+1)+'</span><span class="t">'+esc(r.items[v])+'</span>';
+      const up=document.createElement("button"); up.type="button"; up.textContent="▲"; up.setAttribute("aria-label","Выше"); up.disabled=pos===0||answered;
+      up.onclick=()=>{ [cur[pos-1],cur[pos]]=[cur[pos],cur[pos-1]]; draw(); };
+      const dn=document.createElement("button"); dn.type="button"; dn.textContent="▼"; dn.setAttribute("aria-label","Ниже"); dn.disabled=pos===cur.length-1||answered;
+      dn.onclick=()=>{ [cur[pos+1],cur[pos]]=[cur[pos],cur[pos+1]]; draw(); };
+      li.appendChild(up); li.appendChild(dn); ul.appendChild(li);
+    });
+  }
+  draw();
+  const chk=$("check"); chk.classList.remove("hidden");
+  chk.onclick=()=>{
+    if(answered) return; answered=true; chk.classList.add("hidden");
+    let ok=0;
+    [...ul.children].forEach((li,pos)=>{ const right=cur[pos]===pos; if(right) ok++; li.classList.add(right?"correct":"wrong"); li.querySelectorAll("button").forEach(b=>b.disabled=true); });
+    if(ok!==cur.length){ const p=document.createElement("p"); p.className="hint-small"; p.style.marginTop="10px"; p.innerHTML="<b>Правильный порядок:</b> "+r.items.map((x,i)=>(i+1)+") "+esc(x)).join("; "); area.appendChild(p); }
+    finish(ok/cur.length, ok===cur.length);
+  };
+}
+
+function finish(pts, full){
+  const r=ROUNDS[idx];
+  pts=Math.round(pts*100)/100;
+  score+=pts;
+  log.push({q:r.q, pts, full, a:r.a});
+  $("points").textContent="Баллы: "+fmt(score);
+  $("bar").style.width=((idx+1)/ROUNDS.length*100)+"%";
+  const fb=$("feedback");
+  const head = full ? "✅ Верно! +1 балл" : (pts>0 ? "🟡 Частично верно: +" + fmt(pts) + " балла" : "❌ Неверно");
+  fb.className="feedback show " + (full?"good":(pts>0?"part":"bad"));
+  fb.innerHTML="<b>"+head+"</b><br>"+esc(r.e)+'<br><span class="src">📖 '+esc(r.a)+'</span>';
+  const nx=$("next"); nx.classList.remove("hidden");
+  nx.textContent = idx===ROUNDS.length-1 ? "Показать результат →" : "Следующий раунд →";
+  setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"nearest"}),50);
+}
+
+$("next").onclick=()=>{
+  if(idx<ROUNDS.length-1){ idx++; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else showResult();
+};
+
+function showResult(){
+  $("game").classList.add("hidden"); $("result").classList.remove("hidden");
+  const total=ROUNDS.length, pct=score/total*100;
+  $("finalscore").textContent=fmt(score)+" / "+total;
+  let medal="🏆", grade, sum;
+  if(pct>=90){medal="🏆"; grade="Отлично! Вы уверенно владеете темой"; sum="Такой результат — хороший знак перед тестированием. Повторите только те нормы, где были ошибки.";}
+  else if(pct>=70){medal="🥈"; grade="Хорошо! Осталось закрепить отдельные нормы"; sum="Посмотрите разбор раундов ниже и перечитайте соответствующие статьи конспекта.";}
+  else if(pct>=50){medal="🥉"; grade="Неплохо, но тему стоит повторить"; sum="Вернитесь к конспекту дня, обратите внимание на сроки и цифры, затем пройдите игру заново.";}
+  else {medal="📘"; grade="Нужно повторить материал"; sum="Изучите конспект, видео- и аудиоразбор дня и попробуйте ещё раз — с каждым прохождением будет легче.";}
+  $("medal").textContent=medal; $("grade").textContent=grade; $("summary").textContent=sum+" Результат: "+Math.round(pct)+"%.";
+  $("review").innerHTML="<h3>Разбор раундов</h3>"+log.map((l,i)=>'<div class="'+(l.full?"ok":(l.pts>0?"pt":"no"))+'"><b>Раунд '+(i+1)+'.</b> '+esc(l.q)+' — <b>'+fmt(l.pts)+'</b> б. <span class="small">('+esc(l.a)+')</span></div>').join("");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("start").onclick=startGame;
+$("restart").onclick=startGame;
+</script>
+</body>
+</html>

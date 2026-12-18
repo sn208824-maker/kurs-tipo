@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Итоговое тестирование — симуляторы НЦТ ТиПО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0B3C5D;--deep2:#072840;--tq:#0FA3B1;--tq2:#DDF5F7;
+  --gold:#D9A521;--gold2:#F6E3A8;--cream:#FFF8EC;--bg:#F4F7FA;
+  --ink:#13293D;--muted:#5B6B7A;--border:#DCE4EC;
+  --ok:#1E9E5A;--okbg:#E3F6EA;--bad:#D64545;--badbg:#FDEAEA;--r:18px;
+  --fh:"Montserrat","Segoe UI",Roboto,Arial,sans-serif;
+  --f:"Noto Sans","Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px}
+.ornament-bar{height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 18px,var(--tq) 18px,var(--tq) 36px,var(--deep) 36px,var(--deep) 54px)}
+header.hero{background:linear-gradient(135deg,var(--deep2) 0%,var(--deep) 55%,#11587A 100%);color:#fff;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(217,165,33,.24) 0%,transparent 70%);pointer-events:none}
+.hero .in{max-width:1020px;margin:0 auto;padding:24px 16px 26px;position:relative;z-index:1}
+.hero .kicker{display:inline-block;background:rgba(217,165,33,.2);border:1px solid rgba(217,165,33,.55);color:#FDE69E;font:700 12px/1.2 var(--fh);letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.hero h1{font:800 clamp(22px,5vw,34px)/1.18 var(--fh);margin:0 0 8px;color:#fff}
+.hero p{margin:0;opacity:.92;font-size:14.5px;max-width:760px}
+main{max-width:1020px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:18px;margin:0 0 16px;box-shadow:0 6px 18px rgba(11,60,93,.07)}
+.card.accent-card{border-color:var(--gold2)}
+h2{font:800 clamp(18px,3.8vw,22px)/1.25 var(--fh);color:var(--deep);margin:2px 0 10px}
+h3{font:700 16px/1.3 var(--fh);color:var(--deep);margin:14px 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.tag{display:inline-block;font:700 12px var(--fh);padding:4px 10px;border-radius:9px;background:var(--tq2);color:var(--deep)}
+.tag.gold{background:#FDF3D4;color:#7A5600}
+.tag.ok{background:var(--okbg);color:#126B3B}
+.jumps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}
+.jbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11px 10px;border-radius:14px;background:#fff;border:2px solid var(--tq);color:var(--deep);text-decoration:none;font:700 14px/1.25 var(--fh);transition:.15s}
+.jbtn:hover{background:var(--tq2)}
+.jbtn.accent{background:var(--cream);border-color:var(--gold)}
+.jbtn span{font:600 11.5px var(--f);color:var(--muted);margin-top:3px}
+.prog-wrap{background:#F7FAFC;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:12px 0 14px}
+.prog-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.prog-txt{font:700 14px var(--fh);color:var(--deep)}
+.prog-reset{background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;font:600 12px var(--f);color:var(--muted);cursor:pointer}
+.prog-reset:hover{border-color:var(--bad);color:var(--bad)}
+.bar{height:10px;background:#E6EDF3;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--tq),var(--gold));transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;background:var(--tq);color:#fff;font:700 14.5px var(--fh);padding:10px 16px;min-height:44px;text-decoration:none;cursor:pointer}
+.btn.sec{background:#fff;color:var(--deep);border:2px solid var(--tq)}
+.btn.sec:hover{background:var(--tq2)}
+.sims{display:grid;gap:10px;margin-top:10px}
+.sim{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;border:2px solid var(--gold2);background:var(--cream);color:var(--ink);text-decoration:none;transition:.15s}
+.sim:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 4px 12px rgba(11,60,93,.09)}
+.sim .num{width:38px;height:38px;border-radius:11px;background:var(--deep);color:#fff;font:800 16px var(--fh);display:flex;align-items:center;justify-content:center;flex:none}
+.sim .tx{flex:1;min-width:0}
+.sim .tx b{display:block;font:700 15px/1.25 var(--fh);color:var(--deep)}
+.sim .tx .muted{display:block;font-size:13px;margin-top:2px}
+.sim .st-badge{flex:none;font:700 12px var(--fh);padding:4px 9px;border-radius:999px;display:none;white-space:nowrap}
+.sim .st-badge.ok{display:inline-block;background:var(--okbg);color:#126B3B;border:1px solid #B7E7CB}
+.sim .st-badge.bad{display:inline-block;background:var(--badbg);color:#9E2424;border:1px solid #F6C5C5}
+.sim .go{font:800 22px var(--fh);color:var(--tq);flex:none}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:10px}
+.law-box{border:1.5px solid var(--border);border-radius:15px;padding:14px;background:#FCFDFE;display:flex;flex-direction:column;gap:10px}
+.law-head b{display:block;font:700 15px/1.28 var(--fh);color:var(--deep)}
+.law-head .muted{display:block;font-size:12.5px;margin-top:3px}
+.vbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 6px;border-radius:11px;border:1.5px solid var(--tq);background:#fff;color:var(--deep);text-decoration:none;font:700 13px/1.2 var(--fh);min-height:54px;transition:.15s;position:relative}
+.vbtn:hover{background:var(--tq2)}
+.vbtn span{font:600 11px var(--f);color:var(--muted);margin-top:3px}
+.vbtn .vst{display:none;margin-top:4px;font:700 10.5px var(--fh);padding:2px 6px;border-radius:999px}
+.vbtn .vst.ok{display:inline-block;background:var(--okbg);color:#126B3B}
+.vbtn .vst.bad{display:inline-block;background:var(--badbg);color:#9E2424}
+.nlm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.nlm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:9px;margin-top:12px}
+.nlm-card{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;border:1.5px solid var(--border);background:#FAFBFD;color:var(--ink);text-decoration:none;transition:.15s}
+.nlm-card:hover{border-color:var(--tq);background:var(--tq2)}
+.nlm-num{width:30px;height:30px;border-radius:8px;background:var(--deep);color:#fff;font:800 13px var(--fh);display:flex;align-items:center;justify-content:center;flex:none}
+.nlm-tx{flex:1;min-width:0}
+.nlm-tx b{display:block;font:700 13.5px/1.2 var(--fh);color:var(--deep)}
+.nlm-tx .muted{display:block;font-size:11.5px}
+.nlm-card .go{font:700 15px var(--fh);color:var(--tq);flex:none}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:14px 16px 28px}
+@media(max-width:640px){
+  .jumps{grid-template-columns:1fr}
+  .law-grid{grid-template-columns:1fr}
+  .nlm-grid{grid-template-columns:repeat(2,1fr)}
+  .sim{padding:11px 11px;gap:10px}
+  .sim .num{width:34px;height:34px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="ornament-bar"></div>
+<header class="hero">
+  <div class="in">
+    <div class="kicker">Курс директоров организаций ТиПО · подготовка к НЦТ</div>
+    <h1>Итоговое тестирование и симуляторы НЦТ ТиПО</h1>
+    <p>600 уникальных вопросов строго по законодательству РК и конспектам ТиПО: 5 полноценных симуляторов экзамена НЦТ (48 вопросов, 96 минут, раздельный порог по 2 блокам) + 18 тематических тестов по 6 НПА + 27 вариантов в NotebookLM.</p>
+  </div>
+</header>
+
+<main>
+  <div class="card accent-card">
+    <p style="margin-top:0">Встроенные симуляторы работают мгновенно на телефоне и ПК в двух режимах: <b>«Экзамен»</b> (с таймером и итоговым разбором) и <b>«Тренировка»</b> (с моментальной проверкой и ссылкой на статью НПА). Прогресс автоматически сохраняется в вашем браузере.</p>
+    <div class="fmt">
+      <span class="tag gold">🎯 5 симуляторов × 48 вопросов (240)</span>
+      <span class="tag">📚 18 тестов по 6 НПА × 20 вопросов (360)</span>
+      <span class="tag ok">✅ Порог 50 % отдельно по каждому блоку</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span class="prog-txt" id="progText">Сдано встроенных тестов: 0 из 23</span>
+        <button class="prog-reset" id="btnResetProg" type="button">Сбросить отметки</button>
+      </div>
+      <div class="bar"><i id="progFill"></i></div>
+    </div>
+    <div class="jumps">
+      <a class="jbtn accent" href="#sec-full">🎯 Симуляторы НЦТ<span>5 вариантов · 48 вопр. · 96 мин</span></a>
+      <a class="jbtn" href="#sec-laws">📚 По 6 законам ТиПО<span>18 тестов · 20 вопр. · 30 мин</span></a>
+      <a class="jbtn" href="#sec-nlm">🔗 Тесты NotebookLM<span>27 вариантов</span></a>
+    </div>
+    <p style="margin:0"><a class="btn sec" href="../index.html">← На главную курса ТиПО</a></p>
+  </div>
+
+  <div class="card" id="sec-full">
+    <h2>1. Полноценные симуляторы НЦТ ТиПО (5 вариантов · 48 вопросов · 96 минут)</h2>
+    <p class="muted" style="margin-top:-4px">Реальный формат экзамена руководителей ТиПО: <b>Блок 1 (24 вопроса по 4 основным законам РК)</b> и <b>Блок 2 (24 вопроса по ГОСО ТиПО № 348 прил. 5–6, Типовым правилам ТиПО № 385 прил. 3–4 и дуальному обучению)</b>. Для сдачи нужно набрать не менее 50 % (≥ 12/24) отдельно в каждом блоке.</p>
+    <div class="sims">
+      <a class="sim" data-tid="sim_1" href="simulators/sim.html?id=sim_1"><span class="num">1</span><span class="tx"><b>Симулятор НЦТ ТиПО · Вариант 1</b><span class="muted">48 вопросов · 2 блока (24+24) · 6 НПА · 96 мин</span></span><span class="st-badge"></span><span class="go">›</span></a>
+      <a class="sim" data-tid="sim_2" href="simulators/sim.html?id=sim_2"><span class="num">2</span><span class="tx"><b>Симулятор НЦТ ТиПО · Вариант 2</b><span class="muted">48 вопросов · акцент на сроки, кредиты и нормативы · 96 мин</span></span><span class="st-badge"></span><span class="go">›</span></a>
+      <a class="sim" data-tid="sim_3" href="simulators/sim.html?id=sim_3"><span class="num">3</span><span class="tx"><b>Симулятор НЦТ ТиПО · Вариант 3</b><span class="muted">48 вопросов · компетенции, запреты, дуальное обучение и процедуры</span></span><span class="st-badge"></span><span class="go">›</span></a>
+      <a class="sim" data-tid="sim_4" href="simulators/sim.html?id=sim_4"><span class="num">4</span><span class="tx"><b>Симулятор НЦТ ТиПО · Вариант 4</b><span class="muted">48 вопросов · ситуационные задачи и кейсы директора колледжа</span></span><span class="st-badge"></span><span class="go">›</span></a>
+      <a class="sim" data-tid="sim_5" href="simulators/sim.html?id=sim_5"><span class="num">5</span><span class="tx"><b>Симулятор НЦТ ТиПО · Вариант 5</b><span class="muted">48 вопросов · итоговый контрольный срез и ловушки НЦТ</span></span><span class="st-badge"></span><span class="go">›</span></a>
+    </div>
+  </div>
+
+  <div class="card" id="sec-laws">
+    <h2>2. Тематические тесты по 6 НПА ТиПО (18 вариантов · 20 вопросов · 30 минут)</h2>
+    <p class="muted" style="margin-top:-4px">Отработка каждого нормативного акта отдельно: порог 50 % (≥ 10/20). Все 3 варианта внутри каждого закона и все 600 вопросов на странице полностью уникальны и не повторяются.</p>
+    <div class="law-grid">
+      <div class="law-box">
+        <div class="law-head"><b>1. Закон РК «Об образовании»</b><span class="muted">от 27.07.2007 № 319-III · Дни 9–13 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="edu_1" href="simulators/sim.html?id=edu_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="edu_2" href="simulators/sim.html?id=edu_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="edu_3" href="simulators/sim.html?id=edu_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-head"><b>2. Трудовой кодекс РК</b><span class="muted">от 23.11.2015 № 414-V · Дни 1–4, 16 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="tk_1" href="simulators/sim.html?id=tk_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="tk_2" href="simulators/sim.html?id=tk_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="tk_3" href="simulators/sim.html?id=tk_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-head"><b>3. Закон РК «О противодействии коррупции»</b><span class="muted">от 18.11.2015 № 410-V · Дни 5–6 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="anti_1" href="simulators/sim.html?id=anti_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="anti_2" href="simulators/sim.html?id=anti_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="anti_3" href="simulators/sim.html?id=anti_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-head"><b>4. Закон РК «О статусе педагога»</b><span class="muted">от 27.12.2019 № 293-VI · Дни 7–8 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="ped_1" href="simulators/sim.html?id=ped_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="ped_2" href="simulators/sim.html?id=ped_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="ped_3" href="simulators/sim.html?id=ped_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-head"><b>5. Приказ МП РК № 348 (ГОСО ТиПО)</b><span class="muted">от 03.08.2022 № 348, прил. 5–6 · Дни 13–14 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="goso_tipo_1" href="simulators/sim.html?id=goso_tipo_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="goso_tipo_2" href="simulators/sim.html?id=goso_tipo_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="goso_tipo_3" href="simulators/sim.html?id=goso_tipo_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+
+      <div class="law-box">
+        <div class="law-head"><b>6. Приказ МП РК № 385 (Типовые правила ТиПО)</b><span class="muted">от 31.08.2022 № 385, прил. 3–4 · Дни 15–16 · 60 вопросов</span></div>
+        <div class="vbtns">
+          <a class="vbtn" data-tid="p385_tipo_1" href="simulators/sim.html?id=p385_tipo_1">Вариант 1<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="p385_tipo_2" href="simulators/sim.html?id=p385_tipo_2">Вариант 2<span>20 вопр.</span><em class="vst"></em></a>
+          <a class="vbtn" data-tid="p385_tipo_3" href="simulators/sim.html?id=p385_tipo_3">Вариант 3<span>20 вопр.</span><em class="vst"></em></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="sec-nlm">
+    <div class="nlm-head">
+      <h2 style="margin:0">3. Дополнительные тесты в NotebookLM (27 вариантов)</h2>
+      <a class="btn sec" style="min-height:38px;padding:6px 12px;font-size:13px" href="../files/00_Ссылки_на_итоговые_тесты.docx" download>⬇ Список ссылок (.docx)</a>
+    </div>
+    <p class="muted" style="margin-top:4px">Открываются в новой вкладке NotebookLM — 27 вариантов итогового тестирования по всем блокам законодательства для руководителей организаций ТиПО.</p>
+    <div class="nlm-grid">
+    <a class="nlm-card" href="https://notebooklm.link.google/AEDJzXdYPxuX" target="_blank" rel="noopener"><span class="nlm-num">1</span><span class="nlm-tx"><b>Вариант 1</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/okwLU34W4w76" target="_blank" rel="noopener"><span class="nlm-num">2</span><span class="nlm-tx"><b>Вариант 2</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/3cjYYYc33f00" target="_blank" rel="noopener"><span class="nlm-num">3</span><span class="nlm-tx"><b>Вариант 3</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/XGtLUUejiErj" target="_blank" rel="noopener"><span class="nlm-num">4</span><span class="nlm-tx"><b>Вариант 4</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/Bke2rQnbLs2e" target="_blank" rel="noopener"><span class="nlm-num">5</span><span class="nlm-tx"><b>Вариант 5</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/xAcklXp51NTj" target="_blank" rel="noopener"><span class="nlm-num">6</span><span class="nlm-tx"><b>Вариант 6</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/SvbF0nsJG7db" target="_blank" rel="noopener"><span class="nlm-num">7</span><span class="nlm-tx"><b>Вариант 7</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/ZlJTfw7Mdb1A" target="_blank" rel="noopener"><span class="nlm-num">8</span><span class="nlm-tx"><b>Вариант 8</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/YO7SqqgSBoFN" target="_blank" rel="noopener"><span class="nlm-num">9</span><span class="nlm-tx"><b>Вариант 9</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/zNh3nocMMQmT" target="_blank" rel="noopener"><span class="nlm-num">10</span><span class="nlm-tx"><b>Вариант 10</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/9Csxc7loOvrm" target="_blank" rel="noopener"><span class="nlm-num">11</span><span class="nlm-tx"><b>Вариант 11</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/M2Sknryfvg9Z" target="_blank" rel="noopener"><span class="nlm-num">12</span><span class="nlm-tx"><b>Вариант 12</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/z3NMhmDOBMA1" target="_blank" rel="noopener"><span class="nlm-num">13</span><span class="nlm-tx"><b>Вариант 13</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/fRISBfcmP5az" target="_blank" rel="noopener"><span class="nlm-num">14</span><span class="nlm-tx"><b>Вариант 14</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/vkRWvqgTIYqW" target="_blank" rel="noopener"><span class="nlm-num">15</span><span class="nlm-tx"><b>Вариант 15</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/Sev9e3iXXw1Y" target="_blank" rel="noopener"><span class="nlm-num">16</span><span class="nlm-tx"><b>Вариант 16</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/rjQtYi1Wba9O" target="_blank" rel="noopener"><span class="nlm-num">17</span><span class="nlm-tx"><b>Вариант 17</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/3k9jL05SuMe5" target="_blank" rel="noopener"><span class="nlm-num">18</span><span class="nlm-tx"><b>Вариант 18</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/5cXOHt8tXIQ9" target="_blank" rel="noopener"><span class="nlm-num">19</span><span class="nlm-tx"><b>Вариант 19</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/OF6qtBNBZxrQ" target="_blank" rel="noopener"><span class="nlm-num">20</span><span class="nlm-tx"><b>Вариант 20</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/ImYgkL0GQGgI" target="_blank" rel="noopener"><span class="nlm-num">21</span><span class="nlm-tx"><b>Вариант 21</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/mFu2OiinORIO" target="_blank" rel="noopener"><span class="nlm-num">22</span><span class="nlm-tx"><b>Вариант 22</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/mBsSVlK9Fhie" target="_blank" rel="noopener"><span class="nlm-num">23</span><span class="nlm-tx"><b>Вариант 23</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/9obvsgN0nNur" target="_blank" rel="noopener"><span class="nlm-num">24</span><span class="nlm-tx"><b>Вариант 24</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/Dw2JfxxcTEcV" target="_blank" rel="noopener"><span class="nlm-num">25</span><span class="nlm-tx"><b>Вариант 25</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/Vt89I747eq3R" target="_blank" rel="noopener"><span class="nlm-num">26</span><span class="nlm-tx"><b>Вариант 26</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    <a class="nlm-card" href="https://notebooklm.link.google/N7L1E03eeRtz" target="_blank" rel="noopener"><span class="nlm-num">27</span><span class="nlm-tx"><b>Вариант 27</b><span class="muted">NotebookLM</span></span><span class="go">↗</span></a>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:18px"><a class="btn sec" href="../index.html">← На главную курса ТиПО</a></p>
+</main>
+<div class="foot">Курс директоров организаций ТиПО · Сагидуллина Надежда Юрьевна</div>
+
+<script>
+(function(){
+  const PREFIX = "tipo_sim_";
+  const ALL_IDS = [
+    "sim_1","sim_2","sim_3","sim_4","sim_5",
+    "edu_1","edu_2","edu_3","tk_1","tk_2","tk_3",
+    "anti_1","anti_2","anti_3","ped_1","ped_2","ped_3",
+    "goso_tipo_1","goso_tipo_2","goso_tipo_3",
+    "p385_tipo_1","p385_tipo_2","p385_tipo_3"
+  ];
+
+  function renderProgress(){
+    let passedCnt = 0;
+    ALL_IDS.forEach(function(id){
+      let rec = null;
+      try { rec = JSON.parse(localStorage.getItem(PREFIX + id) || "null"); } catch(e) {}
+      const el = document.querySelector('[data-tid="' + id + '"]');
+      if(!el) return;
+      const badge = el.querySelector(".st-badge, .vst");
+      if(!badge) return;
+      if(rec && typeof rec.bestPct === "number"){
+        if(rec.passed){
+          passedCnt++;
+          badge.className = badge.classList.contains("st-badge") ? "st-badge ok" : "vst ok";
+          badge.textContent = "✓ " + rec.bestPct + "%";
+        } else {
+          badge.className = badge.classList.contains("st-badge") ? "st-badge bad" : "vst bad";
+          badge.textContent = rec.bestPct + "%";
+        }
+      } else {
+        badge.className = badge.classList.contains("st-badge") ? "st-badge" : "vst";
+        badge.textContent = "";
+      }
+    });
+    const pt = document.getElementById("progText");
+    const pf = document.getElementById("progFill");
+    if(pt) pt.textContent = "Сдано встроенных тестов: " + passedCnt + " из " + ALL_IDS.length;
+    if(pf) pf.style.width = Math.round((passedCnt / ALL_IDS.length) * 100) + "%";
+  }
+
+  const btnReset = document.getElementById("btnResetProg");
+  if(btnReset){
+    btnReset.addEventListener("click", function(){
+      if(!confirm("Сбросить сохранённые отметки о прохождении встроенных тестов ТиПО?")) return;
+      ALL_IDS.forEach(function(id){
+        try { localStorage.removeItem(PREFIX + id); } catch(e) {}
+      });
+      renderProgress();
+    });
+  }
+
+  renderProgress();
+  window.addEventListener("pageshow", renderProgress);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Большой игровой тренажёр ТиПО — Тренажёр по 6 НПА | Курс директоров ТиПО</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fdecec;
+
+      /* Semantic */
+      --positive: #1e6b48;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f4ed;
+      --warning: #9a5b00;
+      --warning-soft: #fef3dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 0.125rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header */
+    .hub-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-lg);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .hub-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hub-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+    }
+
+    .candidate-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: block;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--data-2);
+      border-color: var(--data-2);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .figure-sub {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Mode Switcher Nav */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mode-tab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 68px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+
+    .mode-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .mode-tab.active .index-num {
+      color: var(--primary-container);
+    }
+
+    .mode-status-dot {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .mode-tab.active .mode-status-dot {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .mode-status-dot.done {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .mode-tab.active .mode-status-dot.done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mode-tab-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.25;
+    }
+
+    /* Main Workspace Stage */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 520px;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stage-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+
+    .stage-subtitle {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+      font-size: 0.9375rem;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .tag-chip.petrol {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-chip.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .tag-chip.error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Shared Feedback & Justification Box */
+    .feedback-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box.correct {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+
+    .feedback-box.wrong {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-weight: 700;
+    }
+
+    .feedback-law {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border: var(--card-border);
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill.warn { background: var(--data-2); }
+    .progress-fill.danger { background: var(--error); }
+    .progress-fill.good { background: var(--positive); }
+    .progress-fill.gold { background: var(--primary-container); }
+
+    /* ================= GAME 1: BLITZ SPRINT ================= */
+    .blitz-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .blitz-stat {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .blitz-question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .blitz-q-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: var(--space-sm) 0 var(--space-lg) 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      min-height: 58px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .option-btn.selected-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+      font-weight: 600;
+    }
+
+    .option-btn.selected-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* ================= GAME 2: LEGAL DETECTIVE ================= */
+    .detective-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .doc-sheet {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+
+    .doc-banner {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .doc-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .doc-clauses {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .clause-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .clause-item:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .clause-item.inspecting {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary-soft);
+      background: var(--secondary-soft);
+    }
+
+    .clause-item.found-violation {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .clause-item.checked-clean {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .clause-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      align-self: flex-start;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* ================= GAME 3: PRINCIPAL SIMULATOR ================= */
+    .sim-gauges {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .gauge-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .gauge-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--space-xs);
+    }
+
+    .gauge-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .scenario-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .log-entry {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* ================= GAME 4: SORTING & MATCHING ================= */
+    .sort-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      min-height: 92px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .sort-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: grab;
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      user-select: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sort-card:hover {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+
+    .sort-card.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .sort-card.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .sort-card.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sort-bin {
+      background: var(--background);
+      border: 1.5px dashed var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sort-bin.drag-over, .sort-bin.target-ready {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    .bin-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .bin-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .bin-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+
+    /* ================= GAME 5: BOSS BATTLE ================= */
+    .boss-arena-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .combatant-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .combatant-card.boss {
+      border-top: 3px solid var(--error);
+    }
+
+    .combatant-card.player {
+      border-top: 3px solid var(--positive);
+    }
+
+    .law-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ================= SECTION 6: RECORDS & CERTIFICATE ================= */
+    .records-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .npa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .npa-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+    }
+
+    .npa-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .npa-table td.num, .npa-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    .certificate-frame {
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      outline: 1px solid var(--primary-container);
+      outline-offset: -8px;
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+      position: relative;
+    }
+
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .cert-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .cert-name {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .inline-status {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .mode-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .header-main, .detective-layout, .sim-layout, .records-grid, .boss-arena-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .mode-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid, .blitz-meta-bar, .options-grid, .sim-gauges, .cert-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-panel {
+        padding: var(--space-md);
+      }
+      .certificate-frame {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tipo-back-wrap" style="max-width:1200px;margin:0 auto;padding:14px 16px 0;"><a href="../index.html" class="tipo-back" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1.5px solid #0B3C5D;color:#0B3C5D;background:#fff;font-weight:700;text-decoration:none;font-family:inherit;">← На главную курса</a></div>
+
+  <div class="page-grid">
+    <!-- TOP EXECUTIVE BRIEFING HEADER -->
+    <header class="hub-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <i data-lucide="scale" aria-hidden="true" style="width:14px;height:14px;"></i>
+            ДОСЬЕ АТТЕСТАЦИИ РК
+          </span>
+          <span class="dossier-meta">ОБЩИЙ БЛОК + ПРОФИЛЬ ТиПО • 6 НОРМАТИВНЫХ АКТОВ</span>
+        </div>
+        <div class="header-controls">
+          <button type="button" id="sound-toggle-btn" class="btn btn-secondary btn-sm" onclick="toggleSound()" aria-pressed="true">
+            <i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="sound-label">Звук: ВКЛ</span>
+          </button>
+          <button type="button" id="reset-progress-btn" class="btn btn-danger-ghost btn-sm" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>Сбросить прогресс</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div>
+          <h1 class="hub-title">Большой игровой тренажёр ТиПО</h1>
+          <p class="hub-standfirst">Интерактивный тренажёр для руководителей организаций ТиПО по Трудовому кодексу РК, Закону «О противодействии коррупции», Закону «О статусе педагога», Закону «Об образовании», ГОСО ТиПО (Приказ № 348) и Типовым правилам ТиПО (Приказ № 385)</p>
+        </div>
+        <div class="candidate-box">
+          <label for="candidate-name-input" class="input-label">ФИО кандидата для сертификата и зачета</label>
+          <input type="text" id="candidate-name-input" class="text-input" placeholder="Например: Ахметова Айгуль Сериковна" oninput="updateCandidateName(this.value)">
+          <span id="save-status-msg" class="inline-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI METRICS STRIP -->
+    <section class="kpi-grid" aria-label="Сводные показатели подготовки">
+      <div class="figure-card">
+        <span class="figure-label">Набрано баллов (XP)</span>
+        <span class="figure-value" id="kpi-total-xp">0</span>
+        <span class="figure-sub" id="kpi-rank-label">Ранг: Стажер</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Освоено форматов</span>
+        <span class="figure-value" id="kpi-modes-done">0 / 5</span>
+        <span class="figure-sub" id="kpi-modes-sub">Выберите игру ниже</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Точность решений</span>
+        <span class="figure-value" id="kpi-accuracy">0%</span>
+        <span class="figure-sub" id="kpi-answers-count">Ответов: 0</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Индекс готовности к НЦТ</span>
+        <span class="figure-value" id="kpi-readiness">0%</span>
+        <span class="figure-sub" id="kpi-cert-status">Порог сертификата: 70%</span>
+      </div>
+    </section>
+
+    <!-- 6-TAB GAME HUB NAVIGATION -->
+    <nav class="mode-nav" aria-label="Игровые режимы и сертификация">
+      <button type="button" class="mode-tab active" data-mode="blitz" onclick="switchMode('blitz')">
+        <div class="mode-tab-top">
+          <span class="index-num">01 • СПРИНТ</span>
+          <span class="mode-status-dot" id="badge-blitz">Новый</span>
+        </div>
+        <span class="mode-tab-title">Блиц-спринт против таймера</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="detective" onclick="switchMode('detective')">
+        <div class="mode-tab-top">
+          <span class="index-num">02 • АУДИТ</span>
+          <span class="mode-status-dot" id="badge-detective">Новый</span>
+        </div>
+        <span class="mode-tab-title">Юридический детектив</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="simulator" onclick="switchMode('simulator')">
+        <div class="mode-tab-top">
+          <span class="index-num">03 • КЕЙСЫ</span>
+          <span class="mode-status-dot" id="badge-simulator">Новый</span>
+        </div>
+        <span class="mode-tab-title">Кабинет руководителя</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="sorting" onclick="switchMode('sorting')">
+        <div class="mode-tab-top">
+          <span class="index-num">04 • ЛОГИКА</span>
+          <span class="mode-status-dot" id="badge-sorting">Новый</span>
+        </div>
+        <span class="mode-tab-title">Сортировка и соответствия</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="boss" onclick="switchMode('boss')">
+        <div class="mode-tab-top">
+          <span class="index-num">05 • ЭКЗАМЕН</span>
+          <span class="mode-status-dot" id="badge-boss">Новый</span>
+        </div>
+        <span class="mode-tab-title">Генеральный босс-баттл</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="records" onclick="switchMode('records')">
+        <div class="mode-tab-top">
+          <span class="index-num">06 • ИТОГИ</span>
+          <span class="mode-status-dot" id="badge-records">Досье</span>
+        </div>
+        <span class="mode-tab-title">Рекорды и Сертификат</span>
+      </button>
+    </nav>
+
+    <!-- MAIN DYNAMIC STAGE -->
+    <main id="game-stage" class="stage-panel" aria-live="polite"></main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. AUDIO SYNTHESIZER (Web Audio API — zero external assets)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          playTone(523.25, now, 0.11, 'sine', 0.14);
+          playTone(659.25, now + 0.08, 0.16, 'sine', 0.14);
+        } else if (type === 'wrong') {
+          playTone(220, now, 0.14, 'triangle', 0.16);
+          playTone(174.61, now + 0.1, 0.2, 'triangle', 0.15);
+        } else if (type === 'tick') {
+          playTone(880, now, 0.04, 'square', 0.04);
+        } else if (type === 'victory') {
+          playTone(523.25, now, 0.12, 'sine', 0.14);
+          playTone(659.25, now + 0.1, 0.12, 'sine', 0.14);
+          playTone(783.99, now + 0.2, 0.14, 'sine', 0.14);
+          playTone(1046.5, now + 0.3, 0.32, 'sine', 0.16);
+        } else if (type === 'click') {
+          playTone(440, now, 0.03, 'sine', 0.05);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playTone(freq, startTime, duration, waveType, gainVal) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = waveType;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(gainVal, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    }
+
+    // =========================================================================
+    // 2. NORMATIVE CONTENT DATASETS (Grounded in 6 NПА РК)
+    // =========================================================================
+    const NPA_NAMES = {
+      tk: `Трудовой кодекс РК`,
+      corr: `Закон «О противодействии коррупции»`,
+      ped: `Закон «О статусе педагога»`,
+      edu: `Закон «Об образовании»`,
+      goso: `ГОСО ТиПО (Приказ № 348)`,
+      rules: `Типовые правила ТиПО (Приказ № 385)`
+    };
+
+    // GAME 1: BLITZ SPRINT QUESTIONS (15 items across all 6 laws)
+    const BLITZ_QUESTIONS = [
+  {
+    "id": "b1",
+    "npa": "tk",
+    "group": "common",
+    "q": "Сколько рабочих дней даётся работнику на письменное объяснение по дисциплинарному проступку до применения взыскания?",
+    "options": [
+      "2 рабочих дня",
+      "3 календарных дня",
+      "5 рабочих дней",
+      "1 рабочий день"
+    ],
+    "correct": 0,
+    "law": "ТК РК, ст. 65",
+    "explanation": "Работодатель обязан затребовать письменное объяснение; на его представление даётся 2 рабочих дня. Если объяснение не представлено, по истечении 2 рабочих дней составляется акт, и это не препятствует взысканию."
+  },
+  {
+    "id": "b2",
+    "npa": "tk",
+    "group": "common",
+    "q": "В какой срок со дня обнаружения дисциплинарного проступка может быть наложено взыскание?",
+    "options": [
+      "Не позднее 1 месяца",
+      "Не позднее 2 рабочих дней",
+      "Не позднее 3 месяцев",
+      "Не позднее 6 месяцев"
+    ],
+    "correct": 0,
+    "law": "ТК РК, ст. 66",
+    "explanation": "Взыскание налагается не позднее 1 месяца со дня обнаружения проступка и не позднее 6 месяцев со дня его совершения (по результатам ревизии или аудита — в течение 1 года)."
+  },
+  {
+    "id": "b3",
+    "npa": "tk",
+    "group": "common",
+    "q": "Каков предельный срок действия дисциплинарного взыскания со дня его наложения?",
+    "options": [
+      "6 месяцев",
+      "3 месяца",
+      "1 год",
+      "1 месяц"
+    ],
+    "correct": 0,
+    "law": "ТК РК, ст. 66",
+    "explanation": "Срок действия дисциплинарного взыскания — 6 месяцев со дня наложения. Работодатель вправе снять взыскание досрочно в любое время."
+  },
+  {
+    "id": "b4",
+    "npa": "tk",
+    "group": "common",
+    "q": "Отсутствие на работе без уважительной причины признаётся прогулом, если оно длилось…",
+    "options": [
+      "3 и более часов подряд за рабочий день (смену)",
+      "2 и более часов суммарно за день",
+      "1 час и более",
+      "более 4 часов суммарно за неделю"
+    ],
+    "correct": 0,
+    "law": "ТК РК, ст. 52 п. 1 пп. 8",
+    "explanation": "Прогул — отсутствие на работе без уважительной причины в течение трёх и более часов подряд за один рабочий день (смену). Важно: часы считаются подряд, а не суммарно."
+  },
+  {
+    "id": "b5",
+    "npa": "tk",
+    "group": "common",
+    "q": "В какой срок согласительная комиссия рассматривает индивидуальный трудовой спор со дня его регистрации?",
+    "options": [
+      "Не позднее 15 рабочих дней",
+      "Не позднее 5 рабочих дней",
+      "Не позднее 1 месяца",
+      "Не позднее 3 рабочих дней"
+    ],
+    "correct": 0,
+    "law": "ТК РК, ст. 159",
+    "explanation": "Согласительная комиссия рассматривает спор не позднее 15 рабочих дней со дня регистрации заявления. В суд обращаются после комиссии или при неисполнении её решения — в течение 2 месяцев со дня вручения копии решения."
+  },
+  {
+    "id": "b6",
+    "npa": "corr",
+    "group": "common",
+    "q": "В течение какого срока нужно передать уполномоченному органу по государственному имуществу подарок, поступивший без ведома лица?",
+    "options": [
+      "7 календарных дней",
+      "3 рабочих дня",
+      "30 календарных дней",
+      "2 недели"
+    ],
+    "correct": 0,
+    "law": "Закон «О противодействии коррупции», ст. 12",
+    "explanation": "Подарки, поступившие без ведома лица, передаются уполномоченному органу по государственному имуществу в течение 7 календарных дней. Деньги, поступившие без ведома, перечисляются в республиканский бюджет не более чем в двухнедельный срок после обнаружения."
+  },
+  {
+    "id": "b7",
+    "npa": "corr",
+    "group": "common",
+    "q": "В какой срок со дня вступления в должность лицо обязано передать в доверительное управление имущество, приносящее доход?",
+    "options": [
+      "30 календарных дней",
+      "7 календарных дней",
+      "3 месяца",
+      "6 месяцев"
+    ],
+    "correct": 0,
+    "law": "Закон «О противодействии коррупции», ст. 13",
+    "explanation": "Имущество, приносящее доход, передаётся в доверительное управление в течение 30 календарных дней со дня вступления в должность; копия договора передаётся в кадровую службу в тот же срок."
+  },
+  {
+    "id": "b8",
+    "npa": "corr",
+    "group": "common",
+    "q": "Сколько длится защита трудовых прав лица, сообщившего о факте коррупционного правонарушения?",
+    "options": [
+      "3 года с даты приёма сообщения",
+      "3 месяца",
+      "1 год",
+      "6 месяцев"
+    ],
+    "correct": 0,
+    "law": "Закон «О противодействии коррупции», ст. 24-1",
+    "explanation": "Лицо, сообщившее о коррупции, находится под защитой государства; его трудовые права защищаются в течение 3 лет с даты приёма сообщения."
+  },
+  {
+    "id": "b9",
+    "npa": "corr",
+    "group": "common",
+    "q": "Какой срок даётся на добровольное устранение прямой подчинённости близких родственников, супругов или свойственников?",
+    "options": [
+      "3 месяца с момента обнаружения",
+      "3 года",
+      "30 календарных дней",
+      "1 месяц"
+    ],
+    "correct": 0,
+    "law": "Закон «О противодействии коррупции», ст. 14",
+    "explanation": "На добровольное устранение нарушения даётся 3 месяца с момента его обнаружения. Если нарушение не устранено, подчинённый подлежит переводу или увольнению. Не путайте с 3 годами защиты сообщившего о коррупции."
+  },
+  {
+    "id": "b10",
+    "npa": "ped",
+    "group": "common",
+    "q": "Какова нормативная учебная нагрузка в неделю для исчисления месячной заработной платы преподавателей организаций ТиПО и послесреднего образования?",
+    "options": [
+      "18 часов",
+      "16 часов",
+      "24 часа",
+      "30 часов"
+    ],
+    "correct": 0,
+    "law": "Закон «О статусе педагога», ст. 8 п. 3",
+    "explanation": "Для организаций ТиПО и послесреднего образования норма — 18 часов в неделю. Для сравнения: школы — 16 часов, дошкольные организации — 24 часа, воспитатели общежитий ТиПО — 30 часов."
+  },
+  {
+    "id": "b11",
+    "npa": "ped",
+    "group": "common",
+    "q": "Какова продолжительность ежегодного оплачиваемого трудового отпуска педагогов?",
+    "options": [
+      "56 дней",
+      "42 дня",
+      "30 дней",
+      "48 дней"
+    ],
+    "correct": 0,
+    "law": "Закон «О статусе педагога», ст. 12",
+    "explanation": "Педагогам предоставляется ежегодный оплачиваемый отпуск продолжительностью 56 дней, к отпуску выплачивается пособие на оздоровление в размере не менее одного должностного оклада."
+  },
+  {
+    "id": "b12",
+    "npa": "ped",
+    "group": "common",
+    "q": "Не реже какого срока педагог проходит курсы повышения квалификации и не реже какого срока подтверждает квалификационную категорию?",
+    "options": [
+      "КПК — 1 раз в 3 года; категория — 1 раз в 5 лет",
+      "КПК — 1 раз в 5 лет; категория — 1 раз в 3 года",
+      "Оба — 1 раз в 3 года",
+      "Оба — 1 раз в 5 лет"
+    ],
+    "correct": 0,
+    "law": "Закон «О статусе педагога», ст. 7, 15",
+    "explanation": "Повышение квалификации — не реже 1 раза в 3 года (право педагога). Подтверждение квалификационной категории — не реже 1 раза в 5 лет."
+  },
+  {
+    "id": "b13",
+    "npa": "ped",
+    "group": "common",
+    "q": "Какова нормативная нагрузка воспитателей общежитий организаций ТиПО?",
+    "options": [
+      "30 часов в неделю",
+      "18 часов в неделю",
+      "24 часа в неделю",
+      "25 часов в неделю"
+    ],
+    "correct": 0,
+    "law": "Закон «О статусе педагога», ст. 8 п. 3",
+    "explanation": "Воспитатели интернатных организаций, лагерей и общежитий организаций ТиПО — 30 часов в неделю. Преподаватели колледжей — 18 часов."
+  },
+  {
+    "id": "b14",
+    "npa": "edu",
+    "group": "tipo",
+    "q": "На каких условиях техническое и профессиональное образование с присвоением рабочей квалификации предоставляется бесплатно?",
+    "options": [
+      "Бесплатно всем, кто получает этот уровень впервые",
+      "Только на конкурсной основе по госзаказу",
+      "Только выпускникам 11 классов",
+      "Только детям-сиротам"
+    ],
+    "correct": 0,
+    "law": "Закон «Об образовании», ст. 8 п. 2",
+    "explanation": "ТиПО с присвоением рабочей квалификации (рабочих квалификаций в рамках одной специальности) предоставляется бесплатно всем, кто получает этот уровень впервые. Бесплатное ТиПО по квалификациям специалиста среднего звена и послесреднее образование — на конкурсной основе по государственному образовательному заказу."
+  },
+  {
+    "id": "b15",
+    "npa": "edu",
+    "group": "tipo",
+    "q": "Когда проводится первая государственная аттестация вновь созданной организации ТиПО или высшего колледжа?",
+    "options": [
+      "Не позже 1 года с момента первого выпуска специалистов",
+      "Через 4 года после начала деятельности",
+      "Через 5 лет после начала деятельности",
+      "Через 6 месяцев после получения лицензии"
+    ],
+    "correct": 0,
+    "law": "Закон «Об образовании», ст. 55-1",
+    "explanation": "Государственная аттестация организаций образования проводится 1 раз в 5 лет. Для новых организаций ТиПО и высших колледжей первая аттестация — не позже одного года с момента первого выпуска специалистов."
+  },
+  {
+    "id": "b16",
+    "npa": "edu",
+    "group": "tipo",
+    "q": "Каков срок действия лицензии на образовательную деятельность для организаций ТиПО и послесреднего образования?",
+    "options": [
+      "Бессрочно",
+      "5 лет",
+      "3 года",
+      "10 лет"
+    ],
+    "correct": 0,
+    "law": "Закон «Об образовании», ст. 57",
+    "explanation": "Для организаций начального, основного среднего, общего среднего, технического и профессионального, послесреднего образования лицензия действует бессрочно; для вузов и детских оздоровительных лагерей — 5 лет."
+  },
+  {
+    "id": "b17",
+    "npa": "edu",
+    "group": "tipo",
+    "q": "Какой документ выдаётся лицу, не завершившему обучение в организации ТиПО или получившему неудовлетворительную оценку на итоговой аттестации?",
+    "options": [
+      "Справка установленного образца с правом повторной пересдачи итоговой аттестации",
+      "Диплом государственного образца",
+      "Свидетельство о профессиональной подготовке",
+      "Академическая справка без права пересдачи"
+    ],
+    "correct": 0,
+    "law": "Закон «Об образовании», ст. 39",
+    "explanation": "Справка установленного образца выдаётся лицам, не завершившим образование либо получившим неудовлетворительные оценки на итоговой аттестации; им предоставляется право повторной пересдачи в следующий аттестационный период."
+  },
+  {
+    "id": "b18",
+    "npa": "goso",
+    "group": "tipo",
+    "q": "Скольким академическим часам равен 1 академический кредит в ГОСО ТиПО?",
+    "options": [
+      "24 академическим часам",
+      "36 академическим часам",
+      "45 академическим часам",
+      "18 академическим часам"
+    ],
+    "correct": 0,
+    "law": "ГОСО ТиПО (Приказ № 348, приложение 5)",
+    "explanation": "1 академический кредит = 24 академических часа; 1 академический час = 45 минут (в военных учебных заведениях допускается не менее 40 минут)."
+  },
+  {
+    "id": "b19",
+    "npa": "goso",
+    "group": "tipo",
+    "q": "Каков максимальный объём недельной учебной нагрузки обучающегося ТиПО?",
+    "options": [
+      "Не более 54 часов",
+      "Не более 36 часов",
+      "Не более 40 часов",
+      "Не более 45 часов"
+    ],
+    "correct": 0,
+    "law": "ГОСО ТиПО (Приказ № 348)",
+    "explanation": "Максимальный объём недельной нагрузки обучающегося — не более 54 часов, включая все виды аудиторной и внеаудиторной учебной деятельности."
+  },
+  {
+    "id": "b20",
+    "npa": "goso",
+    "group": "tipo",
+    "q": "Каков годовой объём учебной нагрузки обучающегося ТиПО и каково исключение для выпускного курса?",
+    "options": [
+      "Не менее 75 кредитов (1800 ч); выпускной курс — не менее 45 кредитов",
+      "Не менее 60 кредитов; выпускной курс — не менее 30 кредитов",
+      "Не менее 45 кредитов; выпускной курс — не менее 75 кредитов",
+      "Ровно 54 кредита ежегодно"
+    ],
+    "correct": 0,
+    "law": "ГОСО ТиПО (Приказ № 348)",
+    "explanation": "Годовой объём — не менее 75 кредитов (1800 ак. часов), из них 60 кредитов — аудиторная работа и СРСП, 15 кредитов — СРС. Исключение — выпускной курс: не менее 45 кредитов."
+  },
+  {
+    "id": "b21",
+    "npa": "goso",
+    "group": "tipo",
+    "q": "Какую долю должны составлять производственное обучение и профессиональная практика при дуальном обучении?",
+    "options": [
+      "Не менее 60 % на базе предприятия",
+      "Не менее 40 %",
+      "Не менее 50 %",
+      "Не менее 75 %"
+    ],
+    "correct": 0,
+    "law": "ГОСО ТиПО (Приказ № 348)",
+    "explanation": "При дуальном обучении практика на базе предприятия — не менее 60 % объёма базовых и профессиональных модулей, а СРС в учебные планы не включается. По стандартной программе практика — не менее 40 %."
+  },
+  {
+    "id": "b22",
+    "npa": "rules",
+    "group": "tipo",
+    "q": "Какова, как правило, численность учебной группы в организации ТиПО и численность подгруппы при делении?",
+    "options": [
+      "Группа — до 25 обучающихся; подгруппа — не более 15 человек",
+      "Группа — до 30; подгруппа — не более 20",
+      "Группа — до 25; подгруппа — не более 12",
+      "Группа — до 20; подгруппа — не более 10"
+    ],
+    "correct": 0,
+    "law": "Типовые правила ТиПО (Приказ № 385, приложения 3–4)",
+    "explanation": "Группы комплектуются, как правило, до 25 обучающихся; при делении подгруппа — не более 15 человек, а для лиц с ООП при производственном обучении в мастерских и на практических занятиях — не более 8 человек."
+  },
+  {
+    "id": "b23",
+    "npa": "rules",
+    "group": "tipo",
+    "q": "Какова минимальная суммарная продолжительность каникул в учебном году в организациях ТиПО (очная форма)?",
+    "options": [
+      "Не менее 11 недель (каникулы — не менее 2 раз в год)",
+      "Не менее 8 недель",
+      "Не менее 6 недель",
+      "Ровно 4 недели"
+    ],
+    "correct": 0,
+    "law": "Типовые правила ТиПО (Приказ № 385)",
+    "explanation": "Каникулы устанавливаются не менее двух раз в течение учебного года; суммарно — не менее 11 недель, зимние — не менее 2 недель."
+  },
+  {
+    "id": "b24",
+    "npa": "rules",
+    "group": "tipo",
+    "q": "Кто в обязательном порядке включается в состав коллегиального органа управления государственной организации ТиПО?",
+    "options": [
+      "Представитель НПП РК «Атамекен»",
+      "Представитель управления образования",
+      "Представитель службы пробации",
+      "Представитель антикоррупционной службы"
+    ],
+    "correct": 0,
+    "law": "Типовые правила ТиПО (Приказ № 385)",
+    "explanation": "В состав коллегиального органа управления государственной организации технического и профессионального, послесреднего образования в обязательном порядке включается представитель Национальной палаты предпринимателей РК «Атамекен»."
+  }
+];
+
+    // GAME 2: LEGAL DETECTIVE DOCUMENTS (5 cases, 13 embedded violations + decoys)
+    const DETECTIVE_CASES = [
+  {
+    "id": "det1",
+    "title": "Проект приказа № 87-к по кадрам и дисциплине",
+    "meta": "КГКП «Политехнический колледж» • Для подписи директора",
+    "clauses": [
+      {
+        "id": "d1_c1",
+        "text": "1. Принять на должность преподавателя специальных дисциплин Ахметова Р.К. с 1 сентября с установлением испытательного срока продолжительностью 6 (шесть) месяцев.",
+        "isViolation": true,
+        "articleOptions": [
+          "ТК РК, ст. 36 (испытательный срок до 6 месяцев — только для руководителей, их заместителей, главных бухгалтеров и руководителей филиалов; для преподавателя — не более 3 месяцев)",
+          "Закон «О статусе педагога», ст. 8 (нормативная нагрузка 18 часов)",
+          "Приказ № 385 (комплектование групп)"
+        ],
+        "correctOption": 0,
+        "explanation": "Испытательный срок до 6 месяцев допускается только для руководителей организаций, их заместителей, главных бухгалтеров и руководителей филиалов. Для преподавателя максимальный испытательный срок — 3 месяца."
+      },
+      {
+        "id": "d1_c2",
+        "text": "2. Установить преподавателю специальных дисциплин Ахметову Р.К. нормативную учебную нагрузку 18 часов в неделю для исчисления месячной заработной платы.",
+        "isViolation": false,
+        "explanation": "Соответствует ст. 8 п. 3 Закона «О статусе педагога»: для организаций ТиПО и послесреднего образования нормативная нагрузка — 18 часов в неделю."
+      },
+      {
+        "id": "d1_c3",
+        "text": "3. За опоздание на заседание цикловой комиссии объявить мастеру производственного обучения Серикову Б.Т. строгий выговор и одновременно наложить штраф в размере 10 % должностного оклада.",
+        "isViolation": true,
+        "articleOptions": [
+          "ТК РК, ст. 64, 65 (за один проступок — одно взыскание; штраф не входит в перечень взысканий)",
+          "ТК РК, ст. 159 (согласительная комиссия)",
+          "Закон «О противодействии коррупции», ст. 12"
+        ],
+        "correctOption": 0,
+        "explanation": "За каждый дисциплинарный проступок может быть применено только одно взыскание. Виды взысканий — только замечание, выговор, строгий выговор, расторжение договора; штрафы ТК не предусмотрены."
+      },
+      {
+        "id": "d1_c4",
+        "text": "4. Объявить выговор лаборанту Исаеву Б. за проступок, совершённый 14 января и обнаруженный 20 августа текущего года, без затребования письменного объяснения.",
+        "isViolation": true,
+        "articleOptions": [
+          "ТК РК, ст. 65, 66 (объяснение запрашивается обязательно; взыскание — не позднее 6 месяцев со дня совершения проступка)",
+          "ТК РК, ст. 56 (увольнение по собственному желанию)",
+          "Закон «О статусе педагога», ст. 16"
+        ],
+        "correctOption": 0,
+        "explanation": "До взыскания работодатель обязан затребовать письменное объяснение (2 рабочих дня). Взыскание не может быть наложено позднее 6 месяцев со дня совершения проступка — с января по август прошло более 6 месяцев."
+      }
+    ]
+  },
+  {
+    "id": "det2",
+    "title": "Фрагмент трудового договора с преподавателем колледжа",
+    "meta": "Трудовой договор № 31 • Раздел «Условия труда и гарантии»",
+    "clauses": [
+      {
+        "id": "d2_c1",
+        "text": "3.1. Нормативная учебная нагрузка Работника для исчисления месячной заработной платы составляет 16 (шестнадцать) часов в неделю.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О статусе педагога», ст. 8 п. 3 (для организаций ТиПО — 18 часов в неделю; 16 часов — норма школ)",
+          "ТК РК, ст. 68 (нормальная продолжительность рабочего времени)",
+          "Приказ № 348 (ГОСО ТиПО)"
+        ],
+        "correctOption": 0,
+        "explanation": "16 часов — норма организаций среднего образования (школ). Преподавателям организаций ТиПО и послесреднего образования установлена норма 18 часов в неделю."
+      },
+      {
+        "id": "d2_c2",
+        "text": "3.2. Работнику предоставляется основной оплачиваемый ежегодный трудовой отпуск продолжительностью 30 (тридцать) календарных дней.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О статусе педагога», ст. 12 (педагогам положен отпуск 56 дней; условия, ухудшающие положение работника, недействительны)",
+          "ТК РК, ст. 12 (акты работодателя)",
+          "Приказ № 385"
+        ],
+        "correctOption": 0,
+        "explanation": "Педагогам предоставляется ежегодный оплачиваемый отпуск 56 дней. Условие договора, ухудшающее положение работника по сравнению с законом, недействительно."
+      },
+      {
+        "id": "d2_c3",
+        "text": "3.3. Работник обязуется вести учебные журналы и поурочное планирование одновременно в бумажной и электронной форме.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О статусе педагога», ст. 6 п. 2 пп. 2 (запрещено требовать вести документы одновременно на бумаге и в электронной форме)",
+          "ТК РК, ст. 64",
+          "Закон «Об образовании», ст. 39"
+        ],
+        "correctOption": 0,
+        "explanation": "Запрещено требовать от педагога непредусмотренную отчётность и вести документы одновременно на бумажном и электронном носителях."
+      },
+      {
+        "id": "d2_c4",
+        "text": "3.4. Работник имеет право на обращение в согласительную комиссию для разрешения индивидуального трудового спора.",
+        "isViolation": false,
+        "explanation": "Соответствует ст. 159 ТК РК: индивидуальные трудовые споры рассматриваются согласительной комиссией, формируемой на паритетных началах."
+      }
+    ]
+  },
+  {
+    "id": "det3",
+    "title": "Проект положения об антикоррупционных ограничениях колледжа",
+    "meta": "КГКП «Аграрно-технический колледж» • Проект для обсуждения",
+    "clauses": [
+      {
+        "id": "d3_c1",
+        "text": "1. Подарок, поступивший без ведома работника, подлежит передаче уполномоченному органу по государственному имуществу в течение 30 календарных дней.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О противодействии коррупции», ст. 12 (срок — 7 календарных дней; 30 дней — срок доверительного управления)",
+          "Закон «О противодействии коррупции», ст. 14",
+          "ТК РК, ст. 66"
+        ],
+        "correctOption": 0,
+        "explanation": "Подарки, поступившие без ведома лица, передаются в течение 7 календарных дней. 30 календарных дней — это срок передачи доходного имущества в доверительное управление (ст. 13)."
+      },
+      {
+        "id": "d3_c2",
+        "text": "2. Имущество, приносящее доход, передаётся в доверительное управление в течение 3 месяцев со дня вступления в должность.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О противодействии коррупции», ст. 13 (срок — 30 календарных дней со дня вступления в должность)",
+          "Закон «О противодействии коррупции», ст. 12",
+          "Закон «Об образовании», ст. 44"
+        ],
+        "correctOption": 0,
+        "explanation": "Срок передачи имущества в доверительное управление — 30 календарных дней со дня вступления в должность; копия договора в тот же срок передаётся в кадровую службу."
+      },
+      {
+        "id": "d3_c3",
+        "text": "3. При возникновении конфликта интересов работник незамедлительно письменно уведомляет руководителя.",
+        "isViolation": false,
+        "explanation": "Соответствует ст. 15 Закона «О противодействии коррупции»: о конфликте интересов уведомляют руководителя незамедлительно в письменной форме, а руководитель безотлагательно принимает меры."
+      },
+      {
+        "id": "d3_c4",
+        "text": "4. Защита трудовых прав работника, сообщившего о факте коррупции, действует в течение 3 месяцев с даты приёма сообщения.",
+        "isViolation": true,
+        "articleOptions": [
+          "Закон «О противодействии коррупции», ст. 24-1 (защита — 3 года с даты приёма сообщения; 3 месяца — срок устранения подчинённости родственников)",
+          "Закон «О противодействии коррупции», ст. 14",
+          "ТК РК, ст. 160"
+        ],
+        "correctOption": 0,
+        "explanation": "Трудовые права лица, сообщившего о коррупции, защищаются 3 года с даты приёма сообщения. 3 месяца — срок на добровольное устранение прямой подчинённости родственников (ст. 14)."
+      }
+    ]
+  },
+  {
+    "id": "det4",
+    "title": "Проект рабочего учебного плана по специальности (дуальное обучение)",
+    "meta": "Специальность «Сварочное дело» • 2 курс • На подпись заместителя директора",
+    "clauses": [
+      {
+        "id": "d4_c1",
+        "text": "1. Трудоёмкость 1 академического кредита принять равной 36 академическим часам.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 348 (ГОСО ТиПО): 1 академический кредит = 24 академических часа",
+          "Приказ № 385 (Типовые правила ТиПО)",
+          "Закон «Об образовании», ст. 56"
+        ],
+        "correctOption": 0,
+        "explanation": "В ГОСО ТиПО 1 академический кредит равен 24 академическим часам, 1 академический час — 45 минут."
+      },
+      {
+        "id": "d4_c2",
+        "text": "2. Объём производственного обучения и профессиональной практики на базе предприятия при дуальном обучении установить в размере 40 % от базовых и профессиональных модулей.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 348 (ГОСО ТиПО): при дуальном обучении — не менее 60 % на базе предприятия; 40 % — минимум стандартной программы",
+          "Приказ № 385",
+          "ТК РК, ст. 119"
+        ],
+        "correctOption": 0,
+        "explanation": "По стандартной программе практика — не менее 40 %. При дуальном обучении практическая подготовка на предприятии — не менее 60 %."
+      },
+      {
+        "id": "d4_c3",
+        "text": "3. Предусмотреть самостоятельную работу студентов (СРС) в объёме 15 кредитов в год при дуальном обучении.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 348 (ГОСО ТиПО): при дуальном обучении СРС в учебные планы не включается",
+          "Приказ № 385",
+          "Закон «Об образовании», ст. 17"
+        ],
+        "correctOption": 0,
+        "explanation": "При внедрении дуального обучения самостоятельная работа студентов в учебные планы не включается: весь объём выносится на практическое освоение на рабочем месте."
+      },
+      {
+        "id": "d4_c4",
+        "text": "4. Максимальную недельную нагрузку обучающегося установить не более 54 часов с учётом всех видов учебной деятельности.",
+        "isViolation": false,
+        "explanation": "Соответствует ГОСО ТиПО: максимальный объём недельной нагрузки обучающегося — не более 54 часов."
+      }
+    ]
+  },
+  {
+    "id": "det5",
+    "title": "Проект приказа об организации учебного процесса на учебный год",
+    "meta": "КГКП «Высший колледж сервиса» • Проект приказа директора",
+    "clauses": [
+      {
+        "id": "d5_c1",
+        "text": "1. Установить продолжительность академического часа для всех аудиторных занятий — 40 минут.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): академический час — 45 минут; не менее 40 минут допускается только в военных и специальных учебных заведениях",
+          "Приказ № 348",
+          "ТК РК, ст. 68"
+        ],
+        "correctOption": 0,
+        "explanation": "В организациях ТиПО академический час для всех видов аудиторных занятий — 45 минут. Продолжительность не менее 40 минут допускается в военных и специальных учебных заведениях."
+      },
+      {
+        "id": "d5_c2",
+        "text": "2. Установить каникулы в течение учебного года один раз, суммарной продолжительностью 6 недель.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): каникулы — не менее 2 раз в год, суммарно не менее 11 недель",
+          "Приказ № 348",
+          "Закон «Об образовании», ст. 48"
+        ],
+        "correctOption": 0,
+        "explanation": "Каникулы устанавливаются не менее двух раз в течение учебного года, суммарно не менее 11 недель в очной форме (зимние — не менее 2 недель)."
+      },
+      {
+        "id": "d5_c3",
+        "text": "3. При проведении лабораторных и практических занятий по специальным дисциплинам делить группы на подгруппы численностью не более 15 человек.",
+        "isViolation": false,
+        "explanation": "Соответствует Типовым правилам ТиПО и ГОСО ТиПО: при делении группы численность подгруппы — не более 15 человек."
+      },
+      {
+        "id": "d5_c4",
+        "text": "4. При производственном обучении в мастерских для обучающихся с особыми образовательными потребностями делить группы на подгруппы по 15 человек.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): для лиц с ООП подгруппа — не более 8 человек",
+          "Приказ № 348",
+          "Закон «Об образовании», ст. 19"
+        ],
+        "correctOption": 0,
+        "explanation": "Для обучающихся с ООП при производственном обучении в мастерских и на практических занятиях подгруппы — не более 8 человек."
+      }
+    ]
+  },
+  {
+    "id": "det6",
+    "title": "Проект приказа о движении контингента и назначении должностных лиц",
+    "meta": "КГКП «Строительно-технический колледж» • Для подписи директора",
+    "clauses": [
+      {
+        "id": "d6_c1",
+        "text": "1. Назначить главным бухгалтером колледжа Нурланову А.С. без согласования с управлением образования.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): главный бухгалтер назначается руководителем по согласованию с органом государственного управления",
+          "Закон «Об образовании», ст. 44",
+          "ТК РК, ст. 36"
+        ],
+        "correctOption": 0,
+        "explanation": "Главный бухгалтер государственной организации образования назначается и освобождается руководителем по согласованию с органом государственного управления (управлением образования)."
+      },
+      {
+        "id": "d6_c2",
+        "text": "2. Восстановить в число обучающихся Иванова П., отчисленного три года назад, на соответствующий курс при условии ликвидации академической разницы.",
+        "isViolation": false,
+        "explanation": "Соответствует Типовым правилам ТиПО: восстановление возможно независимо от сроков отчисления, причин и формы обучения при условии ликвидации академической разницы."
+      },
+      {
+        "id": "d6_c3",
+        "text": "3. Предоставить академический отпуск по медицинским показаниям на основании заключения ВКК сроком на 3 месяца.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): академический отпуск по болезни — от 6 до 12 месяцев (при туберкулёзе — до 2 лет)",
+          "Закон «Об образовании», ст. 47",
+          "ТК РК, ст. 119"
+        ],
+        "correctOption": 0,
+        "explanation": "Академический отпуск по медицинским показаниям предоставляется на основании заключения ВКК продолжительностью от 6 до 12 месяцев, при туберкулёзе — до 2 лет."
+      },
+      {
+        "id": "d6_c4",
+        "text": "4. Разрешить директору колледжа исполнение обязанностей руководителя другого государственного предприятия по совместительству.",
+        "isViolation": true,
+        "articleOptions": [
+          "Приказ № 385 (Типовые правила ТиПО): обязанности руководителя не могут исполняться по совместительству; совмещение руководящих должностей запрещено, кроме научного руководства",
+          "Закон «О противодействии коррупции», ст. 13",
+          "ТК РК, ст. 68"
+        ],
+        "correctOption": 0,
+        "explanation": "Должностные обязанности руководителя организации образования не могут исполняться по совместительству, а совмещение с другими руководящими должностями запрещено, кроме научного и научно-методического руководства."
+      }
+    ]
+  }
+];
+
+    // GAME 3: PRINCIPAL OFFICE SIMULATOR (6 branching scenarios)
+    const SIMULATOR_SCENARIOS = [
+  {
+    "id": "sim1",
+    "title": "Вызов 01: Объяснительная записка мастера производственного обучения",
+    "lawRef": "ТК РК, ст. 65–66",
+    "context": "Мастер производственного обучения опоздал на занятия на 40 минут. Заместитель директора предлагает сразу издать приказ о выговоре, не запрашивая объяснений, «чтобы другим неповадно было». Ваши действия?",
+    "choices": [
+      {
+        "text": "Издать приказ о выговоре сегодня же, а объяснение потребовать потом.",
+        "deltas": {
+          "law": -25,
+          "rep": -10,
+          "safety": 0
+        },
+        "outcome": "Нарушение процедуры: до применения взыскания работодатель обязан затребовать письменное объяснение (ст. 65 ТК РК). Взыскание может быть признано незаконным."
+      },
+      {
+        "text": "Затребовать письменное объяснение и дать 2 рабочих дня; если объяснение не представлено — составить акт и издать приказ не позднее 1 месяца со дня обнаружения.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 0
+        },
+        "outcome": "Верно: 2 рабочих дня на объяснение (ст. 65), взыскание — не позднее 1 месяца со дня обнаружения и 6 месяцев со дня совершения проступка (ст. 66). За один проступок — одно взыскание."
+      },
+      {
+        "text": "Объявить выговор и одновременно удержать часть зарплаты в качестве штрафа.",
+        "deltas": {
+          "law": -30,
+          "rep": -15,
+          "safety": 0
+        },
+        "outcome": "Грубое нарушение: штраф не входит в перечень взысканий ст. 64 ТК РК, и за один проступок применяется только одно взыскание."
+      }
+    ]
+  },
+  {
+    "id": "sim2",
+    "title": "Вызов 02: Подарок от родителей выпускника",
+    "lawRef": "Закон «О противодействии коррупции», ст. 12",
+    "context": "После вручения дипломов родители одного из выпускников оставили в приёмной директора дорогой подарок, о котором вы не знали. Через два дня его обнаружила секретарь. Как поступить?",
+    "choices": [
+      {
+        "text": "Оставить подарок в кабинете и использовать для нужд колледжа без оформления.",
+        "deltas": {
+          "law": -25,
+          "rep": -15,
+          "safety": 0
+        },
+        "outcome": "Нарушение: подарок, поступивший без ведома лица, нужно передать уполномоченному органу по государственному имуществу в течение 7 календарных дней (ст. 12)."
+      },
+      {
+        "text": "Передать подарок уполномоченному органу по государственному имуществу в течение 7 календарных дней с момента обнаружения и оформить передачу.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 0
+        },
+        "outcome": "Верно: ст. 12 Закона — подарки, поступившие без ведома, передаются уполномоченному органу по госимуществу в течение 7 календарных дней; деньги перечисляются в республиканский бюджет в двухнедельный срок."
+      },
+      {
+        "text": "Вернуть подарок родителям через куратора группы и нигде не фиксировать.",
+        "deltas": {
+          "law": -10,
+          "rep": -5,
+          "safety": 0
+        },
+        "outcome": "Рискованно: закон устанавливает порядок передачи подарков, поступивших без ведома, уполномоченному органу; неоформленный возврат не подтверждает соблюдение антикоррупционных ограничений."
+      }
+    ]
+  },
+  {
+    "id": "sim3",
+    "title": "Вызов 03: Нагрузка преподавателя колледжа",
+    "lawRef": "Закон «О статусе педагога», ст. 8",
+    "context": "Бухгалтерия рассчитала месячную зарплату преподавателям колледжа исходя из нормы 16 часов в неделю, как в соседней школе. Преподаватели обратились к вам. Ваше решение?",
+    "choices": [
+      {
+        "text": "Оставить расчёт по норме 16 часов — «так проще, нормы везде одинаковые».",
+        "deltas": {
+          "law": -25,
+          "rep": -15,
+          "safety": 0
+        },
+        "outcome": "Ошибка: 16 часов — норма организаций среднего образования. Для организаций ТиПО и послесреднего образования нормативная нагрузка — 18 часов в неделю (ст. 8 п. 3)."
+      },
+      {
+        "text": "Поручить пересчитать нагрузку исходя из нормы 18 часов в неделю для преподавателей ТиПО и проверить начисления.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 0
+        },
+        "outcome": "Верно: ст. 8 п. 3 Закона «О статусе педагога» — 18 часов в неделю для организаций ТиПО и послесреднего образования; воспитатели общежитий ТиПО — 30 часов."
+      },
+      {
+        "text": "Установить всем преподавателям норму 24 часа в неделю, как в дошкольных организациях.",
+        "deltas": {
+          "law": -25,
+          "rep": -10,
+          "safety": 0
+        },
+        "outcome": "Ошибка: 24 часа — норма дошкольных организаций, предшколы и ДЮСШ. Для ТиПО — 18 часов."
+      }
+    ]
+  },
+  {
+    "id": "sim4",
+    "title": "Вызов 04: Восстановление отчисленного студента",
+    "lawRef": "Закон «Об образовании», ст. 41 • Приказ № 385 (Типовые правила ТиПО)",
+    "context": "Бывший студент, отчисленный четыре года назад по неуважительной причине, просит восстановить его в колледж. Заместитель директора говорит, что «срок восстановления истёк». Как поступить?",
+    "choices": [
+      {
+        "text": "Отказать, поскольку прошло более трёх лет с момента отчисления.",
+        "deltas": {
+          "law": -20,
+          "rep": -10,
+          "safety": 0
+        },
+        "outcome": "Неверно: право на восстановление не зависит от сроков отчисления, причин и формы обучения."
+      },
+      {
+        "text": "Восстановить на соответствующий курс и специальность при условии ликвидации академической разницы; так как ранее он обучался по госзаказу и был отчислен по неуважительной причине — на платной основе.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 0
+        },
+        "outcome": "Верно: восстановление возможно независимо от сроков отчисления при ликвидации академической разницы; обучавшиеся по госзаказу и отчисленные по неуважительной причине продолжают обучение на платной основе (кроме восстановления после срочной воинской службы)."
+      },
+      {
+        "text": "Восстановить сразу на госзаказ без проверки академической разницы.",
+        "deltas": {
+          "law": -15,
+          "rep": -5,
+          "safety": 0
+        },
+        "outcome": "Нарушение: восстановление проводится при условии ликвидации академической разницы, а финансовая основа зависит от причины прежнего отчисления."
+      }
+    ]
+  },
+  {
+    "id": "sim5",
+    "title": "Вызов 05: Учебный план дуального обучения",
+    "lawRef": "Приказ № 348 (ГОСО ТиПО)",
+    "context": "Методист принёс рабочий учебный план группы дуального обучения: практика на базе предприятия — 45 % модулей, СРС — 15 кредитов в год, трудоёмкость кредита — 24 часа. Что вы сделаете?",
+    "choices": [
+      {
+        "text": "Утвердить план: 45 % больше минимальных 40 %, значит, всё в порядке.",
+        "deltas": {
+          "law": -25,
+          "rep": -10,
+          "safety": 0
+        },
+        "outcome": "Ошибка: 40 % — минимум для стандартной программы. При дуальном обучении практика на предприятии — не менее 60 %, а СРС в учебные планы не включается."
+      },
+      {
+        "text": "Вернуть план на доработку: при дуальном обучении практика на базе предприятия — не менее 60 %, СРС исключить из плана.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 0
+        },
+        "outcome": "Верно: ГОСО ТиПО — при дуальном обучении не менее 60 % на базе предприятия, СРС не планируется; 1 кредит = 24 ак. часа — указано верно."
+      },
+      {
+        "text": "Сократить практику до 40 % и увеличить СРС, чтобы выдержать годовой объём.",
+        "deltas": {
+          "law": -25,
+          "rep": -10,
+          "safety": 0
+        },
+        "outcome": "Нарушение требований ГОСО ТиПО к дуальному обучению."
+      }
+    ]
+  },
+  {
+    "id": "sim6",
+    "title": "Вызов 06: Деление группы с обучающимися с ООП",
+    "lawRef": "Приказ № 385 (Типовые правила ТиПО)",
+    "context": "В группе 25 обучающихся, среди них есть лица с особыми образовательными потребностями. На производственном обучении в мастерских мастер предлагает разделить группу на две подгруппы по 12–13 человек. Ваше решение?",
+    "choices": [
+      {
+        "text": "Согласиться: подгруппы меньше 15 человек, значит, норма соблюдена.",
+        "deltas": {
+          "law": -20,
+          "rep": -10,
+          "safety": -10
+        },
+        "outcome": "Ошибка: для лиц с ООП при производственном обучении в мастерских и на практических занятиях подгруппа — не более 8 человек."
+      },
+      {
+        "text": "Поручить сформировать подгруппы для обучающихся с ООП численностью не более 8 человек, обеспечив условия безопасности в мастерских.",
+        "deltas": {
+          "law": 15,
+          "rep": 10,
+          "safety": 15
+        },
+        "outcome": "Верно: Типовые правила ТиПО и ГОСО ТиПО — стандартная подгруппа не более 15 человек, для лиц с ООП — не более 8 человек."
+      },
+      {
+        "text": "Проводить производственное обучение всей группой из 25 человек без деления.",
+        "deltas": {
+          "law": -25,
+          "rep": -10,
+          "safety": -20
+        },
+        "outcome": "Нарушение: на производственном обучении в мастерских группы делятся на подгруппы; для лиц с ООП — не более 8 человек."
+      }
+    ]
+  }
+];
+
+    // GAME 4: INTERACTIVE SORTING & MATCHING (4 rounds)
+    const SORTING_ROUNDS = [
+  {
+    "id": "sort1",
+    "title": "Раунд 1: Трудовой кодекс РК — сроки в рабочих или календарных днях",
+    "subtitle": "Распределите сроки по единицам измерения: рабочие дни или месяцы.",
+    "bins": [
+      {
+        "id": "wd",
+        "title": "Рабочие дни",
+        "hint": "считаются только рабочие дни"
+      },
+      {
+        "id": "mo",
+        "title": "Месяцы",
+        "hint": "календарные месяцы"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s1_1",
+        "text": "Письменное объяснение работника по проступку",
+        "target": "wd",
+        "explanation": "2 рабочих дня — ст. 65 ТК РК."
+      },
+      {
+        "id": "s1_2",
+        "text": "Рассмотрение проекта акта представителями работников",
+        "target": "wd",
+        "explanation": "Не более 5 рабочих дней — ст. 12 ТК РК."
+      },
+      {
+        "id": "s1_3",
+        "text": "Рассмотрение спора согласительной комиссией",
+        "target": "wd",
+        "explanation": "Не позднее 15 рабочих дней со дня регистрации — ст. 159 ТК РК."
+      },
+      {
+        "id": "s1_4",
+        "text": "Наложение взыскания со дня обнаружения проступка",
+        "target": "mo",
+        "explanation": "Не позднее 1 месяца — ст. 66 ТК РК."
+      },
+      {
+        "id": "s1_5",
+        "text": "Предельный срок действия дисциплинарного взыскания",
+        "target": "mo",
+        "explanation": "6 месяцев со дня наложения — ст. 66 ТК РК."
+      }
+    ]
+  },
+  {
+    "id": "sort2",
+    "title": "Раунд 2: Противодействие коррупции — не перепутайте сроки",
+    "subtitle": "Распределите антикоррупционные сроки по статьям Закона.",
+    "bins": [
+      {
+        "id": "a12",
+        "title": "7 календарных дней",
+        "hint": "подарки, ст. 12"
+      },
+      {
+        "id": "a13",
+        "title": "30 календарных дней",
+        "hint": "доверительное управление, ст. 13"
+      },
+      {
+        "id": "a14",
+        "title": "3 месяца",
+        "hint": "родственники, ст. 14"
+      },
+      {
+        "id": "a24",
+        "title": "3 года",
+        "hint": "защита сообщившего, ст. 24-1"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s2_1",
+        "text": "Передача подарка, поступившего без ведома лица",
+        "target": "a12",
+        "explanation": "Ст. 12 — 7 календарных дней."
+      },
+      {
+        "id": "s2_2",
+        "text": "Передача доходного имущества в доверительное управление",
+        "target": "a13",
+        "explanation": "Ст. 13 — 30 календарных дней со дня вступления в должность."
+      },
+      {
+        "id": "s2_3",
+        "text": "Добровольное устранение прямой подчинённости близких родственников",
+        "target": "a14",
+        "explanation": "Ст. 14 — 3 месяца с момента обнаружения."
+      },
+      {
+        "id": "s2_4",
+        "text": "Защита трудовых прав лица, сообщившего о коррупции",
+        "target": "a24",
+        "explanation": "Ст. 24-1 — 3 года с даты приёма сообщения."
+      }
+    ]
+  },
+  {
+    "id": "sort3",
+    "title": "Раунд 3: Статус педагога — нормативная нагрузка в неделю",
+    "subtitle": "Распределите категории педагогов по нормативной недельной нагрузке (ст. 8 п. 3).",
+    "bins": [
+      {
+        "id": "h16",
+        "title": "16 часов",
+        "hint": "школы"
+      },
+      {
+        "id": "h18",
+        "title": "18 часов",
+        "hint": "ТиПО"
+      },
+      {
+        "id": "h24",
+        "title": "24 часа",
+        "hint": "дошкольные организации"
+      },
+      {
+        "id": "h30",
+        "title": "30 часов",
+        "hint": "воспитатели общежитий"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s3_1",
+        "text": "Преподаватели организаций ТиПО и послесреднего образования",
+        "target": "h18",
+        "explanation": "18 часов в неделю — ст. 8 п. 3."
+      },
+      {
+        "id": "s3_2",
+        "text": "Педагоги организаций среднего образования",
+        "target": "h16",
+        "explanation": "16 часов в неделю — ст. 8 п. 3."
+      },
+      {
+        "id": "s3_3",
+        "text": "Педагоги дошкольных организаций и предшколы",
+        "target": "h24",
+        "explanation": "24 часа в неделю — ст. 8 п. 3."
+      },
+      {
+        "id": "s3_4",
+        "text": "Воспитатели общежитий организаций ТиПО и интернатных организаций",
+        "target": "h30",
+        "explanation": "30 часов в неделю — ст. 8 п. 3."
+      }
+    ]
+  },
+  {
+    "id": "sort4",
+    "title": "Раунд 4: Закон «Об образовании» — бесплатность и документы ТиПО",
+    "subtitle": "Определите, к какой норме относится каждое утверждение.",
+    "bins": [
+      {
+        "id": "free",
+        "title": "Бесплатно всем впервые",
+        "hint": "рабочая квалификация"
+      },
+      {
+        "id": "konk",
+        "title": "На конкурсной основе по госзаказу",
+        "hint": "специалист среднего звена"
+      },
+      {
+        "id": "spr",
+        "title": "Справка установленного образца",
+        "hint": "незавершённое обучение"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s4_1",
+        "text": "ТиПО с присвоением рабочей квалификации для тех, кто получает уровень впервые",
+        "target": "free",
+        "explanation": "Ст. 8 п. 2 Закона «Об образовании»."
+      },
+      {
+        "id": "s4_2",
+        "text": "Бесплатное ТиПО по квалификациям специалиста среднего звена",
+        "target": "konk",
+        "explanation": "Ст. 8 п. 2 — на конкурсной основе по государственному образовательному заказу."
+      },
+      {
+        "id": "s4_3",
+        "text": "Послесреднее образование (прикладной бакалавриат), получаемое бесплатно впервые",
+        "target": "konk",
+        "explanation": "Ст. 8 п. 2 — на конкурсной основе по госзаказу."
+      },
+      {
+        "id": "s4_4",
+        "text": "Выдаётся не завершившему обучение или получившему «неудовлетворительно» на итоговой аттестации",
+        "target": "spr",
+        "explanation": "Ст. 39 — справка установленного образца с правом пересдачи."
+      }
+    ]
+  },
+  {
+    "id": "sort5",
+    "title": "Раунд 5: ГОСО ТиПО (Приказ № 348) — нормативы нагрузки",
+    "subtitle": "Распределите нормативы по их значениям.",
+    "bins": [
+      {
+        "id": "k24",
+        "title": "24",
+        "hint": "академических часа"
+      },
+      {
+        "id": "k54",
+        "title": "54",
+        "hint": "часа в неделю"
+      },
+      {
+        "id": "k75",
+        "title": "75",
+        "hint": "кредитов"
+      },
+      {
+        "id": "k60",
+        "title": "60",
+        "hint": "кредитов"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s5_1",
+        "text": "Стоимость 1 академического кредита",
+        "target": "k24",
+        "explanation": "1 кредит = 24 ак. часа."
+      },
+      {
+        "id": "s5_2",
+        "text": "Максимальная недельная нагрузка обучающегося",
+        "target": "k54",
+        "explanation": "Не более 54 часов."
+      },
+      {
+        "id": "s5_3",
+        "text": "Годовой объём учебной нагрузки (1800 часов)",
+        "target": "k75",
+        "explanation": "Не менее 75 кредитов в год."
+      },
+      {
+        "id": "s5_4",
+        "text": "Аудиторная работа и СРСП в учебном году",
+        "target": "k60",
+        "explanation": "60 кредитов (1440 часов); СРС — 15 кредитов."
+      }
+    ]
+  },
+  {
+    "id": "sort6",
+    "title": "Раунд 6: Типовые правила ТиПО (Приказ № 385) — численность и дуальное обучение",
+    "subtitle": "Распределите нормативы по их значениям.",
+    "bins": [
+      {
+        "id": "n25",
+        "title": "до 25",
+        "hint": "обучающихся в группе"
+      },
+      {
+        "id": "n15",
+        "title": "не более 15",
+        "hint": "человек в подгруппе"
+      },
+      {
+        "id": "n8",
+        "title": "не более 8",
+        "hint": "человек для лиц с ООП"
+      },
+      {
+        "id": "p60",
+        "title": "не менее 60 %",
+        "hint": "практика при дуальном обучении"
+      }
+    ],
+    "cards": [
+      {
+        "id": "s6_1",
+        "text": "Комплектование учебной группы, как правило",
+        "target": "n25",
+        "explanation": "Группы комплектуются, как правило, до 25 обучающихся."
+      },
+      {
+        "id": "s6_2",
+        "text": "Подгруппа на лабораторных и практических занятиях",
+        "target": "n15",
+        "explanation": "Не более 15 человек."
+      },
+      {
+        "id": "s6_3",
+        "text": "Подгруппа в мастерских для лиц с особыми образовательными потребностями",
+        "target": "n8",
+        "explanation": "Не более 8 человек."
+      },
+      {
+        "id": "s6_4",
+        "text": "Практическое обучение на базе предприятия при дуальном обучении",
+        "target": "p60",
+        "explanation": "Не менее 60 %; теория в колледже — не более 40 %."
+      }
+    ]
+  }
+];
+
+    // GAME 5: BOSS BATTLE — 10 CROSS-LAW COLLISION CASES
+    const BOSS_QUESTIONS = [
+  {
+    "id": "boss1",
+    "laws": [
+      "ТК РК, ст. 52, 54",
+      "Закон «О противодействии коррупции», ст. 12"
+    ],
+    "q": "Преподаватель колледжа совершил коррупционное правонарушение, что подтверждено вступившим в силу актом. Сейчас он находится на больничном. Как должен поступить директор?",
+    "options": [
+      "Уволить немедленно, не дожидаясь закрытия больничного.",
+      "Расторгнуть трудовой договор по основанию совершения коррупционного правонарушения, но только после окончания периода временной нетрудоспособности.",
+      "Ограничиться замечанием, так как преподаватель на больничном.",
+      "Дождаться решения попечительского совета."
+    ],
+    "correct": 1,
+    "explanation": "По ст. 54 ТК РК запрещено расторжение трудового договора по инициативе работодателя в период временной нетрудоспособности. Увольнение за коррупционное правонарушение оформляется после закрытия больничного листа."
+  },
+  {
+    "id": "boss2",
+    "laws": [
+      "Закон «О противодействии коррупции», ст. 14",
+      "ТК РК, ст. 26"
+    ],
+    "q": "Заместитель директора колледжа — супруг директора, работает в его прямом подчинении. Нарушение обнаружено месяц назад. Какой срок установлен на добровольное устранение и что будет, если его не устранить?",
+    "options": [
+      "3 года; затем штраф.",
+      "3 месяца с момента обнаружения; при неустранении подчинённый подлежит переводу или увольнению.",
+      "30 календарных дней; затем увольнение директора.",
+      "7 календарных дней; затем передача дела в суд."
+    ],
+    "correct": 1,
+    "explanation": "Ст. 14 Закона «О противодействии коррупции»: на добровольное устранение прямой подчинённости близких родственников, супругов и свойственников даётся 3 месяца с момента обнаружения; иначе подчинённый переводится или увольняется."
+  },
+  {
+    "id": "boss3",
+    "laws": [
+      "Закон «О статусе педагога», ст. 8",
+      "Закон «О статусе педагога», ст. 6"
+    ],
+    "q": "Директор колледжа установил преподавателям нормативную нагрузку 18 часов в неделю и одновременно обязал их вести журналы и на бумаге, и в электронном виде. Оцените решение.",
+    "options": [
+      "Оба решения законны.",
+      "Норма 18 часов верна для ТиПО, но двойное ведение документов запрещено ст. 6 п. 2 Закона «О статусе педагога».",
+      "Норма должна быть 16 часов, а двойное ведение допустимо.",
+      "Норма должна быть 24 часа, двойное ведение допустимо по решению директора."
+    ],
+    "correct": 1,
+    "explanation": "18 часов в неделю — нормативная нагрузка организаций ТиПО (ст. 8 п. 3). Запрещено требовать от педагога вести документы одновременно на бумажном и электронном носителях (ст. 6 п. 2 пп. 2)."
+  },
+  {
+    "id": "boss4",
+    "laws": [
+      "Закон «Об образовании», ст. 8",
+      "Приказ № 385 (Типовые правила ТиПО)"
+    ],
+    "q": "Колледж (без статуса «высший») планирует открыть программу прикладного бакалавриата и объявить бесплатный приём на специальность среднего звена без конкурса. Оцените планы.",
+    "options": [
+      "Оба плана законны.",
+      "Оба плана нарушают нормы: прикладной бакалавриат реализуют только высшие колледжи и училища, а бесплатное обучение по квалификациям специалиста среднего звена — на конкурсной основе по госзаказу.",
+      "Прикладной бакалавриат можно открыть, а конкурс не нужен.",
+      "Конкурс обязателен, но прикладной бакалавриат колледж открыть вправе."
+    ],
+    "correct": 1,
+    "explanation": "Подготовку прикладных бакалавров вправе вести только высшие колледжи или училища (в области культуры). Бесплатное ТиПО по квалификациям специалиста среднего звена предоставляется на конкурсной основе по государственному образовательному заказу (ст. 8 п. 2 Закона «Об образовании»)."
+  },
+  {
+    "id": "boss5",
+    "laws": [
+      "Приказ № 348 (ГОСО ТиПО)",
+      "ТК РК, ст. 119"
+    ],
+    "q": "Группа дуального обучения: практика на предприятии — 60 % базовых и профессиональных модулей, в плане оставлена СРС. Предприятие заключило договор о дуальном обучении только с колледжем. Что нужно исправить?",
+    "options": [
+      "Ничего.",
+      "Исключить СРС из учебного плана и заключить трёхсторонний договор: колледж, предприятие и обучающийся (для несовершеннолетнего — и законный представитель).",
+      "Снизить практику до 40 % и оставить СРС.",
+      "Заключить договор только с родителями обучающихся."
+    ],
+    "correct": 1,
+    "explanation": "При дуальном обучении СРС в учебные планы не включается (ГОСО ТиПО). Основа дуального обучения — трёхсторонний договор: организация образования, предприятие и обучающийся (ст. 119 ТК РК)."
+  },
+  {
+    "id": "boss6",
+    "laws": [
+      "Приказ № 385 (Типовые правила ТиПО)",
+      "Закон «Об образовании», ст. 26"
+    ],
+    "q": "В колледж поступает ребёнок сотрудника правоохранительных органов, погибшего при исполнении служебных обязанностей, и одновременно идёт конкурс на госзаказ. Как зачислить этого абитуриента?",
+    "options": [
+      "На общих основаниях по конкурсу.",
+      "Вне конкурса.",
+      "Только на платной основе.",
+      "По квоте, но только после всех конкурсантов."
+    ],
+    "correct": 1,
+    "explanation": "Дети военнослужащих, сотрудников специальных государственных и правоохранительных органов, погибших или получивших инвалидность при исполнении служебных обязанностей, зачисляются в организации ТиПО вне конкурса."
+  },
+  {
+    "id": "boss7",
+    "laws": [
+      "Приказ № 385 (Типовые правила ТиПО)",
+      "Закон «Об образовании», ст. 47"
+    ],
+    "q": "Студенту, обучающемуся по госзаказу, предоставлен академический отпуск по медицинским показаниям на 8 месяцев. Что происходит с местом госзаказа и стипендией?",
+    "options": [
+      "Место госзаказа теряется, стипендия выплачивается.",
+      "Место госзаказа сохраняется, а выплата стипендии приостанавливается (кроме отпуска по болезни туберкулёзом).",
+      "Место госзаказа сохраняется, стипендия выплачивается полностью.",
+      "Студент отчисляется на время отпуска."
+    ],
+    "correct": 1,
+    "explanation": "За обучающимися по госзаказу на период академического отпуска сохраняется место госзаказа; выплата государственной стипендии приостанавливается, кроме отпуска по болезни туберкулёзом."
+  },
+  {
+    "id": "boss8",
+    "laws": [
+      "Закон «Об образовании», ст. 39",
+      "Приказ № 348 (ГОСО ТиПО)"
+    ],
+    "q": "Выпускник колледжа за весь период обучения имеет 70 % оценок «отлично», остальные — «хорошо», итоговую аттестацию сдал на «отлично». Претендует ли он на диплом с отличием?",
+    "options": [
+      "Да, если итоговая аттестация сдана на «отлично».",
+      "Нет: для диплома с отличием нужно не менее 75 % оценок «отлично», остальные — только «хорошо», итоговая аттестация — на «отлично».",
+      "Да, если оценок «отлично» больше половины.",
+      "Нет, диплом с отличием в ТиПО не выдаётся."
+    ],
+    "correct": 1,
+    "explanation": "Диплом с отличием выдаётся при наличии за весь период обучения не менее 75 % оценок «отлично», по остальным дисциплинам и модулям — только «хорошо», и при сдаче итоговой аттестации на «отлично» (ст. 39)."
+  },
+  {
+    "id": "boss9",
+    "laws": [
+      "ТК РК, ст. 119",
+      "Приказ № 385 (Типовые правила ТиПО)"
+    ],
+    "q": "Во время производственной практики на предприятии студент дуального обучения выполнял производственные задания. Предприятие выплатило ему компенсацию. Засчитывается ли это время в трудовой стаж и теряет ли студент стипендию?",
+    "options": [
+      "Не засчитывается; стипендия отменяется.",
+      "Засчитывается в трудовой стаж обучаемого; компенсационная выплата не отменяет государственную стипендию по госзаказу.",
+      "Засчитывается, но стипендия отменяется.",
+      "Не засчитывается, стипендия сохраняется."
+    ],
+    "correct": 1,
+    "explanation": "По п. 5 ст. 119 ТК РК время выполнения трудовых обязанностей и производственных заданий засчитывается в трудовой стаж обучаемого. Компенсационная выплата предприятия не отменяет государственную стипендию по госзаказу."
+  },
+  {
+    "id": "boss10",
+    "laws": [
+      "Закон «Об образовании», ст. 44, 55-1",
+      "Приказ № 385 (Типовые правила ТиПО)"
+    ],
+    "q": "Новый высший колледж выпустил первых специалистов в июне. Когда должна пройти его первая государственная аттестация и как часто аттестуется директор?",
+    "options": [
+      "Первая аттестация — через 4 года; директор — 1 раз в 5 лет.",
+      "Первая аттестация — не позже 1 года с момента первого выпуска; директор — 1 раз в 3 года.",
+      "Первая аттестация — через 5 лет; директор — 1 раз в 3 года.",
+      "Первая аттестация — через 6 месяцев после лицензии; директор — ежегодно."
+    ],
+    "correct": 1,
+    "explanation": "Для новых организаций ТиПО и высших колледжей государственная аттестация проводится не позже одного года с момента первого выпуска специалистов (ст. 55-1); далее — 1 раз в 5 лет. Аттестация первого руководителя — 1 раз в 3 года (ст. 44 п. 5)."
+  }
+];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PERSISTENCE (Gemini Notebook Shim API)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      candidateName: ``,
+      soundEnabled: true,
+      activeMode: `blitz`,
+      scores: {
+        blitz: { best: 0, completed: false, correct: 0, total: 0 },
+        detective: { best: 0, completed: false, foundIds: [], cleanCheckedIds: [], wrongClicks: 0 },
+        simulator: { best: 0, completed: false, law: 75, rep: 75, safety: 75, step: 0, history: [] },
+        sorting: { best: 0, completed: false, roundScores: {} },
+        boss: { best: 0, completed: false, defeated: false }
+      },
+      npaStats: {
+        tk: { correct: 0, total: 0 },
+        corr: { correct: 0, total: 0 },
+        ped: { correct: 0, total: 0 },
+        edu: { correct: 0, total: 0 },
+        goso: { correct: 0, total: 0 },
+        rules: { correct: 0, total: 0 }
+      },
+      totalCorrect: 0,
+      totalAnswered: 0,
+      runHistory: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    // Transient UI runtime state (not needing heavy persistence)
+    let blitzState = {
+      filter: `all`,
+      active: false,
+      questions: [],
+      index: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      timeLeft: 15,
+      timerId: null,
+      answered: false,
+      lastChoice: -1
+    };
+
+    let detectiveState = {
+      caseIdx: 0,
+      activeClauseId: null,
+      lastFeedback: null
+    };
+
+    let simState = {
+      lastOutcome: null
+    };
+
+    let sortState = {
+      roundIdx: 0,
+      selectedCardId: null,
+      placements: {}, // cardId -> binId
+      checked: false,
+      results: {} // cardId -> boolean
+    };
+
+    let bossState = {
+      active: false,
+      index: 0,
+      bossHp: 100,
+      playerHp: 100,
+      score: 0,
+      correctCount: 0,
+      answered: false,
+      lastChoice: -1
+    };
+
+    function recordNpaOutcome(npaKey, isCorrect) {
+      if (!npaKey || !appState.npaStats[npaKey]) return;
+      appState.npaStats[npaKey].total += 1;
+      if (isCorrect) appState.npaStats[npaKey].correct += 1;
+      appState.totalAnswered += 1;
+      if (isCorrect) appState.totalCorrect += 1;
+    }
+
+    async function persistState() {
+      updateKpisAndBadges();
+      const statusEl = document.getElementById('save-status-msg');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Прогресс сохранен`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Локальная сессия активна`;
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.candidateName === 'string') appState.candidateName = saved.candidateName;
+      if (typeof saved.soundEnabled === 'boolean') appState.soundEnabled = saved.soundEnabled;
+      if (typeof saved.activeMode === 'string') appState.activeMode = saved.activeMode;
+      if (typeof saved.totalCorrect === 'number') appState.totalCorrect = saved.totalCorrect;
+      if (typeof saved.totalAnswered === 'number') appState.totalAnswered = saved.totalAnswered;
+      if (Array.isArray(saved.runHistory)) appState.runHistory = saved.runHistory.slice(0, 15);
+      if (saved.scores) {
+        Object.keys(DEFAULT_STATE.scores).forEach(function (k) {
+          if (saved.scores[k]) {
+            appState.scores[k] = Object.assign({}, DEFAULT_STATE.scores[k], saved.scores[k]);
+          }
+        });
+      }
+      if (saved.npaStats) {
+        Object.keys(DEFAULT_STATE.npaStats).forEach(function (k) {
+          if (saved.npaStats[k]) {
+            appState.npaStats[k] = Object.assign({}, DEFAULT_STATE.npaStats[k], saved.npaStats[k]);
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. GLOBAL CONTROLS, KPIs & MODE SWITCHING
+    // =========================================================================
+    function getTotalXp() {
+      const s = appState.scores;
+      return (s.blitz.best || 0) + (s.detective.best || 0) + (s.simulator.best || 0) + (s.sorting.best || 0) + (s.boss.best || 0);
+    }
+
+    function getCompletedModesCount() {
+      const s = appState.scores;
+      let count = 0;
+      if (s.blitz.completed) count += 1;
+      if (s.detective.completed) count += 1;
+      if (s.simulator.completed) count += 1;
+      if (s.sorting.completed) count += 1;
+      if (s.boss.completed) count += 1;
+      return count;
+    }
+
+    function getReadinessPercent() {
+      const done = getCompletedModesCount();
+      const acc = appState.totalAnswered > 0 ? (appState.totalCorrect / appState.totalAnswered) : 0;
+      const modePart = (done / 5) * 55;
+      const accPart = acc * 45;
+      return Math.min(100, Math.round(modePart + accPart));
+    }
+
+    function getRankLabel(xp, readiness) {
+      if (readiness >= 90 && xp >= 1200) return `Мастер образовательного права`;
+      if (readiness >= 70 && xp >= 750) return `Готов к аттестации НЦТ`;
+      if (xp >= 350) return `Уверенный управленец`;
+      if (xp > 0) return `Кандидат в резерве`;
+      return `Стажер`;
+    }
+
+    function updateKpisAndBadges() {
+      const xp = getTotalXp();
+      const done = getCompletedModesCount();
+      const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 0;
+      const readiness = getReadinessPercent();
+
+      const elXp = document.getElementById('kpi-total-xp');
+      const elRank = document.getElementById('kpi-rank-label');
+      const elModes = document.getElementById('kpi-modes-done');
+      const elModesSub = document.getElementById('kpi-modes-sub');
+      const elAcc = document.getElementById('kpi-accuracy');
+      const elAns = document.getElementById('kpi-answers-count');
+      const elReady = document.getElementById('kpi-readiness');
+      const elCert = document.getElementById('kpi-cert-status');
+
+      if (elXp) elXp.textContent = String(xp);
+      if (elRank) elRank.textContent = `Ранг: ${getRankLabel(xp, readiness)}`;
+      if (elModes) elModes.textContent = `${done} / 5`;
+      if (elModesSub) elModesSub.textContent = done === 5 ? `Все форматы пройдены` : `Осталось форматов: ${5 - done}`;
+      if (elAcc) elAcc.textContent = `${acc}%`;
+      if (elAns) elAns.textContent = `Ответов: ${appState.totalAnswered}`;
+      if (elReady) elReady.textContent = `${readiness}%`;
+      if (elCert) elCert.textContent = readiness >= 70 ? `Доступен сертификат!` : `Порог сертификата: 70%`;
+
+      const badgeMap = {
+        blitz: appState.scores.blitz.completed ? `${appState.scores.blitz.best} XP` : `Новый`,
+        detective: appState.scores.detective.completed ? `${appState.scores.detective.best} XP` : `В процессе`,
+        simulator: appState.scores.simulator.completed ? `${appState.scores.simulator.best} XP` : `Кейсы`,
+        sorting: appState.scores.sorting.completed ? `${appState.scores.sorting.best} XP` : `${SORTING_ROUNDS.length} раундов`,
+        boss: appState.scores.boss.defeated ? `Победа!` : (appState.scores.boss.completed ? `${appState.scores.boss.best} XP` : `Экзамен`)
+      };
+
+      Object.keys(badgeMap).forEach(function (k) {
+        const b = document.getElementById('badge-' + k);
+        if (!b) return;
+        b.textContent = badgeMap[k];
+        if (appState.scores[k] && appState.scores[k].completed) {
+          b.classList.add('done');
+        } else {
+          b.classList.remove('done');
+        }
+      });
+
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      const soundLabel = document.getElementById('sound-label');
+      if (soundBtn && soundLabel) {
+        soundBtn.setAttribute('aria-pressed', appState.soundEnabled ? 'true' : 'false');
+        soundLabel.textContent = appState.soundEnabled ? `Звук: ВКЛ` : `Звук: ВЫКЛ`;
+      }
+    }
+
+    function updateCandidateName(val) {
+      appState.candidateName = val;
+      persistState();
+      if (appState.activeMode === 'records') {
+        const certNameEl = document.querySelector('[data-cert-candidate]');
+        if (certNameEl) {
+          certNameEl.textContent = val.trim() ? val.trim() : `Кандидат на должность руководителя организации ТиПО`;
+        }
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      if (appState.soundEnabled) playSound('click');
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true" style="width:16px;height:16px;"></i><span>Подтвердить сброс?</span>`;
+        refreshIcons();
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i><span>Сбросить прогресс</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i><span>Сбросить прогресс</span>`;
+      stopBlitzTimer();
+      const keptName = appState.candidateName;
+      const keptSound = appState.soundEnabled;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      appState.candidateName = keptName;
+      appState.soundEnabled = keptSound;
+      detectiveState = { caseIdx: 0, activeClauseId: null, lastFeedback: null };
+      simState = { lastOutcome: null };
+      sortState = { roundIdx: 0, selectedCardId: null, placements: {}, checked: false, results: {} };
+      bossState = { active: false, index: 0, bossHp: 100, playerHp: 100, score: 0, correctCount: 0, answered: false, lastChoice: -1 };
+      blitzState.active = false;
+      playSound('click');
+      persistState();
+      switchMode(appState.activeMode);
+    }
+
+    function switchMode(mode) {
+      stopBlitzTimer();
+      appState.activeMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(function (tab) {
+        if (tab.dataset.mode === mode) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+      renderStage();
+      persistState();
+    }
+
+    function renderStage() {
+      const mode = appState.activeMode;
+      if (mode === 'blitz') renderBlitzStage();
+      else if (mode === 'detective') renderDetectiveStage();
+      else if (mode === 'simulator') renderSimulatorStage();
+      else if (mode === 'sorting') renderSortingStage();
+      else if (mode === 'boss') renderBossStage();
+      else renderRecordsStage();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. GAME 1: BLITZ SPRINT AGAINST TIMER
+    // =========================================================================
+    function stopBlitzTimer() {
+      if (blitzState.timerId) {
+        clearInterval(blitzState.timerId);
+        blitzState.timerId = null;
+      }
+    }
+
+    function setBlitzFilter(val) {
+      blitzState.filter = val;
+      renderBlitzStage();
+    }
+
+    function startBlitz() {
+      stopBlitzTimer();
+      const pool = BLITZ_QUESTIONS.filter(function (q) {
+        return blitzState.filter === 'all' || q.group === blitzState.filter;
+      });
+      // Shuffle copy
+      const shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
+      blitzState.active = true;
+      blitzState.questions = shuffled;
+      blitzState.index = 0;
+      blitzState.score = 0;
+      blitzState.correctCount = 0;
+      blitzState.streak = 0;
+      blitzState.answered = false;
+      blitzState.lastChoice = -1;
+      blitzState.timeLeft = 15;
+      playSound('click');
+      renderBlitzStage();
+      startBlitzCountdown();
+    }
+
+    function startBlitzCountdown() {
+      stopBlitzTimer();
+      blitzState.timerId = setInterval(function () {
+        if (blitzState.answered || !blitzState.active) {
+          stopBlitzTimer();
+          return;
+        }
+        blitzState.timeLeft -= 1;
+        if (blitzState.timeLeft <= 5 && blitzState.timeLeft > 0) {
+          playSound('tick');
+        }
+        if (blitzState.timeLeft <= 0) {
+          blitzState.timeLeft = 0;
+          answerBlitz(-1);
+          return;
+        }
+        const timerText = document.querySelector('[data-blitz-timer-val]');
+        const timerBar = document.querySelector('[data-blitz-timer-bar]');
+        if (timerText) timerText.textContent = `${blitzState.timeLeft} с`;
+        if (timerBar) {
+          const pct = Math.round((blitzState.timeLeft / 15) * 100);
+          timerBar.style.width = `${pct}%`;
+          timerBar.className = 'progress-fill ' + (blitzState.timeLeft <= 5 ? 'danger' : (blitzState.timeLeft <= 9 ? 'warn' : ''));
+        }
+      }, 1000);
+    }
+
+    function answerBlitz(optionIdx) {
+      if (!blitzState.active || blitzState.answered) return;
+      stopBlitzTimer();
+      blitzState.answered = true;
+      blitzState.lastChoice = optionIdx;
+      const q = blitzState.questions[blitzState.index];
+      const isCorrect = optionIdx === q.correct;
+      recordNpaOutcome(q.npa, isCorrect);
+
+      if (isCorrect) {
+        blitzState.streak += 1;
+        blitzState.correctCount += 1;
+        const speedBonus = blitzState.timeLeft * 2;
+        const mult = blitzState.streak >= 3 ? 1.5 : 1;
+        blitzState.score += Math.round((25 + speedBonus) * mult);
+        playSound('correct');
+      } else {
+        blitzState.streak = 0;
+        playSound('wrong');
+      }
+      renderBlitzStage();
+    }
+
+    function nextBlitzQuestion() {
+      if (!blitzState.active) return;
+      if (blitzState.index + 1 >= blitzState.questions.length) {
+        blitzState.active = false;
+        const prevBest = appState.scores.blitz.best || 0;
+        if (blitzState.score > prevBest) appState.scores.blitz.best = blitzState.score;
+        appState.scores.blitz.completed = true;
+        appState.scores.blitz.correct = blitzState.correctCount;
+        appState.scores.blitz.total = blitzState.questions.length;
+        appState.runHistory.unshift({
+          mode: `Блиц-спринт`,
+          score: `${blitzState.score} XP (${blitzState.correctCount}/${blitzState.questions.length})`,
+          date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+        });
+        appState.runHistory = appState.runHistory.slice(0, 12);
+        playSound('victory');
+        persistState();
+        renderBlitzStage();
+        return;
+      }
+      blitzState.index += 1;
+      blitzState.answered = false;
+      blitzState.lastChoice = -1;
+      blitzState.timeLeft = 15;
+      playSound('click');
+      renderBlitzStage();
+      startBlitzCountdown();
+    }
+
+    function renderBlitzStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+
+      // Summary screen after finishing a run
+      if (!blitzState.active && blitzState.questions.length > 0 && blitzState.index + 1 >= blitzState.questions.length && blitzState.answered) {
+        const pct = Math.round((blitzState.correctCount / blitzState.questions.length) * 100);
+        stage.innerHTML = `
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">01. Блиц-спринт — Результат забега</h2>
+              <p class="stage-subtitle">Проверка реакции по пресекательным срокам и числовым нормативам всех 6 НПА.</p>
+            </div>
+            <span class="tag-chip positive">Забег завершен</span>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+            <div class="figure-card"><span class="figure-label">Набрано XP</span><span class="figure-value">${blitzState.score}</span></div>
+            <div class="figure-card"><span class="figure-label">Верных ответов</span><span class="figure-value">${blitzState.correctCount} / ${blitzState.questions.length}</span></div>
+            <div class="figure-card"><span class="figure-label">Точность</span><span class="figure-value">${pct}%</span></div>
+            <div class="figure-card"><span class="figure-label">Личный рекорд</span><span class="figure-value">${appState.scores.blitz.best} XP</span></div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary" onclick="startBlitz()">Пройти спринт повторно</button>
+            <button type="button" class="btn btn-secondary" onclick="switchMode('detective')">Перейти к «Юридическому детективу» →</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Intro screen before start
+      if (!blitzState.active) {
+        const countAll = BLITZ_QUESTIONS.length;
+        const countCommon = BLITZ_QUESTIONS.filter(function (q) { return q.group === 'common'; }).length;
+        const countOso = BLITZ_QUESTIONS.filter(function (q) { return q.group === 'tipo'; }).length;
+
+        stage.innerHTML = `
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">01. Блиц-спринт против таймера</h2>
+              <p class="stage-subtitle">15 секунд на каждый вопрос: отработайте до автоматизма пресекательные сроки взысканий, доверительного управления, нормы нагрузки педагогов, ДЗ и деления классов.</p>
+            </div>
+            <span class="tag-chip">15 сек / вопрос • Бонус за серию ×1.5</span>
+          </div>
+
+          <div class="aside-box" style="max-width:680px;">
+            <label for="blitz-filter-select" class="input-label" style="margin-bottom:var(--space-xs);">Спецификация тестирования</label>
+            <select id="blitz-filter-select" class="select-input" onchange="setBlitzFilter(this.value)">
+              <option value="all" ${blitzState.filter === 'all' ? 'selected' : ''}>Все 6 НПА РК (${countAll} вопросов — полный спринт)</option>
+              <option value="common" ${blitzState.filter === 'common' ? 'selected' : ''}>Общий блок: ТК РК, Коррупция, Статус педагога (${countCommon} вопросов)</option>
+              <option value="tipo" ${blitzState.filter === 'tipo' ? 'selected' : ''}>Профильный блок ТиПО: Закон об образовании, ГОСО ТиПО № 348, Типовые правила ТиПО № 385 (${countOso} вопросов)</option>
+            </select>
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" onclick="startBlitz()">
+                <i data-lucide="zap" aria-hidden="true" style="width:18px;height:18px;"></i>
+                <span>Запустить блиц-спринт</span>
+              </button>
+              <span class="dossier-meta">Горячие клавиши: 1–4 для ответа, Enter — далее</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Active question
+      const q = blitzState.questions[blitzState.index];
+      const timerPct = Math.round((blitzState.timeLeft / 15) * 100);
+      const timerClass = blitzState.timeLeft <= 5 ? 'danger' : (blitzState.timeLeft <= 9 ? 'warn' : '');
+      const multLabel = blitzState.streak >= 3 ? `×1.5` : `×1.0`;
+
+      let optionsHtml = '';
+      q.options.forEach(function (opt, idx) {
+        let cls = 'option-btn';
+        if (blitzState.answered) {
+          if (idx === q.correct) cls += ' selected-correct';
+          else if (idx === blitzState.lastChoice) cls += ' selected-wrong';
+        }
+        optionsHtml += `
+          <button type="button" class="${cls}" ${blitzState.answered ? 'disabled' : ''} onclick="answerBlitz(${idx})">
+            <span class="option-key">${idx + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = '';
+      if (blitzState.answered) {
+        const isCorrect = blitzState.lastChoice === q.correct;
+        const headText = blitzState.lastChoice === -1
+          ? `Время вышло!`
+          : (isCorrect ? `Верно! Точный норматив зафиксирован` : `Ошибка — запомните пресекательную норму`);
+        feedbackHtml = `
+          <div class="feedback-box ${isCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              <span>${headText}</span>
+              <span class="feedback-law">${escapeHtml(q.law)}</span>
+            </div>
+            <p style="margin:0 0 var(--space-md) 0;">${escapeHtml(q.explanation)}</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="nextBlitzQuestion()">
+              ${blitzState.index + 1 >= blitzState.questions.length ? 'Завершить забег и подвести итог' : 'Следующий вопрос →'}
+            </button>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">01. Блиц-спринт: Вопрос ${blitzState.index + 1} из ${blitzState.questions.length}</h2>
+            <p class="stage-subtitle">Источник: ${escapeHtml(NPA_NAMES[q.npa])}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="blitzState.active=false; stopBlitzTimer(); renderBlitzStage();">Выйти в меню спринта</button>
+        </div>
+
+        <div class="blitz-meta-bar">
+          <div class="blitz-stat">
+            <span class="figure-label">Осталось времени</span>
+            <div style="font-family:var(--font-label);font-weight:700;font-size:1.25rem;" data-blitz-timer-val>${blitzState.timeLeft} с</div>
+            <div class="progress-track" style="margin-top:var(--space-xs);height:6px;">
+              <div data-blitz-timer-bar class="progress-fill ${timerClass}" style="width:${timerPct}%"></div>
+            </div>
+          </div>
+          <div class="blitz-stat">
+            <span class="figure-label">Текущий счет</span>
+            <div style="font-family:var(--font-headline);font-weight:700;font-size:1.35rem;">${blitzState.score} XP</div>
+          </div>
+          <div class="blitz-stat">
+            <span class="figure-label">Серия / Множитель</span>
+            <div style="font-family:var(--font-label);font-weight:700;font-size:1.2rem;color:var(--secondary);">${blitzState.streak} подряд (${multLabel})</div>
+          </div>
+          <div class="blitz-stat">
+            <span class="figure-label">Точность забега</span>
+            <div style="font-family:var(--font-label);font-weight:700;font-size:1.2rem;">${blitzState.correctCount} / ${blitzState.index + (blitzState.answered ? 1 : 0)}</div>
+          </div>
+        </div>
+
+        <div class="blitz-question-card">
+          <span class="tag-chip petrol">${escapeHtml(q.law)}</span>
+          <div class="blitz-q-text">${escapeHtml(q.q)}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. GAME 2: LEGAL DETECTIVE / INSPECTOR
+    // =========================================================================
+    function selectDetectiveCase(idx) {
+      detectiveState.caseIdx = idx;
+      detectiveState.activeClauseId = null;
+      detectiveState.lastFeedback = null;
+      playSound('click');
+      renderDetectiveStage();
+    }
+
+    function inspectClause(clauseId) {
+      const currentCase = DETECTIVE_CASES[detectiveState.caseIdx];
+      if (!currentCase) return;
+      const clause = currentCase.clauses.find(function (c) { return c.id === clauseId; });
+      if (!clause) return;
+
+      const foundIds = appState.scores.detective.foundIds || [];
+      const cleanIds = appState.scores.detective.cleanCheckedIds || [];
+
+      if (foundIds.indexOf(clauseId) !== -1 || cleanIds.indexOf(clauseId) !== -1) {
+        detectiveState.activeClauseId = clauseId;
+        renderDetectiveStage();
+        return;
+      }
+
+      if (!clause.isViolation) {
+        cleanIds.push(clauseId);
+        appState.scores.detective.cleanCheckedIds = cleanIds;
+        appState.scores.detective.wrongClicks = (appState.scores.detective.wrongClicks || 0) + 1;
+        detectiveState.activeClauseId = clauseId;
+        detectiveState.lastFeedback = {
+          type: 'clean',
+          title: `Нарушения нет — этот пункт законен`,
+          text: clause.explanation
+        };
+        playSound('tick');
+        persistState();
+        renderDetectiveStage();
+        return;
+      }
+
+      detectiveState.activeClauseId = clauseId;
+      detectiveState.lastFeedback = null;
+      playSound('click');
+      renderDetectiveStage();
+    }
+
+    function qualifyViolation(clauseId, optIdx) {
+      const currentCase = DETECTIVE_CASES[detectiveState.caseIdx];
+      if (!currentCase) return;
+      const clause = currentCase.clauses.find(function (c) { return c.id === clauseId; });
+      if (!clause) return;
+
+      const isCorrect = optIdx === clause.correctOption;
+      // Map npa key roughly from text
+      let npaKey = 'tk';
+      const chosenStr = clause.articleOptions[clause.correctOption] || '';
+      if (chosenStr.indexOf('коррупц') !== -1) npaKey = 'corr';
+      else if (chosenStr.indexOf('статус') !== -1) npaKey = 'ped';
+      else if (chosenStr.indexOf('Об образовании') !== -1) npaKey = 'edu';
+      else if (chosenStr.indexOf('348') !== -1) npaKey = 'goso';
+      else if (chosenStr.indexOf('385') !== -1) npaKey = 'rules';
+
+      recordNpaOutcome(npaKey, isCorrect);
+
+      if (isCorrect) {
+        const foundIds = appState.scores.detective.foundIds || [];
+        if (foundIds.indexOf(clauseId) === -1) {
+          foundIds.push(clauseId);
+          appState.scores.detective.foundIds = foundIds;
+          const totalViolations = DETECTIVE_CASES.reduce(function (sum, c) {
+            return sum + c.clauses.filter(function (cl) { return cl.isViolation; }).length;
+          }, 0);
+          appState.scores.detective.best = foundIds.length * 40;
+          if (foundIds.length >= totalViolations) {
+            appState.scores.detective.completed = true;
+            playSound('victory');
+          } else {
+            playSound('correct');
+          }
+        }
+        detectiveState.lastFeedback = {
+          type: 'correct',
+          title: `Нарушение доказано! (+40 XP)`,
+          law: clause.articleOptions[clause.correctOption],
+          text: clause.explanation
+        };
+        persistState();
+      } else {
+        playSound('wrong');
+        detectiveState.lastFeedback = {
+          type: 'wrong',
+          title: `Неверная квалификация статьи`,
+          text: `Нарушение в этом пункте действительно есть, но указана не та норма. Внимательно проверьте предмет регулирования каждого НПА и выберите верную статью.`
+        };
+      }
+      renderDetectiveStage();
+    }
+
+    function renderDetectiveStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+
+      const foundIds = appState.scores.detective.foundIds || [];
+      const cleanIds = appState.scores.detective.cleanCheckedIds || [];
+      const totalViolations = DETECTIVE_CASES.reduce(function (sum, c) {
+        return sum + c.clauses.filter(function (cl) { return cl.isViolation; }).length;
+      }, 0);
+
+      let caseNavHtml = '';
+      DETECTIVE_CASES.forEach(function (dc, i) {
+        const caseViolations = dc.clauses.filter(function (cl) { return cl.isViolation; });
+        const caseFound = caseViolations.filter(function (cl) { return foundIds.indexOf(cl.id) !== -1; }).length;
+        const activeCls = i === detectiveState.caseIdx ? 'btn-primary' : 'btn-secondary';
+        caseNavHtml += `
+          <button type="button" class="btn btn-sm ${activeCls}" onclick="selectDetectiveCase(${i})">
+            Документ ${i + 1} (${caseFound}/${caseViolations.length})
+          </button>
+        `;
+      });
+
+      const currentCase = DETECTIVE_CASES[detectiveState.caseIdx];
+      let clausesHtml = '';
+      currentCase.clauses.forEach(function (cl) {
+        const isFound = foundIds.indexOf(cl.id) !== -1;
+        const isClean = cleanIds.indexOf(cl.id) !== -1;
+        const isInspecting = detectiveState.activeClauseId === cl.id;
+        let cls = 'clause-item';
+        let badge = `<span class="clause-badge" style="background:var(--surface-container);color:var(--on-surface-variant);">Нажмите для проверки</span>`;
+        if (isFound) {
+          cls += ' found-violation';
+          badge = `<span class="clause-badge" style="background:var(--error);color:var(--on-error);">Нарушение выявлено</span>`;
+        } else if (isClean) {
+          cls += ' checked-clean';
+          badge = `<span class="clause-badge" style="background:var(--positive);color:var(--on-positive);">Соответствует закону</span>`;
+        } else if (isInspecting) {
+          cls += ' inspecting';
+          badge = `<span class="clause-badge" style="background:var(--secondary);color:var(--on-secondary);">На экспертизе...</span>`;
+        }
+
+        clausesHtml += `
+          <button type="button" class="${cls}" onclick="inspectClause('${cl.id}')">
+            ${badge}
+            <span>${escapeHtml(cl.text)}</span>
+          </button>
+        `;
+      });
+
+      // Right inspector panel
+      let inspectorHtml = `
+        <div class="aside-box">
+          <span class="index-num">ПАНЕЛЬ ИНСПЕКТОРА</span>
+          <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0;">Выберите подозрительный пункт</h3>
+          <p style="margin:0;color:var(--on-surface-variant);">Кликните по строке документа слева. Если в ней скрыто нарушение, выберите точную норму НПА для составления предписания.</p>
+        </div>
+      `;
+
+      if (detectiveState.activeClauseId) {
+        const activeClause = currentCase.clauses.find(function (c) { return c.id === detectiveState.activeClauseId; });
+        if (activeClause) {
+          const alreadyFound = foundIds.indexOf(activeClause.id) !== -1;
+          const alreadyClean = cleanIds.indexOf(activeClause.id) !== -1;
+
+          if (alreadyFound) {
+            inspectorHtml = `
+              <div class="feedback-box correct" style="margin-top:0;">
+                <div class="feedback-head">
+                  <span>Нарушение зафиксировано</span>
+                  <span class="feedback-law">${escapeHtml(activeClause.articleOptions[activeClause.correctOption])}</span>
+                </div>
+                <p style="margin:0;">${escapeHtml(activeClause.explanation)}</p>
+              </div>
+            `;
+          } else if (alreadyClean) {
+            inspectorHtml = `
+              <div class="feedback-box" style="margin-top:0;">
+                <div class="feedback-head"><span>Пункт правомерен</span></div>
+                <p style="margin:0;">${escapeHtml(activeClause.explanation)}</p>
+              </div>
+            `;
+          } else if (activeClause.isViolation) {
+            let optBtns = '';
+            activeClause.articleOptions.forEach(function (optText, idx) {
+              optBtns += `
+                <button type="button" class="choice-btn" onclick="qualifyViolation('${activeClause.id}', ${idx})">
+                  <span class="option-key">${idx + 1}</span>
+                  <span>${escapeHtml(optText)}</span>
+                </button>
+              `;
+            });
+            let wrongNote = '';
+            if (detectiveState.lastFeedback && detectiveState.lastFeedback.type === 'wrong') {
+              wrongNote = `
+                <div class="feedback-box wrong" style="margin-top:var(--space-md);">
+                  <div class="feedback-head"><span>${escapeHtml(detectiveState.lastFeedback.title)}</span></div>
+                  <p style="margin:0;">${escapeHtml(detectiveState.lastFeedback.text)}</p>
+                </div>
+              `;
+            }
+            inspectorHtml = `
+              <div class="aside-box">
+                <span class="tag-chip error" style="margin-bottom:var(--space-sm);">Обнаружен дефект нормы</span>
+                <h3 style="font-family:var(--font-headline);margin:0 0 var(--space-xs) 0;">Укажите нарушенный НПА и статью</h3>
+                <p style="margin:0 0 var(--space-sm) 0;font-size:0.875rem;color:var(--on-surface-variant);">Проверяемый фрагмент содержит грубое нарушение. Какая норма нарушена?</p>
+                <div class="choice-list">${optBtns}</div>
+                ${wrongNote}
+              </div>
+            `;
+          }
+        }
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">02. Юридический детектив / Аудит документов</h2>
+            <p class="stage-subtitle">Найдите ${totalViolations} скрытых нарушений в ${DETECTIVE_CASES.length} документах колледжа и квалифицируйте каждое по точному НПА. Выявлено: <strong>${foundIds.length} из ${totalViolations}</strong>.</p>
+          </div>
+          <span class="tag-chip petrol">Счет режима: ${appState.scores.detective.best} XP</span>
+        </div>
+
+        <div class="row-actions" style="margin-top:0;margin-bottom:var(--space-lg);">${caseNavHtml}</div>
+
+        <div class="detective-layout">
+          <div class="doc-sheet">
+            <div class="doc-banner">
+              <div>
+                <span class="dossier-meta">${escapeHtml(currentCase.meta)}</span>
+                <h3 class="doc-title">${escapeHtml(currentCase.title)}</h3>
+              </div>
+              <span class="tag-chip">Кликните по пункту для аудита</span>
+            </div>
+            <div class="doc-clauses">${clausesHtml}</div>
+          </div>
+          <div>${inspectorHtml}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. GAME 3: PRINCIPAL OFFICE SIMULATOR
+    // =========================================================================
+    function clampMetric(val) {
+      return Math.max(0, Math.min(100, val));
+    }
+
+    function makeSimDecision(choiceIdx) {
+      const sim = appState.scores.simulator;
+      if (sim.step >= SIMULATOR_SCENARIOS.length || simState.lastOutcome) return;
+      const scen = SIMULATOR_SCENARIOS[sim.step];
+      const choice = scen.choices[choiceIdx];
+      if (!choice) return;
+
+      sim.law = clampMetric(sim.law + choice.deltas.law);
+      sim.rep = clampMetric(sim.rep + choice.deltas.rep);
+      sim.safety = clampMetric(sim.safety + choice.deltas.safety);
+
+      const isGood = choice.deltas.law > 0;
+      let npaKey = 'edu';
+      if (scen.lawRef.indexOf('коррупц') !== -1) npaKey = 'corr';
+      else if (scen.lawRef.indexOf('статус') !== -1) npaKey = 'ped';
+      else if (scen.lawRef.indexOf('348') !== -1) npaKey = 'goso';
+      else if (scen.lawRef.indexOf('385') !== -1) npaKey = 'rules';
+      recordNpaOutcome(npaKey, isGood);
+
+      if (isGood) playSound('correct');
+      else playSound('wrong');
+
+      sim.history.unshift({
+        title: scen.title,
+        decision: choice.text,
+        isGood: isGood,
+        deltas: choice.deltas,
+        lawRef: scen.lawRef
+      });
+
+      simState.lastOutcome = {
+        isGood: isGood,
+        lawRef: scen.lawRef,
+        outcome: choice.outcome,
+        deltas: choice.deltas
+      };
+      persistState();
+      renderSimulatorStage();
+    }
+
+    function advanceSimulator() {
+      const sim = appState.scores.simulator;
+      simState.lastOutcome = null;
+      sim.step += 1;
+      if (sim.step >= SIMULATOR_SCENARIOS.length) {
+        const avg = Math.round((sim.law + sim.rep + sim.safety) / 3);
+        const totalScore = avg * 4;
+        if (totalScore > (sim.best || 0)) sim.best = totalScore;
+        sim.completed = true;
+        appState.runHistory.unshift({
+          mode: `Кабинет руководителя`,
+          score: `${totalScore} XP (Индекс ${avg}%)`,
+          date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+        });
+        appState.runHistory = appState.runHistory.slice(0, 12);
+        playSound('victory');
+      } else {
+        playSound('click');
+      }
+      persistState();
+      renderSimulatorStage();
+    }
+
+    function restartSimulator() {
+      appState.scores.simulator.law = 75;
+      appState.scores.simulator.rep = 75;
+      appState.scores.simulator.safety = 75;
+      appState.scores.simulator.step = 0;
+      appState.scores.simulator.history = [];
+      simState.lastOutcome = null;
+      playSound('click');
+      persistState();
+      renderSimulatorStage();
+    }
+
+    function formatDelta(n) {
+      return n > 0 ? `+${n}%` : `${n}%`;
+    }
+
+    function renderSimulatorStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+      const sim = appState.scores.simulator;
+
+      const gaugeHtml = `
+        <div class="sim-gauges">
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="figure-label">Законность</span>
+              <span class="gauge-val">${sim.law}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${sim.law >= 70 ? 'good' : (sim.law >= 45 ? 'warn' : 'danger')}" style="width:${sim.law}%"></div>
+            </div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="figure-label">Репутация колледжа</span>
+              <span class="gauge-val">${sim.rep}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${sim.rep >= 70 ? 'good' : (sim.rep >= 45 ? 'warn' : 'danger')}" style="width:${sim.rep}%"></div>
+            </div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span class="figure-label">Безопасность обучающихся</span>
+              <span class="gauge-val">${sim.safety}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${sim.safety >= 70 ? 'good' : (sim.safety >= 45 ? 'warn' : 'danger')}" style="width:${sim.safety}%"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      let logHtml = '';
+      if (sim.history.length === 0) {
+        logHtml = `<p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">Принятые управленческие решения и их последствия будут фиксироваться в этом журнале.</p>`;
+      } else {
+        sim.history.forEach(function (h) {
+          logHtml += `
+            <div class="log-entry">
+              <div style="display:flex;justify-content:space-between;gap:var(--space-xs);margin-bottom:4px;">
+                <strong>${escapeHtml(h.title)}</strong>
+                <span class="tag-chip ${h.isGood ? 'positive' : 'error'}">${h.isGood ? 'Правомерно' : 'Риск'}</span>
+              </div>
+              <div style="color:var(--on-surface-variant);margin-bottom:4px;">${escapeHtml(h.decision)}</div>
+              <div class="dossier-meta">Закон: ${formatDelta(h.deltas.law)} | Реп: ${formatDelta(h.deltas.rep)} | Безоп: ${formatDelta(h.deltas.safety)}</div>
+            </div>
+          `;
+        });
+      }
+
+      if (sim.step >= SIMULATOR_SCENARIOS.length) {
+        const avg = Math.round((sim.law + sim.rep + sim.safety) / 3);
+        const verdict = avg >= 85
+          ? `Блестящее руководство: колледж защищён от предписаний, права обучающихся и педагогов соблюдены.`
+          : (avg >= 65 ? `Устойчивое управление, но допущенные компромиссы требуют правовой корректировки.` : `Высокий риск дисциплинарной ответственности и предписаний контролирующих органов.`);
+        stage.innerHTML = `
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">03. Кабинет первого руководителя — Итог каденции</h2>
+              <p class="stage-subtitle">Вы прошли все 6 управленческих вызовов. Средний индекс управления: <strong>${avg}%</strong>.</p>
+            </div>
+            <span class="tag-chip positive">Симуляция завершена</span>
+          </div>
+          ${gaugeHtml}
+          <div class="feedback-box ${avg >= 70 ? 'correct' : 'wrong'}" style="margin-top:0;margin-bottom:var(--space-lg);">
+            <div class="feedback-head"><span>Итоговая оценка управленческих решений</span><span class="feedback-law">Лучший счет: ${sim.best} XP</span></div>
+            <p style="margin:0;">${verdict}</p>
+          </div>
+          <div class="row-actions" style="margin-bottom:var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="restartSimulator()">Пройти симулятор заново</button>
+            <button type="button" class="btn btn-secondary" onclick="switchMode('sorting')">Перейти к «Сортировке и соответствиям» →</button>
+          </div>
+          <div class="aside-box">
+            <h3 style="font-family:var(--font-headline);margin:0 0 var(--space-sm) 0;">Журнал принятых решений</h3>
+            <div class="log-list">${logHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const scen = SIMULATOR_SCENARIOS[sim.step];
+      let mainBody = '';
+
+      if (simState.lastOutcome) {
+        const o = simState.lastOutcome;
+        mainBody = `
+          <div class="feedback-box ${o.isGood ? 'correct' : 'wrong'}" style="margin-top:0;">
+            <div class="feedback-head">
+              <span>${o.isGood ? 'Управленческое решение соответствует закону' : 'Правовое последствие и предписание'}</span>
+              <span class="feedback-law">${escapeHtml(o.lawRef)}</span>
+            </div>
+            <p style="margin:0 0 var(--space-sm) 0;">${escapeHtml(o.outcome)}</p>
+            <p class="dossier-meta" style="margin:0 0 var(--space-md) 0;">
+              Динамика: Законность ${formatDelta(o.deltas.law)} • Репутация ${formatDelta(o.deltas.rep)} • Безопасность ${formatDelta(o.deltas.safety)}
+            </p>
+            <button type="button" class="btn btn-primary" onclick="advanceSimulator()">
+              ${sim.step + 1 >= SIMULATOR_SCENARIOS.length ? 'Завершить симуляцию и посмотреть вердикт' : 'Перейти к следующему вызову →'}
+            </button>
+          </div>
+        `;
+      } else {
+        let choicesHtml = '';
+        scen.choices.forEach(function (ch, idx) {
+          choicesHtml += `
+            <button type="button" class="choice-btn" onclick="makeSimDecision(${idx})">
+              <span class="option-key">${idx + 1}</span>
+              <span>${escapeHtml(ch.text)}</span>
+            </button>
+          `;
+        });
+        mainBody = `
+          <div class="scenario-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+              <span class="index-num">СИТУАЦИЯ ${sim.step + 1} ИЗ ${SIMULATOR_SCENARIOS.length}</span>
+              <span class="tag-chip petrol">${escapeHtml(scen.lawRef)}</span>
+            </div>
+            <h3 style="font-family:var(--font-headline);font-size:1.3rem;margin:0 0 var(--space-sm) 0;">${escapeHtml(scen.title)}</h3>
+            <p style="margin:0 0 var(--space-md) 0;">${escapeHtml(scen.context)}</p>
+            <div class="choice-list">${choicesHtml}</div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">03. Кабинет первого руководителя: Симулятор решений</h2>
+            <p class="stage-subtitle">Принимайте решения по сложным ситуациям в колледже и удерживайте баланс Законности, Репутации и Безопасности.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="restartSimulator()">Начать с начала</button>
+        </div>
+        ${gaugeHtml}
+        <div class="sim-layout">
+          <div>${mainBody}</div>
+          <div class="aside-box">
+            <span class="index-num">ХРОНИКА ДНЯ</span>
+            <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0 var(--space-sm) 0;">Журнал приказов и реакций</h3>
+            <div class="log-list">${logHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. GAME 4: INTERACTIVE SORTING & MATCHING (Drag + Click-to-Assign)
+    // =========================================================================
+    function selectSortingRound(idx) {
+      sortState.roundIdx = idx;
+      sortState.selectedCardId = null;
+      sortState.placements = {};
+      sortState.checked = false;
+      sortState.results = {};
+      playSound('click');
+      renderSortingStage();
+    }
+
+    function selectSortCard(cardId) {
+      if (sortState.checked) return;
+      sortState.selectedCardId = (sortState.selectedCardId === cardId) ? null : cardId;
+      playSound('click');
+      renderSortingStage();
+    }
+
+    function assignCardToBin(binId) {
+      if (sortState.checked || !sortState.selectedCardId) return;
+      sortState.placements[sortState.selectedCardId] = binId;
+      sortState.selectedCardId = null;
+      playSound('click');
+      renderSortingStage();
+    }
+
+    function returnCardToPool(cardId) {
+      if (sortState.checked) return;
+      delete sortState.placements[cardId];
+      sortState.selectedCardId = null;
+      playSound('click');
+      renderSortingStage();
+    }
+
+    function onDragStartCard(ev, cardId) {
+      if (sortState.checked) {
+        ev.preventDefault();
+        return;
+      }
+      sortState.selectedCardId = cardId;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData('text/plain', cardId);
+        ev.dataTransfer.effectAllowed = 'move';
+      }
+    }
+
+    function onDragOverBin(ev, binEl) {
+      ev.preventDefault();
+      if (binEl) binEl.classList.add('drag-over');
+    }
+
+    function onDragLeaveBin(binEl) {
+      if (binEl) binEl.classList.remove('drag-over');
+    }
+
+    function onDropOnBin(ev, binId, binEl) {
+      ev.preventDefault();
+      if (binEl) binEl.classList.remove('drag-over');
+      if (sortState.checked) return;
+      let cardId = sortState.selectedCardId;
+      if (ev.dataTransfer) {
+        const dt = ev.dataTransfer.getData('text/plain');
+        if (dt) cardId = dt;
+      }
+      if (!cardId) return;
+      sortState.placements[cardId] = binId;
+      sortState.selectedCardId = null;
+      playSound('click');
+      renderSortingStage();
+    }
+
+    function checkSortingRound() {
+      const round = SORTING_ROUNDS[sortState.roundIdx];
+      if (!round) return;
+      let correctCount = 0;
+      const results = {};
+      round.cards.forEach(function (card) {
+        const placed = sortState.placements[card.id];
+        const ok = placed === card.target;
+        results[card.id] = ok;
+        if (ok) correctCount += 1;
+      });
+      sortState.results = results;
+      sortState.checked = true;
+
+      const npaMap = ['tk', 'corr', 'ped', 'edu', 'goso', 'rules'];
+      const npaKey = npaMap[sortState.roundIdx] || 'edu';
+      round.cards.forEach(function (c) {
+        recordNpaOutcome(npaKey, results[c.id]);
+      });
+
+      const roundXp = correctCount * 15;
+      appState.scores.sorting.roundScores[round.id] = roundXp;
+      let sumBest = 0;
+      Object.keys(appState.scores.sorting.roundScores).forEach(function (rk) {
+        sumBest += appState.scores.sorting.roundScores[rk];
+      });
+      appState.scores.sorting.best = sumBest;
+      if (Object.keys(appState.scores.sorting.roundScores).length >= SORTING_ROUNDS.length) {
+        appState.scores.sorting.completed = true;
+      }
+
+      if (correctCount === round.cards.length) playSound('victory');
+      else if (correctCount >= Math.ceil(round.cards.length / 2)) playSound('correct');
+      else playSound('wrong');
+
+      persistState();
+      renderSortingStage();
+    }
+
+    function renderSortingStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+      const round = SORTING_ROUNDS[sortState.roundIdx];
+      const roundScores = appState.scores.sorting.roundScores || {};
+
+      let roundTabs = '';
+      SORTING_ROUNDS.forEach(function (r, idx) {
+        const cls = idx === sortState.roundIdx ? 'btn-primary' : 'btn-secondary';
+        const rs = roundScores[r.id];
+        const mark = typeof rs === 'number' ? ` (${rs} XP)` : '';
+        roundTabs += `
+          <button type="button" class="btn btn-sm ${cls}" onclick="selectSortingRound(${idx})">
+            Раунд ${idx + 1}${mark}
+          </button>
+        `;
+      });
+
+      const unplacedCards = round.cards.filter(function (c) { return !sortState.placements[c.id]; });
+      let poolHtml = '';
+      if (unplacedCards.length === 0) {
+        poolHtml = `<span style="color:var(--on-surface-variant);font-size:0.9rem;">Все карточки распределены по категориям. Нажмите «Проверить распределение».</span>`;
+      } else {
+        unplacedCards.forEach(function (c) {
+          const sel = sortState.selectedCardId === c.id ? ' selected' : '';
+          poolHtml += `
+            <button type="button" class="sort-card${sel}" draggable="true"
+              ondragstart="onDragStartCard(event, '${c.id}')"
+              onclick="selectSortCard('${c.id}')">
+              <i data-lucide="grip-vertical" aria-hidden="true" style="width:15px;height:15px;opacity:0.55;"></i>
+              <span>${escapeHtml(c.text)}</span>
+            </button>
+          `;
+        });
+      }
+
+      let binsHtml = '';
+      round.bins.forEach(function (bin) {
+        const placedHere = round.cards.filter(function (c) { return sortState.placements[c.id] === bin.id; });
+        const targetCls = sortState.selectedCardId && !sortState.checked ? ' target-ready' : '';
+
+        let binCardsHtml = '';
+        placedHere.forEach(function (c) {
+          let stateCls = '';
+          let expHtml = '';
+          if (sortState.checked) {
+            const ok = sortState.results[c.id];
+            stateCls = ok ? ' is-correct' : ' is-wrong';
+            const rightBin = round.bins.find(function (b) { return b.id === c.target; });
+            expHtml = `<div style="font-size:0.78rem;color:var(--on-surface-variant);margin-top:4px;">${ok ? '✓' : '✗ Верно: ' + escapeHtml(rightBin ? rightBin.title : '') + ' —'} ${escapeHtml(c.explanation)}</div>`;
+          }
+          binCardsHtml += `
+            <div style="display:flex;flex-direction:column;">
+              <button type="button" class="sort-card${stateCls}" style="width:100%;justify-content:space-between;"
+                onclick="returnCardToPool('${c.id}')" ${sortState.checked ? 'disabled' : ''}>
+                <span style="text-align:left;">${escapeHtml(c.text)}</span>
+                ${!sortState.checked ? '<span class="dossier-meta" style="margin-left:8px;">×</span>' : ''}
+              </button>
+              ${expHtml}
+            </div>
+          `;
+        });
+
+        binsHtml += `
+          <div class="sort-bin${targetCls}"
+            onclick="assignCardToBin('${bin.id}')"
+            ondragover="onDragOverBin(event, this)"
+            ondragleave="onDragLeaveBin(this)"
+            ondrop="onDropOnBin(event, '${bin.id}', this)">
+            <div class="bin-header">
+              <div>
+                <h3 class="bin-title">${escapeHtml(bin.title)}</h3>
+                <span class="dossier-meta">${escapeHtml(bin.hint)}</span>
+              </div>
+              <span class="tag-chip">${placedHere.length}</span>
+            </div>
+            <div class="bin-items">${binCardsHtml || '<span style="color:var(--on-surface-variant);font-size:0.84rem;">Перетащите сюда или кликните после выбора карточки</span>'}</div>
+          </div>
+        `;
+      });
+
+      const placedCount = Object.keys(sortState.placements).length;
+      const allPlaced = placedCount === round.cards.length;
+      let resultBanner = '';
+      if (sortState.checked) {
+        const correctTotal = round.cards.filter(function (c) { return sortState.results[c.id]; }).length;
+        resultBanner = `
+          <div class="feedback-box ${correctTotal === round.cards.length ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              <span>Результат раунда: ${correctTotal} из ${round.cards.length} верно (+${correctTotal * 15} XP)</span>
+              <span class="feedback-law">Суммарный счет режима: ${appState.scores.sorting.best} XP</span>
+            </div>
+            <p style="margin:0 0 var(--space-sm) 0;">Изучите разбор под карточками в колонках. Вы можете переиграть этот раунд или перейти к следующему.</p>
+            <div class="row-actions" style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectSortingRound(${sortState.roundIdx})">Сбросить и повторить раунд</button>
+              ${sortState.roundIdx + 1 < SORTING_ROUNDS.length
+                ? `<button type="button" class="btn btn-primary btn-sm" onclick="selectSortingRound(${sortState.roundIdx + 1})">Следующий раунд →</button>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="switchMode('boss')">Перейти к Генеральному босс-баттлу →</button>`}
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">04. Интерактивная сортировка и соответствия</h2>
+            <p class="stage-subtitle">${escapeHtml(round.subtitle)} Можно перетаскивать мышью или кликнуть по карточке, затем по нужной категории.</p>
+          </div>
+          <span class="tag-chip petrol">Счет режима: ${appState.scores.sorting.best} XP</span>
+        </div>
+
+        <div class="row-actions" style="margin-top:0;margin-bottom:var(--space-md);">${roundTabs}</div>
+
+        <h3 style="font-family:var(--font-headline);margin:0 0 var(--space-sm) 0;">${escapeHtml(round.title)}</h3>
+        <div class="sort-pool" aria-label="Пул нераспределенных карточек">${poolHtml}</div>
+        <div class="bins-grid">${binsHtml}</div>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" ${!allPlaced || sortState.checked ? 'disabled' : ''} onclick="checkSortingRound()">
+            Проверить распределение (${placedCount}/${round.cards.length})
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="selectSortingRound(${sortState.roundIdx})">Очистить раунд</button>
+        </div>
+        ${resultBanner}
+      `;
+    }
+
+    // =========================================================================
+    // 9. GAME 5: GENERAL EXAM BOSS BATTLE
+    // =========================================================================
+    function startBossBattle() {
+      bossState = {
+        active: true,
+        index: 0,
+        bossHp: 100,
+        playerHp: 100,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        lastChoice: -1
+      };
+      playSound('click');
+      renderBossStage();
+    }
+
+    function answerBoss(idx) {
+      if (!bossState.active || bossState.answered) return;
+      bossState.answered = true;
+      bossState.lastChoice = idx;
+      const q = BOSS_QUESTIONS[bossState.index];
+      const isCorrect = idx === q.correct;
+
+      // Attribute to primary law of collision
+      const firstLaw = q.laws[0] || '';
+      let npaKey = 'tk';
+      if (firstLaw.indexOf('коррупц') !== -1) npaKey = 'corr';
+      else if (firstLaw.indexOf('педагог') !== -1) npaKey = 'ped';
+      else if (firstLaw.indexOf('образован') !== -1) npaKey = 'edu';
+      else if (firstLaw.indexOf('348') !== -1) npaKey = 'goso';
+      else if (firstLaw.indexOf('385') !== -1) npaKey = 'rules';
+      recordNpaOutcome(npaKey, isCorrect);
+
+      if (isCorrect) {
+        bossState.correctCount += 1;
+        bossState.bossHp = Math.max(0, bossState.bossHp - 10);
+        bossState.score += 50;
+        playSound('correct');
+      } else {
+        bossState.playerHp = Math.max(0, bossState.playerHp - 20);
+        playSound('wrong');
+      }
+      renderBossStage();
+    }
+
+    function nextBossStep() {
+      if (!bossState.active) return;
+      const finished = bossState.index + 1 >= BOSS_QUESTIONS.length || bossState.playerHp <= 0;
+      if (finished) {
+        bossState.active = false;
+        const defeated = bossState.playerHp > 0 && bossState.correctCount >= 7;
+        const prevBest = appState.scores.boss.best || 0;
+        if (bossState.score > prevBest) appState.scores.boss.best = bossState.score;
+        appState.scores.boss.completed = true;
+        if (defeated) appState.scores.boss.defeated = true;
+        appState.runHistory.unshift({
+          mode: `Босс-баттл НЦТ`,
+          score: `${bossState.score} XP (${bossState.correctCount}/10)`,
+          date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+        });
+        appState.runHistory = appState.runHistory.slice(0, 12);
+        playSound(defeated ? 'victory' : 'wrong');
+        persistState();
+        renderBossStage();
+        return;
+      }
+      bossState.index += 1;
+      bossState.answered = false;
+      bossState.lastChoice = -1;
+      playSound('click');
+      renderBossStage();
+    }
+
+    function renderBossStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+
+      // Post-battle summary
+      if (!bossState.active && bossState.answered) {
+        const won = bossState.playerHp > 0 && bossState.correctCount >= 7;
+        stage.innerHTML = `
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">05. Генеральный босс-баттл — Вердикт комиссии</h2>
+              <p class="stage-subtitle">Синхронизация всех 6 нормативных правовых актов РК в сложных коллизиях уровня «С».</p>
+            </div>
+            <span class="tag-chip ${won ? 'positive' : 'error'}">${won ? 'Победа! Звание Мастера' : 'Требуется доработка'}</span>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:var(--space-lg);">
+            <div class="figure-card"><span class="figure-label">Набрано XP</span><span class="figure-value">${bossState.score}</span></div>
+            <div class="figure-card"><span class="figure-label">Коллизий решено</span><span class="figure-value">${bossState.correctCount} / ${BOSS_QUESTIONS.length}</span></div>
+            <div class="figure-card"><span class="figure-label">Защита кандидата</span><span class="figure-value">${bossState.playerHp}%</span></div>
+            <div class="figure-card"><span class="figure-label">Остаток комиссии</span><span class="figure-value">${bossState.bossHp}%</span></div>
+          </div>
+
+          <div class="feedback-box ${won ? 'correct' : 'wrong'}" style="margin-top:0;margin-bottom:var(--space-lg);">
+            <div class="feedback-head"><span>${won ? 'Аттестационная комиссия повержена!' : 'Защита кандидата пробита'}</span></div>
+            <p style="margin:0;">${won ? 'Вы уверенно разрешили межотраслевые коллизии, состыковав нормы Трудового кодекса, антикоррупционного законодательства и профильных актов в сфере образования.' : 'Для победы в босс-баттле необходимо сохранить устойчивость (> 0%) и верно решить не менее 7 из 10 коллизий. Изучите разборы и повторите попытку.'}</p>
+          </div>
+
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary" onclick="startBossBattle()">Повторить финальный экзамен</button>
+            <button type="button" class="btn btn-accent" onclick="switchMode('records')">Открыть Рекорды и Сертификат →</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!bossState.active) {
+        stage.innerHTML = `
+          <div class="stage-header">
+            <div>
+              <h2 class="stage-title">05. Генеральный экзаменационный босс-баттл</h2>
+              <p class="stage-subtitle">Финальная битва за звание мастера образовательного права: 10 сложных межотраслевых кейсов (уровень C), где пересекаются одновременно 2–3 закона.</p>
+            </div>
+            <span class="tag-chip">10 коллизий • −20% защиты за ошибку</span>
+          </div>
+
+          <div class="boss-arena-top">
+            <div class="combatant-card boss">
+              <span class="figure-label">Оппонент</span>
+              <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0;">Аттестационная комиссия НЦТ</h3>
+              <p style="margin:0;color:var(--on-surface-variant);font-size:0.9rem;">Каждый ваш точный ответ снимает 10% прочности экзаменационного барьера. Порог победы: ≥ 7 верных ответов.</p>
+            </div>
+            <div class="combatant-card player">
+              <span class="figure-label">Ваш статус</span>
+              <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0;">Кандидат на должность директора</h3>
+              <p style="margin:0;color:var(--on-surface-variant);font-size:0.9rem;">Запас правовой устойчивости — 100% (выдерживает до 4 ошибок). Лучший результат: <strong>${appState.scores.boss.best} XP</strong>.</p>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="startBossBattle()">
+            <i data-lucide="shield-check" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>Начать генеральный босс-баттл</span>
+          </button>
+        `;
+        return;
+      }
+
+      const q = BOSS_QUESTIONS[bossState.index];
+      let lawBadges = '';
+      q.laws.forEach(function (lw) {
+        lawBadges += `<span class="tag-chip petrol">${escapeHtml(lw)}</span>`;
+      });
+
+      let optsHtml = '';
+      q.options.forEach(function (opt, idx) {
+        let cls = 'choice-btn';
+        if (bossState.answered) {
+          if (idx === q.correct) cls += ' selected-correct';
+          else if (idx === bossState.lastChoice) cls += ' selected-wrong';
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" ${bossState.answered ? 'disabled' : ''} onclick="answerBoss(${idx})">
+            <span class="option-key">${idx + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = '';
+      if (bossState.answered) {
+        const ok = bossState.lastChoice === q.correct;
+        const ending = bossState.index + 1 >= BOSS_QUESTIONS.length || bossState.playerHp <= 0;
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              <span>${ok ? 'Точный удар! −10% барьеру комиссии (+50 XP)' : 'Ловушка сработала! −20% вашей устойчивости'}</span>
+              <span class="feedback-law">Синхронизация НПА</span>
+            </div>
+            <p style="margin:0 0 var(--space-md) 0;">${escapeHtml(q.explanation)}</p>
+            <button type="button" class="btn btn-primary" onclick="nextBossStep()">
+              ${ending ? 'Подвести итоги битвы' : 'Следующая коллизия →'}
+            </button>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">05. Генеральный босс-баттл: Раунд ${bossState.index + 1} из ${BOSS_QUESTIONS.length}</h2>
+            <p class="stage-subtitle">Сопоставьте пересекающиеся нормы и выберите юридически безупречное решение.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="bossState.active=false; bossState.answered=false; renderBossStage();">Прервать бой</button>
+        </div>
+
+        <div class="boss-arena-top">
+          <div class="combatant-card boss">
+            <div class="gauge-head">
+              <span class="figure-label">Барьер комиссии НЦТ</span>
+              <span class="gauge-val">${bossState.bossHp}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill danger" style="width:${bossState.bossHp}%"></div>
+            </div>
+          </div>
+          <div class="combatant-card player">
+            <div class="gauge-head">
+              <span class="figure-label">Устойчивость кандидата • ${bossState.score} XP</span>
+              <span class="gauge-val">${bossState.playerHp}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${bossState.playerHp >= 60 ? 'good' : (bossState.playerHp >= 40 ? 'warn' : 'danger')}" style="width:${bossState.playerHp}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blitz-question-card">
+          <div class="law-badges-row">${lawBadges}</div>
+          <div class="blitz-q-text" style="margin-bottom:var(--space-md);">${escapeHtml(q.q)}</div>
+          <div class="choice-list">${optsHtml}</div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SECTION 6: LEADERBOARD, ANALYTICS & CERTIFICATE EXPORT
+    // =========================================================================
+    function downloadCertificateText() {
+      const name = appState.candidateName.trim() || `Кандидат на должность руководителя организации ТиПО`;
+      const xp = getTotalXp();
+      const readiness = getReadinessPercent();
+      const rank = getRankLabel(xp, readiness);
+      const dateStr = new Date().toLocaleDateString('ru-RU');
+
+      const lines = [
+        `====================================================================`,
+        `       ПРОТОКОЛ И СЕРТИФИКАТ ГОТОВНОСТИ К АТТЕСТАЦИИ (НЦТ РК)`,
+        `====================================================================`,
+        `Кандидат: ${name}`,
+        `Дата формирования: ${dateStr}`,
+        `Ранг подготовки: ${rank}`,
+        `Общий рейтинг: ${xp} XP | Индекс готовности: ${readiness}%`,
+        `--------------------------------------------------------------------`,
+        `РЕЗУЛЬТАТЫ ПО 5 ИГРОВЫМ ФОРМАТАМ:`,
+        `1. Блиц-спринт против таймера:   ${appState.scores.blitz.best} XP`,
+        `2. Юридический детектив / Аудит:  ${appState.scores.detective.best} XP`,
+        `3. Симулятор руководителя:        ${appState.scores.simulator.best} XP`,
+        `4. Сортировка и соответствия:     ${appState.scores.sorting.best} XP`,
+        `5. Генеральный босс-баттл:        ${appState.scores.boss.best} XP`,
+        `--------------------------------------------------------------------`,
+        `ТОЧНОСТЬ ПО 6 НОРМАТИВНЫМ ПРАВОВЫМ АКТАМ:`,
+        ...Object.keys(NPA_NAMES).map(function (k) {
+          const st = appState.npaStats[k];
+          const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          return `- ${NPA_NAMES[k]}: ${st.correct}/${st.total} (${pct}%)`;
+        }),
+        `====================================================================`
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `sertifikat-gotovnosti-tipo.txt`
+        });
+      }
+      playSound('correct');
+    }
+
+    function downloadCertificatePng() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 820;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const name = appState.candidateName.trim() || `Кандидат на должность руководителя организации ТиПО`;
+      const xp = getTotalXp();
+      const readiness = getReadinessPercent();
+      const rank = getRankLabel(xp, readiness);
+      const dateStr = new Date().toLocaleDateString('ru-RU');
+
+      // Background & double border
+      ctx.fillStyle = '#faf9f5';
+      ctx.fillRect(0, 0, 1200, 820);
+      ctx.strokeStyle = '#17181a';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 28, 1144, 764);
+      ctx.strokeStyle = '#f2b705';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, 1116, 736);
+
+      // Gold badge
+      ctx.fillStyle = '#f2b705';
+      ctx.fillRect(80, 76, 330, 36);
+      ctx.fillStyle = '#17181a';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('СЕРТИФИКАТ ГОТОВНОСТИ • ТиПО РК', 96, 100);
+
+      // Date
+      ctx.fillStyle = '#56585c';
+      ctx.font = '16px monospace';
+      ctx.fillText('ДАТА: ' + dateStr, 930, 100);
+
+      // Title
+      ctx.fillStyle = '#17181a';
+      ctx.font = 'bold 42px Georgia, serif';
+      ctx.fillText('Сертификат правовой подготовки', 80, 175);
+      ctx.font = '22px sans-serif';
+      ctx.fillStyle = '#1f4e5f';
+      ctx.fillText('Комплексное освоение 6 НПА РК для первых руководителей организаций ТиПО', 80, 215);
+
+      // Divider
+      ctx.strokeStyle = '#17181a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(80, 240);
+      ctx.lineTo(1120, 240);
+      ctx.stroke();
+
+      // Candidate
+      ctx.fillStyle = '#56585c';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText('ПОДТВЕРЖДАЕТСЯ ПРОХОЖДЕНИЕ ТРЕНАЖЕРА КАНДИДАТОМ:', 80, 288);
+      ctx.fillStyle = '#1f4e5f';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText(name, 80, 335);
+
+      // Summary box
+      ctx.fillStyle = '#f1efe8';
+      ctx.fillRect(80, 375, 1040, 115);
+      ctx.fillStyle = '#17181a';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('ОБЩИЙ РЕЙТИНГ', 110, 412);
+      ctx.fillText('ИНДЕКС ГОТОВНОСТИ', 430, 412);
+      ctx.fillText('ПРИСВОЕННЫЙ РАНГ', 760, 412);
+
+      ctx.fillStyle = '#17181a';
+      ctx.font = 'bold 32px Georgia, serif';
+      ctx.fillText(xp + ' XP', 110, 458);
+      ctx.fillStyle = readiness >= 70 ? '#1e6b48' : '#b42318';
+      ctx.fillText(readiness + '%', 430, 458);
+      ctx.fillStyle = '#1f4e5f';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(rank, 760, 456);
+
+      // Mode scores
+      ctx.fillStyle = '#17181a';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('Результаты по игровым модулям:', 80, 540);
+      ctx.font = '18px monospace';
+      const rows = [
+        ['01. Блиц-спринт против таймера', appState.scores.blitz.best + ' XP'],
+        ['02. Юридический детектив', appState.scores.detective.best + ' XP'],
+        ['03. Кабинет руководителя', appState.scores.simulator.best + ' XP'],
+        ['04. Сортировка и соответствия', appState.scores.sorting.best + ' XP'],
+        ['05. Генеральный босс-баттл', appState.scores.boss.best + ' XP']
+      ];
+      rows.forEach(function (r, i) {
+        const y = 580 + i * 32;
+        ctx.fillStyle = '#17181a';
+        ctx.fillText(r[0], 80, y);
+        ctx.fillStyle = '#1f4e5f';
+        ctx.fillText(r[1], 560, y);
+      });
+
+      // Footer
+      ctx.fillStyle = '#56585c';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('Охват: ТК РК • Закон о противодействии коррупции • Закон о статусе педагога • Закон об образовании • Приказы № 348 и № 385', 80, 760);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const base64 = dataUrl.split(',')[1];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: `sertifikat-ruk-oso.png`
+        });
+      }
+      playSound('victory');
+    }
+
+    function renderRecordsStage() {
+      const stage = document.getElementById('game-stage');
+      if (!stage) return;
+
+      const xp = getTotalXp();
+      const readiness = getReadinessPercent();
+      const rank = getRankLabel(xp, readiness);
+      const name = appState.candidateName.trim() || `Кандидат на должность руководителя организации ТиПО`;
+      const dateStr = new Date().toLocaleDateString('ru-RU');
+
+      // 6 NПА table rows
+      let npaRows = '';
+      Object.keys(NPA_NAMES).forEach(function (k) {
+        const st = appState.npaStats[k];
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        npaRows += `
+          <tr>
+            <td><strong>${escapeHtml(NPA_NAMES[k])}</strong></td>
+            <td class="num">${st.correct} / ${st.total}</td>
+            <td class="num">${pct}%</td>
+          </tr>
+        `;
+      });
+
+      // Benchmark thresholds + user history
+      let historyHtml = '';
+      if (appState.runHistory.length === 0) {
+        historyHtml = `<p style="margin:0;color:var(--on-surface-variant);font-size:0.875rem;">Завершенные забеги в Блиц-спринте, Симуляторе и Босс-баттле появятся здесь автоматически.</p>`;
+      } else {
+        appState.runHistory.forEach(function (item) {
+          historyHtml += `
+            <tr>
+              <td>${escapeHtml(item.mode)}</td>
+              <td class="num">${escapeHtml(item.score)}</td>
+              <td class="num">${escapeHtml(item.date)}</td>
+            </tr>
+          `;
+        });
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">06. Таблица рекордов, аналитика по 6 НПА и Сертификат</h2>
+            <p class="stage-subtitle">Сводный профиль готовности к сертификационному тестированию НЦТ и экспорт итогового документа.</p>
+          </div>
+          <span class="tag-chip ${readiness >= 70 ? 'positive' : ''}">${readiness >= 70 ? 'Порог 70% преодолен' : 'Продолжайте тренировку до 70%'}</span>
+        </div>
+
+        <div class="records-grid">
+          <div style="display:flex;flex-direction:column;gap:var(--space-lg);">
+            <div class="aside-box">
+              <span class="index-num">АНАЛИТИКА ПО НПА</span>
+              <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0 var(--space-sm) 0;">Точность по 6 нормативным актам</h3>
+              <table class="npa-table">
+                <thead>
+                  <tr><th>Нормативный акт</th><th class="num">Верно</th><th class="num">%</th></tr>
+                </thead>
+                <tbody>${npaRows}</tbody>
+              </table>
+            </div>
+
+            <div class="aside-box">
+              <span class="index-num">ОРИЕНТИРЫ И РЕКОРДЫ</span>
+              <h3 style="font-family:var(--font-headline);margin:var(--space-xs) 0 var(--space-sm) 0;">Эталонные пороги и ваши попытки</h3>
+              <table class="npa-table" style="margin-bottom:var(--space-md);">
+                <thead>
+                  <tr><th>Эталонный ориентир</th><th class="num">Порог</th><th class="num">Статус</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Пороговый уровень аттестации</td><td class="num">70%</td><td class="num">${readiness >= 70 ? 'Достигнут' : 'В работе'}</td></tr>
+                  <tr><td>Целевой уровень руководителя</td><td class="num">85%</td><td class="num">${readiness >= 85 ? 'Достигнут' : 'В работе'}</td></tr>
+                  <tr><td>Мастер образовательного права</td><td class="num">95%</td><td class="num">${readiness >= 95 ? 'Достигнут' : 'В работе'}</td></tr>
+                </tbody>
+              </table>
+              ${appState.runHistory.length > 0
+                ? `<table class="npa-table"><thead><tr><th>Игровой режим</th><th class="num">Результат</th><th class="num">Время</th></tr></thead><tbody>${historyHtml}</tbody></table>`
+                : historyHtml}
+            </div>
+          </div>
+
+          <div class="certificate-frame">
+            <div class="cert-header">
+              <span class="dossier-pill">СЕРТИФИКАТ ГОТОВНОСТИ • ТиПО РК</span>
+              <span class="dossier-meta">${dateStr}</span>
+            </div>
+            <h3 class="cert-title">Сертификат правовой подготовки</h3>
+            <p style="margin:var(--space-xs) 0 var(--space-md) 0;color:var(--on-surface-variant);">Подтверждает прохождение комплексного тренажера по 6 НПА РК (ТК РК, Коррупция, Статус педагога, Об образовании, ГОСО № 348, Правила № 385).</p>
+
+            <span class="figure-label">Кандидат</span>
+            <div data-cert-candidate class="cert-name">${escapeHtml(name)}</div>
+
+            <div class="cert-stats">
+              <div>
+                <span class="figure-label">Рейтинг</span>
+                <div style="font-family:var(--font-headline);font-size:1.4rem;font-weight:700;">${xp} XP</div>
+              </div>
+              <div>
+                <span class="figure-label">Готовность</span>
+                <div style="font-family:var(--font-headline);font-size:1.4rem;font-weight:700;color:${readiness >= 70 ? 'var(--positive)' : 'var(--error)'};">${readiness}%</div>
+              </div>
+              <div>
+                <span class="figure-label">Ранг</span>
+                <div style="font-weight:700;color:var(--secondary);font-size:0.95rem;">${escapeHtml(rank)}</div>
+              </div>
+            </div>
+
+            <table class="npa-table">
+              <tbody>
+                <tr><td>01. Блиц-спринт против таймера</td><td class="num">${appState.scores.blitz.best} XP</td></tr>
+                <tr><td>02. Юридический детектив / Аудит</td><td class="num">${appState.scores.detective.best} XP</td></tr>
+                <tr><td>03. Кабинет первого руководителя</td><td class="num">${appState.scores.simulator.best} XP</td></tr>
+                <tr><td>04. Сортировка и соответствия</td><td class="num">${appState.scores.sorting.best} XP</td></tr>
+                <tr><td>05. Генеральный босс-баттл</td><td class="num">${appState.scores.boss.best} XP</td></tr>
+              </tbody>
+            </table>
+
+            <div class="row-actions" style="margin-top:var(--space-lg);">
+              <button type="button" class="btn btn-primary" onclick="downloadCertificatePng()">
+                <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+                <span>Скачать сертификат (PNG)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadCertificateText()">
+                <i data-lucide="file-text" aria-hidden="true" style="width:16px;height:16px;"></i>
+                <span>Скачать протокол (.txt)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Keyboard shortcuts for active quizzes
+    document.addEventListener('keydown', function (e) {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT' || activeEl.tagName === 'TEXTAREA')) {
+        return;
+      }
+      if (appState.activeMode === 'blitz' && blitzState.active) {
+        if (!blitzState.answered && e.key >= '1' && e.key <= '4') {
+          answerBlitz(Number(e.key) - 1);
+        } else if (blitzState.answered && e.key === 'Enter') {
+          nextBlitzQuestion();
+        }
+      } else if (appState.activeMode === 'boss' && bossState.active) {
+        if (!bossState.answered && e.key >= '1' && e.key <= '4') {
+          answerBoss(Number(e.key) - 1);
+        } else if (bossState.answered && e.key === 'Enter') {
+          nextBossStep();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            mergeSavedState(saved);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state if shim absent
+      }
+
+      const nameInput = document.getElementById('candidate-name-input');
+      if (nameInput) nameInput.value = appState.candidateName || '';
+
+      updateKpisAndBadges();
+      switchMode(appState.activeMode || 'blitz');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
