@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b82">
+<title>День 1. Правовой квест</title>
+<style>
+:root{--navy:#173b82;--blue:#3478db;--sky:#eaf3ff;--orange:#ff9d3d;--ink:#20304c;--green:#16865b;--red:#c94a4a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(145deg,#dcecff,#f7fbff 55%,#e8f0ff);min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#14377f,#3478db);color:white;border-radius:26px;padding:26px 28px;box-shadow:0 12px 28px #163b7d30}
+.hero:after{content:"⚖️";position:absolute;right:24px;top:14px;font-size:76px;opacity:.23}
+.kicker{display:inline-block;background:var(--orange);padding:7px 14px;border-radius:30px;font-weight:bold;color:#fff;font-size:14px}
+h1{font-size:clamp(25px,5vw,38px);margin:14px 0 8px;max-width:700px}
+.hero p{margin:0;line-height:1.5;max-width:680px;color:#e8f1ff}
+.panel{background:#fff;border:1px solid #d9e6f8;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 8px 22px #183d7810}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pill{background:var(--sky);color:var(--navy);padding:8px 12px;border-radius:30px;font-weight:bold;font-size:13px}
+button{border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer;transition:.15s}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.primary{background:var(--orange);color:white;box-shadow:0 5px 0 #d87920}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #d87920}
+.secondary{background:#eaf2ff;color:var(--navy)}
+.progressrow{display:flex;justify-content:space-between;gap:10px;font-weight:bold;font-size:14px;color:#52627d}
+.track{height:10px;background:#e8eef8;border-radius:20px;overflow:hidden;margin:10px 0 20px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#3478db,#65b7ff);transition:width .3s}
+.qtitle{font-size:clamp(20px,4vw,25px);line-height:1.35;margin:8px 0 18px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#f5f8fe;border:2px solid #e0e9f7;color:var(--ink);padding:15px;border-radius:15px;font-weight:normal;line-height:1.4}
+.option .letter{flex:0 0 29px;height:29px;border-radius:9px;background:#dce9ff;color:var(--navy);display:grid;place-items:center;font-weight:bold}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:#42ad83;background:#eaf8f1}
+.option.wrong{border-color:#e58a8a;background:#fff0f0}
+.feedback{margin-top:16px;padding:15px;border-radius:15px;background:#f1f6ff;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#eaf8f1;border-left:5px solid var(--green)}
+.feedback.bad{background:#fff1f1;border-left:5px solid var(--red)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.small{font-size:13px;color:#66758e;line-height:1.5}
+.result{text-align:center}
+.score{font-size:56px;font-weight:800;color:var(--navy);margin:8px}
+.medal{font-size:60px}
+.hidden{display:none!important}
+footer{text-align:center;padding:20px 8px;color:#71809a;font-size:12px}
+@media(max-width:560px){.wrap{padding:12px}.hero{padding:22px 18px}.hero:after{font-size:54px;right:12px}.panel{padding:17px}.actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">ДЕНЬ 1 · ИНТЕРАКТИВНАЯ ИГРА</span>
+  <h1>Правовой квест: миссия руководителя</h1>
+  <p>Закрепите тему «Общие положения. Цели, задачи и принципы трудового законодательства. Запрет дискриминации в сфере труда».</p>
+</header>
+
+<section id="intro" class="panel">
+  <h2>Ваша миссия</h2>
+  <p>Вы руководитель организации ТиПО. Вам предстоит пройти 10 ситуаций и вопросов по статьям 2–8 Трудового кодекса Республики Казахстан.</p>
+  <div class="meta">
+    <span class="pill">10 заданий</span><span class="pill">Один правильный ответ</span>
+    <span class="pill">Подсказки и разбор</span><span class="pill">Работает офлайн</span>
+  </div>
+  <p class="small">Выберите ответ. После каждого задания появится объяснение. В конце игра покажет результат. Можно пройти игру повторно.</p>
+  <button class="primary" id="start">Начать игру →</button>
+</section>
+
+<section id="game" class="panel hidden" aria-live="polite">
+  <div class="progressrow"><span id="counter">Задание 1 из 10</span><span id="points">Баллы: 0</span></div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div class="pill" id="topic">Статья 2</div>
+  <h2 class="qtitle" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions">
+    <button class="secondary" id="hint">Подсказка</button>
+    <button class="primary hidden" id="next">Следующее →</button>
+  </div>
+  <p class="small" id="hinttext"></p>
+</section>
+
+<section id="result" class="panel result hidden">
+  <div class="medal" id="medal">🏆</div>
+  <h2>Миссия завершена!</h2>
+  <div class="score" id="finalscore">0/10</div>
+  <h3 id="grade"></h3>
+  <p id="summary"></p>
+  <button class="primary" id="restart">Пройти ещё раз ↻</button>
+</section>
+
+<footer>Учебный материал для подготовки будущих руководителей ТиПО · Трудовой кодекс РК, статьи 2–8</footer>
+</div>
+<script>
+const tasks = [
+{a:"Статья 2",q:"На какие нормативные источники опирается трудовое законодательство Республики Казахстан?",o:["Только на Трудовой кодекс","На Конституцию, Трудовой кодекс, законы и иные нормативные правовые акты","Только на приказы руководителя организации","На локальные акты организации и трудовые договоры"],c:1,h:"Вспомните, что Кодекс называет основой и составом трудового законодательства.",e:"Статья 2 устанавливает, что трудовое законодательство основывается на Конституции РК и состоит из Кодекса, законов и иных нормативных правовых актов."},
+{a:"Статья 2",q:"Ратифицированный международный договор Республики Казахстан устанавливает иные правила, чем трудовое законодательство. Какие правила применяются?",o:["Правила международного договора","Правила локального акта работодателя","Правила трудового договора","Правила внутреннего распорядка организации"],c:0,h:"Статья 2 отдельно регулирует соотношение национальных норм и ратифицированных международных договоров.",e:"При расхождении применяются правила ратифицированного международного договора. Международные договоры применяются непосредственно, если не требуется принятие закона."},
+{a:"Статья 3",q:"Что является целью трудового законодательства?",o:["Установление внутренних правил каждой организации","Правовое регулирование трудовых и непосредственно связанных отношений, защита прав и интересов сторон и установление минимальных гарантий","Регулирование только вопросов заработной платы","Передача всех трудовых вопросов на усмотрение работодателя"],c:1,h:"Цель включает правовое регулирование, защиту сторон и минимальные гарантии в сфере труда.",e:"Именно так сформулирована цель в статье 3 Трудового кодекса РК."},
+{a:"Статья 3",q:"Какие задачи прямо названы в статье 3?",o:["Увеличение штатной численности и расширение полномочий работодателя","Унификация должностных инструкций","Создание правовых условий для баланса интересов сторон, социальной стабильности и общественного согласия","Передача трудовых споров исключительно руководителю организации"],c:2,h:"Подумайте о трёх общественно значимых результатах, которые должны поддерживаться трудовым законодательством.",e:"Статья 3 называет баланс интересов сторон трудовых отношений, социальную стабильность и общественное согласие."},
+{a:"Статья 4",q:"Какой принцип прямо закреплён в статье 4 Трудового кодекса?",o:["Приоритет интересов работодателя над правами работника","Право работодателя ограничивать отдых по своему усмотрению","Свобода труда","Обязательное членство работников в профессиональном объединении"],c:2,h:"Среди принципов есть фундаментальное право человека самостоятельно выбирать труд.",e:"Свобода труда прямо указана в статье 4 и раскрывается в статье 5 Кодекса."},
+{a:"Статья 4",q:"Какой из вариантов относится к принципам трудового законодательства?",o:["Вознаграждение за труд не ниже минимального размера заработной платы","Вознаграждение определяется исключительно финансовыми возможностями работодателя","Право на отдых предоставляется только по решению руководителя","Работодатель вправе не учитывать требования охраны труда"],c:0,h:"В статье 4 закреплены социальные гарантии работника, в том числе связанные с оплатой труда.",e:"Статья 4 закрепляет обеспечение права на вознаграждение за труд не ниже минимального размера заработной платы."},
+{a:"Статья 5",q:"Что означает свобода труда согласно статье 5?",o:["Работодатель самостоятельно назначает человеку профессию","Человек вправе свободно выбирать труд, соглашаться на него без дискриминации и принуждения, выбирать профессию и род деятельности","Работник обязан соглашаться на любую предложенную работу","Выбор профессии возможен только с разрешения работодателя"],c:1,h:"В норме перечислены выбор труда, добровольное согласие и распоряжение своими способностями.",e:"Статья 5 закрепляет право свободно выбирать труд, профессию и род деятельности, а также распоряжаться своими способностями к труду."},
+{a:"Статья 6",q:"Кандидату отказали в равных возможностях только из-за его возраста, не связанного с законными требованиями к работе. Какой принцип затронут?",o:["Право на объединение","Государственное регулирование охраны труда","Запрет дискриминации в сфере труда","Право на отдых"],c:2,h:"Статья 6 прямо включает возраст в перечень обстоятельств, по которым дискриминация не допускается.",e:"Возраст указан в статье 6 среди обстоятельств, по которым не допускается дискриминация при реализации трудовых прав."},
+{a:"Статья 6",q:"Какое утверждение о защите от дискриминации соответствует Кодексу?",o:["Обратиться за защитой можно только к работодателю","Лицо, считающее себя подвергшимся дискриминации, вправе обратиться в суд или иные инстанции в установленном законом порядке","Обращение за защитой возможно только после увольнения","Кодекс не предусматривает способов защиты от дискриминации"],c:1,h:"Посмотрите на заключительную часть статьи 6: в ней указано право лица на обращение за защитой.",e:"Статья 6 предоставляет лицу, считающему себя подвергшимся дискриминации, право обратиться в суд или иные инстанции в установленном законами порядке."},
+{a:"Статьи 7–8",q:"Какое утверждение правильно отражает положения статей 7 и 8?",o:["Принудительный труд разрешён по решению руководителя, а Кодекс регулирует только зарплату","Принудительный труд запрещён, а Кодекс регулирует трудовые и непосредственно связанные отношения, социальное партнёрство, безопасность и охрану труда","Принудительный труд запрещён только в государственных организациях, а Кодекс не касается охраны труда","Кодекс регулирует исключительно отношения между работодателями"],c:1,h:"Соедините общее правило статьи 7 и перечень отношений, регулируемых статьёй 8.",e:"Статья 7 запрещает принудительный труд и предусматривает строго ограниченные исключения. Статья 8 определяет сферу действия Кодекса, включая трудовые отношения, социальное партнёрство, безопасность и охрану труда."}
+];
+let index=0, score=0, answered=false, hints=0;
+const $=id=>document.getElementById(id);
+function showTask(){
+ const t=tasks[index]; answered=false;
+ $("counter").textContent=`Задание ${index+1} из ${tasks.length}`;
+ $("points").textContent=`Баллы: ${score}`;
+ $("bar").style.width=`${index/tasks.length*100}%`;
+ $("topic").textContent=t.a;
+ $("question").textContent=t.q;
+ $("feedback").className="feedback"; $("feedback").textContent="";
+ $("hinttext").textContent=""; $("hint").disabled=false; $("next").classList.add("hidden");
+ $("options").innerHTML="";
+ t.o.forEach((label,i)=>{
+   const b=document.createElement("button"); b.className="option";
+   b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${label}</span>`;
+   b.addEventListener("click",()=>choose(i)); $("options").appendChild(b);
+ });
+}
+function choose(i){
+ if(answered)return; answered=true;
+ const t=tasks[index], buttons=[...$("options").children], ok=i===t.c;
+ if(ok)score++;
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===t.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+ $("points").textContent=`Баллы: ${score}`;
+ $("feedback").className="feedback show "+(ok?"good":"bad");
+ $("feedback").innerHTML=`<strong>${ok?"Верно! +1 балл":"Пока неверно."}</strong><br>${t.e}`;
+ $("next").textContent=index===tasks.length-1?"Итоги →":"Следующее →";
+ $("next").classList.remove("hidden"); $("hint").disabled=true;
+}
+$("start").onclick=()=>{$("intro").classList.add("hidden");$("game").classList.remove("hidden");showTask();};
+$("hint").onclick=()=>{if(!answered){$("hinttext").textContent="Подсказка: "+tasks[index].h;$("hint").disabled=true;hints++;}};
+$("next").onclick=()=>{index++;if(index<tasks.length)showTask();else finish();};
+function finish(){
+ $("game").classList.add("hidden");$("result").classList.remove("hidden");
+ $("bar").style.width="100%";$("finalscore").textContent=`${score} / ${tasks.length}`;
+ let grade,medal,summary;
+ if(score>=9){grade="Отличный результат!";medal="🏆";summary="Вы уверенно ориентируетесь в основных положениях статей 2–8.";}
+ else if(score>=7){grade="Хорошая работа!";medal="🥇";summary="Основы усвоены. Повторите вопросы, в которых возникли затруднения.";}
+ else if(score>=5){grade="Есть база, но требуется повторение.";medal="📘";summary="Вернитесь к конспекту и уделите внимание статьям 4–8.";}
+ else{grade="Нужно повторить материал.";medal="🧭";summary="Повторите конспект по статьям 2–8 и пройдите игру ещё раз.";}
+ $("grade").textContent=grade;$("medal").textContent=medal;$("summary").textContent=summary+` Использовано подсказок: ${hints}.`;
+}
+$("restart").onclick=()=>{index=0;score=0;hints=0;$("result").classList.add("hidden");$("game").classList.remove("hidden");showTask();};
+</script>
+</body>
+</html>

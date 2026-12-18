@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>День 11: Организация образовательной деятельности — Правовой тренажер</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-outline: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-wash: #ebf2f4;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-wash: #fef2f2;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-wash: #edf6f1;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Typography */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .header-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    /* Profile bar (inputs with visible labels above) */
+    .profile-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .profile-fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--button-outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:hover {
+      border-color: var(--outline);
+    }
+    .text-input:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--warning);
+      border-color: var(--warning);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--button-outline);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-wash);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* KPI / Status Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-sub--positive {
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .kpi-sub--gold {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Level Navigation Ribbon */
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .level-tab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .level-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .level-tab.is-active {
+      border-color: var(--outline);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+      background: var(--surface-container-low);
+    }
+    .level-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .level-status-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .level-status-tag.is-done {
+      background: var(--positive-wash);
+      color: var(--positive);
+    }
+    .level-tab-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .level-tab-meta {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main 2-column Simulator Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Active Case Card */
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--rounded);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag-chip--slate {
+      background: var(--secondary-wash);
+      color: var(--secondary);
+    }
+    .case-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .case-dot {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-dot:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .case-dot.is-current {
+      border-color: var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .case-dot.is-correct {
+      background: var(--positive-wash);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .case-dot.is-wrong {
+      background: var(--error-wash);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .case-dot.is-current.is-correct,
+    .case-dot.is-current.is-wrong {
+      box-shadow: inset 0 0 0 2px var(--primary-container);
+    }
+
+    .case-scenario-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .case-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+    .case-scenario-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .case-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Answer Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      border: 1px solid var(--button-outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-wash);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-wash);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+    }
+    .option-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      align-self: center;
+    }
+    .option-marker--ok { color: var(--positive); }
+    .option-marker--err { color: var(--error); }
+
+    /* Instant Feedback Panel */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-wash);
+      border-color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-wash);
+      border-color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-verdict {
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-correct .feedback-verdict { color: var(--positive); }
+    .feedback-box.is-wrong .feedback-verdict { color: var(--error); }
+    .feedback-law {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      padding: 3px 8px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .feedback-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.58;
+      max-width: 65ch;
+    }
+
+    .case-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Sidebar: Legal Reference Guide */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .ref-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .ref-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .ref-pill:hover {
+      border-color: var(--outline);
+    }
+    .ref-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .ref-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ref-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ref-item.is-highlighted {
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--primary-container);
+    }
+    .ref-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .ref-item-art {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .ref-item-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .ref-item-body {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Breakdown Table */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+    }
+    .summary-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .summary-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-size: 0.9375rem;
+    }
+    .summary-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .summary-table tr.total-row td {
+      font-weight: 700;
+      border-top: var(--section-rule);
+      border-bottom: none;
+      background: var(--surface-container-low);
+    }
+
+    /* Certificate Section */
+    .cert-section {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cert-locked-banner {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .certificate-frame {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      position: relative;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .certificate-inner-border {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .cert-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .cert-seal-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .cert-seal-svg {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .cert-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .cert-recipient-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .cert-recipient-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      color: var(--secondary);
+      margin: 0;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .cert-grade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .cert-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .cert-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Footer sources */
+    .sources-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .header-main { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .level-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .profile-fields { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .level-tabs { grid-template-columns: 1fr; }
+      .cert-meta-grid { grid-template-columns: 1fr; }
+      .certificate-frame { padding: var(--space-md); }
+      .certificate-inner-border { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean Print Styles for Certificate */
+    @media print {
+      body { background: var(--surface-container-low); }
+      .dossier-header,
+      .kpi-grid,
+      .level-tabs,
+      .workspace-grid,
+      .cert-locked-banner,
+      .cert-actions,
+      .sources-footer {
+        display: none !important;
+      }
+      .cert-section {
+        border-top: none;
+        padding-top: 0;
+      }
+      .certificate-frame {
+        border: 2px solid var(--outline);
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">День 11</span>
+          <span class="dossier-meta">Закон РК «Об образовании» • Ст. 14, 15, 26, 47, 48, 49 • Типовые правила № 385</span>
+        </div>
+        <div>
+          <button type="button" id="reset-btn" class="btn btn-danger-outline btn-sm" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Сбросить прогресс</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-main">
+        <div>
+          <h1 class="title">Организация образовательной деятельности</h1>
+          <p class="standfirst">Интерактивный тренажер для подготовки руководителей и педагогов к аттестационному тестированию: 16 практических кейсов, разбор норм Закона РК «Об образовании» и сертификат правовой грамотности.</p>
+        </div>
+
+        <section class="profile-box" aria-label="Данные аттестуемого для сертификата">
+          <div class="profile-fields">
+            <div class="field-group">
+              <label class="field-label" for="input-name">ФИО педагога / руководителя</label>
+              <input type="text" id="input-name" class="text-input" placeholder="Например: Ахметова Алия Сериковна" oninput="handleProfileChange()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-role">Должность и организация</label>
+              <input type="text" id="input-role" class="text-input" placeholder="Например: Заместитель директора, ОШ № 12" oninput="handleProfileChange()">
+            </div>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- Live Scoreboard Strip -->
+    <section class="kpi-grid" aria-label="Текущие показатели прохождения">
+      <article class="figure-card kpi-card">
+        <span class="kpi-label">Набрано баллов</span>
+        <span class="kpi-value" id="kpi-score">0 / 160</span>
+        <span class="kpi-sub" id="kpi-score-sub">10 баллов за каждый верный кейс</span>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <span class="kpi-label">Прогресс тренажера</span>
+        <span class="kpi-value" id="kpi-progress">0 / 16</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar" style="width: 0%;"></div>
+        </div>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <span class="kpi-label">Точность ответов</span>
+        <span class="kpi-value" id="kpi-accuracy">—</span>
+        <span class="kpi-sub" id="kpi-accuracy-sub">Решите первый кейс для расчета</span>
+      </article>
+
+      <article class="figure-card kpi-card">
+        <span class="kpi-label">Сертификат грамотности</span>
+        <span class="kpi-value" id="kpi-cert-status">В процессе</span>
+        <span class="kpi-sub kpi-sub--gold" id="kpi-cert-sub">Порог аттестации: 120 баллов (75%)</span>
+      </article>
+    </section>
+
+    <!-- 4-Level Navigator -->
+    <nav class="level-tabs" id="level-tabs" aria-label="Уровни тренажера"></nav>
+
+    <!-- Active Workspace: Case Simulator + Legal Reference -->
+    <section class="workspace-grid">
+      <div class="figure-card case-card" id="case-arena" aria-live="polite">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <div class="sidebar-stack">
+        <section class="aside-box" aria-label="Экспресс-справочник норм Закона">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+            <h2 class="section-title">Нормативный ориентир</h2>
+            <span class="index-num">РК № 319-III</span>
+          </div>
+          <div class="ref-filter-row" id="ref-filter-row" role="tablist" aria-label="Фильтр статей"></div>
+          <div class="ref-list" id="ref-list"></div>
+        </section>
+
+        <section class="figure-card" aria-label="Сводка по уровням">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h2 class="section-title" style="font-size:var(--subhead-size);">Результаты по уровням</h2>
+            <span class="index-num">01–04</span>
+          </div>
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Уровень</th>
+                <th class="num-col">Кейсы</th>
+                <th class="num-col">Баллы</th>
+              </tr>
+            </thead>
+            <tbody id="level-summary-body"></tbody>
+          </table>
+        </section>
+      </div>
+    </section>
+
+    <!-- Legal Literacy Certificate Section -->
+    <section class="cert-section" id="certificate-section" aria-label="Итоговый сертификат правовой грамотности">
+      <!-- Rendered dynamically by JS -->
+    </section>
+
+    <footer class="sources-footer">
+      <span>Источники: Закон Республики Казахстан от 27 июля 2007 года № 319-III «Об образовании» (ст. 1, 5, 13–17, 26, 27, 31–37-2, 43, 45, 47, 48, 49, 56, 63); Типовые правила деятельности организаций образования, утвержденные приказом Министра просвещения РК от 31 августа 2022 года № 385; Трудовой кодекс РК (ст. 64); Закон РК «О статусе педагога» (ст. 16).</span>
+      <span>Подготовка к тестированию • День 11</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const LEVELS = [
+      {
+        id: `level1`,
+        num: `01`,
+        title: `Формы обучения`,
+        subtitle: `Очная, дуальная, экстернат, дистанционная`,
+        articles: `Ст. 14, 17, 27, 32, 33, 37-2`
+      },
+      {
+        id: `level2`,
+        num: `02`,
+        title: `Права и обязанности`,
+        subtitle: `Стипендии, школьная форма, учебники и ГОСО`,
+        articles: `Ст. 26, 47, 63`
+      },
+      {
+        id: `level3`,
+        num: `03`,
+        title: `Дисциплина и отчисление`,
+        subtitle: `Ответственность, исключение до 16 лет, лицей`,
+        articles: `Ст. 31, 47 п. 18; Правила № 385; ТК ст. 64`
+      },
+      {
+        id: `level4`,
+        num: `04`,
+        title: `Родители и здоровье`,
+        subtitle: `Права и контроль семьи, ПМСП, питание`,
+        articles: `Ст. 45, 48, 49`
+      }
+    ];
+
+    const CASES = [
+      // LEVEL 1
+      {
+        id: `c1_1`,
+        levelId: `level1`,
+        refGroup: `programs`,
+        articleTag: `Ст. 17 п. 6 Закона РК «Об образовании»`,
+        topicTag: `Дуальное обучение`,
+        scenario: `Колледж и машиностроительный завод согласовывают рабочий учебный план по программе дуального обучения. Представитель предприятия настаивает, чтобы на производственное обучение и профессиональную практику в цехах отводилось 40% учебного времени профессиональных модулей, а 60% теории проводилось в стенах колледжа.`,
+        question: `Допускает ли Закон «Об образовании» такое распределение учебного времени при дуальном обучении?`,
+        options: [
+          `Да, стороны договора о дуальном обучении самостоятельно устанавливают любое соотношение теории и практики.`,
+          `Нет, в ТиПО с дуальным обучением на практику на базе предприятия должно приходиться не менее 60% объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей.`,
+          `Нет, при дуальном обучении доля практики на предприятии должна составлять ровно 50%.`,
+          `Да, если предприятие выплачивает обучающимся повышенную компенсационную выплату.`
+        ],
+        correctIndex: 1,
+        explanation: `Согласно п. 6 ст. 17 Закона РК «Об образовании», образовательные программы технического и профессионального образования с использованием дуального обучения предусматривают теоретическое обучение в организациях образования и производственное обучение в форме профессиональной практики на базе предприятия (организации) не менее шестидесяти процентов (60%) от объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей.`
+      },
+      {
+        id: `c1_2`,
+        levelId: `level1`,
+        refGroup: `programs`,
+        articleTag: `Ст. 27, 32, 33 Закона РК «Об образовании»`,
+        topicTag: `Экстернат в ТиПО и ПО`,
+        scenario: `Успевающий студент второго курса колледжа, обучающийся по специальности «Программное обеспечение», подал заявление о переводе на форму экстерната, ссылаясь на ст. 27 Закона, где экстернат указан среди форм получения образования.`,
+        question: `Правомерно ли разрешить этому студенту обучение в форме экстерната по данной специальности?`,
+        options: [
+          `Да, экстернат разрешен по всем специальностям колледжей при условии сдачи сессии на «отлично».`,
+          `Да, перевод на экстернат возможен по решению педагогического совета колледжа и письменному заявлению.`,
+          `Нет, в ТиПО и послесреднем образовании экстернат допускается только по специальностям культуры и искусства, физической культуры и спорта для победителей международных и республиканских конкурсов, фестивалей и соревнований.`,
+          `Нет, экстернат запрещен законодательством Республики Казахстан на всех уровнях образования.`
+        ],
+        correctIndex: 2,
+        explanation: `Хотя ст. 27 перечисляет экстернат среди общих форм получения образования, ст. 32 и ст. 33 Закона РК «Об образовании» прямо ограничивают его в ТиПО и послесреднем образовании: обучение ведется в очной, вечерней, заочной формах и (или) онлайн-обучении, а экстернат допускается лишь по специальностям культуры и искусства, физической культуры и спорта для победителей международных и республиканских конкурсов, фестивалей и спортивных соревнований.`
+      },
+      {
+        id: `c1_3`,
+        levelId: `level1`,
+        refGroup: `programs`,
+        articleTag: `Ст. 37-2 Закона; п. 8 Типовых правил № 385`,
+        topicTag: `Дистанционное обучение`,
+        scenario: `На территории области постановлением уполномоченного органа введены ограничительные мероприятия (карантин). Инициативная группа родителей одного класса требует от директора школы оставить очное обучение для их детей, так как в этом классе нет заболевших.`,
+        question: `Какое решение обязана принять организация среднего образования в такой ситуации?`,
+        options: [
+          `Оставить очное обучение в конкретном классе по письменным заявлениям всех родителей.`,
+          `Ввести дистанционное обучение для всех обучающихся в порядке, определенном уполномоченным органом в области образования.`,
+          `Перевести на дистанционное обучение только учеников с симптомами ОРВИ, а остальных обучать очно.`,
+          `Приостановить учебный процесс и объявить внеочередные каникулы без применения дистанционных технологий.`
+        ],
+        correctIndex: 1,
+        explanation: `По п. 8 Типовых правил деятельности организаций среднего образования № 385 и ст. 37-2 Закона РК «Об образовании», при введении чрезвычайного положения, ограничительных мероприятий, в том числе карантина, или объявлении ЧС местные исполнительные органы и организации образования вводят дистанционное обучение для всех обучающихся в порядке, определяемом уполномоченным органом в области образования.`
+      },
+      {
+        id: `c1_4`,
+        levelId: `level1`,
+        refGroup: `programs`,
+        articleTag: `Ст. 14 п. 6, 8; ст. 16 п. 3 Закона`,
+        topicTag: `Образовательные программы`,
+        scenario: `В ходе методического совета обсуждаются два проекта: разработка межуровневой интегрированной программы внутри организации образования и утверждение новой типовой учебной программы по медицинской специальности.`,
+        question: `Какой порядок разработки и утверждения этих программ установлен статьей 14 Закона «Об образовании»?`,
+        options: [
+          `Интегрированные программы разрабатываются организациями образования самостоятельно (могут быть междисциплинарными, межуровневыми, межвузовскими, международными), а типовые учебные программы по медицинским и фармацевтическим специальностям утверждаются уполномоченным органом в области здравоохранения по согласованию с уполномоченным органом в области науки и высшего образования.`,
+          `И интегрированные, и медицинские типовые программы утверждаются местным маслихатом по представлению акимата.`,
+          `Организации образования не вправе разрабатывать интегрированные программы без отдельного постановления Правительства РК.`,
+          `Типовые программы по медицинским специальностям утверждает непосредственно руководитель медицинской организации образования.`
+        ],
+        correctIndex: 0,
+        explanation: `В соответствии с п. 6 ст. 14 Закона РК «Об образовании» интегрированные образовательные программы разрабатываются организациями образования и могут быть междисциплинарными, межуровневыми, межвузовскими и международными. Согласно п. 8 ст. 14, типовые учебные программы по медицинским и фармацевтическим специальностям утверждаются уполномоченным органом в области здравоохранения по согласованию с уполномоченным органом в области науки и высшего образования.`
+      },
+
+      // LEVEL 2
+      {
+        id: `c2_1`,
+        levelId: `level2`,
+        refGroup: `students`,
+        articleTag: `Ст. 47 п. 4 и п. 7 Закона`,
+        topicTag: `Стипендия и совмещение с работой`,
+        scenario: `Два студента вуза поступили по государственному образовательному гранту: первый обучается на очной форме и подрабатывает в свободное от учебы время, второй осваивает программу в форме онлайн-обучения.`,
+        question: `Кому из них может выплачиваться государственная стипендия и не нарушает ли подработка право на обучение?`,
+        options: [
+          `Стипендия выплачивается обоим студентам-грантникам, так как форма обучения значения не имеет.`,
+          `Стипендия может выплачиваться первому студенту (очная форма обучения по госзаказу), а совмещение обучения с работой в свободное от учебы время прямо разрешено законом.`,
+          `Стипендия не выплачивается никому из них: первому — из-за подработки, второму — из-за онлайн-обучения.`,
+          `Стипендия положена только студенту онлайн-обучения как компенсация за цифровые расходы.`
+        ],
+        correctIndex: 1,
+        explanation: `Согласно п. 7 ст. 47 Закона РК «Об образовании», государственная стипендия может выплачиваться студентам, интернам, магистрантам, докторантам, врачам-резидентам и слушателям подготовительных отделений вузов, обучающимся по государственному образовательному заказу по очной форме обучения. При этом подп. 2 п. 4 ст. 47 гарантирует обучающимся очной формы право на совмещение обучения с работой в свободное от учебы время.`
+      },
+      {
+        id: `c2_2`,
+        levelId: `level2`,
+        refGroup: `students`,
+        articleTag: `Ст. 47 п. 15-1; ст. 49 п. 2 подп. 6`,
+        topicTag: `Школьная форма`,
+        scenario: `Родители ученика 7 класса привели ребенка в общеобразовательную школу в свободной одежде, заявив администрации, что требования к обязательной школьной форме носят рекомендательный характер и не закреплены в законе.`,
+        question: `Какая правовая норма регулирует вопрос школьной формы в организациях среднего образования?`,
+        options: [
+          `Школьная форма действительно добровольна, если в уставе конкретной школы не прописано иное.`,
+          `Обучающиеся в организациях среднего образования обязаны соблюдать требования к обязательной школьной форме, установленные уполномоченным органом в области образования, а родители обязаны их выполнять.`,
+          `Обязательная школьная форма установлена только для учащихся 1–4 классов начальной школы.`,
+          `Единые требования к школьной форме действуют только для лицеев и специализированных гимназий.`
+        ],
+        correctIndex: 1,
+        explanation: `Согласно п. 15-1 ст. 47 Закона РК «Об образовании», обучающиеся в организациях среднего образования обязаны соблюдать требования к обязательной школьной форме, установленные уполномоченным органом в области образования (подп. 20 ст. 5). Для родителей эта обязанность прямо продублирована в подп. 6 п. 2 ст. 49. В иных организациях образования соблюдается форма одежды, установленная организацией.`
+      },
+      {
+        id: `c2_3`,
+        levelId: `level2`,
+        refGroup: `students`,
+        articleTag: `Ст. 47 п. 10-1 Закона`,
+        topicTag: `Использование сотовой связи`,
+        scenario: `Во время урока истории ученик 9 класса достал смартфон и стал переписываться в мессенджере. На замечание учителя он ответил, что закон не запрещает ему пользоваться личным телефоном на уроке.`,
+        question: `Какое правило закреплено в статье 47 Закона «Об образовании» относительно сотовых телефонов?`,
+        options: [
+          `Запрет использования сотовых телефонов распространяется только на экзамены (итоговую аттестацию).`,
+          `Использование обучающимися и воспитанниками во время учебного процесса абонентского устройства сотовой связи в организациях среднего образования не допускается, за исключением случаев, предусмотренных правилами уполномоченного органа.`,
+          `Педагог обязан безвозвратно конфисковать смартфон до конца учебного года.`,
+          `Закон никак не регулирует использование мобильных телефонов в школах.`
+        ],
+        correctIndex: 1,
+        explanation: `Согласно п. 10-1 ст. 47 Закона РК «Об образовании», не допускается использование обучающимися и воспитанниками во время учебного процесса абонентского устройства сотовой связи в организациях среднего образования, за исключением случаев, предусмотренных правилами использования абонентского устройства сотовой связи, утвержденными уполномоченным органом в области образования.`
+      },
+      {
+        id: `c2_4`,
+        levelId: `level2`,
+        refGroup: `admission`,
+        articleTag: `Ст. 26 п. 13; ст. 63 п. 2 Закона`,
+        topicTag: `Договор обучения и ГОСО`,
+        scenario: `Государственная общеобразовательная школа ввела обязательную плату за дополнительные углубленные часы по предмету из инвариантного компонента ГОСО и при этом не оформила с родителями письменный договор об обучении, считая, что договор нужен только в частных школах.`,
+        question: `Какие нарушения законодательства допущены администрацией школы?`,
+        options: [
+          `Государственным учреждениям образования запрещено оказывать платные услуги в рамках ГОСО, а обучение в организациях среднего образования должно осуществляться на основании договора по типовой форме.`,
+          `Нарушение только в отсутствии договора: платные услуги в рамках ГОСО допустимы при утверждении попечительским советом.`,
+          `Нарушение только в оплате: типовой договор заключается исключительно в колледжах и вузах.`,
+          `Нарушений нет, если собранные средства зачислены на специальный счет школы.`
+        ],
+        correctIndex: 0,
+        explanation: `Согласно п. 2 ст. 63 Закона РК «Об образовании», государственным учреждениям образования и организациям среднего образования в форме ГП на ПХВ запрещается предоставлять обучающимся и воспитанникам образовательные услуги на платной основе в рамках ГОСО. Кроме того, по п. 13 ст. 26 обучение в организациях дошкольного, среднего, ТиПО и послесреднего образования осуществляется на основании договора по типовой форме, утверждаемой уполномоченным органом.`
+      },
+
+      // LEVEL 3
+      {
+        id: `c3_1`,
+        levelId: `level3`,
+        refGroup: `discipline`,
+        articleTag: `П. 15, 16 Типовых правил № 385`,
+        topicTag: `Исключение до 16 лет`,
+        scenario: `Ученик 8 класса (14 лет) неоднократно грубо нарушал устав школы и совершил противоправный проступок на территории школы. Директор самостоятельно издал приказ об исключении подростка из школы и выдал родителям документы «в никуда».`,
+        question: `Какие процессуальные требования нарушены при исключении учащегося до 16 лет?`,
+        options: [
+          `Исключение до 16 лет вообще невозможно ни при каких обстоятельствах.`,
+          `Исключение детей до 16 лет допускается только в исключительных случаях по решению органа государственного управления организацией образования (а не единолично директором), а продолжение его общего среднего образования обеспечивает местный исполнительный орган.`,
+          `Директор вправе исключить ученика единолично, если имеется объяснительная от классного руководителя.`,
+          `Решение об исключении должен принимать исключительно суд по делам несовершеннолетних.`
+        ],
+        correctIndex: 1,
+        explanation: `Согласно п. 15 и п. 16 Типовых правил деятельности организаций среднего образования № 385, исключение детей до 16-летнего возраста допускается только в исключительных случаях по решению органа государственного управления организацией образования за совершение противоправных действий, грубое и неоднократное нарушение устава. Получение общего среднего образования исключенных несовершеннолетних продолжается по решению местного исполнительного органа.`
+      },
+      {
+        id: `c3_2`,
+        levelId: `level3`,
+        refGroup: `discipline`,
+        articleTag: `Ст. 31 Закона; п. 15 Типовых правил № 385`,
+        topicTag: `Особые категории при исключении`,
+        scenario: `Орган управления образования рассматривает два отдельных материала на исключение из государственных школ: в первом случае речь идет о воспитаннике из числа детей-сирот, во втором — о несовершеннолетнем, состоящем на учете службы пробации.`,
+        question: `Чье обязательное согласие требуется для принятия решения об исключении в каждом из этих случаев?`,
+        options: [
+          `В обоих случаях достаточно согласия педагогического совета школы и участкового инспектора.`,
+          `Для детей-сирот и детей, оставшихся без попечения родителей, требуется согласие органов опеки и попечительства; для состоящих на учете службы пробации — согласие службы пробации.`,
+          `В обоих случаях достаточно письменного уведомления прокуратуры после издания приказа.`,
+          `Согласие сторонних органов требуется только для учащихся начальной школы.`
+        ],
+        correctIndex: 1,
+        explanation: `П. 15 Типовых правил № 385 устанавливает, что решение об исключении детей-сирот и детей, оставшихся без попечения родителей, принимается с согласия органов опеки и попечительства. Одновременно ст. 31 Закона РК «Об образовании» закрепляет, что решение об исключении несовершеннолетних, состоящих на учете службы пробации, из государственных организаций среднего образования принимается с согласия службы пробации.`
+      },
+      {
+        id: `c3_3`,
+        levelId: `level3`,
+        refGroup: `discipline`,
+        articleTag: `П. 64, 65 Типовых правил № 385`,
+        topicTag: `Отчисление из гимназии / лицея`,
+        scenario: `По итогам учебного года обучающийся специализированного лицея не набрал минимальный рейтинговый балл успеваемости, установленный Уставом лицея. Совет (педсовет) лицея принял решение о его отчислении.`,
+        question: `Какой порядок отчисления и дальнейшего обучения действует для гимназий и лицеев?`,
+        options: [
+          `Педсовет не имеет права отчислять за низкий рейтинговый балл даже при наличии нормы в Уставе.`,
+          `Отчисленный ученик переводится на домашнее обучение за счет родителей.`,
+          `Решение об отчислении принимается Советом (педсоветом) по результатам успеваемости (рейтингового балла) согласно Уставу, а ученик продолжает образование в общеобразовательных классах или переводится отделом образования в общеобразовательную школу по месту жительства.`,
+          `Отчисление возможно только после достижения учеником 18-летнего возраста.`
+        ],
+        correctIndex: 2,
+        explanation: `Согласно п. 64 и п. 65 Типовых правил № 385, зачисление, перевод из класса в класс и отчисление в гимназиях и лицеях производятся решением Совета (педсовета) по результатам успеваемости (рейтингового балла) в соответствии с Уставом. Отчисленные обучающиеся продолжают образование в общеобразовательных классах гимназии/лицея или переводятся районным (городским) отделом образования в общеобразовательную школу по месту жительства.`
+      },
+      {
+        id: `c3_4`,
+        levelId: `level3`,
+        refGroup: `discipline`,
+        articleTag: `Ст. 47 п. 18 Закона; ст. 64 ТК РК`,
+        topicTag: `Запрет незаконных взысканий`,
+        scenario: `Для укрепления дисциплины администрация колледжа внесла в Правила внутреннего распорядка денежные штрафы: для студентов — за пропуск лекций без уважительной причины, для преподавателей — удержание из зарплаты за опоздание на педсовет.`,
+        question: `Соответствуют ли эти меры трудовому и образовательному законодательству?`,
+        options: [
+          `Да, если такие штрафы утверждены общим собранием коллектива.`,
+          `Штрафы незаконны в отношении работников, но законны для студентов, если сумма прописана в договоре.`,
+          `Незаконны. К обучающимся применяются меры дисциплинарного воздействия, предусмотренные уставом, правилами внутреннего распорядка или договором, а к педагогам нельзя применять взыскания, не предусмотренные ТК РК (только замечание, выговор, строгий выговор, расторжение договора).`,
+          `Да, если директор предварительно вынес устное предупреждение.`
+        ],
+        correctIndex: 2,
+        explanation: `По п. 18 ст. 47 Закона «Об образовании» меры дисциплинарного воздействия к обучающимся определяются правилами внутреннего распорядка, уставом и договором (штрафы не являются законным видом взыскания). Для педагогов как работников согласно п. 2 ст. 64 Трудового кодекса РК применение дисциплинарных взысканий, не предусмотренных ТК РК (включая денежные штрафы), прямо запрещено: допускаются только замечание, выговор, строгий выговор и расторжение трудового договора по установленным основаниям.`
+      },
+
+      // LEVEL 4
+      {
+        id: `c4_1`,
+        levelId: `level4`,
+        refGroup: `parents`,
+        articleTag: `Ст. 49 п. 2 подп. 1-1 Закона`,
+        topicTag: `Цифровая безопасность и родители`,
+        scenario: `На родительском собрании педагог поднял вопрос о кибербуллинге и деструктивном контенте в социальных сетях. Несколько родителей заявили, что контроль за тем, какие сайты посещает ребенок на телефоне, — это исключительно зона ответственности школы и полиции, а не родителей.`,
+        question: `Какую обязанность закрепляет статья 49 Закона «Об образовании» за родителями и законными представителями?`,
+        options: [
+          `Закон обязывает родителей обеспечивать только физическое присутствие ребенка в школе.`,
+          `Родители обязаны осуществлять контроль за использованием детьми абонентского устройства сотовой связи, а также посещением детьми интернет-ресурсов, размещающих информацию, причиняющую вред их здоровью и развитию.`,
+          `Контроль за сотовой связью и интернетом относится только к обязанностям школьного инспектора.`,
+          `Эта норма распространяется исключительно на родителей воспитанников детских садов.`
+        ],
+        correctIndex: 1,
+        explanation: `Подпункт 1-1 пункта 2 статьи 49 Закона РК «Об образовании» прямо обязывает родителей и иных законных представителей осуществлять контроль за использованием детьми абонентского устройства сотовой связи, а также посещением детьми интернет-ресурсов, размещающих информацию, причиняющую вред их здоровью и развитию.`
+      },
+      {
+        id: `c4_2`,
+        levelId: `level4`,
+        refGroup: `parents`,
+        articleTag: `Ст. 49 п. 4 Закона`,
+        topicTag: `Академическая мобильность школьников`,
+        scenario: `Учащийся 10 класса подал заявку на обучение в течение одного семестра в зарубежной школе-партнере. Школа оформила его направление без письменного согласия родителей (по заявлению самого подростка) и предупредила, что изученные там предметы не будут перезачтены.`,
+        question: `Какие два требования статьи 49 Закона «Об образовании» нарушены в данной ситуации?`,
+        options: [
+          `Перемещение в другую организацию (внутри страны или за рубежом) на семестр или учебный год допускается только с письменного согласия родителей (законных представителей) и с обязательным перезачетом освоенных результатов обучения.`,
+          `Нарушен только отказ в перезачете: для учеников 10–11 классов согласие родителей не требуется.`,
+          `Школьник вообще не имеет права обучаться в другой организации в течение одного семестра.`,
+          `Перезачет обязателен только при переводе внутри одного города Казахстана.`
+        ],
+        correctIndex: 0,
+        explanation: `Согласно п. 4 ст. 49 Закона РК «Об образовании», перемещение обучающихся организаций начального, основного среднего, общего среднего, технического и профессионального, послесреднего образования на определенный академический период (семестр или учебный год) в другую организацию образования (внутри страны или за рубежом) осуществляется с письменного согласия родителей или иных законных представителей и с обязательным перезачетом освоенных результатов обучения (модулей, учебных программ, дисциплин).`
+      },
+      {
+        id: `c4_3`,
+        levelId: `level4`,
+        refGroup: `health`,
+        articleTag: `Ст. 48 п. 3, 3-1 Закона`,
+        topicTag: `Медицинское обслуживание`,
+        scenario: `В государственной общеобразовательной школе (не интернатной) обсуждается организация работы школьного медпункта. У школы есть оборудованный кабинет, но в штатном расписании нет врачей.`,
+        question: `Кто согласно статье 48 Закона «Об образовании» обеспечивает медицинскую помощь обучающимся не интернатных организаций среднего образования?`,
+        options: [
+          `Педагоги школы после прохождения краткосрочных курсов первой помощи.`,
+          `Организации первичной медико-санитарной помощи (ПМСП) в соответствии с правилами, утвержденными уполномоченным органом в области здравоохранения, при предоставлении школой помещения под медпункт.`,
+          `Только выездные бригады скорой помощи по разовым вызовам родителей.`,
+          `Директор школы обязан лично получить медицинскую лицензию на лечебную деятельность.`
+        ],
+        correctIndex: 1,
+        explanation: `По п. 3 и п. 3-1 ст. 48 Закона РК «Об образовании», организации образования предоставляют помещения под медицинские пункты, а оказание медицинской помощи обучающимся организаций среднего образования, не относящихся к интернатным организациям, обеспечивают организации первичной медико-санитарной помощи (ПМСП) в соответствии с правилами, утвержденными уполномоченным органом в области здравоохранения.`
+      },
+      {
+        id: `c4_4`,
+        levelId: `level4`,
+        refGroup: `health`,
+        articleTag: `Ст. 48 п. 5, 6; ст. 45 п. 3`,
+        topicTag: `Питание и ответственность руководителя`,
+        scenario: `Из-за нехватки кабинетов администрация школы сократила все перемены до 5 минут, оставив детей без полноценного перерыва на обед. На жалобу родителей директор ответил, что за питание и здоровье детей в столовой отвечает исключительно частный поставщик питания.`,
+        question: `Как статья 48 и статья 45 Закона распределяют обязанности и ответственность?`,
+        options: [
+          `Директор прав: при передаче столовой в аренду ответственность за здоровые и безопасные условия полностью переходит к поставщику.`,
+          `Расписание может не предусматривать перерыв на питание при односменном обучении.`,
+          `Расписание занятий должно предусматривать перерыв достаточной продолжительности для питания и активного отдыха; контроль за качеством питания возлагается на органы здравоохранения, а ответственность за создание здоровых и безопасных условий и жизнь и здоровье детей несет руководитель организации образования.`,
+          `Контроль за качеством питания осуществляет родительский комитет без участия органов здравоохранения.`
+        ],
+        correctIndex: 2,
+        explanation: `Согласно п. 5 и п. 6 ст. 48 Закона РК «Об образовании», расписание занятий должно предусматривать перерыв достаточной продолжительности для питания и активного отдыха обучающихся; контроль за качеством питания возлагается на органы здравоохранения; ответственность за создание здоровых и безопасных условий обучения, воспитания, труда и отдыха возлагается на руководителей организаций образования (также подп. 4 п. 3 ст. 45).`
+      }
+    ];
+
+    const REFERENCES = [
+      {
+        group: `programs`,
+        article: `Ст. 14, 17, 27, 32, 33, 37-2`,
+        title: `Формы обучения и программы`,
+        body: `Формы (ст. 27): очная, вечерняя, заочная, онлайн-обучение, экстернат (в ТиПО и ПО — только для победителей конкурсов/соревнований по культуре, искусству, спорту). Дуальное обучение (ст. 17 п. 6): ≥ 60% времени профмодулей на базе предприятия. При ЧС/карантине вводится дистанционное обучение для всех (п. 8 Правил № 385).`
+      },
+      {
+        group: `admission`,
+        article: `Ст. 26 и ст. 63`,
+        title: `Прием, договор и запрет платных услуг в ГОСО`,
+        body: `Обучение в дошкольных, средних, ТиПО и ПО организациях ведется на основании типового договора (ст. 26 п. 13). Госучреждениям образования запрещено оказывать платные услуги в рамках ГОСО (ст. 63 п. 2).`
+      },
+      {
+        group: `students`,
+        article: `Ст. 47`,
+        title: `Права и обязанности обучающихся`,
+        body: `Госстипендия по госзаказу выплачивается при очной форме (п. 7). Обязательны школьная форма (п. 15-1) и запрет на использование сотовых телефонов на уроке, кроме разрешенных правилами случаев (п. 10-1). Очники вправе совмещать учебу с работой в свободное время (п. 4).`
+      },
+      {
+        group: `discipline`,
+        article: `Ст. 31, 47 п. 18; Правила № 385; ТК ст. 64`,
+        title: `Дисциплинарные меры и отчисление`,
+        body: `Исключение детей до 16 лет — только в исключительных случаях по решению органа управления (п. 15 Правил № 385); сирот — с согласия опеки; состоящих на пробации — с согласия службы пробации (ст. 31). В гимназиях/лицеях отчисляет педсовет с переводом в ОШ (п. 64–65). Штрафы работникам запрещены (ст. 64 ТК РК).`
+      },
+      {
+        group: `parents`,
+        article: `Ст. 49`,
+        title: `Права и обязанности родителей`,
+        body: `Родители обязаны контролировать использование детьми сотовой связи и посещение вредных интернет-ресурсов (подп. 1-1 п. 2). Перемещение школьника на семестр/год требует письменного согласия родителей и обязательного перезачета кредитов/дисциплин (п. 4).`
+      },
+      {
+        group: `health`,
+        article: `Ст. 48 и ст. 45 п. 3`,
+        title: `Охрана здоровья и питание`,
+        body: `Медпомощь в не интернатных школах обеспечивают организации ПМСП в помещениях школы (п. 3-1). Расписание должно включать перерыв для питания и активного отдыха; качество питания контролируют органы здравоохранения, а за безопасные условия отвечает руководитель (п. 5, 6).`
+      }
+    ];
+
+    const REF_FILTERS = [
+      { id: `all`, label: `Все нормы` },
+      { id: `programs`, label: `Ст. 14–37` },
+      { id: `admission`, label: `Ст. 26, 63` },
+      { id: `students`, label: `Ст. 47` },
+      { id: `discipline`, label: `Отчисление` },
+      { id: `parents`, label: `Ст. 49` },
+      { id: `health`, label: `Ст. 48` }
+    ];
+
+    const LETTERS = [`А`, `Б`, `В`, `Г`];
+    const MAX_POINTS = CASES.length * 10;
+
+    let appState = {
+      participantName: ``,
+      participantRole: ``,
+      activeLevelId: `level1`,
+      activeCaseId: `c1_1`,
+      activeRefFilter: `all`,
+      answers: {},
+      completedAt: ``,
+      certSerial: ``
+    };
+
+    function getCasesByLevel(levelId) {
+      return CASES.filter(function (c) { return c.levelId === levelId; });
+    }
+
+    function getCaseById(caseId) {
+      return CASES.find(function (c) { return c.id === caseId; }) || CASES[0];
+    }
+
+    function getLevelStats(levelId) {
+      const levelCases = getCasesByLevel(levelId);
+      let answered = 0;
+      let correct = 0;
+      levelCases.forEach(function (c) {
+        const ans = appState.answers[c.id];
+        if (ans && typeof ans.selectedIndex === `number`) {
+          answered += 1;
+          if (ans.isCorrect) correct += 1;
+        }
+      });
+      return {
+        total: levelCases.length,
+        answered: answered,
+        correct: correct,
+        points: correct * 10,
+        maxPoints: levelCases.length * 10,
+        isComplete: answered === levelCases.length
+      };
+    }
+
+    function getGlobalStats() {
+      let answered = 0;
+      let correct = 0;
+      CASES.forEach(function (c) {
+        const ans = appState.answers[c.id];
+        if (ans && typeof ans.selectedIndex === `number`) {
+          answered += 1;
+          if (ans.isCorrect) correct += 1;
+        }
+      });
+      const points = correct * 10;
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : null;
+      const totalPct = Math.round((points / MAX_POINTS) * 100);
+      return {
+        total: CASES.length,
+        answered: answered,
+        correct: correct,
+        points: points,
+        maxPoints: MAX_POINTS,
+        accuracyPct: pct,
+        totalPct: totalPct,
+        isAllDone: answered === CASES.length
+      };
+    }
+
+    function getQualificationGrade(points) {
+      const pct = Math.round((points / MAX_POINTS) * 100);
+      if (pct >= 85) {
+        return {
+          title: `Эксперт правовой грамотности`,
+          note: `Высокая готовность к аттестационному тестированию и принятию управленческих решений.`
+        };
+      }
+      if (pct >= 75) {
+        return {
+          title: `Уверенный уровень (Аттестация пройдена)`,
+          note: `Устойчивое знание базовых норм Закона РК «Об образовании» и Типовых правил № 385.`
+        };
+      }
+      return {
+        title: `Базовый уровень (Рекомендуется повторение)`,
+        note: `Изучите пояснения к допущенным ошибкам в нормативном ориентире и пройдите сложные кейсы повторно.`
+      };
+    }
+
+    function computeSerial(name, points) {
+      const base = (name || `Участник`) + `-D11-` + String(points);
+      let hash = 0;
+      for (let i = 0; i < base.length; i += 1) {
+        hash = ((hash << 5) - hash) + base.charCodeAt(i);
+        hash |= 0;
+      }
+      const num = Math.abs(hash % 900000) + 100000;
+      return `KZ-EDU-11-` + String(num);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient storage error */
+        }
+      }
+    }
+
+    function selectLevel(levelId) {
+      appState.activeLevelId = levelId;
+      const levelCases = getCasesByLevel(levelId);
+      if (levelCases.length > 0) {
+        const firstUnanswered = levelCases.find(function (c) { return !appState.answers[c.id]; });
+        appState.activeCaseId = firstUnanswered ? firstUnanswered.id : levelCases[0].id;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectCase(caseId) {
+      const target = getCaseById(caseId);
+      appState.activeLevelId = target.levelId;
+      appState.activeCaseId = target.id;
+      renderAll();
+      persistState();
+    }
+
+    function answerCase(caseId, optionIdx) {
+      if (appState.answers[caseId]) return;
+      const item = getCaseById(caseId);
+      const isCorrect = optionIdx === item.correctIndex;
+      appState.answers[caseId] = {
+        selectedIndex: optionIdx,
+        isCorrect: isCorrect
+      };
+      appState.activeRefFilter = item.refGroup;
+
+      const globalStats = getGlobalStats();
+      if (globalStats.isAllDone && !appState.completedAt) {
+        appState.completedAt = `15 ноября 2026 г.`;
+        appState.certSerial = computeSerial(appState.participantName, globalStats.points);
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function goToNextCase() {
+      const currentIdx = CASES.findIndex(function (c) { return c.id === appState.activeCaseId; });
+      for (let i = 1; i <= CASES.length; i += 1) {
+        const candidate = CASES[(currentIdx + i) % CASES.length];
+        if (!appState.answers[candidate.id]) {
+          selectCase(candidate.id);
+          return;
+        }
+      }
+      const nextIdx = (currentIdx + 1) % CASES.length;
+      selectCase(CASES[nextIdx].id);
+    }
+
+    function jumpToCertificate() {
+      const el = document.getElementById(`certificate-section`);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function setRefFilter(filterId) {
+      appState.activeRefFilter = filterId;
+      renderReferences();
+      persistState();
+    }
+
+    function handleProfileChange() {
+      const nameEl = document.getElementById(`input-name`);
+      const roleEl = document.getElementById(`input-role`);
+      appState.participantName = nameEl ? nameEl.value : ``;
+      appState.participantRole = roleEl ? roleEl.value : ``;
+      const stats = getGlobalStats();
+      if (stats.isAllDone) {
+        appState.certSerial = computeSerial(appState.participantName, stats.points);
+      }
+      renderCertificate();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Подтвердить сброс?</span>`;
+        refreshIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+      appState.answers = {};
+      appState.activeLevelId = `level1`;
+      appState.activeCaseId = `c1_1`;
+      appState.activeRefFilter = `all`;
+      appState.completedAt = ``;
+      appState.certSerial = ``;
+      renderAll();
+      persistState();
+    }
+
+    function downloadCertificate() {
+      const stats = getGlobalStats();
+      if (!stats.isAllDone) return;
+      const grade = getQualificationGrade(stats.points);
+      const name = (appState.participantName || ``).trim() || `Слушатель программы аттестации`;
+      const role = (appState.participantRole || ``).trim() || `Организация образования РК`;
+      const serial = appState.certSerial || computeSerial(name, stats.points);
+      const dateStr = appState.completedAt || `15 ноября 2026 г.`;
+
+      const levelLines = LEVELS.map(function (lvl) {
+        const st = getLevelStats(lvl.id);
+        return `- Уровень ` + lvl.num + ` (` + lvl.title + `): ` + st.correct + `/` + st.total + ` кейсов, ` + st.points + `/` + st.maxPoints + ` баллов`;
+      }).join(`\n`);
+
+      const content = [
+        `================================================================`,
+        `СЕРТИФИКАТ ПРАВОВОЙ ГРАМОТНОСТИ`,
+        `День 11: Организация образовательной деятельности`,
+        `Закон Республики Казахстан «Об образовании» (ст. 14, 15, 26, 47, 48, 49)`,
+        `================================================================`,
+        ``,
+        `Регистрационный номер: ` + serial,
+        `Дата завершения:       ` + dateStr,
+        `ФИО аттестуемого:      ` + name,
+        `Должность/организация: ` + role,
+        ``,
+        `ИТОГОВЫЙ РЕЗУЛЬТАТ:`,
+        `Набрано баллов:        ` + stats.points + ` из ` + stats.maxPoints + ` (` + stats.totalPct + `%)`,
+        `Верных решений:        ` + stats.correct + ` из ` + stats.total,
+        `Квалификационный итог: ` + grade.title,
+        grade.note,
+        ``,
+        `ДЕТАЛИЗАЦИЯ ПО УРОВНЯМ:`,
+        levelLines,
+        ``,
+        `Нормативная база: Закон РК от 27.07.2007 № 319-III «Об образовании»,`,
+        `Типовые правила деятельности организаций образования № 385,`,
+        `Трудовой кодекс РК (ст. 64), Закон РК «О статусе педагога».`,
+        `================================================================`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `sertifikat-den-11-obrazovanie.txt`
+        });
+      }
+      const notice = document.getElementById(`cert-download-notice`);
+      if (notice) {
+        notice.textContent = `Файл сертификата сформирован и сохранен.`;
+      }
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderKpis() {
+      const stats = getGlobalStats();
+      const scoreEl = document.getElementById(`kpi-score`);
+      const scoreSubEl = document.getElementById(`kpi-score-sub`);
+      const progEl = document.getElementById(`kpi-progress`);
+      const progBarEl = document.getElementById(`kpi-progress-bar`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const accSubEl = document.getElementById(`kpi-accuracy-sub`);
+      const certEl = document.getElementById(`kpi-cert-status`);
+      const certSubEl = document.getElementById(`kpi-cert-sub`);
+
+      if (scoreEl) scoreEl.textContent = stats.points + ` / ` + stats.maxPoints;
+      if (scoreSubEl) {
+        scoreSubEl.textContent = stats.answered === 0
+          ? `10 баллов за каждый верный кейс`
+          : `Текущий результат: ` + stats.totalPct + `% от максимума`;
+      }
+      if (progEl) progEl.textContent = stats.answered + ` / ` + stats.total;
+      if (progBarEl) {
+        const pctWidth = Math.round((stats.answered / stats.total) * 100);
+        progBarEl.style.width = pctWidth + `%`;
+      }
+      if (accEl) {
+        accEl.textContent = stats.accuracyPct === null ? `—` : stats.accuracyPct + `%`;
+      }
+      if (accSubEl) {
+        accSubEl.textContent = stats.answered === 0
+          ? `Решите первый кейс для расчета`
+          : `Верных ответов: ` + stats.correct + ` из ` + stats.answered;
+      }
+      if (certEl) {
+        if (stats.isAllDone) {
+          certEl.textContent = stats.points >= 120 ? `Выдан` : `Сформирован`;
+        } else {
+          certEl.textContent = `Осталось ` + (stats.total - stats.answered);
+        }
+      }
+      if (certSubEl) {
+        if (stats.isAllDone) {
+          certSubEl.className = stats.points >= 120 ? `kpi-sub kpi-sub--positive` : `kpi-sub kpi-sub--gold`;
+          certSubEl.textContent = stats.points >= 120
+            ? `Аттестационный порог пройден`
+            : `Ниже порога 120 баллов — изучите ошибки`;
+        } else {
+          certSubEl.className = `kpi-sub kpi-sub--gold`;
+          certSubEl.textContent = `Порог аттестации: 120 баллов (75%)`;
+        }
+      }
+    }
+
+    function renderLevelTabs() {
+      const container = document.getElementById(`level-tabs`);
+      if (!container) return;
+      container.innerHTML = LEVELS.map(function (lvl) {
+        const st = getLevelStats(lvl.id);
+        const isActive = appState.activeLevelId === lvl.id;
+        const statusText = st.isComplete
+          ? st.points + `/` + st.maxPoints + ` б.`
+          : st.answered + `/` + st.total;
+        return (
+          `<button type="button" class="level-tab ` + (isActive ? `is-active` : ``) + `" onclick="selectLevel('` + lvl.id + `')">` +
+            `<div class="level-tab-top">` +
+              `<span class="index-num">УРОВЕНЬ ` + lvl.num + `</span>` +
+              `<span class="level-status-tag ` + (st.isComplete ? `is-done` : ``) + `">` + statusText + `</span>` +
+            `</div>` +
+            `<span class="level-tab-title">` + escapeHtml(lvl.title) + `</span>` +
+            `<span class="level-tab-meta">` + escapeHtml(lvl.subtitle) + `</span>` +
+          `</button>`
+        );
+      }).join(``);
+    }
+
+    function renderCaseArena() {
+      const arena = document.getElementById(`case-arena`);
+      if (!arena) return;
+      const item = getCaseById(appState.activeCaseId);
+      const levelObj = LEVELS.find(function (l) { return l.id === item.levelId; }) || LEVELS[0];
+      const levelCases = getCasesByLevel(item.levelId);
+      const casePos = levelCases.findIndex(function (c) { return c.id === item.id; }) + 1;
+      const existingAns = appState.answers[item.id] || null;
+      const globalStats = getGlobalStats();
+
+      const dotsHtml = levelCases.map(function (c, idx) {
+        const ans = appState.answers[c.id];
+        let cls = `case-dot`;
+        if (c.id === item.id) cls += ` is-current`;
+        if (ans) cls += ans.isCorrect ? ` is-correct` : ` is-wrong`;
+        return `<button type="button" class="` + cls + `" aria-label="Кейс ` + (idx + 1) + `" onclick="selectCase('` + c.id + `')">` + (idx + 1) + `</button>`;
+      }).join(``);
+
+      const optionsHtml = item.options.map(function (optText, idx) {
+        let cls = `option-btn`;
+        let marker = ``;
+        if (existingAns) {
+          if (idx === item.correctIndex) {
+            cls += ` is-correct`;
+            marker = `<span class="option-marker option-marker--ok">Верно</span>`;
+          } else if (idx === existingAns.selectedIndex && !existingAns.isCorrect) {
+            cls += ` is-wrong`;
+            marker = `<span class="option-marker option-marker--err">Ваш выбор</span>`;
+          } else {
+            cls += ` is-dimmed`;
+          }
+        }
+        return (
+          `<button type="button" class="` + cls + `" ` + (existingAns ? `disabled` : ``) + ` onclick="answerCase('` + item.id + `', ` + idx + `)">` +
+            `<span class="option-letter">` + LETTERS[idx] + `</span>` +
+            `<span>` + escapeHtml(optText) + `</span>` +
+            marker +
+          `</button>`
+        );
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (existingAns) {
+        const verdictIcon = existingAns.isCorrect ? `check-circle-2` : `x-circle`;
+        const verdictText = existingAns.isCorrect
+          ? `Верное решение • +10 баллов`
+          : `Неверное решение • 0 баллов`;
+        feedbackHtml = (
+          `<div class="feedback-box ` + (existingAns.isCorrect ? `is-correct` : `is-wrong`) + `">` +
+            `<div class="feedback-head">` +
+              `<span class="feedback-verdict"><i data-lucide="` + verdictIcon + `" aria-hidden="true"></i>` + verdictText + `</span>` +
+              `<span class="feedback-law">` + escapeHtml(item.articleTag) + `</span>` +
+            `</div>` +
+            `<p class="feedback-text">` + escapeHtml(item.explanation) + `</p>` +
+          `</div>`
+        );
+      }
+
+      const nextButtonHtml = globalStats.isAllDone
+        ? `<button type="button" class="btn btn-accent" onclick="jumpToCertificate()"><i data-lucide="award" aria-hidden="true"></i><span>Перейти к сертификату</span></button>`
+        : `<button type="button" class="btn btn-primary" onclick="goToNextCase()"><span>` + (existingAns ? `Следующий кейс` : `Пропустить к следующему`) + `</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>`;
+
+      arena.innerHTML = (
+        `<div class="case-header">` +
+          `<div class="case-tags">` +
+            `<span class="index-num">УРОВЕНЬ ` + levelObj.num + ` • КЕЙС ` + casePos + ` ИЗ ` + levelCases.length + `</span>` +
+            `<span class="tag-chip tag-chip--slate">` + escapeHtml(item.topicTag) + `</span>` +
+            `<span class="tag-chip">` + escapeHtml(item.articleTag) + `</span>` +
+          `</div>` +
+          `<div class="case-dots" role="group" aria-label="Навигация по кейсам уровня">` + dotsHtml + `</div>` +
+        `</div>` +
+        `<div class="case-scenario-box">` +
+          `<div class="case-kicker">Практическая ситуация</div>` +
+          `<p class="case-scenario-text">` + escapeHtml(item.scenario) + `</p>` +
+        `</div>` +
+        `<h2 class="case-question">` + escapeHtml(item.question) + `</h2>` +
+        `<div class="options-list">` + optionsHtml + `</div>` +
+        feedbackHtml +
+        `<div class="case-footer">` +
+          `<span class="kpi-sub">` + (existingAns ? `Разбор зафиксирован в вашем прогрессе` : `Выберите один правильный вариант ответа`) + `</span>` +
+          nextButtonHtml +
+        `</div>`
+      );
+    }
+
+    function renderReferences() {
+      const filterRow = document.getElementById(`ref-filter-row`);
+      const listEl = document.getElementById(`ref-list`);
+      const activeCase = getCaseById(appState.activeCaseId);
+      const isCaseAnswered = Boolean(appState.answers[activeCase.id]);
+
+      if (filterRow) {
+        filterRow.innerHTML = REF_FILTERS.map(function (f) {
+          const isActive = appState.activeRefFilter === f.id;
+          return `<button type="button" role="tab" aria-selected="` + (isActive ? `true` : `false`) + `" class="ref-pill ` + (isActive ? `is-active` : ``) + `" onclick="setRefFilter('` + f.id + `')">` + escapeHtml(f.label) + `</button>`;
+        }).join(``);
+      }
+
+      if (listEl) {
+        const visibleRefs = appState.activeRefFilter === `all`
+          ? REFERENCES
+          : REFERENCES.filter(function (r) { return r.group === appState.activeRefFilter; });
+
+        listEl.innerHTML = visibleRefs.map(function (r) {
+          const highlight = isCaseAnswered && r.group === activeCase.refGroup;
+          return (
+            `<article class="ref-item ` + (highlight ? `is-highlighted` : ``) + `">` +
+              `<div class="ref-item-head">` +
+                `<h3 class="ref-item-title">` + escapeHtml(r.title) + `</h3>` +
+                `<span class="ref-item-art">` + escapeHtml(r.article) + `</span>` +
+              `</div>` +
+              `<p class="ref-item-body">` + escapeHtml(r.body) + `</p>` +
+            `</article>`
+          );
+        }).join(``);
+      }
+    }
+
+    function renderLevelSummary() {
+      const tbody = document.getElementById(`level-summary-body`);
+      if (!tbody) return;
+      const stats = getGlobalStats();
+
+      const rowsHtml = LEVELS.map(function (lvl) {
+        const st = getLevelStats(lvl.id);
+        return (
+          `<tr>` +
+            `<td><span class="index-num">` + lvl.num + `</span> ` + escapeHtml(lvl.title) + `</td>` +
+            `<td class="num-col">` + st.answered + ` / ` + st.total + `</td>` +
+            `<td class="num-col">` + st.points + ` / ` + st.maxPoints + `</td>` +
+          `</tr>`
+        );
+      }).join(``);
+
+      const totalRowHtml = (
+        `<tr class="total-row">` +
+          `<td>Итого по тренажеру</td>` +
+          `<td class="num-col">` + stats.answered + ` / ` + stats.total + `</td>` +
+          `<td class="num-col">` + stats.points + ` / ` + stats.maxPoints + `</td>` +
+        `</tr>`
+      );
+
+      tbody.innerHTML = rowsHtml + totalRowHtml;
+    }
+
+    function renderCertificate() {
+      const container = document.getElementById(`certificate-section`);
+      if (!container) return;
+      const stats = getGlobalStats();
+
+      if (!stats.isAllDone) {
+        const remaining = stats.total - stats.answered;
+        container.innerHTML = (
+          `<div class="cert-locked-banner">` +
+            `<div>` +
+              `<div class="case-kicker">Итоговый документ аттестации</div>` +
+              `<h2 class="section-title">Сертификат правовой грамотности</h2>` +
+              `<p class="standfirst" style="font-size:0.9375rem; margin-top:var(--space-xs);">Решите оставшиеся кейсы (осталось ` + remaining + ` из ` + stats.total + `), чтобы сформировать именной сертификат с детализацией по всем 4 уровням.</p>` +
+            `</div>` +
+            `<button type="button" class="btn btn-primary" onclick="goToNextCase()">` +
+              `<span>Перейти к нерешенному кейсу</span>` +
+              `<i data-lucide="arrow-up-right" aria-hidden="true"></i>` +
+            `</button>` +
+          `</div>`
+        );
+        return;
+      }
+
+      const grade = getQualificationGrade(stats.points);
+      const name = (appState.participantName || ``).trim() || `Слушатель программы подготовки`;
+      const role = (appState.participantRole || ``).trim() || `Руководитель / педагог организации образования РК`;
+      const serial = appState.certSerial || computeSerial(name, stats.points);
+      const dateStr = appState.completedAt || `15 ноября 2026 г.`;
+
+      const breakdownRows = LEVELS.map(function (lvl) {
+        const st = getLevelStats(lvl.id);
+        return (
+          `<tr>` +
+            `<td><span class="index-num">` + lvl.num + `</span> ` + escapeHtml(lvl.title) + ` (` + escapeHtml(lvl.articles) + `)</td>` +
+            `<td class="num-col">` + st.correct + ` / ` + st.total + `</td>` +
+            `<td class="num-col">` + st.points + ` / ` + st.maxPoints + `</td>` +
+          `</tr>`
+        );
+      }).join(``);
+
+      container.innerHTML = (
+        `<article class="certificate-frame">` +
+          `<div class="certificate-inner-border">` +
+            `<div class="cert-top">` +
+              `<div class="cert-seal-wrap">` +
+                `<svg class="cert-seal-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">` +
+                  `<circle cx="32" cy="32" r="29" stroke="var(--outline)" stroke-width="2" fill="var(--surface-container)"/>` +
+                  `<circle cx="32" cy="32" r="23" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2" fill="var(--surface-container-low)"/>` +
+                  `<rect x="18" y="24" width="28" height="16" rx="2" fill="var(--primary-container)"/>` +
+                  `<text x="32" y="35" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="var(--on-primary-container)">ДЕНЬ 11</text>` +
+                `</svg>` +
+                `<div>` +
+                  `<div class="case-kicker">Подготовка к аттестационному тестированию</div>` +
+                  `<h2 class="cert-title">Сертификат правовой грамотности</h2>` +
+                `</div>` +
+              `</div>` +
+              `<span class="cert-grade-badge">` + escapeHtml(grade.title) + `</span>` +
+            `</div>` +
+
+            `<div class="cert-recipient-block">` +
+              `<span class="kpi-label">Подтверждает прохождение правового тренажера участником</span>` +
+              `<p class="cert-recipient-name">` + escapeHtml(name) + `</p>` +
+              `<span class="kpi-sub">` + escapeHtml(role) + `</span>` +
+            `</div>` +
+
+            `<p class="feedback-text">` + escapeHtml(grade.note) + ` Тренажер охватывает нормы Закона Республики Казахстан «Об образовании» (ст. 14, 15, 26, 47, 48, 49), Типовых правил деятельности организаций образования № 385 и Трудового кодекса РК.</p>` +
+
+            `<table class="summary-table">` +
+              `<thead>` +
+                `<tr>` +
+                  `<th>Модуль / Нормативный блок</th>` +
+                  `<th class="num-col">Верных кейсов</th>` +
+                  `<th class="num-col">Баллы</th>` +
+                `</tr>` +
+              `</thead>` +
+              `<tbody>` +
+                breakdownRows +
+                `<tr class="total-row">` +
+                  `<td>Итоговый результат аттестационного тренажера</td>` +
+                  `<td class="num-col">` + stats.correct + ` / ` + stats.total + ` (` + stats.totalPct + `%)</td>` +
+                  `<td class="num-col">` + stats.points + ` / ` + stats.maxPoints + `</td>` +
+                `</tr>` +
+              `</tbody>` +
+            `</table>` +
+
+            `<div class="cert-meta-grid">` +
+              `<div><div class="kpi-label">Регистрационный код</div><div class="kpi-sub" style="font-family:var(--font-label); color:var(--on-surface);">` + escapeHtml(serial) + `</div></div>` +
+              `<div><div class="kpi-label">Дата формирования</div><div class="kpi-sub" style="color:var(--on-surface);">` + escapeHtml(dateStr) + `</div></div>` +
+              `<div><div class="kpi-label">Статус допуска</div><div class="kpi-sub ` + (stats.points >= 120 ? `kpi-sub--positive` : `kpi-sub--gold`) + `">` + (stats.points >= 120 ? `Порог ≥ 75% выполнен` : `Требуется доработка (< 75%)`) + `</div></div>` +
+            `</div>` +
+          `</div>` +
+
+          `<div class="cert-actions">` +
+            `<span class="inline-notice" id="cert-download-notice" aria-live="polite"></span>` +
+            `<div class="cert-action-btns">` +
+              `<button type="button" class="btn btn-secondary" onclick="printCertificate()"><i data-lucide="printer" aria-hidden="true"></i><span>Печать / PDF</span></button>` +
+              `<button type="button" class="btn btn-primary" onclick="downloadCertificate()"><i data-lucide="download" aria-hidden="true"></i><span>Скачать сертификат (.txt)</span></button>` +
+            `</div>` +
+          `</div>` +
+        `</article>`
+      );
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderLevelTabs();
+      renderCaseArena();
+      renderReferences();
+      renderLevelSummary();
+      renderCertificate();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState.participantName = typeof saved.participantName === `string` ? saved.participantName : ``;
+            appState.participantRole = typeof saved.participantRole === `string` ? saved.participantRole : ``;
+            appState.activeLevelId = typeof saved.activeLevelId === `string` ? saved.activeLevelId : `level1`;
+            appState.activeCaseId = typeof saved.activeCaseId === `string` ? saved.activeCaseId : `c1_1`;
+            appState.activeRefFilter = typeof saved.activeRefFilter === `string` ? saved.activeRefFilter : `all`;
+            appState.answers = saved.answers && typeof saved.answers === `object` ? saved.answers : {};
+            appState.completedAt = typeof saved.completedAt === `string` ? saved.completedAt : ``;
+            appState.certSerial = typeof saved.certSerial === `string` ? saved.certSerial : ``;
+          }
+        } catch (err) {
+          /* Start with clean default state */
+        }
+      }
+
+      const nameEl = document.getElementById(`input-name`);
+      const roleEl = document.getElementById(`input-role`);
+      if (nameEl) nameEl.value = appState.participantName;
+      if (roleEl) roleEl.value = appState.participantRole;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

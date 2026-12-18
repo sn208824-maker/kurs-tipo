@@ -1,0 +1,3505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Правовой игровой портал РК — ТиПО, Труд, Педагогика и Антикоррупция</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fcebe9;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f2ec;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts (Cyrillic-complete) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Bar & Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .readiness-bar-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .readiness-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Topics Reference Strip */
+    .topics-section {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .topics-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .topics-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .topic-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .topic-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .topic-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .topic-digest {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-xs);
+      display: none;
+    }
+
+    .topic-digest.open {
+      display: block;
+    }
+
+    .topic-digest-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .topic-digest-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .topic-digest-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      font-size: var(--body-size);
+    }
+
+    /* 5 Game Modes Selector */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mode-tab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .mode-tab.active {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      box-shadow: inset 0 3px 0 0 var(--primary-container);
+    }
+
+    .mode-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+    }
+
+    .mode-tab.active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mode-status {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      color: var(--on-surface-variant);
+    }
+
+    .mode-status.done {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .mode-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .mode-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: var(--tertiary-soft);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+
+    .btn-positive:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--positive);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* Select / Input */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Game Stage Container */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .stage-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stage-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+
+    .stage-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    /* Badges & Tags */
+    .law-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+
+    .law-tag.slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .law-tag.good {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .law-tag.bad {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Feedback Callout */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-box.correct {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+
+    .feedback-box.wrong {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+    }
+
+    /* Game 1: Blitz */
+    .blitz-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width 250ms linear, background-color var(--dur-short) var(--ease-out);
+    }
+
+    .timer-fill.urgent {
+      background: var(--error);
+    }
+
+    .blitz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .blitz-statement {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      line-height: 1.35;
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    .blitz-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .blitz-btn {
+      min-height: 56px;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    /* Game 2: Sorter */
+    .sorter-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sorter-pool {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sorter-buckets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .bucket-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .bucket-card.drop-ready {
+      background: var(--secondary-soft);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+
+    .bucket-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    .bucket-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    .power-item {
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .power-item:hover {
+      background: var(--surface-container);
+    }
+
+    .power-item.selected {
+      box-shadow: 0 0 0 2px var(--primary-container), 0 0 0 4px var(--primary);
+      background: var(--tertiary-soft);
+    }
+
+    .power-item.checked-ok {
+      border-left: 4px solid var(--positive);
+      background: var(--positive-soft);
+    }
+
+    .power-item.checked-bad {
+      border-left: 4px solid var(--error);
+      background: var(--error-soft);
+    }
+
+    .power-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .mini-assign {
+      min-height: 28px;
+      padding: 2px 6px;
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      border: var(--control-border);
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+    }
+
+    .mini-assign:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Game 3: Director Quest */
+    .quest-cases-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .case-pill-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .case-pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .quest-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quest-scene {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quest-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quest-opt-btn {
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.45;
+    }
+
+    .quest-opt-btn:hover:not(:disabled) {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+
+    .quest-opt-btn.chosen-good {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .quest-opt-btn.chosen-mid {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+    }
+
+    .quest-opt-btn.chosen-bad {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .quest-sidebar {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meter-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .meter-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.good { background: var(--positive); }
+    .meter-fill.warn { background: var(--warning); }
+    .meter-fill.bad { background: var(--error); }
+
+    /* Game 4: Number Range (Числовой тир) */
+    .range-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .targets-col, .formulas-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .target-tile {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .target-tile:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .target-tile.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .target-tile.matched {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      cursor: default;
+    }
+
+    .target-tile.miss {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .target-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula-text {
+      font-size: var(--body-size);
+      line-height: 1.4;
+    }
+
+    /* Game 5: Super Quiz */
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+
+    .lives-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .life-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .life-dot.lost {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    .quiz-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-cat-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-cat-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.3;
+      min-height: 2.6em;
+    }
+
+    .quiz-tier-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .tier-btn {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tier-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .tier-btn.answered-ok {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      cursor: default;
+    }
+
+    .tier-btn.answered-bad {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      cursor: default;
+    }
+
+    .quiz-active-q {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .readiness-report {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cat-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .empty-prompt {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sorter-layout { grid-template-columns: 1fr; }
+      .quest-cases-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quest-layout { grid-template-columns: 1fr; }
+      .quiz-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .telemetry-grid { grid-template-columns: 1fr; }
+      .modes-grid { grid-template-columns: 1fr; }
+      .blitz-hud { grid-template-columns: 1fr; }
+      .blitz-actions { grid-template-columns: 1fr; }
+      .sorter-buckets { grid-template-columns: 1fr; }
+      .quest-cases-nav { grid-template-columns: 1fr; }
+      .range-arena { grid-template-columns: 1fr; }
+      .quiz-board { grid-template-columns: 1fr; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .stage-panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">ПРАВОВОЙ ПОРТАЛ РК</span>
+          <span class="dossier-meta">6 НОРМАТИВНЫХ АКТОВ · 5 ИГРОВЫХ ФОРМАТОВ</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" onclick="exportProgressReport()">Экспорт отчёта (.txt)</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">Сбросить прогресс</button>
+        </div>
+      </div>
+      <h1 class="title">Интерактивный тренажёр по законодательству РК в сфере ТиПО и труда</h1>
+      <p class="standfirst">Игровая платформа для подготовки руководителей, педагогов и юристов колледжей: статьи, сроки, компетенции, управленческие кейсы и числовые нормативы.</p>
+    </header>
+
+    <!-- Telemetry Dashboard Strip -->
+    <section class="telemetry-grid" aria-label="Сводка прогресса">
+      <div class="figure-card">
+        <span class="figure-label">Готовность к экзамену</span>
+        <span class="figure-value" id="stat-readiness">0%</span>
+        <div class="readiness-bar-track" aria-hidden="true">
+          <div class="readiness-bar-fill" id="stat-readiness-bar"></div>
+        </div>
+        <span class="figure-note" id="stat-rank">Старт: выберите игру</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Набрано баллов</span>
+        <span class="figure-value" id="stat-score">0</span>
+        <span class="figure-note" id="stat-score-note">Сумма по всем форматам</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Завершено форматов</span>
+        <span class="figure-value" id="stat-completed">0 / 5</span>
+        <span class="figure-note" id="stat-completed-note">Пройдите все 5 тренажёров</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">Точность ответов</span>
+        <span class="figure-value" id="stat-accuracy">—</span>
+        <span class="figure-note" id="stat-accuracy-note">Ожидаются первые ответы</span>
+      </div>
+    </section>
+
+    <!-- First-time Empty Banner (auto-hides once user starts playing) -->
+    <div class="empty-prompt" id="empty-welcome-banner">
+      <div>
+        <strong>Начните с любого формата:</strong> прогресс автоматически сохраняется. Для разминки откройте <em>Блиц-раунд</em> или повторите выжимку по 6 законам ниже.
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" onclick="switchMode('blitz')">Начать блиц-раунд</button>
+    </div>
+
+    <!-- 6 Legislative Topics Digest Strip -->
+    <section class="topics-section" aria-label="Темы законодательства РК">
+      <div class="topics-header">
+        <span class="figure-label">База знаний — 6 нормативных источников (нажмите на тему для экспресс-памятки)</span>
+        <span class="dossier-meta" id="digest-status">Выберите акт для справки</span>
+      </div>
+      <div class="topics-pills" id="topic-pills-row"></div>
+      <div class="topic-digest" id="topic-digest-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- 5 Game Formats Navigation -->
+    <nav class="modes-grid" aria-label="Игровые форматы">
+      <button type="button" class="mode-tab active" data-mode="blitz" onclick="switchMode('blitz')">
+        <div class="mode-tab-top">
+          <span class="index-num">01</span>
+          <span class="mode-status" id="status-blitz">Не начато</span>
+        </div>
+        <span class="mode-title">Блиц-раунд: Правда или Ложь</span>
+        <span class="mode-sub">Таймер 15 сек · 12 утверждений по статьям и срокам</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="sorter" onclick="switchMode('sorter')">
+        <div class="mode-tab-top">
+          <span class="index-num">02</span>
+          <span class="mode-status" id="status-sorter">Не начато</span>
+        </div>
+        <span class="mode-title">Сортировщик компетенций</span>
+        <span class="mode-sub">4 уровня управления · 16 полномочий</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="quest" onclick="switchMode('quest')">
+        <div class="mode-tab-top">
+          <span class="index-num">03</span>
+          <span class="mode-status" id="status-quest">Не начато</span>
+        </div>
+        <span class="mode-title">Симулятор директора</span>
+        <span class="mode-sub">4 ветвящихся кейса с последствиями</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="range" onclick="switchMode('range')">
+        <div class="mode-tab-top">
+          <span class="index-num">04</span>
+          <span class="mode-status" id="status-range">Не начато</span>
+        </div>
+        <span class="mode-title">Числовой тир: Соответствия</span>
+        <span class="mode-sub">2 раунда · 16 ключевых цифр и норм</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="quiz" onclick="switchMode('quiz')">
+        <div class="mode-tab-top">
+          <span class="index-num">05</span>
+          <span class="mode-status" id="status-quiz">Не начато</span>
+        </div>
+        <span class="mode-title">Супер-викторина</span>
+        <span class="mode-sub">6 категорий × 3 сложности · жизни и подсказки</span>
+      </button>
+    </nav>
+
+    <!-- Main Interactive Game Stage -->
+    <main class="stage-panel" id="game-stage" aria-live="polite">
+      <!-- Dynamic game content rendered here -->
+    </main>
+
+    <footer class="footer-note">
+      <span>Источники: Трудовой кодекс РК от 23.11.2015 № 414-V; Закон РК «О противодействии коррупции» от 18.11.2015 № 410-V; Закон РК «О статусе педагога» от 27.12.2019 № 293-VI; Закон РК «Об образовании» от 27.07.2007 № 319-III; Приказ МП РК от 03.08.2022 № 348 (ГОСО ТиПО); Приказ МП РК от 31.08.2022 № 385 (Типовые правила ТиПО).</span>
+      <span>Состояние сохраняется через API портала.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA LAYER — Grounded strictly in the 6 RK legal documents & user norms
+       ========================================================================= */
+
+    const TOPICS = [
+      {
+        id: `tk`,
+        short: `Трудовой кодекс РК`,
+        full: `Трудовой кодекс РК от 23.11.2015 № 414-V ЗРК`,
+        points: [
+          `Статья 12: проект акта работодателя обсуждается представителями работников не более 5 рабочих дней.`,
+          `Статья 26: запрещено принимать на управленческие должности в субъекты квазигоссектора лиц, совершивших коррупционное преступление; запрещены договоры ГПХ при наличии признаков трудового договора (ст. 27).`,
+          `Статья 30: срочный трудовой договор (не менее 1 года) может продлеваться не более 2 раз, затем переходит в бессрочный.`,
+          `Статья 65: до дисциплинарного взыскания работодатель запрашивает письменное объяснение — у работника есть 2 рабочих дня.`,
+          `Статья 22: работник письменно уведомляет о контракте о воинской службе в резерве в течение 3 рабочих дней; уведомление об изменении условий ТД рассматривается за 5 рабочих дней (ст. 33).`
+        ]
+      },
+      {
+        id: `anticorr`,
+        short: `О противодействии коррупции`,
+        full: `Закон РК «О противодействии коррупции» от 18.11.2015 № 410-V ЗРК`,
+        points: [
+          `Статья 8: государственные органы, организации и субъекты квазигоссектора проводят внутренний анализ коррупционных рисков.`,
+          `Статья 12 и 15: антикоррупционные ограничения — недопустимость совместной службы/работы близких родственников, супругов и свойственников, обязанность урегулировать конфликт интересов.`,
+          `Статья 16 п. 3: в субъектах квазигоссектора создается независимая антикоррупционная комплаенс-служба, подотчетная наблюдательному совету или совету директоров.`,
+          `Статья 22: руководители несут дисциплинарную ответственность за непринятие мер по предупреждению коррупции подчиненными.`,
+          `Статья 24 и 24-1: сообщившие о факте коррупции находятся под защитой государства; с ними может заключаться соглашение о неразглашении конфиденциальности.`
+        ]
+      },
+      {
+        id: `pedagog`,
+        short: `О статусе педагога`,
+        full: `Закон РК «О статусе педагога» от 27.12.2019 № 293-VI ЗРК`,
+        points: [
+          `Статья 8: нормативная педагогическая ставка составляет 18 часов (преподаватели/учителя) и 30 часов (воспитатели/мастера ПО); 25 часов — для спецорганизаций.`,
+          `Статья 8 п. 4: доплата за степень PhD или кандидата наук — 17 МРП, за степень доктора наук — 34 МРП по основному месту работы.`,
+          `Статья 12: оплачиваемый ежегодный отпуск педагога — 56 календарных дней и пособие на оздоровление не менее 1 должностного оклада; в сельской местности оклады выше минимум на 25%.`,
+          `Статья 5 и 16: нарушение педагогической этики — дисциплинарный проступок; разбирательства предаются гласности только с согласия педагога.`,
+          `Статья 13 и 15: наставничество для впервые приступивших педагогов; повышение/подтверждение категории — не реже 1 раза в 5 лет.`
+        ]
+      },
+      {
+        id: `edu`,
+        short: `Об образовании`,
+        full: `Закон РК «Об образовании» от 27.07.2007 № 319-III`,
+        points: [
+          `Статья 4 и 5: Правительство создает республиканские организации образования и утверждает особый статус вузов; Министерство просвещения утверждает ГОСО, типовые правила, правила дуального обучения и проводит госаттестацию (ст. 55-1).`,
+          `Статья 6 и 6-1: акиматы и управления образования обеспечивают качество ТиПО, заказывают бланки гос. образца и создают колледжи по согласованию с МП РК.`,
+          `Статья 43: организации образования самостоятельны в подборе кадров, организации учебного процесса и разработке рабочих программ.`,
+          `Статья 32: учебный процесс ТиПО включает теорию в колледже и практику под руководством мастера ПО и наставника на предприятии.`,
+          `Запрет на изменение целевого назначения общежитий при размещении госзаказа/строительстве составляет 20 лет.`
+        ]
+      },
+      {
+        id: `goso`,
+        short: `ГОСО ТиПО (№ 348)`,
+        full: `Приказ МП РК от 03.08.2022 № 348, Приложение 5 (ГОСО ТиПО)`,
+        points: [
+          `Модель учебного плана: 1 академический кредит равен 24 академическим часам (например, 75 кредитов = 1800 часов).`,
+          `Пункт 16: максимальный объем учебной нагрузки обучающегося ТиПО — не более 54 часов в неделю.`,
+          `Дуальное обучение: не менее 60% объема общепрофессиональных/специальных дисциплин (базовых/профмодулей) проходит на базе предприятия, при этом на производственной практике предусмотрено 0% СРС.`,
+          `Модель учебного плана: факультативные занятия — не более 4 часов в неделю, консультации — не более 100 часов в учебный год; физкультура — не менее 3 часов в неделю.`,
+          `Пункт 24: организация ТиПО самостоятельно признает результаты неформального образования и микроквалификации (Major/Minor).`
+        ]
+      },
+      {
+        id: `rules`,
+        short: `Типовые правила ТиПО (№ 385)`,
+        full: `Приказ МП РК от 31.08.2022 № 385, Приложение 3 (Типовые правила ТиПО)`,
+        points: [
+          `Пункт 2: дуальное обучение предусматривает предоставление рабочих мест и компенсационную выплату обучающимся при равной ответственности предприятия, колледжа и студента.`,
+          `Пункт 15: рабочие учебные планы и программы разрабатываются и утверждаются организацией ТиПО самостоятельно на основе ГОСО.`,
+          `При проведении лабораторных и практических занятий в мастерских учебные группы делятся на подгруппы не более 15 человек.`,
+          `Пункт 45: коллегиальные органы управления — педагогический, учебно-методический, попечительские советы и совет по педагогической этике.`,
+          `Пункт 47: формы обучения — очная, вечерняя, заочная, экстернат и дистанционная (для лиц с особыми образовательными потребностями).`
+        ]
+      }
+    ];
+
+    /* Game 1: Blitz Statements */
+    const BLITZ_QUESTIONS = [
+      {
+        id: `b1`, topic: `tk`,
+        text: `Срочный трудовой договор (на 1 год и более) может продлеваться не более двух раз, после чего при продолжении работы считается заключенным на неопределенный срок.`,
+        answer: true,
+        cite: `ТК РК, ст. 30 п. 1 пп. 2`,
+        explain: `Верно. Договор на определенный срок продлевается максимум дважды (исключение — субъекты малого бизнеса и работники пенсионного возраста).`
+      },
+      {
+        id: `b2`, topic: `tk`,
+        text: `Представители работников обязаны рассмотреть проект акта работодателя и дать решение в течение 10 рабочих дней.`,
+        answer: false,
+        cite: `ТК РК, ст. 12 п. 3`,
+        explain: `Ложь. Проект акта работодателя обсуждается представителями работников не более 5 рабочих дней со дня представления.`
+      },
+      {
+        id: `b3`, topic: `tk`,
+        text: `До применения дисциплинарного взыскания работодатель обязан затребовать у работника письменное объяснение, на подачу которого дается 2 рабочих дня.`,
+        answer: true,
+        cite: `ТК РК, ст. 65`,
+        explain: `Верно. Отказ работника от письменного объяснения в течение 2 рабочих дней оформляется актом и не препятствует применению взыскания.`
+      },
+      {
+        id: `b4`, topic: `pedagog`,
+        text: `Продолжительность основного оплачиваемого ежегодного трудового отпуска педагога колледжа составляет 42 календарных дня.`,
+        answer: false,
+        cite: `Закон «О статусе педагога», ст. 12 п. 1 пп. 3`,
+        explain: `Ложь. Всем педагогам, включая педагогов организаций ТиПО, гарантируется оплачиваемый трудовой отпуск продолжительностью 56 календарных дней.`
+      },
+      {
+        id: `b5`, topic: `goso`,
+        text: `Максимальный объем учебной нагрузки обучающегося по образовательным программам ТиПО не должен превышать 54 часов в неделю.`,
+        answer: true,
+        cite: `ГОСО ТиПО (Приказ № 348), п. 16`,
+        explain: `Верно. Пункт 16 ГОСО ТиПО строго ограничивает максимальную учебную нагрузку обучающегося 54 часами в неделю.`
+      },
+      {
+        id: `b6`, topic: `anticorr`,
+        text: `Работник, сообщивший о факте коррупционного правонарушения, находится под защитой государства и вправе заключить соглашение о неразглашении.`,
+        answer: true,
+        cite: `Закон «О противодействии коррупции», ст. 24, 24-1; ТК РК ст. 22`,
+        explain: `Верно. Государство гарантирует защиту, поощрение и конфиденциальность информации об оказании содействия.`
+      },
+      {
+        id: `b7`, topic: `rules`,
+        text: `При проведении лабораторных работ и практических занятий в мастерских колледжа группа делится на подгруппы численностью не более 15 человек.`,
+        answer: true,
+        cite: `Типовые правила деятельности (Приказ № 385)`,
+        explain: `Верно. Деление на подгруппы не более 15 человек обеспечивает безопасность и качество практического обучения.`
+      },
+      {
+        id: `b8`, topic: `tk`,
+        text: `Лица, совершившие коррупционное преступление, могут быть приняты на управленческую должность в субъект квазигосударственного сектора спустя 3 года.`,
+        answer: false,
+        cite: `ТК РК, ст. 26 п. 2 пп. 2`,
+        explain: `Ложь. Трудоустройство лиц, совершивших коррупционное преступление, на управленческие должности в субъекты квазигоссектора не допускается бессрочно.`
+      },
+      {
+        id: `b9`, topic: `pedagog`,
+        text: `Педагогу государственной организации по основному месту работы за степень PhD или кандидата наук положена доплата в размере 17 МРП.`,
+        answer: true,
+        cite: `Закон «О статусе педагога», ст. 8 п. 4`,
+        explain: `Верно. За степень PhD / кандидата наук — 17 МРП, а за ученую степень доктора наук — 34 МРП.`
+      },
+      {
+        id: `b10`, topic: `goso`,
+        text: `При дуальном обучении не менее 60% объема учебного времени общепрофессиональных и специальных модулей проходит на базе предприятия.`,
+        answer: true,
+        cite: `ГОСО ТиПО (Приказ № 348), п. 8; Приказ № 385, п. 13`,
+        explain: `Верно. Минимум 60% отводится на производственное обучение и профессиональную практику на базе предприятия-партнера.`
+      },
+      {
+        id: `b11`, topic: `edu`,
+        text: `Запрет на изменение целевого назначения общежитий организаций образования действует в течение 5 лет с момента ввода.`,
+        answer: false,
+        cite: `Закон РК «Об образовании»`,
+        explain: `Ложь. Законодательством установлен 20-летний запрет на изменение целевого назначения студенческих общежитий.`
+      },
+      {
+        id: `b12`, topic: `tk`,
+        text: `Работник обязан письменно уведомить работодателя о заключении контракта о прохождении воинской службы в резерве в течение 3 рабочих дней.`,
+        answer: true,
+        cite: `ТК РК, ст. 22 п. 2 пп. 8`,
+        explain: `Верно. Эта обязанность прямо закреплена в статье 22 Трудового кодекса РК.`
+      }
+    ];
+
+    /* Game 2: Competency Sorter */
+    const LEVELS = [
+      { id: `gov`, name: `Правительство РК`, short: `Правительство` },
+      { id: `mp`, name: `Министерство просвещения РК`, short: `МП РК` },
+      { id: `akimat`, name: `Управление образования / Акимат`, short: `УО / Акимат` },
+      { id: `college`, name: `Колледж (Организация ТиПО)`, short: `Колледж` }
+    ];
+
+    const POWERS_ITEMS = [
+      { id: `p1`, level: `gov`, text: `Утверждение системы оплаты труда гражданских служащих и работников казенных предприятий`, cite: `ТК РК, ст. 15 пп. 4` },
+      { id: `p2`, level: `gov`, text: `Утверждение методики определения минимального размера месячной заработной платы`, cite: `ТК РК, ст. 15 пп. 8` },
+      { id: `p3`, level: `gov`, text: `Создание, реорганизация и ликвидация республиканских государственных организаций образования`, cite: `Закон «Об образовании», ст. 4 пп. 13` },
+      { id: `p4`, level: `gov`, text: `Внесение представления Президенту РК о присвоении особого статуса организациям высшего образования`, cite: `Закон «Об образовании», ст. 4 пп. 12` },
+
+      { id: `p5`, level: `mp`, text: `Разработка и утверждение ГОСО, типовых правил приема и типовых правил деятельности ТиПО`, cite: `Закон «Об образовании», ст. 5 пп. 63, 68` },
+      { id: `p6`, level: `mp`, text: `Утверждение правил организации дуального обучения и типовых договоров о дуальном обучении и практике`, cite: `Закон «Об образовании», ст. 5 пп. 54, 89` },
+      { id: `p7`, level: `mp`, text: `Проведение государственной аттестации организаций ТиПО независимо от форм собственности`, cite: `Закон «Об образовании», ст. 5 пп. 61` },
+      { id: `p8`, level: `mp`, text: `Утверждение правил перевода, восстановления и предоставления академических отпусков в ТиПО`, cite: `Закон «Об образовании», ст. 5 пп. 47` },
+
+      { id: `p9`, level: `akimat`, text: `Обеспечение качества ТиПО в регионе, заказ и выдача бланков документов государственного образца`, cite: `Закон «Об образовании», ст. 6` },
+      { id: `p10`, level: `akimat`, text: `Создание, реорганизация и ликвидация государственных колледжей по согласованию с МП РК`, cite: `Закон «Об образовании», ст. 6` },
+      { id: `p11`, level: `akimat`, text: `Установление квот трудоустройства для отдельных категорий населения и работа региональных трехсторонних комиссий`, cite: `ТК РК, ст. 18 пп. 7, 7-3` },
+      { id: `p12`, level: `akimat`, text: `Назначение и освобождение первых руководителей районных и городских органов управления образованием`, cite: `Закон «Об образовании», ст. 6-1` },
+
+      { id: `p13`, level: `college`, text: `Разработка и утверждение рабочих учебных планов и рабочих учебных программ на основе ГОСО`, cite: `Типовые правила № 385, п. 15` },
+      { id: `p14`, level: `college`, text: `Подбор и расстановка кадров, определение последовательности модулей в рамках специальности`, cite: `Закон «Об образовании», ст. 43; ГОСО п. 13` },
+      { id: `p15`, level: `college`, text: `Самостоятельное признание результатов неформального образования и микроквалификаций`, cite: `ГОСО ТиПО № 348, п. 24` },
+      { id: `p16`, level: `college`, text: `Утверждение расписания занятий и формирование совета по педагогической этике колледжа`, cite: `Типовые правила № 385, п. 14, 45` }
+    ];
+
+    /* Game 3: Director Quest (4 branching cases) */
+    const QUEST_CASES = [
+      {
+        id: `q_discipline`,
+        title: `Дисциплинарный проступок педагога`,
+        tag: `ТК РК · Статус педагога`,
+        intro: `Мастер производственного обучения опоздал на 2 часа на занятия и публично оскорбил студента в учебной мастерской. Поступила докладная записка заведующего отделением.`,
+        steps: [
+          {
+            prompt: `Шаг 1 из 3. Каким должно быть ваше первое правовое действие как директора колледжа?`,
+            options: [
+              {
+                text: `Письменно затребовать у работника объяснение (дав 2 рабочих дня) и направить материалы нарушения этики в Совет по педагогической этике.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 30,
+                feedback: `Безупречно. Статья 65 ТК РК обязывает затребовать объяснение до взыскания, а ст. 5 Закона «О статусе педагога» относит нарушение педэтики к ведению совета по педагогической этике.`
+              },
+              {
+                text: `В тот же день издать приказ о строгом выговоре и лишении премии на 50%, не дожидаясь объяснительной.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -20,
+                feedback: `Грубое нарушение процедуры ТК РК! Приказ о дисциплинарном взыскании без затребования объяснения будет отменен судом или инспекцией труда.`
+              },
+              {
+                text: `Ограничиться устным замечанием в кабинете без регистрации докладной записки.`,
+                quality: `mid`,
+                deltaLaw: -10,
+                deltaTrust: -15,
+                feedback: `Неэффективно. Инцидент касался прав студента, и игнорирование нарушения педагогической этики подрывает дисциплину в колледже.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 2 из 3. Прошло 2 рабочих дня, но работник отказался подписывать уведомление и сдавать объяснительную записку. Ваши действия?`,
+            options: [
+              {
+                text: `Составить комиссионный акт об отказе от дачи письменного объяснения с подписями свидетелей, после чего применять меру взыскания.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 35,
+                feedback: `Точно по закону. Истечение 2 рабочих дней и фиксация отказа актом позволяют законно наложить дисциплинарное взыскание.`
+              },
+              {
+                text: `Удержать из заработной платы сумму за 2 часа простоя без приказа о взыскании.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -25,
+                feedback: `Незаконно. Самовольные штрафы и неправомерные удержания из зарплаты запрещены ТК РК.`
+              },
+              {
+                text: `Продлить срок ожидания объяснительной еще на 1 месяц в устном порядке.`,
+                quality: `mid`,
+                deltaLaw: 5,
+                deltaTrust: -5,
+                feedback: `Затягивание сроков повышает риск пропуска установленного законом срока наложения взыскания.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 3 из 3. Совет по педагогической этике вынес решение о вынесении выговора. Заместитель предлагает вывесить протокол на доску объявлений для воспитательного эффекта. Как поступите?`,
+            options: [
+              {
+                text: `Запретить публикацию без письменного согласия педагога — довести приказ только под роспись заинтересованных лиц.`,
+                quality: `good`,
+                deltaLaw: 30,
+                deltaTrust: 35,
+                feedback: `Верно! Согласно пункту 4 статьи 16 Закона «О статусе педагога», разбирательства и принятые по ним решения могут быть преданы гласности только с согласия педагога.`
+              },
+              {
+                text: `Вывесить копию протокола в учительской и студенческом чате для профилактики.`,
+                quality: `bad`,
+                deltaLaw: -25,
+                deltaTrust: -30,
+                feedback: `Нарушение статьи 16 Закона «О статусе педагога» и права работника на защиту чести и достоинства (ст. 22 ТК РК).`
+              },
+              {
+                text: `Зачитать фамилию нарушителя по громкой связи, не публикуя текст приказа.`,
+                quality: `mid`,
+                deltaLaw: -15,
+                deltaTrust: -20,
+                feedback: `Это также является разглашением сведений разбирательства без согласия педагога.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `q_conflict`,
+        title: `Конфликт интересов и комплаенс`,
+        tag: `Антикоррупция · ТК РК ст. 26`,
+        intro: `Колледж имеет форму ГКП на ПХВ (субъект квазигосударственного сектора). Вам предстоит решить три кадрово-антикоррупционных вопроса подряд.`,
+        steps: [
+          {
+            prompt: `Шаг 1 из 3. На должность заместителя директора по АХЧ подал документы кандидат, имевший судимость за коррупционное преступление 6 лет назад. Кадровик предлагает оформить его по договору ГПХ «руководителем проекта АХЧ», чтобы обойти запрет. Ваше решение?`,
+            options: [
+              {
+                text: `Отказать и в трудовом договоре, и в договоре ГПХ: трудоустройство на управленческую должность в квазигоссектор запрещено, а подмена ТД договором ГПХ незаконна.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 30,
+                feedback: `Отлично! Статья 26 п. 2 ТК РК запрещает трудоустройство совершивших коррупционное преступление на управленческие должности в квазигоссекторе, а п. 1-1 запрещает ГПХ при признаках ТД (ст. 27).`
+              },
+              {
+                text: `Оформить по договору ГПХ на 11 месяцев — это гражданско-правовые отношения, и ТК РК здесь не действует.`,
+                quality: `bad`,
+                deltaLaw: -35,
+                deltaTrust: -20,
+                feedback: `Грубое нарушение! Статья 26 п. 1-1 ТК РК признает такой договор трудовым, а вы как руководитель понесете ответственность.`
+              },
+              {
+                text: `Принять на должность заместителя директора с испытательным сроком 3 месяца, раз судимость погашена.`,
+                quality: `bad`,
+                deltaLaw: -35,
+                deltaTrust: -25,
+                feedback: `Запрещено ст. 26 п. 2 ТК РК и Законом «О противодействии коррупции» независимо от погашения судимости.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 2 из 3. На тендере по ремонту кровли лидирует ТОО, учредителем которого является родной брат главного бухгалтера колледжа, который входит в конкурсную комиссию.`,
+            options: [
+              {
+                text: `Немедленно отвести главного бухгалтера от комиссии, уведомить антикоррупционную комплаенс-службу и исключить конфликт интересов.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 35,
+                feedback: `Верно. Статья 15 Закона «О противодействии коррупции» требует мер по урегулированию конфликта интересов (отстранение от принятия решений), а ст. 16 п. 3 предусматривает участие комплаенс-службы.`
+              },
+              {
+                text: `Разрешить участие, если брат предоставит самую низкую цену в смете.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -30,
+                feedback: `Прямой конфликт интересов. За неисполнение обязанностей по предупреждению коррупции руководитель несет дисциплинарную ответственность (ст. 22).`
+              },
+              {
+                text: `Попросить бухгалтера воздержаться от голосования, но оставить его председателем комиссии.`,
+                quality: `mid`,
+                deltaLaw: -10,
+                deltaTrust: -10,
+                feedback: `Недостаточно: сохраняется организационное влияние на комиссию, требуется полноценный отвод и перераспределение функций.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 3 из 3. Преподаватель письменно сообщил вам о факте вымогательства денег у студентов и попросил сохранить конфиденциальность его личности.`,
+            options: [
+              {
+                text: `Заключить с работником соглашение о неразглашении информации об оказании содействия в противодействии коррупции и передать материалы уполномоченным органам.`,
+                quality: `good`,
+                deltaLaw: 30,
+                deltaTrust: 35,
+                feedback: `Точно! Эта прямая обязанность работодателя закреплена в ст. 23 п. 2 пп. 29 ТК РК и ст. 24-1 Закона «О противодействии коррупции».`
+              },
+              {
+                text: `Собрать всех преподавателей и студента для очной ставки прямо в актовом зале.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -35,
+                feedback: `Нарушение гарантий защиты и конфиденциальности лица, оказывающего содействие в противодействии коррупции.`
+              },
+              {
+                text: `Вернуть заявление, пояснив, что колледж не проводит следственных действий.`,
+                quality: `bad`,
+                deltaLaw: -25,
+                deltaTrust: -25,
+                feedback: `Непринятие мер по сообщению о коррупционном правонарушении влечет дисциплинарную ответственность руководителя (ст. 22, 24).`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `q_dual`,
+        title: `Отчисление студента-дуальщика`,
+        tag: `ГОСО № 348 · Правила № 385`,
+        intro: `Колледж реализует программу дуального обучения с крупным промышленным предприятием. Возник спор по структуре практики и статусу студента 2 курса.`,
+        steps: [
+          {
+            prompt: `Шаг 1 из 3. Предприятие прислало проект допсоглашения: сократить практику на базе завода до 40% от профессиональных модулей, отменить компенсационную выплату студентам и перевести разницу в СРС.`,
+            options: [
+              {
+                text: `Отклонить проект: по ГОСО № 348 и Правилам № 385 при дуальном обучении на предприятии должно быть не менее 60% практики (0% СРС на предприятии) и обязательная компенсационная выплата.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 30,
+                feedback: `Безупречно. Дуальное обучение требует не менее 60% учебного времени спец/базовых/профмодулей на базе предприятия и компенсационной выплаты обучающимся.`
+              },
+              {
+                text: `Согласиться с 40% практики, но попросить оставить хотя бы половину компенсации.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -20,
+                feedback: `Нарушение ГОСО ТиПО и Типовых правил № 385: снижение порога ниже 60% лишает программу статуса дуальной.`
+              },
+              {
+                text: `Перевести все 60% практики на самостоятельную работу студентов дома (СРС).`,
+                quality: `bad`,
+                deltaLaw: -35,
+                deltaTrust: -25,
+                feedback: `Практика на предприятии в рамках дуальной модели не подменяется СРС.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 2 из 3. Наставник на заводе позвонил по телефону и потребовал «сегодня же отчислить» несовершеннолетнего студента-дуальщика за три прогула смены.`,
+            options: [
+              {
+                text: `Запросить табели и акты с предприятия, провести заседание с участием законных представителей студента и действовать строго по основаниям устава и договора о дуальном обучении.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 35,
+                feedback: `Правильно. Участниками процесса являются обучающиеся, педагоги и законные представители несовершеннолетних (п. 26 Правил № 385); отчисление требует документальной фиксации.`
+              },
+              {
+                text: `Выпустить приказ об отчислении в день телефонного звонка без уведомления родителей.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -30,
+                feedback: `Нарушение порядка отчисления и прав несовершеннолетнего обучающегося и его законных представителей.`
+              },
+              {
+                text: `Принудительно перевести студента на заочную форму без его заявления.`,
+                quality: `mid`,
+                deltaLaw: -15,
+                deltaTrust: -15,
+                feedback: `Перевод формы обучения осуществляется по заявлению и правилам, утвержденным МП РК.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 3 из 3. Для отработки пропущенных лабораторных работ мастер планирует объединить две группы в одну подгруппу из 24 человек в токарной мастерской.`,
+            options: [
+              {
+                text: `Запретить объединение: при проведении лабораторных и практических работ в мастерских группы делятся на подгруппы не более 15 человек.`,
+                quality: `good`,
+                deltaLaw: 30,
+                deltaTrust: 35,
+                feedback: `Верно! Лимит 15 человек в подгруппе установлен Типовыми правилами для безопасности труда и качества практической подготовки.`
+              },
+              {
+                text: `Разрешить, если студенты распишутся в журнале по технике безопасности.`,
+                quality: `bad`,
+                deltaLaw: -25,
+                deltaTrust: -25,
+                feedback: `Подпись в журнале не отменяет норматив деления на подгруппы (не более 15 человек).`
+              },
+              {
+                text: `Увеличить недельную нагрузку этих студентов до 60 часов, чтобы они отработали поодиночке.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -20,
+                feedback: `Нарушение пункта 16 ГОСО ТиПО: максимальная нагрузка студента — не более 54 часов в неделю.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `q_load`,
+        title: `Распределение нагрузки и ставок`,
+        tag: `Статус педагога · ГОСО № 348`,
+        intro: `Перед началом учебного года нужно утвердить тарификацию преподавателей, учебные планы и график сменности в колледже.`,
+        steps: [
+          {
+            prompt: `Шаг 1 из 3. Преподаватель специальных дисциплин имеет степень PhD и 10-летний стаж, а также принят молодой специалист. Как оформить ставки и доплату?`,
+            options: [
+              {
+                text: `Исходить из нормативной ставки 18 ч (30 ч для мастеров ПО/воспитателей), назначить PhD доплату 17 МРП по основному месту работы и закрепить наставника молодому педагогу.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 35,
+                feedback: `Точно! Ставки 18 ч и 30 ч, доплата 17 МРП за PhD (ст. 8 Закона «О статусе педагога») и наставничество (ст. 13) полностью соблюдены.`
+              },
+              {
+                text: `Поставить всем ставку 36 часов и отказать в доплате за PhD, так как колледж — не вуз.`,
+                quality: `bad`,
+                deltaLaw: -35,
+                deltaTrust: -30,
+                feedback: `Нарушение ст. 8 Закона «О статусе педагога»: закон распространяется на педагогов ТиПО, доплата 17 МРП обязательна.`
+              },
+              {
+                text: `Выплатить доплату 17 МРП, но сократить ежегодный отпуск до 30 дней.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -25,
+                feedback: `Отпуск педагога — 56 календарных дней, ухудшать условия по сравнению с законом запрещено (ст. 10 ТК РК).`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 2 из 3. Замдиректора по УР предлагает в рабочем учебном плане заложить 6 часов факультативов в неделю и считать 1 кредит равным 30 часам.`,
+            options: [
+              {
+                text: `Исправить план по ГОСО № 348: 1 кредит = 24 часа, факультативные занятия — не более 4 часов в неделю, консультации — не более 100 часов в год.`,
+                quality: `good`,
+                deltaLaw: 35,
+                deltaTrust: 30,
+                feedback: `Верно! В ГОСО ТиПО (Прил. 1 и 2) 1 кредит = 24 академических часа, факультативы ≤ 4 ч/нед, консультации ≤ 100 ч/год.`
+              },
+              {
+                text: `Оставить 1 кредит = 30 часов по аналогии с вузом и 6 часов факультативов.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -15,
+                feedback: `Ошибка. В ТиПО норматив 1 кредита составляет именно 24 часа, а максимум факультативов — 4 часа в неделю.`
+              },
+              {
+                text: `Сделать факультативы 4 часа, но исключить «Физическую культуру» на 1–2 курсах.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -20,
+                feedback: `По ГОСО ТиПО занятия по «Физической культуре» обязательны — не менее 3 часов в неделю.`
+              }
+            ]
+          },
+          {
+            prompt: `Шаг 3 из 3. Рабочий учебный план и новые правила распорядка готовы. Нужен ли учет мнения представителей работников и за какой срок?`,
+            options: [
+              {
+                text: `В случаях, предусмотренных коллективным договором/соглашением, направить проект представителям работников на обсуждение до 5 рабочих дней; РУП утверждается колледжем.`,
+                quality: `good`,
+                deltaLaw: 30,
+                deltaTrust: 35,
+                feedback: `Отлично! Соблюден баланс ст. 12 ТК РК (5 рабочих дней на обсуждение акта) и п. 15 Типовых правил № 385 (самостоятельное утверждение РУП колледжем).`
+              },
+              {
+                text: `Отправить рабочий учебный план на утверждение лично Министру просвещения.`,
+                quality: `mid`,
+                deltaLaw: -10,
+                deltaTrust: 0,
+                feedback: `Избыточно: по п. 15 Типовых правил ТиПО рабочие учебные планы утверждаются организацией ТиПО самостоятельно.`
+              },
+              {
+                text: `Ввести новые правила распорядка задним числом без ознакомления работников.`,
+                quality: `bad`,
+                deltaLaw: -30,
+                deltaTrust: -30,
+                feedback: `Нарушение ст. 23 ТК РК: работодатель обязан знакомить работников с актами работодателя.`
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* Game 4: Number Range (Числовой тир) */
+    const RANGE_ROUNDS = [
+      {
+        title: `Раунд 1: Стандарты ТиПО, ставки и ключевые гарантии`,
+        pairs: [
+          { id: `n1`, num: `1 кредит = 24 ч`, label: `Соотношение академического кредита и часов в модели учебного плана ТиПО (Приказ № 348)` },
+          { id: `n2`, num: `54 ч/нед`, label: `Максимальный объем учебной нагрузки обучающегося ТиПО (ГОСО п. 16)` },
+          { id: `n3`, num: `18 ч и 30 ч`, label: `Нормативная педагогическая ставка (преподавателя и мастера ПО / воспитателя)` },
+          { id: `n4`, num: `60% практики · 0% СРС`, label: `Доля производственного обучения на предприятии при дуальном обучении (от проф. модулей)` },
+          { id: `n5`, num: `20 лет`, label: `Срок запрета на изменение целевого назначения зданий общежитий` },
+          { id: `n6`, num: `2 рабочих дня`, label: `Срок предоставления работником письменного объяснения по дисциплинарному проступку (ТК РК)` },
+          { id: `n7`, num: `56 календарных дней`, label: `Продолжительность основного оплачиваемого трудового отпуска педагога` },
+          { id: `n8`, num: `Не более 15 чел.`, label: `Предельная численность подгруппы на лабораторных и практических занятиях в мастерских` }
+        ]
+      },
+      {
+        title: `Раунд 2: Сроки процедур, доплаты и ограничения`,
+        pairs: [
+          { id: `n9`, num: `5 рабочих дней`, label: `Срок обсуждения проекта акта работодателя представителями работников (ТК РК ст. 12)` },
+          { id: `n10`, num: `Не более 2 раз`, label: `Допустимое число продлений срочного трудового договора до перехода в бессрочный (ТК РК ст. 30)` },
+          { id: `n11`, num: `17 МРП / 34 МРП`, label: `Ежемесячная доплата педагогу госорганизации за степень PhD (кандидата наук) и доктора наук` },
+          { id: `n12`, num: `Не менее 25%`, label: `Минимальное повышение окладов и тарифных ставок педагогам в сельской местности` },
+          { id: `n13`, num: `1 раз в 5 лет`, label: `Периодичность аттестации и подтверждения квалификационной категории педагога` },
+          { id: `n14`, num: `3 рабочих дня`, label: `Срок письменного уведомления работодателя о контракте на воинскую службу в резерве (ТК РК ст. 22)` },
+          { id: `n15`, num: `100 ч/год`, label: `Максимальный объем консультаций на учебный год в учебном плане ТиПО` },
+          { id: `n16`, num: `Не более 4 ч/нед`, label: `Предельный объем факультативных занятий в учебном плане ТиПО` }
+        ]
+      }
+    ];
+
+    /* Game 5: Super Quiz (6 categories x 3 difficulty levels = 18 unique questions) */
+    const QUIZ_DATA = [
+      {
+        catId: `tk`,
+        catName: `Трудовой кодекс РК`,
+        questions: [
+          {
+            tier: 100,
+            q: `С какого возраста по общему правилу допускается заключение трудового договора в Республике Казахстан?`,
+            opts: [`С 16 лет`, `С 18 лет`, `С 15 лет без исключений`, `С 14 лет без согласия родителей`],
+            ans: 0,
+            hint: `Глава 4, статья 31 Трудового кодекса РК (общий возраст — 16 лет, с исключениями для 14 и 15 лет).`,
+            explain: `По ст. 31 ТК РК заключение трудового договора допускается с гражданами, достигшими 16-летнего возраста.`
+          },
+          {
+            tier: 200,
+            q: `Какой документ издает работодатель при возникновении разногласий с представителями работников по проекту акта, если согласие не достигнуто?`,
+            opts: [`Протокол разногласий, подписываемый сторонами`, `Односторонний указ без протокола`, `Обращение в Конституционный суд`, `Трудовой арбитражный вердикт`],
+            ans: 0,
+            hint: `Статья 12, пункт 6 ТК РК — порядок учета мнения представителей работников.`,
+            explain: `По ст. 12 п. 6 ТК РК разногласия оформляются протоколом, подписываемым представителями работодателя и работников, после чего работодатель вправе принять акт.`
+          },
+          {
+            tier: 300,
+            q: `В течение какого срока после прекращения госслужбы бывшему проверяющему запрещено занимать управленческую должность в проверявшейся им коммерческой организации?`,
+            opts: [`В течение 1 года`, `В течение 6 месяцев`, `В течение 3 лет`, `В течение 5 лет`],
+            ans: 0,
+            hint: `Статья 26, пункт 1 подпункт 1 ТК РК — постслужебные ограничения.`,
+            explain: `По ст. 26 ТК РК запрет действует в течение одного года после прекращения государственной службы.`
+          }
+        ]
+      },
+      {
+        catId: `anticorr`,
+        catName: `Противодействие коррупции`,
+        questions: [
+          {
+            tier: 100,
+            q: `Кому подотчетна антикоррупционная комплаенс-служба в субъекте квазигосударственного сектора?`,
+            opts: [`Совету директоров / наблюдательному совету`, `Непосредственно главному бухгалтеру`, `Только исполнительному директору`, `Студенческому совету`],
+            ans: 0,
+            hint: `Статья 16, пункт 3 Закона РК «О противодействии коррупции».`,
+            explain: `Комплаенс-служба независима от исполнительного органа и подотчетна совету директоров или наблюдательному совету.`
+          },
+          {
+            tier: 200,
+            q: `Какую ответственность несут руководители госорганов и субъектов квазигоссектора за неустранение причин и условий коррупции, выявленных анализом рисков?`,
+            opts: [`Дисциплинарную ответственность`, `Только устное предупреждение`, `Гражданско-правовой штраф`, `Уголовную конфискацию автоматически`],
+            ans: 0,
+            hint: `Статья 8 и статья 22 пункт 1-1 Закона РК «О противодействии коррупции».`,
+            explain: `Руководители несут дисциплинарную ответственность за неустранение причин и условий, способствующих коррупционным правонарушениям.`
+          },
+          {
+            tier: 300,
+            q: `В течение какого срока должностные лица обязаны закрыть счета в иностранных банках после введения соответствующего антикоррупционного ограничения?`,
+            opts: [`В течение 6 месяцев`, `В течение 1 месяца`, `В течение 1 года`, `В течение 14 рабочих дней`],
+            ans: 0,
+            hint: `Статья 26-1 (Переходные положения) Закона РК «О противодействии коррупции».`,
+            explain: `По статье 26-1 Закона РК «О противодействии коррупции» на закрытие счетов в иностранных банках отводится 6 месяцев.`
+          }
+        ]
+      },
+      {
+        catId: `pedagog`,
+        catName: `Статус педагога`,
+        questions: [
+          {
+            tier: 100,
+            q: `Каков минимальный размер пособия на оздоровление при предоставлении очередного трудового отпуска педагогу?`,
+            opts: [`Не менее одного должностного оклада`, `Половина должностного оклада`, `Фиксированные 10 МРП`, `Только при стаже свыше 10 лет`],
+            ans: 0,
+            hint: `Статья 12, пункт 1 подпункт 4 Закона РК «О статусе педагога».`,
+            explain: `Педагогам гарантируется пособие на оздоровление в размере не менее одного должностного оклада 1 раз в календарном году.`
+          },
+          {
+            tier: 200,
+            q: `Какова нормативная недельная нагрузка воспитателей специальных организаций образования и организаций для детей-сирот?`,
+            opts: [`25 часов`, `18 часов`, `30 часов`, `40 часов`],
+            ans: 0,
+            hint: `Статья 8, пункт 3 подпункт 5 Закона РК «О статусе педагога».`,
+            explain: `Для воспитателей специальных организаций и организаций для детей-сирот установлена норма 25 часов в неделю (против общих 30 часов).`
+          },
+          {
+            tier: 300,
+            q: `В каком порядке детям педагогов предоставляются места в дошкольных организациях по месту жительства?`,
+            opts: [`В первоочередном порядке`, `На общих основаниях в очереди`, `Только в платных детсадах`, `После 3 лет работы в сельской школе`],
+            ans: 0,
+            hint: `Статья 12, пункт 3 Закона РК «О статусе педагога».`,
+            explain: `Местные исполнительные органы предоставляют детям педагогов места в дошкольных организациях по месту жительства в первоочередном порядке.`
+          }
+        ]
+      },
+      {
+        catId: `edu`,
+        catName: `Закон «Об образовании»`,
+        questions: [
+          {
+            tier: 100,
+            q: `Кто непосредственно отвечает за ведение журналов теоретического и производственного обучения и табелей выполнения учебных программ в ТиПО?`,
+            opts: [`Организация образования (колледж)`, `Правительство РК`, `Акимат области`, `Налоговый комитет`],
+            ans: 0,
+            hint: `Статья 28 / учет учебно-воспитательной работы в организациях ТиПО.`,
+            explain: `Учет учебно-воспитательной работы ведется самой организацией образования путем ведения журналов и табелей.`
+          },
+          {
+            tier: 200,
+            q: `На каких принципах строится управление организациями образования согласно статье 44 Закона РК «Об образовании»?`,
+            opts: [`Единоначалия и коллегиальности`, `Исключительно единоначалия`, `Только выборного самоуправления`, `Военного субординационного приказа`],
+            ans: 0,
+            hint: `Статья 44, пункт 1 Закона РК «Об образовании».`,
+            explain: `Управление организацией образования осуществляется на принципах единоначалия (руководитель) и коллегиальности (советы).`
+          },
+          {
+            tier: 300,
+            q: `Кто проводит государственную аттестацию организаций ТиПО в области здравоохранения?`,
+            opts: [`Уполномоченный орган в области здравоохранения`, `Местный маслихат`, `Только Министерство просвещения`, `Ассоциация работодателей`],
+            ans: 0,
+            hint: `Статья 55-1, пункт 3 подпункт 3 Закона РК «Об образовании».`,
+            explain: `Госаттестацию организаций ТиПО в области здравоохранения проводит уполномоченный орган в области здравоохранения.`
+          }
+        ]
+      },
+      {
+        catId: `goso`,
+        catName: `ГОСО ТиПО (№ 348)`,
+        questions: [
+          {
+            tier: 100,
+            q: `Сколько часов в неделю составляет обязательный минимум занятий по дисциплине «Физическая культура» в период теоретического обучения в ТиПО?`,
+            opts: [`Не менее 3 часов в неделю`, `1 час в неделю`, `2 часа в две недели`, `Не является обязательной`],
+            ans: 0,
+            hint: `ГОСО ТиПО (Приказ № 348), Приложение 5, пункт 5.`,
+            explain: `Занятия по «Физической культуре» обязательны и планируются не менее 3 часов в неделю (допускается 1 час за счет секций/факультативов).`
+          },
+          {
+            tier: 200,
+            q: `Как соотносятся кредиты и часы обязательного обучения на базе основного среднего образования (модуль общеобразовательных дисциплин) в ГОСО ТиПО?`,
+            opts: [`75 кредитов / 1800 часов`, `60 кредитов / 1800 часов`, `75 кредитов / 2250 часов`, `100 кредитов / 2400 часов`],
+            ans: 0,
+            hint: `При 1 кредите = 24 часа легко вычислить точное значение из Приложения 1 ГОСО ТиПО.`,
+            explain: `Модуль «Общеобразовательные дисциплины» составляет 75 кредитов (60+15 СРС), что при 24 часах за кредит дает ровно 1800 часов.`
+          },
+          {
+            tier: 300,
+            q: `Как в ГОСО ТиПО обозначаются дополнительная образовательная программа (за счет факультативов) и базовая образовательная программа с возможной микроквалификацией?`,
+            opts: [`Minor (майнор) и Major (мейджер)`, `Bachelor и Master`, `Basic и Pro`, `Junior и Senior`],
+            ans: 0,
+            hint: `Пункт 3 Приложения 5 к Приказу № 348.`,
+            explain: `Основная программа — Major (мейджер) с возможностью микроквалификации, дополнительная за счет факультативов — Minor (майнор).`
+          }
+        ]
+      },
+      {
+        catId: `rules`,
+        catName: `Типовые правила (№ 385)`,
+        questions: [
+          {
+            tier: 100,
+            q: `Какая организация образования реализует интегрированные модульные программы общего среднего, технического и профессионального, и послесреднего образования?`,
+            opts: [`Высший колледж`, `Вечерняя школа`, `Учебно-производственный комбинат`, `Дошкольный центр`],
+            ans: 0,
+            hint: `Типовые правила № 385, Приложение 3, пункт 2 подпункт 1.`,
+            explain: `Высший колледж реализует интегрированные модульные программы общего среднего, ТиПО и послесреднего образования.`
+          },
+          {
+            tier: 200,
+            q: `Какие коллегиальные органы управления создаются в организациях ТиПО согласно пункту 45 Типовых правил?`,
+            opts: [`Педагогический, учебно-методический, попечительские советы и совет по педагогической этике`, `Только совет директоров`, `Профсоюз и студенческий суд`, `Комиссия по тарифам и налогам`],
+            ans: 0,
+            hint: `Приложение 3 к Приказу № 385, пункт 45.`,
+            explain: `К формам коллегиального управления ТиПО относятся педагогический, учебно-методический, попечительские советы и совет по педагогической этике.`
+          },
+          {
+            tier: 300,
+            q: `При каких условиях организация ТиПО имеет право выдавать документы об образовании государственного образца?`,
+            opts: [`Наличие лицензии, включение ОП в реестр образовательных программ и прохождение госаттестации`, `Достаточно регистрации ТОО`, `Только по согласованию со студенческим советом`, `При наличии 100 студентов`],
+            ans: 0,
+            hint: `Приложение 3 к Приказу № 385, пункт 28.`,
+            explain: `Документы гос. образца выдают организации ТиПО, имеющие лицензию, программы в реестре ОП и прошедшие государственную аттестацию.`
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & PERSISTENCE
+       ========================================================================= */
+
+    function createDefaultState() {
+      return {
+        activeMode: `blitz`,
+        selectedTopic: null,
+        blitz: {
+          filter: `all`,
+          idx: 0,
+          score: 0,
+          correct: 0,
+          answered: 0,
+          finished: false,
+          bestPct: 0,
+          lastVerdict: null
+        },
+        sorter: {
+          assignments: {}, /* powerId -> levelId */
+          checked: false,
+          score: 0,
+          correct: 0,
+          bestPct: 0,
+          finished: false
+        },
+        quest: {
+          activeCaseIdx: 0,
+          cases: QUEST_CASES.map(() => ({
+            stepIdx: 0,
+            law: 50,
+            trust: 50,
+            history: [],
+            done: false
+          })),
+          bestPct: 0
+        },
+        range: {
+          roundIdx: 0,
+          matchedIds: [],
+          attempts: 0,
+          hits: 0,
+          streak: 0,
+          score: 0,
+          bestPct: 0,
+          finished: false
+        },
+        quiz: {
+          lives: 3,
+          hints5050: 2,
+          hintsNpa: 2,
+          score: 0,
+          answeredMap: {}, /* 'catId_tier': true/false */
+          activeQuestion: null, /* { catIdx, qIdx } */
+          eliminatedOpts: [],
+          npaHintShown: false,
+          lastResult: null,
+          bestPct: 0,
+          finished: false
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+
+    /* Ephemeral runtime timers & temporary UI selections */
+    let blitzTimerId = null;
+    let blitzSecondsLeft = 15;
+    let blitzPaused = false;
+    let selectedPowerId = null;
+    let selectedRangeNumId = null;
+    let selectedRangeLabelId = null;
+    let rangeMissPair = null;
+
+    function deepMergeState(saved) {
+      const def = createDefaultState();
+      if (!saved || typeof saved !== `object`) return def;
+      const merged = Object.assign({}, def, saved);
+      merged.blitz = Object.assign({}, def.blitz, saved.blitz || {});
+      merged.sorter = Object.assign({}, def.sorter, saved.sorter || {});
+      merged.quest = Object.assign({}, def.quest, saved.quest || {});
+      if (!Array.isArray(merged.quest.cases) || merged.quest.cases.length !== QUEST_CASES.length) {
+        merged.quest.cases = def.quest.cases;
+      }
+      merged.range = Object.assign({}, def.range, saved.range || {});
+      if (!Array.isArray(merged.range.matchedIds)) merged.range.matchedIds = [];
+      merged.quiz = Object.assign({}, def.quiz, saved.quiz || {});
+      if (!merged.quiz.answeredMap || typeof merged.quiz.answeredMap !== `object`) {
+        merged.quiz.answeredMap = {};
+      }
+      return merged;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fail silently if host shim unavailable */
+      }
+    }
+
+    /* =========================================================================
+       TELEMETRY & HEADER RENDERING
+       ========================================================================= */
+
+    function computeMetrics() {
+      const bPct = appState.blitz.bestPct || 0;
+      const sPct = appState.sorter.bestPct || 0;
+
+      const doneCases = appState.quest.cases.filter(c => c.done);
+      let qPct = appState.quest.bestPct || 0;
+      if (doneCases.length > 0) {
+        const avgCase = doneCases.reduce((acc, c) => acc + Math.max(0, Math.min(100, Math.round((c.law + c.trust) / 2))), 0) / QUEST_CASES.length;
+        qPct = Math.max(qPct, Math.round(avgCase));
+      }
+
+      const rPct = appState.range.bestPct || 0;
+      const zPct = appState.quiz.bestPct || 0;
+
+      const readiness = Math.round((bPct + sPct + qPct + rPct + zPct) / 5);
+
+      const totalScore =
+        (appState.blitz.score || 0) +
+        (appState.sorter.score || 0) +
+        (doneCases.reduce((s, c) => s + Math.max(0, c.law + c.trust), 0)) +
+        (appState.range.score || 0) +
+        (appState.quiz.score || 0);
+
+      let completedCount = 0;
+      if (appState.blitz.finished) completedCount++;
+      if (appState.sorter.finished) completedCount++;
+      if (doneCases.length === QUEST_CASES.length) completedCount++;
+      if (appState.range.finished) completedCount++;
+      if (appState.quiz.finished) completedCount++;
+
+      /* Global accuracy across tracked attempts */
+      const quizAnswers = Object.values(appState.quiz.answeredMap);
+      const quizCorrect = quizAnswers.filter(Boolean).length;
+      const questGoodSteps = appState.quest.cases.reduce((acc, c) => acc + c.history.filter(h => h.quality === `good`).length, 0);
+      const questTotalSteps = appState.quest.cases.reduce((acc, c) => acc + c.history.length, 0);
+
+      const totalAttempts =
+        (appState.blitz.answered || 0) +
+        (appState.sorter.finished ? POWERS_ITEMS.length : 0) +
+        questTotalSteps +
+        (appState.range.attempts || 0) +
+        quizAnswers.length;
+
+      const totalHits =
+        (appState.blitz.correct || 0) +
+        (appState.sorter.finished ? (appState.sorter.correct || 0) : 0) +
+        questGoodSteps +
+        (appState.range.hits || 0) +
+        quizCorrect;
+
+      const accuracy = totalAttempts > 0 ? Math.round((totalHits / totalAttempts) * 100) : null;
+
+      return {
+        readiness,
+        totalScore,
+        completedCount,
+        accuracy,
+        totalAttempts,
+        bPct, sPct, qPct, rPct, zPct
+      };
+    }
+
+    function getRankLabel(readiness) {
+      if (readiness === 0) return `Старт: выберите игру`;
+      if (readiness < 40) return `Базовый уровень · повторите НПА`;
+      if (readiness < 70) return `Уверенный специалист ТиПО`;
+      if (readiness < 90) return `Методист-практик · высокая готовность`;
+      return `Эксперт законодательства РК`;
+    }
+
+    function renderTelemetry() {
+      const m = computeMetrics();
+      const elReady = document.getElementById(`stat-readiness`);
+      const elBar = document.getElementById(`stat-readiness-bar`);
+      const elRank = document.getElementById(`stat-rank`);
+      const elScore = document.getElementById(`stat-score`);
+      const elComp = document.getElementById(`stat-completed`);
+      const elAcc = document.getElementById(`stat-accuracy`);
+      const elAccNote = document.getElementById(`stat-accuracy-note`);
+      const elWelcome = document.getElementById(`empty-welcome-banner`);
+
+      if (elReady) elReady.textContent = `${m.readiness}%`;
+      if (elBar) elBar.style.width = `${m.readiness}%`;
+      if (elRank) elRank.textContent = getRankLabel(m.readiness);
+      if (elScore) elScore.textContent = String(m.totalScore);
+      if (elComp) elComp.textContent = `${m.completedCount} / 5`;
+      if (elAcc) elAcc.textContent = m.accuracy === null ? `—` : `${m.accuracy}%`;
+      if (elAccNote) {
+        elAccNote.textContent = m.accuracy === null
+          ? `Ожидаются первые ответы`
+          : `Всего попыток: ${m.totalAttempts}`;
+      }
+      if (elWelcome) {
+        elWelcome.style.display = m.totalAttempts > 0 ? `none` : `flex`;
+      }
+
+      /* Mode tab status badges */
+      updateModeBadge(`status-blitz`, appState.blitz.finished, m.bPct, appState.blitz.answered > 0 ? `${appState.blitz.answered} ответов` : `Не начато`);
+      updateModeBadge(`status-sorter`, appState.sorter.finished, m.sPct, Object.keys(appState.sorter.assignments).length > 0 ? `В процессе` : `Не начато`);
+      const doneCases = appState.quest.cases.filter(c => c.done).length;
+      updateModeBadge(`status-quest`, doneCases === QUEST_CASES.length, m.qPct, doneCases > 0 ? `${doneCases}/${QUEST_CASES.length} кейса` : `Не начато`);
+      updateModeBadge(`status-range`, appState.range.finished, m.rPct, appState.range.matchedIds.length > 0 ? `В процессе` : `Не начато`);
+      const qCount = Object.keys(appState.quiz.answeredMap).length;
+      updateModeBadge(`status-quiz`, appState.quiz.finished, m.zPct, qCount > 0 ? `${qCount}/18 вопр.` : `Не начато`);
+    }
+
+    function updateModeBadge(elId, isDone, pct, inProgressText) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (isDone) {
+        el.textContent = `Пройдено · ${pct}%`;
+        el.className = `mode-status done`;
+      } else {
+        el.textContent = inProgressText;
+        el.className = `mode-status`;
+      }
+    }
+
+    /* =========================================================================
+       TOPIC DIGEST STRIP
+       ========================================================================= */
+
+    function renderTopicsStrip() {
+      const row = document.getElementById(`topic-pills-row`);
+      const panel = document.getElementById(`topic-digest-panel`);
+      const status = document.getElementById(`digest-status`);
+      if (!row || !panel) return;
+
+      row.innerHTML = TOPICS.map(t => {
+        const isActive = appState.selectedTopic === t.id;
+        return `<button type="button" class="topic-chip ${isActive ? `active` : ``}" onclick="toggleTopicDigest('${t.id}')">${t.short}</button>`;
+      }).join(``);
+
+      if (!appState.selectedTopic) {
+        panel.className = `topic-digest`;
+        panel.innerHTML = ``;
+        if (status) status.textContent = `Выберите акт для справки`;
+        return;
+      }
+
+      const tObj = TOPICS.find(t => t.id === appState.selectedTopic);
+      if (!tObj) return;
+      if (status) status.textContent = `Открыта памятка: ${tObj.short}`;
+      panel.className = `topic-digest open`;
+      panel.innerHTML = `
+        <div class="topic-digest-head">
+          <div>
+            <h2 class="topic-digest-title">${tObj.full}</h2>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="toggleTopicDigest('${tObj.id}')">Свернуть</button>
+        </div>
+        <ul class="topic-digest-list">
+          ${tObj.points.map(pt => `<li>${pt}</li>`).join(``)}
+        </ul>
+      `;
+    }
+
+    function toggleTopicDigest(topicId) {
+      appState.selectedTopic = appState.selectedTopic === topicId ? null : topicId;
+      renderTopicsStrip();
+      persistState();
+    }
+
+    /* =========================================================================
+       MODE SWITCHING
+       ========================================================================= */
+
+    function switchMode(mode) {
+      stopBlitzTimer();
+      appState.activeMode = mode;
+
+      document.querySelectorAll(`.mode-tab`).forEach(btn => {
+        if (btn.dataset.mode === mode) btn.classList.add(`active`);
+        else btn.classList.remove(`active`);
+      });
+
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function renderStage() {
+      const stage = document.getElementById(`game-stage`);
+      if (!stage) return;
+
+      if (appState.activeMode === `blitz`) renderBlitz(stage);
+      else if (appState.activeMode === `sorter`) renderSorter(stage);
+      else if (appState.activeMode === `quest`) renderQuest(stage);
+      else if (appState.activeMode === `range`) renderRange(stage);
+      else if (appState.activeMode === `quiz`) renderQuiz(stage);
+    }
+
+    /* =========================================================================
+       GAME 1: BLITZ (ПРАВДА ИЛИ ЛОЖЬ)
+       ========================================================================= */
+
+    function getFilteredBlitzQuestions() {
+      if (appState.blitz.filter === `all`) return BLITZ_QUESTIONS;
+      return BLITZ_QUESTIONS.filter(q => q.topic === appState.blitz.filter);
+    }
+
+    function stopBlitzTimer() {
+      if (blitzTimerId) {
+        clearInterval(blitzTimerId);
+        blitzTimerId = null;
+      }
+    }
+
+    function startBlitzTimer() {
+      stopBlitzTimer();
+      const qs = getFilteredBlitzQuestions();
+      if (appState.blitz.finished || appState.blitz.lastVerdict !== null || appState.blitz.idx >= qs.length) return;
+      blitzSecondsLeft = 15;
+      blitzPaused = false;
+      updateBlitzTimerUi();
+
+      blitzTimerId = setInterval(() => {
+        if (blitzPaused || appState.activeMode !== `blitz`) return;
+        blitzSecondsLeft -= 1;
+        updateBlitzTimerUi();
+        if (blitzSecondsLeft <= 0) {
+          stopBlitzTimer();
+          handleBlitzTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateBlitzTimerUi() {
+      const textEl = document.getElementById(`blitz-timer-text`);
+      const fillEl = document.getElementById(`blitz-timer-fill`);
+      if (textEl) textEl.textContent = `${blitzSecondsLeft} сек`;
+      if (fillEl) {
+        const pct = Math.max(0, Math.round((blitzSecondsLeft / 15) * 100));
+        fillEl.style.width = `${pct}%`;
+        if (blitzSecondsLeft <= 5) fillEl.classList.add(`urgent`);
+        else fillEl.classList.remove(`urgent`);
+      }
+    }
+
+    function renderBlitz(stage) {
+      const qs = getFilteredBlitzQuestions();
+      const topicOptions = `<option value="all" ${appState.blitz.filter === `all` ? `selected` : ``}>Все 6 тем (${BLITZ_QUESTIONS.length} карточек)</option>` +
+        TOPICS.map(t => `<option value="${t.id}" ${appState.blitz.filter === t.id ? `selected` : ``}>${t.short}</option>`).join(``);
+
+      const headerHtml = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="law-tag">Формат 01 · Скорость и точность</span>
+            <h2 class="stage-heading">Блиц-раунд: Правда или Ложь</h2>
+            <p class="stage-desc">Оцените утверждение за 15 секунд. После ответа сразу откроется точная статья и разбор нормы.</p>
+          </div>
+          <div class="stage-controls">
+            <div class="field-group">
+              <label class="field-label" for="blitz-topic-select">Фильтр темы</label>
+              <select id="blitz-topic-select" class="select-input" onchange="changeBlitzFilter(this.value)">
+                ${topicOptions}
+              </select>
+            </div>
+            <button type="button" class="btn" onclick="restartBlitz()">Начать заново</button>
+          </div>
+        </div>
+      `;
+
+      if (appState.blitz.finished || appState.blitz.idx >= qs.length) {
+        stopBlitzTimer();
+        const pct = qs.length > 0 ? Math.round((appState.blitz.correct / qs.length) * 100) : 0;
+        stage.innerHTML = headerHtml + `
+          <div class="feedback-box ${pct >= 70 ? `correct` : ``}">
+            <span class="law-tag slate">Итоги блиц-раунда</span>
+            <div class="feedback-title">Верных ответов: ${appState.blitz.correct} из ${qs.length} (${pct}%)</div>
+            <p>Набрано баллов: <strong>${appState.blitz.score}</strong>. Лучший результат в этом формате: <strong>${appState.blitz.bestPct}%</strong>.</p>
+            <div class="header-actions">
+              <button type="button" class="btn btn-primary" onclick="restartBlitz()">Пройти блиц ещё раз</button>
+              <button type="button" class="btn btn-gold" onclick="switchMode('sorter')">Перейти к формату 02: Сортировщик</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const cur = qs[appState.blitz.idx];
+      const topicObj = TOPICS.find(t => t.id === cur.topic);
+      const verdict = appState.blitz.lastVerdict;
+
+      let verdictHtml = ``;
+      if (verdict) {
+        const cls = verdict.isCorrect ? `correct` : `wrong`;
+        const title = verdict.timeout ? `Время вышло!` : (verdict.isCorrect ? `Верно! +${verdict.pts} баллов` : `Ошибка`);
+        verdictHtml = `
+          <div class="feedback-box ${cls}">
+            <span class="law-tag">${cur.cite}</span>
+            <div class="feedback-title">${title}</div>
+            <div>${cur.explain}</div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="nextBlitzCard()">
+                ${appState.blitz.idx + 1 < qs.length ? `Следующая карточка →` : `Завершить раунд →`}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = headerHtml + `
+        <div class="blitz-hud">
+          <div>
+            <div class="figure-label">Карточка</div>
+            <div class="figure-value" style="font-size: 1.35rem;">${appState.blitz.idx + 1} / ${qs.length}</div>
+          </div>
+          <div>
+            <div class="figure-label">Счет блица</div>
+            <div class="figure-value" style="font-size: 1.35rem;">${appState.blitz.score}</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="figure-label">Таймер</span>
+              <span class="figure-label" id="blitz-timer-text">${verdict ? `Пауза` : `${blitzSecondsLeft} сек`}</span>
+            </div>
+            <div class="timer-track" style="margin-top: var(--space-xs);">
+              <div class="timer-fill" id="blitz-timer-fill" style="width:${verdict ? 0 : 100}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blitz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <span class="law-tag slate">${topicObj ? topicObj.short : cur.topic}</span>
+            ${!verdict ? `<button type="button" class="btn btn-sm" onclick="toggleBlitzPause(this)">${blitzPaused ? `Продолжить таймер` : `Пауза`}</button>` : ``}
+          </div>
+          <p class="blitz-statement">${cur.text}</p>
+          <div class="blitz-actions">
+            <button type="button" class="btn btn-positive blitz-btn" ${verdict ? `disabled` : ``} onclick="answerBlitz(true)">ПРАВДА</button>
+            <button type="button" class="btn btn-danger blitz-btn" ${verdict ? `disabled` : ``} onclick="answerBlitz(false)">ЛОЖЬ</button>
+          </div>
+        </div>
+        ${verdictHtml}
+      `;
+
+      if (!verdict) startBlitzTimer();
+    }
+
+    function changeBlitzFilter(val) {
+      stopBlitzTimer();
+      appState.blitz.filter = val;
+      appState.blitz.idx = 0;
+      appState.blitz.score = 0;
+      appState.blitz.correct = 0;
+      appState.blitz.answered = 0;
+      appState.blitz.finished = false;
+      appState.blitz.lastVerdict = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function toggleBlitzPause(btn) {
+      blitzPaused = !blitzPaused;
+      if (btn) btn.textContent = blitzPaused ? `Продолжить таймер` : `Пауза`;
+    }
+
+    function answerBlitz(userVal) {
+      stopBlitzTimer();
+      const qs = getFilteredBlitzQuestions();
+      const cur = qs[appState.blitz.idx];
+      if (!cur || appState.blitz.lastVerdict) return;
+
+      const isCorrect = userVal === cur.answer;
+      const pts = isCorrect ? (10 + Math.max(0, blitzSecondsLeft)) : 0;
+
+      appState.blitz.answered += 1;
+      if (isCorrect) {
+        appState.blitz.correct += 1;
+        appState.blitz.score += pts;
+      }
+      appState.blitz.lastVerdict = { isCorrect, timeout: false, pts };
+
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function handleBlitzTimeout() {
+      const qs = getFilteredBlitzQuestions();
+      const cur = qs[appState.blitz.idx];
+      if (!cur || appState.blitz.lastVerdict) return;
+      appState.blitz.answered += 1;
+      appState.blitz.lastVerdict = { isCorrect: false, timeout: true, pts: 0 };
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function nextBlitzCard() {
+      const qs = getFilteredBlitzQuestions();
+      appState.blitz.lastVerdict = null;
+      appState.blitz.idx += 1;
+      if (appState.blitz.idx >= qs.length) {
+        appState.blitz.finished = true;
+        const pct = qs.length > 0 ? Math.round((appState.blitz.correct / qs.length) * 100) : 0;
+        appState.blitz.bestPct = Math.max(appState.blitz.bestPct || 0, pct);
+      }
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function restartBlitz() {
+      stopBlitzTimer();
+      appState.blitz.idx = 0;
+      appState.blitz.score = 0;
+      appState.blitz.correct = 0;
+      appState.blitz.answered = 0;
+      appState.blitz.finished = false;
+      appState.blitz.lastVerdict = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       GAME 2: COMPETENCY SORTER (СОРТИРОВЩИК КОМПЕТЕНЦИЙ)
+       ========================================================================= */
+
+    function renderSorter(stage) {
+      const unassigned = POWERS_ITEMS.filter(p => !appState.sorter.assignments[p.id]);
+      const assignedCount = POWERS_ITEMS.length - unassigned.length;
+
+      let summaryHtml = ``;
+      if (appState.sorter.checked) {
+        const pct = Math.round((appState.sorter.correct / POWERS_ITEMS.length) * 100);
+        summaryHtml = `
+          <div class="feedback-box ${pct >= 75 ? `correct` : ``}">
+            <span class="law-tag slate">Результат проверки полномочий</span>
+            <div class="feedback-title">Точно распределено: ${appState.sorter.correct} из ${POWERS_ITEMS.length} (${pct}%)</div>
+            <div>Набрано баллов: <strong>${appState.sorter.score}</strong>. Ошибочные карточки подсвечены слева красной полосой — перенесите их в верный уровень или начните заново.</div>
+          </div>
+        `;
+      }
+
+      const poolHtml = unassigned.length === 0
+        ? `<div class="figure-note">Все 16 полномочий распределены по уровням. Нажмите «Проверить распределение».</div>`
+        : unassigned.map(item => {
+            const isSel = selectedPowerId === item.id;
+            return `
+              <div class="power-item ${isSel ? `selected` : ``}"
+                   draggable="true"
+                   ondragstart="onPowerDragStart(event, '${item.id}')"
+                   onclick="selectPowerCard('${item.id}')">
+                <div>${item.text}</div>
+                <div class="power-quick-btns" onclick="event.stopPropagation()">
+                  ${LEVELS.map(lv => `<button type="button" class="mini-assign" onclick="assignPower('${item.id}', '${lv.id}')">→ ${lv.short}</button>`).join(``)}
+                </div>
+              </div>
+            `;
+          }).join(``);
+
+      const bucketsHtml = LEVELS.map(lv => {
+        const itemsInBucket = POWERS_ITEMS.filter(p => appState.sorter.assignments[p.id] === lv.id);
+        return `
+          <div class="bucket-card ${selectedPowerId ? `drop-ready` : ``}"
+               ondragover="event.preventDefault()"
+               ondrop="onPowerDrop(event, '${lv.id}')"
+               onclick="handleBucketClick('${lv.id}')">
+            <div class="bucket-header">
+              <span class="bucket-title">${lv.name}</span>
+              <span class="index-num">${itemsInBucket.length}</span>
+            </div>
+            ${itemsInBucket.length === 0 ? `<span class="figure-note">Перетащите карточку сюда или выберите карточку и нажмите на блок.</span>` : ``}
+            ${itemsInBucket.map(item => {
+              let checkCls = ``;
+              let citeHint = ``;
+              if (appState.sorter.checked) {
+                const isOk = item.level === lv.id;
+                checkCls = isOk ? `checked-ok` : `checked-bad`;
+                const trueLv = LEVELS.find(x => x.id === item.level);
+                citeHint = isOk
+                  ? `<span class="law-tag good">Верно · ${item.cite}</span>`
+                  : `<span class="law-tag bad">Верно: ${trueLv ? trueLv.short : item.level} (${item.cite})</span>`;
+              }
+              return `
+                <div class="power-item ${checkCls} ${selectedPowerId === item.id ? `selected` : ``}"
+                     draggable="true"
+                     ondragstart="onPowerDragStart(event, '${item.id}')"
+                     onclick="event.stopPropagation(); selectPowerCard('${item.id}')">
+                  <div>${item.text}</div>
+                  ${citeHint}
+                  <div class="power-quick-btns" onclick="event.stopPropagation()">
+                    <button type="button" class="mini-assign" onclick="unassignPower('${item.id}')">Убрать</button>
+                  </div>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        `;
+      }).join(``);
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="law-tag">Формат 02 · Архитектура управления</span>
+            <h2 class="stage-heading">Сортировщик компетенций</h2>
+            <p class="stage-desc">Распределите 16 полномочий между Правительством, Министерством просвещения, Управлением образования (Акиматом) и Колледжем.</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-primary" ${assignedCount === 0 ? `disabled` : ``} onclick="checkSorter()">Проверить (${assignedCount}/${POWERS_ITEMS.length})</button>
+            <button type="button" class="btn" onclick="resetSorter()">Сбросить</button>
+          </div>
+        </div>
+        ${summaryHtml}
+        <div class="sorter-layout">
+          <div class="sorter-pool">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="figure-label">Нераспределённые (${unassigned.length})</span>
+              ${selectedPowerId ? `<span class="law-tag">Выбрана карточка</span>` : ``}
+            </div>
+            ${poolHtml}
+          </div>
+          <div class="sorter-buckets">
+            ${bucketsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPowerCard(id) {
+      selectedPowerId = selectedPowerId === id ? null : id;
+      renderStage();
+    }
+
+    function handleBucketClick(levelId) {
+      if (!selectedPowerId) return;
+      assignPower(selectedPowerId, levelId);
+    }
+
+    function onPowerDragStart(ev, id) {
+      selectedPowerId = id;
+      if (ev && ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, id);
+      }
+    }
+
+    function onPowerDrop(ev, levelId) {
+      ev.preventDefault();
+      const id = (ev.dataTransfer && ev.dataTransfer.getData(`text/plain`)) || selectedPowerId;
+      if (id) assignPower(id, levelId);
+    }
+
+    function assignPower(powerId, levelId) {
+      appState.sorter.assignments[powerId] = levelId;
+      appState.sorter.checked = false;
+      selectedPowerId = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function unassignPower(powerId) {
+      delete appState.sorter.assignments[powerId];
+      appState.sorter.checked = false;
+      selectedPowerId = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function checkSorter() {
+      let correct = 0;
+      POWERS_ITEMS.forEach(item => {
+        if (appState.sorter.assignments[item.id] === item.level) correct += 1;
+      });
+      const pct = Math.round((correct / POWERS_ITEMS.length) * 100);
+      appState.sorter.checked = true;
+      appState.sorter.correct = correct;
+      appState.sorter.score = correct * 15;
+      appState.sorter.finished = Object.keys(appState.sorter.assignments).length === POWERS_ITEMS.length;
+      appState.sorter.bestPct = Math.max(appState.sorter.bestPct || 0, pct);
+      selectedPowerId = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function resetSorter() {
+      appState.sorter.assignments = {};
+      appState.sorter.checked = false;
+      appState.sorter.correct = 0;
+      appState.sorter.score = 0;
+      appState.sorter.finished = false;
+      selectedPowerId = null;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       GAME 3: DIRECTOR QUEST (СИМУЛЯТОР ДИРЕКТОРА)
+       ========================================================================= */
+
+    function renderQuest(stage) {
+      const cIdx = appState.quest.activeCaseIdx || 0;
+      const caseDef = QUEST_CASES[cIdx];
+      const caseState = appState.quest.cases[cIdx];
+
+      const navHtml = QUEST_CASES.map((c, idx) => {
+        const st = appState.quest.cases[idx];
+        const isActive = idx === cIdx;
+        return `
+          <button type="button" class="case-pill-btn ${isActive ? `active` : ``}" onclick="selectQuestCase(${idx})">
+            <span class="figure-label" style="${isActive ? `color: var(--primary-container);` : ``}">Кейс 0${idx + 1} · ${st.done ? `Завершён` : `Шаг ${st.stepIdx + 1}/3`}</span>
+            <span style="font-weight:700;font-size:var(--label-size);">${c.title}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const lawCls = caseState.law >= 75 ? `good` : (caseState.law >= 45 ? `warn` : `bad`);
+      const trustCls = caseState.trust >= 75 ? `good` : (caseState.trust >= 45 ? `warn` : `bad`);
+
+      let sceneBody = ``;
+      if (caseState.done) {
+        const avg = Math.round((caseState.law + caseState.trust) / 2);
+        sceneBody = `
+          <div class="feedback-box ${avg >= 70 ? `correct` : ``}">
+            <span class="law-tag slate">Итог управленческого кейса</span>
+            <div class="feedback-title">Рейтинг директора по кейсу: ${avg}%</div>
+            <div>Правовая безупречность: <strong>${caseState.law}%</strong> · Доверие коллектива: <strong>${caseState.trust}%</strong>.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+            <span class="figure-label">Хронология принятых решений</span>
+            ${caseState.history.map((h, i) => `
+              <div class="feedback-box ${h.quality === `good` ? `correct` : (h.quality === `bad` ? `wrong` : ``)}">
+                <div class="figure-label">Шаг ${i + 1}</div>
+                <div><strong>Ваш выбор:</strong> ${h.choiceText}</div>
+                <div>${h.feedback}</div>
+              </div>
+            `).join(``)}
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" onclick="restartQuestCase(${cIdx})">Переиграть кейс</button>
+            ${cIdx + 1 < QUEST_CASES.length ? `<button type="button" class="btn btn-gold" onclick="selectQuestCase(${cIdx + 1})">Следующий кейс →</button>` : `<button type="button" class="btn btn-gold" onclick="switchMode('range')">К формату 04: Числовой тир →</button>`}
+          </div>
+        `;
+      } else {
+        const stepDef = caseDef.steps[caseState.stepIdx];
+        const lastStepHist = caseState.history.length === caseState.stepIdx + 1 ? caseState.history[caseState.stepIdx] : null;
+
+        sceneBody = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+            <span class="law-tag">${caseDef.tag}</span>
+            <span class="figure-label">Ситуация ${caseState.stepIdx + 1} из ${caseDef.steps.length}</span>
+          </div>
+          <p style="margin:0;color:var(--on-surface-variant);">${caseDef.intro}</p>
+          <h3 style="margin:0;font-family:var(--font-headline);font-size:var(--subhead-size);">${stepDef.prompt}</h3>
+          <div class="quest-options">
+            ${stepDef.options.map((opt, oIdx) => {
+              let cls = ``;
+              if (lastStepHist && lastStepHist.optIdx === oIdx) {
+                cls = opt.quality === `good` ? `chosen-good` : (opt.quality === `mid` ? `chosen-mid` : `chosen-bad`);
+              }
+              return `
+                <button type="button" class="quest-opt-btn ${cls}" ${lastStepHist ? `disabled` : ``} onclick="chooseQuestOption(${oIdx})">
+                  <span class="index-num">${oIdx + 1}</span>
+                  <span>${opt.text}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+          ${lastStepHist ? `
+            <div class="feedback-box ${lastStepHist.quality === `good` ? `correct` : (lastStepHist.quality === `bad` ? `wrong` : ``)}">
+              <div class="feedback-title">${lastStepHist.quality === `good` ? `Законное управленческое решение` : (lastStepHist.quality === `mid` ? `Компромисс с рисками` : `Правовой риск / Нарушение НПА`)}</div>
+              <div>${lastStepHist.feedback}</div>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="advanceQuestStep()">
+                  ${caseState.stepIdx + 1 < caseDef.steps.length ? `Следующий шаг →` : `Подвести итог кейса →`}
+                </button>
+              </div>
+            </div>
+          ` : ``}
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="law-tag">Формат 03 · Ветвящиеся последствия</span>
+            <h2 class="stage-heading">Правовой квест / Симулятор директора</h2>
+            <p class="stage-desc">Принимайте управленческие решения в 4 реальных ситуациях колледжа и следите за правовыми и кадровыми последствиями.</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn" onclick="restartQuestCase(${cIdx})">Сбросить текущий кейс</button>
+          </div>
+        </div>
+
+        <div class="quest-cases-nav">${navHtml}</div>
+
+        <div class="quest-layout">
+          <div class="quest-scene">${sceneBody}</div>
+          <aside class="quest-sidebar" aria-label="Показатели директора">
+            <span class="figure-label">Индикаторы управления</span>
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>Правовая безупречность</span>
+                <strong>${caseState.law}%</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill ${lawCls}" style="width:${caseState.law}%"></div>
+              </div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>Доверие коллектива</span>
+                <strong>${caseState.trust}%</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill ${trustCls}" style="width:${caseState.trust}%"></div>
+              </div>
+            </div>
+            <div class="figure-note">
+              Пройдено кейсов: ${appState.quest.cases.filter(c => c.done).length} из ${QUEST_CASES.length}. Стартовый уровень каждого индикатора — 50%.
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function selectQuestCase(idx) {
+      appState.quest.activeCaseIdx = idx;
+      renderStage();
+      persistState();
+    }
+
+    function chooseQuestOption(optIdx) {
+      const cIdx = appState.quest.activeCaseIdx;
+      const caseDef = QUEST_CASES[cIdx];
+      const cs = appState.quest.cases[cIdx];
+      if (cs.done || cs.history.length > cs.stepIdx) return;
+
+      const opt = caseDef.steps[cs.stepIdx].options[optIdx];
+      cs.law = Math.max(0, Math.min(100, cs.law + opt.deltaLaw));
+      cs.trust = Math.max(0, Math.min(100, cs.trust + opt.deltaTrust));
+      cs.history.push({
+        optIdx,
+        quality: opt.quality,
+        choiceText: opt.text,
+        feedback: opt.feedback
+      });
+
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function advanceQuestStep() {
+      const cIdx = appState.quest.activeCaseIdx;
+      const caseDef = QUEST_CASES[cIdx];
+      const cs = appState.quest.cases[cIdx];
+      if (cs.stepIdx + 1 < caseDef.steps.length) {
+        cs.stepIdx += 1;
+      } else {
+        cs.done = true;
+        const doneCases = appState.quest.cases.filter(c => c.done);
+        const avg = Math.round(doneCases.reduce((a, c) => a + (c.law + c.trust) / 2, 0) / QUEST_CASES.length);
+        appState.quest.bestPct = Math.max(appState.quest.bestPct || 0, avg);
+      }
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function restartQuestCase(idx) {
+      appState.quest.cases[idx] = {
+        stepIdx: 0,
+        law: 50,
+        trust: 50,
+        history: [],
+        done: false
+      };
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       GAME 4: NUMBER RANGE (ЧИСЛОВОЙ ТИР: НАЙДИ СООТВЕТСТВИЕ)
+       ========================================================================= */
+
+    function getShuffledFormulas(roundIdx) {
+      const pairs = RANGE_ROUNDS[roundIdx].pairs;
+      /* Deterministic permutation per round so order stays stable during interaction */
+      const order = roundIdx === 0 ? [3, 0, 6, 1, 7, 2, 5, 4] : [4, 1, 7, 0, 5, 2, 6, 3];
+      return order.map(i => pairs[i]);
+    }
+
+    function renderRange(stage) {
+      const rIdx = appState.range.roundIdx || 0;
+      const round = RANGE_ROUNDS[rIdx];
+      const shuffledFormulas = getShuffledFormulas(rIdx);
+      const matchedSet = new Set(appState.range.matchedIds || []);
+      const roundMatchedCount = round.pairs.filter(p => matchedSet.has(p.id)).length;
+      const allMatchedThisRound = roundMatchedCount === round.pairs.length;
+
+      const acc = appState.range.attempts > 0 ? Math.round((appState.range.hits / appState.range.attempts) * 100) : 100;
+
+      let statusBanner = ``;
+      if (allMatchedThisRound) {
+        statusBanner = `
+          <div class="feedback-box correct">
+            <span class="law-tag good">Раунд пройден</span>
+            <div class="feedback-title">Все 8 нормативов поражены! Точность стрельбы: ${acc}%</div>
+            <div class="header-actions">
+              ${rIdx === 0
+                ? `<button type="button" class="btn btn-primary" onclick="switchRangeRound(1)">Перейти ко 2 раунду →</button>`
+                : `<button type="button" class="btn btn-gold" onclick="switchMode('quiz')">Перейти к Супер-викторине →</button>`}
+              <button type="button" class="btn" onclick="resetRange()">Начать тир заново</button>
+            </div>
+          </div>
+        `;
+      } else if (rangeMissPair) {
+        statusBanner = `
+          <div class="feedback-box wrong">
+            <div class="feedback-title">Промах!</div>
+            <div>Норматив «${rangeMissPair.num}» относится к другой формулировке. Выберите пару заново.</div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="law-tag">Формат 04 · Точность нормативов</span>
+            <h2 class="stage-heading">Числовой тир: Найди соответствие</h2>
+            <p class="stage-desc">Выберите числовую норму слева и сопоставьте её с правильной формулировкой справа. Точная серия увеличивает бонус!</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-sm ${rIdx === 0 ? `btn-primary` : ``}" onclick="switchRangeRound(0)">Раунд 1 (8 норм)</button>
+            <button type="button" class="btn btn-sm ${rIdx === 1 ? `btn-primary` : ``}" onclick="switchRangeRound(1)">Раунд 2 (8 норм)</button>
+            <button type="button" class="btn btn-sm" onclick="resetRange()">Сброс</button>
+          </div>
+        </div>
+
+        <div class="blitz-hud">
+          <div>
+            <div class="figure-label">Текущий раунд</div>
+            <div class="figure-value" style="font-size:1.25rem;">${roundMatchedCount} / ${round.pairs.length}</div>
+          </div>
+          <div>
+            <div class="figure-label">Точность выстрелов</div>
+            <div class="figure-value" style="font-size:1.25rem;">${appState.range.attempts > 0 ? `${acc}%` : `—`}</div>
+          </div>
+          <div>
+            <div class="figure-label">Очки тира (серия ×${Math.min(3, 1 + Math.floor((appState.range.streak || 0) / 3))})</div>
+            <div class="figure-value" style="font-size:1.25rem;">${appState.range.score}</div>
+          </div>
+        </div>
+
+        ${statusBanner}
+
+        <div class="range-arena">
+          <div class="targets-col">
+            <span class="figure-label">1. Нормативные цифры и сроки</span>
+            ${round.pairs.map(p => {
+              const isMatched = matchedSet.has(p.id);
+              const isSel = selectedRangeNumId === p.id;
+              const isMiss = rangeMissPair && rangeMissPair.numId === p.id;
+              return `
+                <button type="button"
+                        class="target-tile ${isMatched ? `matched` : ``} ${isSel ? `selected` : ``} ${isMiss ? `miss` : ``}"
+                        ${isMatched ? `disabled` : ``}
+                        onclick="selectRangeNum('${p.id}')">
+                  <span class="target-num">${p.num}</span>
+                  <span class="law-tag ${isMatched ? `good` : `slate`}">${isMatched ? `Поражено` : `Цель`}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+
+          <div class="formulas-col">
+            <span class="figure-label">2. Правовые формулировки</span>
+            ${shuffledFormulas.map(p => {
+              const isMatched = matchedSet.has(p.id);
+              const isSel = selectedRangeLabelId === p.id;
+              const isMiss = rangeMissPair && rangeMissPair.labelId === p.id;
+              return `
+                <button type="button"
+                        class="target-tile ${isMatched ? `matched` : ``} ${isSel ? `selected` : ``} ${isMiss ? `miss` : ``}"
+                        ${isMatched ? `disabled` : ``}
+                        onclick="selectRangeLabel('${p.id}')">
+                  <span class="formula-text">${p.label}</span>
+                  ${isMatched ? `<span class="law-tag good">${p.num}</span>` : ``}
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRangeNum(id) {
+      rangeMissPair = null;
+      selectedRangeNumId = selectedRangeNumId === id ? null : id;
+      if (selectedRangeNumId && selectedRangeLabelId) evaluateRangeShot();
+      else renderStage();
+    }
+
+    function selectRangeLabel(id) {
+      rangeMissPair = null;
+      selectedRangeLabelId = selectedRangeLabelId === id ? null : id;
+      if (selectedRangeNumId && selectedRangeLabelId) evaluateRangeShot();
+      else renderStage();
+    }
+
+    function evaluateRangeShot() {
+      const nId = selectedRangeNumId;
+      const lId = selectedRangeLabelId;
+      selectedRangeNumId = null;
+      selectedRangeLabelId = null;
+      appState.range.attempts += 1;
+
+      if (nId === lId) {
+        appState.range.hits += 1;
+        appState.range.streak = (appState.range.streak || 0) + 1;
+        const mult = Math.min(3, 1 + Math.floor(appState.range.streak / 3));
+        appState.range.score += 15 * mult;
+        if (!appState.range.matchedIds.includes(nId)) {
+          appState.range.matchedIds.push(nId);
+        }
+        const totalPairs = RANGE_ROUNDS[0].pairs.length + RANGE_ROUNDS[1].pairs.length;
+        if (appState.range.matchedIds.length >= totalPairs) {
+          appState.range.finished = true;
+        }
+        const acc = Math.round((appState.range.hits / appState.range.attempts) * 100);
+        const progressRatio = appState.range.matchedIds.length / totalPairs;
+        appState.range.bestPct = Math.max(appState.range.bestPct || 0, Math.round(progressRatio * acc));
+      } else {
+        appState.range.streak = 0;
+        const numObj = RANGE_ROUNDS.flatMap(r => r.pairs).find(p => p.id === nId);
+        rangeMissPair = { numId: nId, labelId: lId, num: numObj ? numObj.num : `` };
+      }
+
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function switchRangeRound(idx) {
+      rangeMissPair = null;
+      selectedRangeNumId = null;
+      selectedRangeLabelId = null;
+      appState.range.roundIdx = idx;
+      renderStage();
+      persistState();
+    }
+
+    function resetRange() {
+      rangeMissPair = null;
+      selectedRangeNumId = null;
+      selectedRangeLabelId = null;
+      appState.range.matchedIds = [];
+      appState.range.attempts = 0;
+      appState.range.hits = 0;
+      appState.range.streak = 0;
+      appState.range.score = 0;
+      appState.range.finished = false;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       GAME 5: SUPER QUIZ (СУПЕР-ВИКТОРИНА С КАТЕГОРИЯМИ)
+       ========================================================================= */
+
+    function renderQuiz(stage) {
+      const qz = appState.quiz;
+      const totalQuestions = QUIZ_DATA.length * 3;
+      const answeredCount = Object.keys(qz.answeredMap).length;
+      const correctCount = Object.values(qz.answeredMap).filter(Boolean).length;
+
+      const livesHtml = [0, 1, 2].map(i => {
+        const alive = i < qz.lives;
+        return `<span class="life-dot ${alive ? `` : `lost`}" aria-label="${alive ? `Активная жизнь` : `Потерянная жизнь`}">${alive ? `♥` : `×`}</span>`;
+      }).join(``);
+
+      const hudHtml = `
+        <div class="quiz-hud">
+          <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+            <div>
+              <span class="figure-label">Жизни</span>
+              <div class="lives-strip" style="margin-top:4px;">${livesHtml}</div>
+            </div>
+            <div>
+              <span class="figure-label">Баллы викторины</span>
+              <div class="figure-value" style="font-size:1.3rem;">${qz.score}</div>
+            </div>
+            <div>
+              <span class="figure-label">Пройдено вопросов</span>
+              <div class="figure-value" style="font-size:1.3rem;">${answeredCount} / ${totalQuestions}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <span class="law-tag slate">50/50: ${qz.hints5050}</span>
+            <span class="law-tag slate">Статья НПА: ${qz.hintsNpa}</span>
+          </div>
+        </div>
+      `;
+
+      let mainAreaHtml = ``;
+
+      if (qz.lives <= 0 || answeredCount === totalQuestions) {
+        const overallExamPct = Math.round((correctCount / totalQuestions) * 100);
+        const catStats = QUIZ_DATA.map(cat => {
+          let cOk = 0;
+          let cTot = 0;
+          cat.questions.forEach(q => {
+            const key = `${cat.catId}_${q.tier}`;
+            if (key in qz.answeredMap) {
+              cTot++;
+              if (qz.answeredMap[key]) cOk++;
+            }
+          });
+          const cPct = cTot > 0 ? Math.round((cOk / 3) * 100) : 0;
+          return { name: cat.catName, cOk, cPct };
+        });
+
+        const weakCats = catStats.filter(s => s.cPct < 67).map(s => s.name);
+
+        mainAreaHtml = `
+          <div class="readiness-report">
+            <span class="law-tag ${qz.lives <= 0 ? `bad` : `good`}">
+              ${qz.lives <= 0 ? `Попытка завершена (закончились жизни)` : `Супер-викторина пройдена полностью!`}
+            </span>
+            <div class="feedback-title">Итоговая шкала готовности к экзамену по викторине: ${overallExamPct}%</div>
+            <div class="readiness-bar-track" style="height:12px;">
+              <div class="readiness-bar-fill" style="width:${overallExamPct}%;background:${overallExamPct >= 70 ? `var(--positive)` : `var(--warning)`};"></div>
+            </div>
+            <p style="margin:0;">Правильных ответов: <strong>${correctCount} из ${totalQuestions}</strong>. Набрано очков: <strong>${qz.score}</strong>. ${weakCats.length > 0 ? `Рекомендуется повторить: <strong>${weakCats.join(`, `)}</strong>.` : `Отличное владение всеми 6 нормативными актами!`}</p>
+            <div class="cat-breakdown">
+              ${catStats.map(cs => `
+                <div class="figure-card">
+                  <span class="figure-label">${cs.name}</span>
+                  <span class="figure-value" style="font-size:1.35rem;">${cs.cOk} / 3 (${cs.cPct}%)</span>
+                  <div class="readiness-bar-track">
+                    <div class="readiness-bar-fill" style="width:${cs.cPct}%"></div>
+                  </div>
+                </div>
+              `).join(``)}
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="restartQuiz()">Пройти супер-викторину заново</button>
+            </div>
+          </div>
+        `;
+      } else if (qz.activeQuestion) {
+        const { catIdx, qIdx } = qz.activeQuestion;
+        const cat = QUIZ_DATA[catIdx];
+        const qObj = cat.questions[qIdx];
+        const key = `${cat.catId}_${qObj.tier}`;
+        const hasResult = qz.lastResult && qz.lastResult.key === key;
+
+        mainAreaHtml = `
+          <div class="quiz-active-q">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+              <span class="law-tag">${cat.catName} · ${qObj.tier} баллов</span>
+              <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" ${hasResult || qz.hints5050 <= 0 || qz.eliminatedOpts.length > 0 ? `disabled` : ``} onclick="useQuizHint5050()">Подсказка 50/50 (${qz.hints5050})</button>
+                <button type="button" class="btn btn-sm" ${hasResult || qz.hintsNpa <= 0 || qz.npaHintShown ? `disabled` : ``} onclick="useQuizHintNpa()">Ссылка на НПА (${qz.hintsNpa})</button>
+                <button type="button" class="btn btn-sm" onclick="closeQuizQuestion()">← К матрице категорий</button>
+              </div>
+            </div>
+
+            ${qz.npaHintShown ? `<div class="feedback-box"><strong>Подсказка по норме:</strong> ${qObj.hint}</div>` : ``}
+
+            <h3 style="margin:0;font-family:var(--font-headline);font-size:var(--headline-size);line-height:1.25;">${qObj.q}</h3>
+
+            <div class="quiz-options-grid">
+              ${qObj.opts.map((optText, oIdx) => {
+                const isElim = qz.eliminatedOpts.includes(oIdx);
+                let btnCls = ``;
+                if (hasResult) {
+                  if (oIdx === qObj.ans) btnCls = `btn-positive`;
+                  else if (oIdx === qz.lastResult.chosen && oIdx !== qObj.ans) btnCls = `btn-danger`;
+                }
+                return `
+                  <button type="button"
+                          class="btn ${btnCls}"
+                          style="justify-content:flex-start;text-align:left;min-height:56px;padding:var(--space-md);"
+                          ${hasResult || isElim ? `disabled` : ``}
+                          onclick="answerQuizOption(${oIdx})">
+                    <span class="index-num">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${isElim ? `— вариант исключён —` : optText}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+
+            ${hasResult ? `
+              <div class="feedback-box ${qz.lastResult.ok ? `correct` : `wrong`}">
+                <div class="feedback-title">${qz.lastResult.ok ? `Верно! +${qObj.tier} баллов` : `Неверно (−1 жизнь)`}</div>
+                <div>${qObj.explain}</div>
+                <div>
+                  <button type="button" class="btn btn-primary" onclick="closeQuizQuestion()">Вернуться к выбору категории →</button>
+                </div>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      } else {
+        mainAreaHtml = `
+          <div class="quiz-board">
+            ${QUIZ_DATA.map((cat, cIdx) => `
+              <div class="quiz-cat-card">
+                <span class="figure-label">Категория 0${cIdx + 1}</span>
+                <div class="quiz-cat-title">${cat.catName}</div>
+                <div class="quiz-tier-btns">
+                  ${cat.questions.map((q, qIdx) => {
+                    const key = `${cat.catId}_${q.tier}`;
+                    const done = key in qz.answeredMap;
+                    const ok = qz.answeredMap[key];
+                    const cls = done ? (ok ? `answered-ok` : `answered-bad`) : ``;
+                    return `
+                      <button type="button" class="tier-btn ${cls}" ${done ? `disabled` : ``} onclick="openQuizQuestion(${cIdx}, ${qIdx})">
+                        <span>${q.tier}</span>
+                        <span style="font-size:10px;">${done ? (ok ? `ВЕРНО` : `ОШИБКА`) : (q.tier === 100 ? `База` : (q.tier === 200 ? `Профи` : `Эксперт`))}</span>
+                      </button>
+                    `;
+                  }).join(``)}
+                </div>
+              </div>
+            `).join(``)}
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="law-tag">Формат 05 · Экзаменационная матрица</span>
+            <h2 class="stage-heading">Супер-викторина с категориями</h2>
+            <p class="stage-desc">Выбирайте вопросы разной сложности (100 / 200 / 300) по всем 6 законодательным блокам. Берегите 3 жизни и используйте подсказки.</p>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn" onclick="restartQuiz()">Новая попытка</button>
+          </div>
+        </div>
+        ${hudHtml}
+        ${mainAreaHtml}
+      `;
+    }
+
+    function openQuizQuestion(catIdx, qIdx) {
+      appState.quiz.activeQuestion = { catIdx, qIdx };
+      appState.quiz.eliminatedOpts = [];
+      appState.quiz.npaHintShown = false;
+      appState.quiz.lastResult = null;
+      renderStage();
+      persistState();
+    }
+
+    function closeQuizQuestion() {
+      appState.quiz.activeQuestion = null;
+      appState.quiz.eliminatedOpts = [];
+      appState.quiz.npaHintShown = false;
+      appState.quiz.lastResult = null;
+      renderStage();
+      persistState();
+    }
+
+    function useQuizHint5050() {
+      const qz = appState.quiz;
+      if (!qz.activeQuestion || qz.hints5050 <= 0 || qz.eliminatedOpts.length > 0) return;
+      const qObj = QUIZ_DATA[qz.activeQuestion.catIdx].questions[qz.activeQuestion.qIdx];
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== qObj.ans);
+      qz.eliminatedOpts = [wrongIndices[1], wrongIndices[2]];
+      qz.hints5050 -= 1;
+      renderStage();
+      persistState();
+    }
+
+    function useQuizHintNpa() {
+      const qz = appState.quiz;
+      if (!qz.activeQuestion || qz.hintsNpa <= 0 || qz.npaHintShown) return;
+      qz.npaHintShown = true;
+      qz.hintsNpa -= 1;
+      renderStage();
+      persistState();
+    }
+
+    function answerQuizOption(oIdx) {
+      const qz = appState.quiz;
+      if (!qz.activeQuestion) return;
+      const cat = QUIZ_DATA[qz.activeQuestion.catIdx];
+      const qObj = cat.questions[qz.activeQuestion.qIdx];
+      const key = `${cat.catId}_${qObj.tier}`;
+      if (key in qz.answeredMap) return;
+
+      const ok = oIdx === qObj.ans;
+      qz.answeredMap[key] = ok;
+      if (ok) {
+        qz.score += qObj.tier;
+      } else {
+        qz.lives = Math.max(0, qz.lives - 1);
+      }
+
+      const totalQ = QUIZ_DATA.length * 3;
+      const answeredCount = Object.keys(qz.answeredMap).length;
+      const correctCount = Object.values(qz.answeredMap).filter(Boolean).length;
+      const pct = Math.round((correctCount / totalQ) * 100);
+      qz.bestPct = Math.max(qz.bestPct || 0, pct);
+
+      if (qz.lives <= 0 || answeredCount === totalQ) {
+        qz.finished = true;
+      }
+
+      qz.lastResult = { key, ok, chosen: oIdx };
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    function restartQuiz() {
+      const prevBest = appState.quiz.bestPct || 0;
+      appState.quiz = createDefaultState().quiz;
+      appState.quiz.bestPct = prevBest;
+      renderStage();
+      renderTelemetry();
+      persistState();
+    }
+
+    /* =========================================================================
+       GLOBAL RESET & EXPORT REPORT
+       ========================================================================= */
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      stopBlitzTimer();
+      appState = createDefaultState();
+      renderTopicsStrip();
+      switchMode(`blitz`);
+    }
+
+    function exportProgressReport() {
+      const m = computeMetrics();
+      const lines = [
+        `ОТЧЕТ О ГОТОВНОСТИ ПО ЗАКОНОДАТЕЛЬСТВУ РК (ТиПО, ТРУД, ПЕДАГОГИКА, АНТИКОРРУПЦИЯ)`,
+        `Общая готовность к экзамену: ${m.readiness}% (${getRankLabel(m.readiness)})`,
+        `Набрано баллов: ${m.totalScore}`,
+        `Завершено форматов: ${m.completedCount} из 5`,
+        `Точность ответов: ${m.accuracy === null ? `нет данных` : m.accuracy + `%`}`,
+        ``,
+        `Детализация по форматам:`,
+        `1. Блиц-раунд (Правда/Ложь): лучший результат ${m.bPct}%`,
+        `2. Сортировщик компетенций: лучший результат ${m.sPct}%`,
+        `3. Симулятор директора (кейсы): лучший результат ${m.qPct}%`,
+        `4. Числовой тир: лучший результат ${m.rPct}%`,
+        `5. Супер-викторина: лучший результат ${m.zPct}%`
+      ];
+      const text = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: text,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `gotovnost_rk_tipo.txt`
+        });
+      }
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS FOR BLITZ
+       ========================================================================= */
+
+    document.addEventListener(`keydown`, function (ev) {
+      if (appState.activeMode !== `blitz`) return;
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : ``;
+      if (tag === `select` || tag === `input` || tag === `textarea`) return;
+      if (ev.key === `1` || ev.key === `ArrowLeft`) {
+        if (!appState.blitz.lastVerdict && !appState.blitz.finished) answerBlitz(true);
+      } else if (ev.key === `2` || ev.key === `ArrowRight`) {
+        if (!appState.blitz.lastVerdict && !appState.blitz.finished) answerBlitz(false);
+      } else if (ev.key === `Enter` && appState.blitz.lastVerdict) {
+        nextBlitzCard();
+      }
+    });
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            appState = deepMergeState(saved);
+          }
+        }
+      } catch (e) {
+        /* Start with fresh default state */
+      }
+
+      renderTopicsStrip();
+      switchMode(appState.activeMode || `blitz`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        /* Ignore if outside host */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

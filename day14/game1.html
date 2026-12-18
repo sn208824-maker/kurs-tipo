@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Симулятор экспертизы ГОСО ТиПО и ПО — Приказ МП РК № 348</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-container: #e3edf0;
+      --tertiary: #785008;
+      --tertiary-container: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fdeceb;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-container: #e4f2eb;
+      --warning: #9a5b00;
+      --warning-container: #fef3db;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Cyrillic-complete) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 72ch;
+    }
+
+    .expert-identity-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .num-input, .select-input {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .num-input:focus, .select-input:focus {
+      box-shadow: 0 0 0 2px var(--secondary);
+      outline: none;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    /* HUD Strip */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+
+    .btn-danger-ghost {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    /* Level Stepper Navigation */
+    .stepper-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-tab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .step-tab:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--primary-container);
+    }
+
+    .step-tab.active .step-tab-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .step-tab.active .step-tab-status {
+      color: var(--primary-container);
+    }
+
+    .step-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .step-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.1rem 0.375rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .step-tab-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .step-tab-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.25;
+    }
+
+    /* Main Workspace Split */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quest-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quest-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .quest-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .quest-subtitle {
+      color: var(--secondary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+      font-size: 0.9375rem;
+    }
+
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .case-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .case-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .case-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .case-pill.solved-ok {
+      box-shadow: inset 0 -3px 0 var(--positive);
+    }
+
+    .case-pill.solved-err {
+      box-shadow: inset 0 -3px 0 var(--error);
+    }
+
+    /* Case Body Components */
+    .case-dossier-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .case-dossier-box h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .case-dossier-box p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Tables */
+    .audit-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .audit-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .audit-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Interactive Controls inside Cases */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .control-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .live-meter {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .meter-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .meter-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .meter-stacked {
+      display: flex;
+      height: 18px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+
+    .meter-seg-1 { background: var(--data-1); transition: width var(--dur-short) var(--ease-out); }
+    .meter-seg-2 { background: var(--data-2); transition: width var(--dur-short) var(--ease-out); }
+    .meter-seg-3 { background: var(--data-3); transition: width var(--dur-short) var(--ease-out); }
+    .meter-seg-err { background: var(--data-4); transition: width var(--dur-short) var(--ease-out); }
+
+    /* Checkboxes / Choice Cards */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .choice-btn.selected {
+      background: var(--secondary-container);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+
+    .choice-btn.correct-choice {
+      background: var(--positive-container);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+
+    .choice-btn.wrong-choice {
+      background: var(--error-container);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .choice-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .choice-btn.selected .choice-marker {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Statement Toggle Rows (True/Violation) */
+    .statement-row {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .toggle-pair {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .chip-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-toggle:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .chip-toggle.active-yes {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .chip-toggle.active-no {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .chip-toggle.active-sel {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Descriptor Matcher Matrix */
+    .descriptor-row {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tier-selector-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .tier-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tier-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .tier-btn.selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Visual Subgroup Splitter */
+    .subgroup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .subgroup-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .dots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .student-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--data-1);
+    }
+
+    .student-dot.oop {
+      background: var(--data-2);
+    }
+
+    .student-dot.over {
+      background: var(--data-4);
+    }
+
+    /* Regulatory Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-box.ok {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+
+    .feedback-box.err {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .norm-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+    }
+
+    /* Aside Reference Sidebar */
+    .aside-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .norm-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .norm-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .norm-item strong {
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .case-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Certificate View */
+    .certificate-frame {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 0 6px var(--background), inset 0 0 0 7px var(--outline-variant);
+      padding: var(--space-xl);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .cert-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .cert-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: center;
+      border-radius: var(--badge-radius);
+    }
+
+    .cert-recipient {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .badge-ok { background: var(--positive-container); color: var(--positive); }
+    .badge-warn { background: var(--warning-container); color: var(--warning); }
+    .badge-err { background: var(--error-container); color: var(--error); }
+
+    .inline-notice {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Footer sources */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 920px) {
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stepper-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hud-grid { grid-template-columns: minmax(0, 1fr); }
+      .stepper-nav { grid-template-columns: minmax(0, 1fr); }
+      .tier-selector-group { grid-template-columns: minmax(0, 1fr); }
+      .statement-row { grid-template-columns: minmax(0, 1fr); }
+      .certificate-frame { padding: var(--space-md); }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: var(--surface-container-low); }
+      .page-grid { max-width: 100%; padding: 0; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header no-print">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            ДЕНЬ 2 ИНТЕНСИВА · ГОСО ТИПО И ПО
+          </span>
+          <span class="dossier-meta">ПРИКАЗ МП РК № 348 · ПРИКАЗ № 385 · ЗАКОН «ОБ ОБРАЗОВАНИИ» · ТК РК</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" id="btn-timer-toggle" onclick="toggleTimer()">
+            Пауза таймера
+          </button>
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-all" onclick="handleResetClick(this)">
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+
+      <h1 class="title">Экспертиза учебных планов и программ ТиПО и ПО</h1>
+      <p class="standfirst">Роль: Главный эксперт учебно-методического управления колледжа. Проведите нормоконтроль 12 рабочих кейсов по 4 уровням и оформите сертификат эксперта.</p>
+
+      <div class="expert-identity-row">
+        <div class="field-group">
+          <label for="expert-name-input" class="field-label">ФИО главного эксперта (для сертификата и протокола)</label>
+          <input type="text" id="expert-name-input" class="text-input" value="Айгерим Нурланова" maxlength="80" oninput="onExpertNameChange(this.value)">
+        </div>
+        <div class="inline-notice" id="save-status-indicator" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <!-- Top Metrics HUD -->
+    <section class="hud-grid no-print" aria-label="Показатели экспертизы">
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-label">Прогресс аудита</span>
+          <span class="index-num">01</span>
+        </div>
+        <div class="figure-value" id="hud-progress-val">0 / 12</div>
+        <div class="progress-track"><div class="progress-fill" id="hud-progress-bar"></div></div>
+        <div class="figure-sub" id="hud-progress-sub">Кейсов проверено</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-label">Точность и баллы</span>
+          <span class="index-num">02</span>
+        </div>
+        <div class="figure-value" id="hud-score-val">0 / 120</div>
+        <div class="figure-sub" id="hud-accuracy-sub">Точность: 0%</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-label">Таймер экспертизы</span>
+          <span class="index-num">03</span>
+        </div>
+        <div class="figure-value" id="hud-timer-val">00:00</div>
+        <div class="figure-sub" id="hud-timer-sub">Идет отсчет сессии</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-head">
+          <span class="figure-label">Квалификационный ранг</span>
+          <span class="index-num">04</span>
+        </div>
+        <div class="figure-value" id="hud-rank-val" style="font-size: 1.15rem;">Эксперт-стажёр</div>
+        <div class="figure-sub" id="hud-rank-sub">Пройдите 4 уровня для аттестации</div>
+      </div>
+    </section>
+
+    <!-- Level Stepper -->
+    <nav class="stepper-nav no-print" aria-label="Уровни симулятора">
+      <button type="button" class="step-tab active" id="nav-lvl-1" onclick="selectLevel(1)">
+        <div class="step-tab-top">
+          <span class="step-tab-num">УРОВЕНЬ 01</span>
+          <span class="step-tab-status" id="nav-status-1">0/3</span>
+        </div>
+        <span class="step-tab-title">Аудит кредитов и часов</span>
+      </button>
+
+      <button type="button" class="step-tab" id="nav-lvl-2" onclick="selectLevel(2)">
+        <div class="step-tab-top">
+          <span class="step-tab-num">УРОВЕНЬ 02</span>
+          <span class="step-tab-status" id="nav-status-2">0/3</span>
+        </div>
+        <span class="step-tab-title">Формула практики и мастерских</span>
+      </button>
+
+      <button type="button" class="step-tab" id="nav-lvl-3" onclick="selectLevel(3)">
+        <div class="step-tab-top">
+          <span class="step-tab-num">УРОВЕНЬ 03</span>
+          <span class="step-tab-status" id="nav-status-3">0/3</span>
+        </div>
+        <span class="step-tab-title">Калибровка дескрипторов</span>
+      </button>
+
+      <button type="button" class="step-tab" id="nav-lvl-4" onclick="selectLevel(4)">
+        <div class="step-tab-top">
+          <span class="step-tab-num">УРОВЕНЬ 04</span>
+          <span class="step-tab-status" id="nav-status-4">0/3</span>
+        </div>
+        <span class="step-tab-title">Экзаменационная комиссия</span>
+      </button>
+
+      <button type="button" class="step-tab" id="nav-lvl-5" onclick="selectLevel(5)">
+        <div class="step-tab-top">
+          <span class="step-tab-num">ИТОГ</span>
+          <span class="step-tab-status" id="nav-status-5">Досье</span>
+        </div>
+        <span class="step-tab-title">Сертификат эксперта</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <section class="quest-panel" id="main-quest-container" aria-live="polite">
+        <!-- Rendered dynamically by JS -->
+      </section>
+
+      <aside class="aside-panel no-print" id="norm-aside-container" aria-label="Нормативный справочник уровня">
+        <!-- Rendered dynamically by JS -->
+      </aside>
+    </main>
+
+    <footer class="sources-footer no-print">
+      Источники: Приказ Министра просвещения РК от 03.08.2022 № 348 (Приложения 5 и 6 — ГОСО ТиПО и ГОСО ПО в редакции приказов 2023–2026 гг.); Приказ МП РК от 31.08.2022 № 385 (Приложения 3 и 4 — Типовые правила деятельности организаций ТиПО и ПО); Закон РК «Об образовании» от 27.07.2007 № 319-III (ст. 32, 33, 38, 39); Трудовой кодекс РК от 23.11.2015 № 414-V ЗРК (ст. 26).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Backtick template literals only, zero trailing commas)
+    // =========================================================================
+    const LEVEL_META = {
+      1: {
+        title: `Уровень 1. Аудит кредитов и часов`,
+        subtitle: `Нормативы учебной нагрузки, соотношение аудиторной работы, СРСП и СРС`,
+        norms: [
+          { code: `Прил. 5 п. 20 / Прил. 6 п. 16`, text: `1 академический кредит = 24 академическим часам; 1 академический час = 45 минутам.` },
+          { code: `Прил. 5 п. 16 / Прил. 6 п. 14`, text: `Максимальный объем учебной нагрузки обучающегося — не более 54 часов в неделю.` },
+          { code: `Прил. 5 п. 19 / Прил. 6 п. 15`, text: `Годовая норма — не менее 75 кредитов (1800 ч), кроме года выпуска (не менее 45 кр). Структура: 60 кр (1440 ч) аудиторной + СРСП и 15 кр (360 ч) СРС.` },
+          { code: `Лимит СРСП и дуальное обучение`, text: `Объем СРСП — не более 30% от объема каждой дисциплины и/или модуля. При дуальном обучении СРС в учебных планах не предусматривается.` },
+          { code: `Прил. 5 п. 21 / Прил. 6 п. 17`, text: `Обязательные учебные занятия: для вечерней формы — 70%, для заочной формы — 30% от очной формы обучения.` }
+        ]
+      },
+      2: {
+        title: `Уровень 2. Формула практики и мастерских`,
+        subtitle: `Пропорции практики, дуальное обучение и нормативы деления учебных групп`,
+        norms: [
+          { code: `Прил. 5 п. 8 (Стандарт ТиПО)`, text: `Производственное обучение и профессиональная практика — не менее 40% от общего объема общепрофессиональных и специальных дисциплин (или базовых и профессиональных модулей).` },
+          { code: `Прил. 5 п. 8 / Прил. 6 п. 8 (Дуальное)`, text: `При дуальном обучении производственное обучение и профессиональная практика на предприятии составляют не менее 60% от объема общепрофессиональных/специальных дисциплин или базовых/профессиональных модулей.` },
+          { code: `Приказ № 385, Прил. 3 п. 13 / Прил. 4 п. 14`, text: `Деление учебных групп в мастерских, лабораториях, на полигонах, при лабораторных/практических занятиях и по языкам/информатике: подгруппы не более 15 человек.` },
+          { code: `Подгруппы для лиц с ООП`, text: `Для лиц с особыми образовательными потребностями в мастерских и на практических занятиях учебные группы делятся на подгруппы численностью не более 8 человек.` },
+          { code: `ТК РК ст. 26 / Приказ № 385`, text: `На практиканта распространяются правила трудового распорядка и требования охраны труда; время практики засчитывается в трудовой стаж и может оплачиваться компенсационной выплатой.` }
+        ]
+      },
+      3: {
+        title: `Уровень 3. Калибровка дескрипторов`,
+        subtitle: `Уровни самостоятельности, квалификации, траектории и кредитные модели`,
+        norms: [
+          { code: `Рабочие кадры (Прил. 5 п. 23)`, text: `Деятельность с определенной долей самостоятельности исходя из поставленной задачи; стандартные и простые однотипные задачи; выбор способов действий из известных; корректировка с учетом результатов.` },
+          { code: `Специалист среднего звена (Прил. 5 п. 3, 15; Закон ст. 32)`, text: `Освоение общегуманитарных, социально-экономических, общепрофессиональных и специальных дисциплин/модулей, курсовых и дипломных работ (проектов); 225–300 кр на базе 9 кл. и 150–225 кр на базе 11 кл.` },
+          { code: `Прикладной бакалавр (Прил. 6 п. 3, 19; Закон ст. 33)`, text: `Самостоятельное управление и контроль в рамках стратегии и целей организации, аргументация выводов, самостоятельный поиск информации, многообразие способов и творческий/альтернативный подход; возможность Major (микроквалификация) и Minor.` },
+          { code: `Преемственность (Прил. 5 п. 24; Прил. 6 п. 20)`, text: `При поступлении на базе ТиПО, ПО или ВО результаты предыдущего формального образования признаются автоматически, кредиты и срок обучения сокращаются.` }
+        ]
+      },
+      4: {
+        title: `Уровень 4. Экзаменационная комиссия`,
+        subtitle: `Промежуточная аттестация, квалификационные и демонстрационные экзамены`,
+        norms: [
+          { code: `Общеобразовательные дисциплины (Прил. 5 п. 9)`, text: `Экзамены: каз. язык, рус. язык и литература (для каз. групп); рус. язык, каз. язык и литература (для рус. групп); история Казахстана, математика и дисциплина по выбору профиля — за счет часов/кредитов модуля ООД.` },
+          { code: `Квалификационный экзамен (Прил. 5 п. 9)`, text: `Проводится после освоения каждой рабочей квалификации в форме практической работы или демонстрационного экзамена в мастерских/лабораториях/учебных центрах и/или на предприятиях.` },
+          { code: `Демонстрационный экзамен (Прил. 5 п. 2, Прил. 6 п. 2)`, text: `Форма промежуточной и/или итоговой аттестации, позволяющая практически продемонстрировать освоенные профессиональные компетенции.` },
+          { code: `Особые категории (Прил. 5 п. 9, Прил. 6 п. 9)`, text: `Искусство и культура — творческие задания; ВСУЗ — комплексный экзамен по спецдисциплинам и физподготовка; лица с ООП (с несохранным интеллектом в ТиПО / с ООП в ПО) — практическая работа.` }
+        ]
+      },
+      5: {
+        title: `Итоговое досье и сертификат`,
+        subtitle: `Аттестация главного эксперта учебно-методического управления`,
+        norms: [
+          { code: `Порог аттестации`, text: `85–100% точности — «Главный эксперт УМУ высшей категории»; 65–84% — «Ведущий эксперт-методист ГОСО»; до 65% — «Эксперт-стажёр (требуется доработка)».` },
+          { code: `Хранение и экспорт`, text: `Все результаты автоматически сохраняются в сессии. Вы можете скачать официальный текстовый протокол с разбором всех 12 кейсов или распечатать сертификат.` }
+        ]
+      }
+    };
+
+    const CASES = {
+      '1-1': {
+        level: 1,
+        num: 1,
+        title: `Кейс 1.1: Баланс учебного года (1 курс, очная форма)`,
+        scenario: `На экспертизу поступил проект рабочего учебного плана (РУП) на 1-й (невыпускной) курс очной формы обучения. В проекте заявлено: итого за год — 72 кредита (1728 часов), в т.ч. аудиторная + СРСП — 54 кредита, СРС — 18 кредитов, а в пиковую неделю расписания стоит 56 академических часов. Исправьте параметры в калькуляторе до соответствия ГОСО (75 кредитов, 60 ауд+СРСП, 15 СРС, не более 54 ч/нед) и отметьте выявленные нарушения.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, гл. 3, п. 16, 19, 20`,
+        violations: [
+          { id: `v1`, label: `Годовой объем 72 кр. (1728 ч) ниже минимальной нормы 75 кредитов (1800 ч)`, correct: true },
+          { id: `v2`, label: `Нарушено соотношение СРС (18 кр вместо 15 кр) и аудиторной + СРСП (54 кр вместо 60 кр)`, correct: true },
+          { id: `v3`, label: `Пиковая недельная нагрузка 56 ч превышает предел в 54 часа в неделю`, correct: true },
+          { id: `v4`, label: `Для очной формы обучения СРС вообще запрещена по ГОСО`, correct: false }
+        ]
+      },
+      '1-2': {
+        level: 1,
+        num: 2,
+        title: `Кейс 1.2: Лимит СРСП внутри модуля и дуальный РУП`,
+        scenario: `Проверьте модуль «ПМ 03. Монтаж оборудования» объемом 10 кредитов (240 академических часов). Методист запланировал в обычной группе 96 часов на СРСП (самостоятельную работу студента под руководством педагога). Одновременно в проекте РУП для дуальной группы по этой же специальности оставлено 2 кредита (48 ч) на СРС. Настройте допустимые значения и подтвердите заключение.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 19; Приложение 6, п. 15`,
+        options: [
+          { id: `a`, label: `Оба показателя нарушают ГОСО: СРСП должно быть не более 72 ч (≤ 30% от 240 ч), а в дуальной группе СРС должно равняться 0 ч`, correct: true },
+          { id: `b`, label: `Нарушен только лимит СРСП (максимум 50%, т.е. 120 ч), а при дуальном обучении СРС обязательна в объеме 15 кредитов`, correct: false },
+          { id: `c`, label: `Оба показателя в пределах нормы: СРСП допускается до 40%, если общее число кредитов модуля равно 10`, correct: false }
+        ]
+      },
+      '1-3': {
+        level: 1,
+        num: 3,
+        title: `Кейс 1.3: Выпускной курс, формы обучения и вес кредита`,
+        scenario: `Проведите нормоконтроль трех положений пояснительной записки к рабочему учебному плану. Определите по каждому утверждению: соответствует ли оно ГОСО ТиПО и ПО или содержит нарушение.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 19, 20, 21; Приложение 6, п. 16, 17`,
+        statements: [
+          { id: `s1`, text: `На выпускном курсе (учебный год выпуска) минимальный объем учебной нагрузки составляет 48 кредитов — это соответствует норме ГОСО (не менее 45 кредитов).`, correct: `yes` },
+          { id: `s2`, text: `1 академический кредит равен 30 академическим часам, при длительности академического часа 40 минут.`, correct: `no` },
+          { id: `s3`, text: `Объем обязательных учебных занятий для вечерней формы составляет 70%, а для заочной формы — 30% от очной формы обучения.`, correct: `yes` },
+          { id: `s4`, text: `На специальности «Педагогика и методика начального обучения» на базе общего среднего образования достаточно 150 кредитов.`, correct: `no` }
+        ]
+      },
+      '2-1': {
+        level: 2,
+        num: 1,
+        title: `Кейс 2.1: Пропорция практики — стандарт vs дуальное обучение`,
+        scenario: `Перед вами два проекта учебных планов. В стандартном плане ТиПО на базовые и профессиональные модули отведено 100 кредитов, из них производственное обучение и практика — 35 кредитов (35%). В дуальном плане общепрофессиональные и специальные дисциплины/модули занимают 2000 часов, из них практика на предприятии — 1000 часов (50%). Отрегулируйте доли практики до минимально допустимых значений ГОСО и ответьте на вопрос о базе организации образования.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 8; Приложение 6, п. 8`,
+        extraQuestion: `Включаются ли в объем часов производственного обучения часы, проводимые в мастерских на базе самой организации образования?`,
+        extraOptions: [
+          { id: `inc_yes`, label: `Да, включаются (прямо предусмотрено п. 8 Приложений 5 и 6 ГОСО)`, correct: true },
+          { id: `inc_no`, label: `Нет, засчитываются только часы на сторонних предприятиях`, correct: false }
+        ]
+      },
+      '2-2': {
+        level: 2,
+        num: 2,
+        title: `Кейс 2.2: Комплектование подгрупп в мастерских и при ООП`,
+        scenario: `В колледже формируются учебные подгруппы для проведения производственного обучения в мастерских и практических занятий: (А) обычная учебная группа из 28 студентов; (Б) специальная инклюзивная группа из 14 студентов с особыми образовательными потребностями (ООП). Подберите минимально необходимое число подгрупп для каждой группы, чтобы не нарушить пределы наполняемости.`,
+        normRef: `Приказ МП РК № 385, Приложение 3, п. 13; Приложение 4, п. 14`
+      },
+      '2-3': {
+        level: 2,
+        num: 3,
+        title: `Кейс 2.3: Правовой статус обучаемого на базе практики`,
+        scenario: `Предприятие-партнер прислало протокол разногласий к типовому договору на проведение профессиональной практики и дуального обучения. Проверьте 4 тезиса предприятия на соответствие трудовому законодательству и Типовым правилам № 385.`,
+        normRef: `ТК РК ст. 26; Приказ МП РК № 385, Прил. 3 п. 35, Прил. 4 п. 31`,
+        statements: [
+          { id: `p1`, text: `В период производственного обучения и практики на обучаемого НЕ распространяются правила трудового распорядка предприятия.`, correct: `no` },
+          { id: `p2`, text: `За время прохождения практики выполнение функциональных обязанностей засчитывается в трудовой стаж обучаемого.`, correct: `yes` },
+          { id: `p3`, text: `При дуальном обучении за время практики на предприятии обучающемуся может/должна производиться компенсационная выплата.`, correct: `yes` },
+          { id: `p4`, text: `На студентов, проходящих практику на предприятии, требования по безопасности и охране труда не распространяются, пока они не приняты в штат.`, correct: `no` }
+        ]
+      },
+      '3-1': {
+        level: 3,
+        num: 1,
+        title: `Кейс 3.1: Матрица дескрипторов квалификационных ступеней`,
+        scenario: `Отнесите каждую характеристику результатов обучения и структуры программы к соответствующей квалификационной ступени: «Квалифицированные рабочие кадры», «Специалист среднего звена» или «Прикладной бакалавр».`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 3, 15, 23; Приложение 6, п. 3, 19; Закон «Об образовании» ст. 32, 33`,
+        items: [
+          { id: `d1`, text: `Вести деятельность с определенной долей самостоятельности исходя из поставленной задачи, решать стандартные и простые однотипные задачи.`, answer: `worker` },
+          { id: `d2`, text: `Выбирать способы действий из известных на основе знаний и практического опыта, корректировать деятельность с учетом полученных результатов.`, answer: `worker` },
+          { id: `d3`, text: `Изучение социально-экономических дисциплин, выполнение курсовой и дипломной работы (проекта) с возможностью выстраивания траектории от рабочей квалификации.`, answer: `specialist` },
+          { id: `d4`, text: `Вести самостоятельное управление и контроль процессами трудовой деятельности в рамках стратегии, политики и целей организации.`, answer: `bachelor` },
+          { id: `d5`, text: `Применять творческий подход: самостоятельно разрабатывать и выдвигать альтернативные варианты решения профессиональных проблем.`, answer: `bachelor` },
+          { id: `d6`, text: `Реализация программы ПО (высший колледж/училище) с возможностью получения дополнительной микроквалификации (Major) и программы Minor.`, answer: `bachelor` }
+        ]
+      },
+      '3-2': {
+        level: 3,
+        num: 2,
+        title: `Кейс 3.2: Сроки, кредиты и преемственность уровней`,
+        scenario: `Отдел приема передал на согласование 3 индивидуальные траектории поступления и перезачета кредитов. Проверьте, верно ли определены объемы обязательного обучения и правила преемственности согласно моделям учебных планов ГОСО ТиПО и ПО.`,
+        normRef: `Приказ МП РК № 348, Прил. 5 (Прил. 1–2), п. 24; Прил. 6 (Модель учебного плана ПО), п. 20`,
+        statements: [
+          { id: `t1`, text: `При подготовке специалиста среднего звена на базе основного среднего образования (9 кл.) обязательное обучение составляет 225–300 кредитов (включая 75 кредитов модуля «Общеобразовательные дисциплины»).`, correct: `yes` },
+          { id: `t2`, text: `На программе ПО (прикладной бакалавр) для поступающих на базе ТиПО с квалификацией специалиста среднего звена обязательное обучение составляет 75 кредитов (1800 ч), общеобязательные модули уже не изучаются.`, correct: `yes` },
+          { id: `t3`, text: `При поступлении в колледж на базе ранее освоенного технического и профессионального или высшего образования результаты обучения НЕ признаются, а срок обучения остается полным.`, correct: `no` },
+          { id: `t4`, text: `Организация ТиПО не имеет права самостоятельно признавать результаты неформального образования и микроквалификаций.`, correct: `no` }
+        ]
+      },
+      '3-3': {
+        level: 3,
+        num: 3,
+        title: `Кейс 3.3: Калибровка реальных производственных задач`,
+        scenario: `Сопоставьте три производственные ситуации с квалификационной ступенью выпускника, чьим дескрипторам они соответствуют.`,
+        normRef: `Приказ МП РК № 348, Прил. 5 п. 23; Прил. 6 п. 19; Закон ст. 32–33`,
+        items: [
+          { id: `w1`, text: `Выпускник по готовой технологической карте выполняет типовую сварку шва, выбирая известный режим из справочника и корректируя ток по виду шва.`, answer: `worker` },
+          { id: `w2`, text: `Техник-механик после защиты курсового и дипломного проектов организует работу смены цеха и применяет общепрофессиональные и социально-экономические знания.`, answer: `specialist` },
+          { id: `w3`, text: `Руководитель участка самостоятельно ищет новые технологические данные, аргументирует выводы команде и предлагает альтернативный способ перенастройки линии в рамках стратегии предприятия.`, answer: `bachelor` }
+        ]
+      },
+      '4-1': {
+        level: 4,
+        num: 1,
+        title: `Кейс 4.1: Пакет экзаменов по общеобразовательным дисциплинам`,
+        scenario: `Сформируйте обязательный перечень экзаменов промежуточной аттестации по модулю «Общеобразовательные дисциплины» для учебной группы с КАЗАХСКИМ языком обучения и укажите источник учебных часов для их проведения.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 9`,
+        subjects: [
+          { id: `sub_kaz`, label: `Казахский язык`, required: true },
+          { id: `sub_ruslit`, label: `Русский язык и литература`, required: true },
+          { id: `sub_kazlit`, label: `Казахский язык и литература (как в неказахских группах)`, required: false },
+          { id: `sub_hist`, label: `История Казахстана`, required: true },
+          { id: `sub_math`, label: `Математика`, required: true },
+          { id: `sub_choice`, label: `Дисциплина по выбору организации образования согласно профилю специальности`, required: true },
+          { id: `sub_eng`, label: `Иностранный язык (обязательный экзамен для всех профилей без выбора)`, required: false }
+        ],
+        hourSourceOptions: [
+          { id: `src_mod`, label: `За счет кредитов/часов, выделенных на модуль «Общеобразовательные дисциплины»`, correct: true },
+          { id: `src_srs`, label: `За счет часов СРС (самостоятельной работы студента) сверх учебного плана`, correct: false },
+          { id: `src_fac`, label: `Исключительно за счет факультативных занятий (до 4 часов в неделю)`, correct: false }
+        ]
+      },
+      '4-2': {
+        level: 4,
+        num: 2,
+        title: `Кейс 4.2: Организация квалификационного и демонстрационного экзамена`,
+        scenario: `Председатель экзаменационной комиссии проверяет регламент проведения квалификационного и демонстрационного экзаменов. Выберите корректные формулировки по каждому пункту регламента.`,
+        normRef: `Приказ МП РК № 348, Прил. 5 п. 2, 9; Прил. 6 п. 2, 9; Закон «Об образовании» ст. 39 п. 5`,
+        questions: [
+          {
+            id: `q1`,
+            prompt: `1. Когда проводится квалификационный экзамен в организации ТиПО?`,
+            options: [
+              { id: `q1_a`, label: `После освоения каждой рабочей квалификации`, correct: true },
+              { id: `q1_b`, label: `Только один раз в конце последнего года обучения после защиты дипломного проекта`, correct: false }
+            ]
+          },
+          {
+            id: `q2`,
+            prompt: `2. В какой форме и где допускается проведение квалификационного экзамена?`,
+            options: [
+              { id: `q2_a`, label: `В форме практической работы или демонстрационного экзамена — в мастерских, лабораториях, учебных центрах ТиПО/ПО и/или на производственных площадках предприятий`, correct: true },
+              { id: `q2_b`, label: `Исключительно в форме устного билетного экзамена в лекционной аудитории колледжа`, correct: false }
+            ]
+          },
+          {
+            id: `q3`,
+            prompt: `3. Какой документ выдается обучающемуся по итогам освоения профессиональных модулей в рамках одной квалификации и результатам промежуточной аттестации (ст. 39 п. 5 Закона)?`,
+            options: [
+              { id: `q3_a`, label: `Свидетельство о профессиональной подготовке`, correct: true },
+              { id: `q3_b`, label: `Аттестат об общем среднем образовании`, correct: false }
+            ]
+          }
+        ]
+      },
+      '4-3': {
+        level: 4,
+        num: 3,
+        title: `Кейс 4.3: Особые формы аттестации и распределение времени`,
+        scenario: `Соотнесите 4 особые категории программ и видов контроля с правилом их проведения согласно ГОСО ТиПО и ПО.`,
+        normRef: `Приказ МП РК № 348, Приложение 5, п. 9; Приложение 6, п. 9`,
+        pairs: [
+          {
+            id: `ar1`,
+            category: `Специальности сферы искусства и культуры`,
+            answer: `creative`,
+            options: [
+              { id: `creative`, label: `Выполнение творческих заданий (положение разрабатывает организация самостоятельно)` },
+              { id: `vsuz`, label: `Комплексный экзамен по спецдисциплинам + экзамен по физической подготовке` },
+              { id: `oop`, label: `Выполнение практической работы` },
+              { id: `current`, label: `За счет учебного времени, отведенного на изучение дисциплины/модуля` }
+            ]
+          },
+          {
+            id: `ar2`,
+            category: `Военные, специальные учебные заведения (ВСУЗ)`,
+            answer: `vsuz`,
+            options: [
+              { id: `creative`, label: `Выполнение творческих заданий (положение разрабатывает организация самостоятельно)` },
+              { id: `vsuz`, label: `Комплексный экзамен по спецдисциплинам + экзамен по физической подготовке` },
+              { id: `oop`, label: `Выполнение практической работы` },
+              { id: `current`, label: `За счет учебного времени, отведенного на изучение дисциплины/модуля` }
+            ]
+          },
+          {
+            id: `ar3`,
+            category: `Лица с ООП (с несохранным интеллектом в ТиПО / с ООП в ПО)`,
+            answer: `oop`,
+            options: [
+              { id: `creative`, label: `Выполнение творческих заданий (положение разрабатывает организация самостоятельно)` },
+              { id: `vsuz`, label: `Комплексный экзамен по спецдисциплинам + экзамен по физической подготовке` },
+              { id: `oop`, label: `Выполнение практической работы` },
+              { id: `current`, label: `За счет учебного времени, отведенного на изучение дисциплины/модуля` }
+            ]
+          },
+          {
+            id: `ar4`,
+            category: `Контрольные работы, зачеты и курсовые проекты (работы)`,
+            answer: `current`,
+            options: [
+              { id: `creative`, label: `Выполнение творческих заданий (положение разрабатывает организация самостоятельно)` },
+              { id: `vsuz`, label: `Комплексный экзамен по спецдисциплинам + экзамен по физической подготовке` },
+              { id: `oop`, label: `Выполнение практической работы` },
+              { id: `current`, label: `За счет учебного времени, отведенного на изучение дисциплины/модуля` }
+            ]
+          }
+        ]
+      }
+    };
+
+    const TIER_LABELS = {
+      worker: `Рабочие кадры`,
+      specialist: `Специалист СЗ`,
+      bachelor: `Прикладной бакалавр`
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    function createDefaultState() {
+      return {
+        expertName: `Айгерим Нурланова`,
+        currentLevel: 1,
+        currentCaseByLevel: { 1: `1-1`, 2: `2-1`, 3: `3-1`, 4: `4-1` },
+        elapsedSeconds: 0,
+        timerRunning: true,
+        results: {}, // { '1-1': { status: 'ok'|'err', points: 10, maxPoints: 10, feedback: '...' } }
+        inputs: {
+          '1-1': { audCredits: 54, srsCredits: 18, peakWeekHours: 56, checked: [] },
+          '1-2': { srspHours: 96, dualSrsHours: 48, selectedOption: `` },
+          '1-3': { answers: {} },
+          '2-1': { stdPracticePct: 35, dualPracticePct: 50, extraOption: `` },
+          '2-2': { stdGroups: 1, oopGroups: 1 },
+          '2-3': { answers: {} },
+          '3-1': { mapping: {} },
+          '3-2': { answers: {} },
+          '3-3': { mapping: {} },
+          '4-1': { subjects: [], hourSource: `` },
+          '4-2': { answers: {} },
+          '4-3': { mapping: {} }
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+    let timerInterval = null;
+    let saveDebounce = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function computeStats() {
+      const allIds = Object.keys(CASES);
+      const solvedIds = allIds.filter((id) => appState.results && appState.results[id]);
+      let points = 0;
+      let maxPoints = allIds.length * 10;
+      let correctCount = 0;
+      solvedIds.forEach((id) => {
+        const r = appState.results[id];
+        points += r.points || 0;
+        if (r.status === `ok`) correctCount += 1;
+      });
+      const accuracy = solvedIds.length > 0 ? Math.round((points / (solvedIds.length * 10)) * 100) : 0;
+      const overallPct = Math.round((points / maxPoints) * 100);
+      let rank = `Эксперт-стажёр`;
+      if (solvedIds.length === 12) {
+        if (overallPct >= 85) rank = `Главный эксперт УМУ (высшая кат.)`;
+        else if (overallPct >= 65) rank = `Ведущий эксперт-методист ГОСО`;
+        else rank = `Эксперт-стажёр (требуется доработка)`;
+      } else if (solvedIds.length >= 6) {
+        rank = `Методист-аудитор УМУ`;
+      }
+      return { total: allIds.length, solved: solvedIds.length, points, maxPoints, correctCount, accuracy, overallPct, rank };
+    }
+
+    async function persistState(noteText) {
+      const ind = document.getElementById(`save-status-indicator`);
+      if (ind && noteText) ind.textContent = noteText;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful handling in restricted environment
+        }
+      }
+    }
+
+    function schedulePersist(noteText) {
+      if (saveDebounce) clearTimeout(saveDebounce);
+      saveDebounce = setTimeout(() => {
+        persistState(noteText || `Прогресс сохранён`);
+      }, 250);
+    }
+
+    // =========================================================================
+    // NAVIGATION & GLOBAL ACTIONS (Hoisted functions for inline HTML events)
+    // =========================================================================
+    function onExpertNameChange(val) {
+      appState.expertName = val;
+      if (appState.currentLevel === 5) renderMainWorkspace();
+      schedulePersist(`ФИО обновлено`);
+    }
+
+    function toggleTimer() {
+      appState.timerRunning = !appState.timerRunning;
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const sub = document.getElementById(`hud-timer-sub`);
+      if (btn) btn.textContent = appState.timerRunning ? `Пауза таймера` : `Возобновить таймер`;
+      if (sub) sub.textContent = appState.timerRunning ? `Идет отсчет сессии` : `Таймер на паузе`;
+      persistState(appState.timerRunning ? `Таймер запущен` : `Таймер на паузе`);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      const savedName = appState.expertName;
+      appState = createDefaultState();
+      appState.expertName = savedName || `Айгерим Нурланова`;
+      const nameInput = document.getElementById(`expert-name-input`);
+      if (nameInput) nameInput.value = appState.expertName;
+      renderAll();
+      persistState(`Прогресс полностью сброшен`);
+    }
+
+    function selectLevel(lvl) {
+      appState.currentLevel = lvl;
+      renderAll();
+      persistState();
+    }
+
+    function selectCase(caseId) {
+      const c = CASES[caseId];
+      if (!c) return;
+      appState.currentCaseByLevel[c.level] = caseId;
+      renderMainWorkspace();
+      persistState();
+    }
+
+    function goNextStep() {
+      const lvl = appState.currentLevel;
+      const lvlCases = Object.keys(CASES).filter((id) => CASES[id].level === lvl);
+      const curId = appState.currentCaseByLevel[lvl];
+      const idx = lvlCases.indexOf(curId);
+      if (idx >= 0 && idx < lvlCases.length - 1) {
+        appState.currentCaseByLevel[lvl] = lvlCases[idx + 1];
+      } else if (lvl < 5) {
+        appState.currentLevel = lvl + 1;
+      }
+      renderAll();
+      persistState();
+    }
+
+    // =========================================================================
+    // CASE-SPECIFIC INPUT HANDLERS (Dedicated sync handlers, hoisted)
+    // =========================================================================
+    function sync11AudSlider(val) {
+      const n = Number(val);
+      appState.inputs[`1-1`].audCredits = n;
+      const numEl = document.getElementById(`num-11-aud`);
+      if (numEl) numEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+    function sync11AudNumber(val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.inputs[`1-1`].audCredits = n;
+      const slEl = document.getElementById(`sl-11-aud`);
+      if (slEl) slEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+    function sync11SrsSlider(val) {
+      const n = Number(val);
+      appState.inputs[`1-1`].srsCredits = n;
+      const numEl = document.getElementById(`num-11-srs`);
+      if (numEl) numEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+    function sync11SrsNumber(val) {
+      const n = Math.max(0, Math.min(40, Number(val) || 0));
+      appState.inputs[`1-1`].srsCredits = n;
+      const slEl = document.getElementById(`sl-11-srs`);
+      if (slEl) slEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+    function sync11WeekSlider(val) {
+      const n = Number(val);
+      appState.inputs[`1-1`].peakWeekHours = n;
+      const numEl = document.getElementById(`num-11-week`);
+      if (numEl) numEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+    function sync11WeekNumber(val) {
+      const n = Math.max(20, Math.min(70, Number(val) || 20));
+      appState.inputs[`1-1`].peakWeekHours = n;
+      const slEl = document.getElementById(`sl-11-week`);
+      if (slEl) slEl.value = n;
+      update11Meter();
+      schedulePersist();
+    }
+
+    function update11Meter() {
+      const inp = appState.inputs[`1-1`];
+      const totalCr = inp.audCredits + inp.srsCredits;
+      const totalHours = totalCr * 24;
+      const summaryEl = document.getElementById(`meter-11-summary`);
+      const weekEl = document.getElementById(`meter-11-week`);
+      const segAud = document.getElementById(`seg-11-aud`);
+      const segSrs = document.getElementById(`seg-11-srs`);
+      if (summaryEl) {
+        summaryEl.textContent = `Итого: ${totalCr} кр. / ${totalHours} ч (Ауд+СРСП: ${inp.audCredits} кр., СРС: ${inp.srsCredits} кр.)`;
+      }
+      if (weekEl) {
+        weekEl.textContent = `Пик недели: ${inp.peakWeekHours} ч (норма ≤ 54 ч)`;
+      }
+      const denom = Math.max(totalCr, 75);
+      if (segAud) segAud.style.width = `${Math.min(100, (inp.audCredits / denom) * 100)}%`;
+      if (segSrs) segSrs.style.width = `${Math.min(100, (inp.srsCredits / denom) * 100)}%`;
+    }
+
+    function toggle11Violation(vid) {
+      const arr = appState.inputs[`1-1`].checked;
+      const idx = arr.indexOf(vid);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(vid);
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function sync12SrspSlider(val) {
+      const n = Number(val);
+      appState.inputs[`1-2`].srspHours = n;
+      const numEl = document.getElementById(`num-12-srsp`);
+      if (numEl) numEl.value = n;
+      update12Meter();
+      schedulePersist();
+    }
+    function sync12SrspNumber(val) {
+      const n = Math.max(0, Math.min(240, Number(val) || 0));
+      appState.inputs[`1-2`].srspHours = n;
+      const slEl = document.getElementById(`sl-12-srsp`);
+      if (slEl) slEl.value = n;
+      update12Meter();
+      schedulePersist();
+    }
+    function sync12DualSrsSlider(val) {
+      const n = Number(val);
+      appState.inputs[`1-2`].dualSrsHours = n;
+      const numEl = document.getElementById(`num-12-dualsrs`);
+      if (numEl) numEl.value = n;
+      update12Meter();
+      schedulePersist();
+    }
+    function sync12DualSrsNumber(val) {
+      const n = Math.max(0, Math.min(96, Number(val) || 0));
+      appState.inputs[`1-2`].dualSrsHours = n;
+      const slEl = document.getElementById(`sl-12-dualsrs`);
+      if (slEl) slEl.value = n;
+      update12Meter();
+      schedulePersist();
+    }
+    function update12Meter() {
+      const inp = appState.inputs[`1-2`];
+      const pct = Math.round((inp.srspHours / 240) * 100);
+      const lbl = document.getElementById(`meter-12-srsp-lbl`);
+      const bar = document.getElementById(`seg-12-srsp`);
+      const dualLbl = document.getElementById(`meter-12-dual-lbl`);
+      if (lbl) lbl.textContent = `Доля СРСП в модуле (240 ч): ${inp.srspHours} ч (${pct}%, макс. 30% = 72 ч)`;
+      if (bar) {
+        bar.style.width = `${Math.min(100, pct)}%`;
+        bar.className = pct > 30 ? `meter-seg-err` : `meter-seg-3`;
+      }
+      if (dualLbl) dualLbl.textContent = `СРС в дуальном РУП: ${inp.dualSrsHours} ч (норма: 0 ч)`;
+    }
+    function select12Option(optId) {
+      appState.inputs[`1-2`].selectedOption = optId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function setStatementAnswer(caseId, stId, val) {
+      appState.inputs[caseId].answers[stId] = val;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function sync21StdSlider(val) {
+      const n = Number(val);
+      appState.inputs[`2-1`].stdPracticePct = n;
+      const numEl = document.getElementById(`num-21-std`);
+      if (numEl) numEl.value = n;
+      update21Meters();
+      schedulePersist();
+    }
+    function sync21StdNumber(val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.inputs[`2-1`].stdPracticePct = n;
+      const slEl = document.getElementById(`sl-21-std`);
+      if (slEl) slEl.value = n;
+      update21Meters();
+      schedulePersist();
+    }
+    function sync21DualSlider(val) {
+      const n = Number(val);
+      appState.inputs[`2-1`].dualPracticePct = n;
+      const numEl = document.getElementById(`num-21-dual`);
+      if (numEl) numEl.value = n;
+      update21Meters();
+      schedulePersist();
+    }
+    function sync21DualNumber(val) {
+      const n = Math.max(0, Math.min(100, Number(val) || 0));
+      appState.inputs[`2-1`].dualPracticePct = n;
+      const slEl = document.getElementById(`sl-21-dual`);
+      if (slEl) slEl.value = n;
+      update21Meters();
+      schedulePersist();
+    }
+    function update21Meters() {
+      const inp = appState.inputs[`2-1`];
+      const lblStd = document.getElementById(`meter-21-std-lbl`);
+      const barStd = document.getElementById(`seg-21-std`);
+      const lblDual = document.getElementById(`meter-21-dual-lbl`);
+      const barDual = document.getElementById(`seg-21-dual`);
+      if (lblStd) lblStd.textContent = `Стандартная программа: ${inp.stdPracticePct}% (${inp.stdPracticePct} кр. из 100 кр.)`;
+      if (barStd) {
+        barStd.style.width = `${inp.stdPracticePct}%`;
+        barStd.className = inp.stdPracticePct >= 40 ? `meter-seg-3` : `meter-seg-err`;
+      }
+      if (lblDual) lblDual.textContent = `Дуальное обучение: ${inp.dualPracticePct}% (${Math.round(2000 * inp.dualPracticePct / 100)} ч из 2000 ч)`;
+      if (barDual) {
+        barDual.style.width = `${inp.dualPracticePct}%`;
+        barDual.className = inp.dualPracticePct >= 60 ? `meter-seg-1` : `meter-seg-err`;
+      }
+    }
+    function select21Extra(optId) {
+      appState.inputs[`2-1`].extraOption = optId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function set22Groups(type, count) {
+      if (type === `std`) appState.inputs[`2-2`].stdGroups = count;
+      if (type === `oop`) appState.inputs[`2-2`].oopGroups = count;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function setMappingChoice(caseId, itemId, tierId) {
+      appState.inputs[caseId].mapping[itemId] = tierId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function toggle41Subject(subId) {
+      const arr = appState.inputs[`4-1`].subjects;
+      const idx = arr.indexOf(subId);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(subId);
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function select41Source(srcId) {
+      appState.inputs[`4-1`].hourSource = srcId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function set42Answer(qId, optId) {
+      appState.inputs[`4-2`].answers[qId] = optId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    function set43Mapping(pairId, optId) {
+      appState.inputs[`4-3`].mapping[pairId] = optId;
+      renderMainWorkspace();
+      schedulePersist();
+    }
+
+    // =========================================================================
+    // CASE VERIFICATION LOGIC
+    // =========================================================================
+    function verifyCase(caseId) {
+      const c = CASES[caseId];
+      if (!c) return;
+      let status = `err`;
+      let points = 0;
+      let explanation = ``;
+
+      if (caseId === `1-1`) {
+        const inp = appState.inputs[`1-1`];
+        const calcOk = inp.audCredits === 60 && inp.srsCredits === 15 && inp.peakWeekHours <= 54;
+        const expectedV = [`v1`, `v2`, `v3`];
+        const checkedOk = expectedV.every((v) => inp.checked.includes(v)) && !inp.checked.includes(`v4`);
+        if (calcOk && checkedOk) {
+          status = `ok`; points = 10;
+          explanation = `Безупречный аудит! Вы выявили все 3 нарушения и привели РУП к нормативу: 75 кредитов (1800 ч), из них 60 кредитов аудиторной + СРСП (1440 ч) и 15 кредитов СРС (360 ч), а недельная нагрузка не превышает 54 часов.`;
+        } else if (calcOk || checkedOk) {
+          status = `err`; points = 5;
+          explanation = `Частичное соответствие. Проверьте оба блока: (1) калькулятор должен показывать ровно 60 кр. аудиторной + СРСП, 15 кр. СРС и ≤ 54 ч/нед; (2) в списке нарушений верны первые три пункта (СРС для очной формы разрешена в объеме 15 кр.).`;
+        } else {
+          explanation = `РУП не приведен к норме. По п. 16, 19, 20 Приложения 5 ГОСО ТиПО: годовая норма — не менее 75 кредитов (1800 ч), баланс 60 кр. (ауд+СРСП) и 15 кр. (СРС), недельная нагрузка — до 54 часов.`;
+        }
+      } else if (caseId === `1-2`) {
+        const inp = appState.inputs[`1-2`];
+        const sliderOk = inp.srspHours > 0 && inp.srspHours <= 72 && inp.dualSrsHours === 0;
+        const optOk = inp.selectedOption === `a`;
+        if (sliderOk && optOk) {
+          status = `ok`; points = 10;
+          explanation = `Верно! СРСП ограничена 30% от модуля (не более 72 ч из 240 ч), а в дуальном обучении СРС полностью исключается (0 часов) согласно п. 19 Приложения 5 и п. 15 Приложения 6.`;
+        } else {
+          explanation = `Проверьте значения: 30% от 240 ч составляют 72 ч (максимум для СРСП), а при дуальном обучении СРС в учебных планах не предусматривается (должно быть 0 ч).`;
+        }
+      } else if (caseId === `1-3`) {
+        const ans = appState.inputs[`1-3`].answers;
+        const sts = c.statements;
+        const right = sts.filter((s) => ans[s.id] === s.correct).length;
+        if (right === 4) {
+          status = `ok`; points = 10;
+          explanation = `Все 4 утверждения оценены верно: выпускной год — не менее 45 кр.; 1 кр. = 24 ч (по 45 мин); вечерняя форма = 70%, заочная = 30%; для «Педагогики и методики нач. обучения» на базе 11 кл. требуется не менее 225 кредитов.`;
+        } else {
+          points = Math.round((right / 4) * 8);
+          explanation = `Верно оценено ${right} из 4 положений. Напомним: 1 кр. = 24 акад. часа по 45 минут (п. 20), а по специальности «Педагогика и методика начального обучения» на базе общего среднего требуется не менее 225 кредитов (п. 19).`;
+        }
+      } else if (caseId === `2-1`) {
+        const inp = appState.inputs[`2-1`];
+        const slidersOk = inp.stdPracticePct >= 40 && inp.dualPracticePct >= 60;
+        const extraOk = inp.extraOption === `inc_yes`;
+        if (slidersOk && extraOk) {
+          status = `ok`; points = 10;
+          explanation = `Точно! Стандартные программы требуют не менее 40% практики от базовых и профессиональных модулей (общепрофессиональных и специальных дисциплин), дуальные — не менее 60% на базе предприятия. Часы в мастерских самой организации также включаются в объем производственного обучения (п. 8).`;
+        } else {
+          points = slidersOk || extraOk ? 5 : 0;
+          explanation = `Норма не соблюдена. Выставьте минимум 40% для стандартной программы, 60% для дуального обучения и учтите, что согласно п. 8 Приложений 5 и 6 часы производственного обучения на базе организации образования включаются в общий объем.`;
+        }
+      } else if (caseId === `2-2`) {
+        const inp = appState.inputs[`2-2`];
+        const stdOk = inp.stdGroups >= 2 && (28 / inp.stdGroups) <= 15;
+        const oopOk = inp.oopGroups >= 2 && (14 / inp.oopGroups) <= 8;
+        if (inp.stdGroups === 2 && inp.oopGroups === 2) {
+          status = `ok`; points = 10;
+          explanation = `Оптимальное комплектование! По Приказу № 385 (Прил. 3 п. 13, Прил. 4 п. 14): в мастерских обычная группа делится на подгруппы до 15 чел. (28 → 2 подгруппы по 14 чел.), а группа для лиц с ООП — до 8 чел. (14 → 2 подгруппы по 7 чел.).`;
+        } else if (stdOk && oopOk) {
+          status = `ok`; points = 8;
+          explanation = `Лимит не превышен, но оптимальнее формировать по 2 подгруппы (по 14 чел. и по 7 чел. соответственно) — это обеспечивает норматив до 15 чел. и до 8 чел. для ООП без лишнего дробления.`;
+        } else {
+          explanation = `Превышен лимит наполняемости подгрупп! По Приказу № 385: стандартные подгруппы в мастерских — не более 15 человек, для лиц с ООП — не более 8 человек.`;
+        }
+      } else if (caseId === `2-3`) {
+        const ans = appState.inputs[`2-3`].answers;
+        const right = c.statements.filter((s) => ans[s.id] === s.correct).length;
+        if (right === 4) {
+          status = `ok`; points = 10;
+          explanation = `Отличная правовая защита практикантов! Согласно ТК РК (ст. 26) и Типовым правилам № 385, в период практики действуют правила трудового распорядка и требования охраны труда, период засчитывается в трудовой стаж и предусматривает возможность/обязательность (при дуальном) компенсационной выплаты.`;
+        } else {
+          points = Math.round((right / 4) * 8);
+          explanation = `Верно определено ${right} из 4 пунктов. Все четыре гарантии прямо закреплены в ст. 26 ТК РК и Типовых правилах № 385: трудовой распорядок, охрана труда, стаж и компенсационная выплата.`;
+        }
+      } else if (caseId === `3-1`) {
+        const map = appState.inputs[`3-1`].mapping;
+        const right = c.items.filter((it) => map[it.id] === it.answer).length;
+        if (right === c.items.length) {
+          status = `ok`; points = 10;
+          explanation = `Дескрипторы откалиброваны идеально! Рабочие кадры решают стандартные/однотипные задачи известными способами; ССЗ осваивает социально-экономические модули, курсовые и дипломные проекты; Прикладной бакалавр управляет процессами в рамках стратегии организации, ищет альтернативы и может получать Major/Minor.`;
+        } else {
+          points = Math.round((right / c.items.length) * 8);
+          explanation = `Верно распределено ${right} из ${c.items.length} дескрипторов. Обратите внимание: управление в рамках стратегии и творческий/альтернативный подход относятся к Прикладному бакалавру (Прил. 6 п. 19), а стандартные однотипные задачи — к Рабочим кадрам (Прил. 5 п. 23).`;
+        }
+      } else if (caseId === `3-2`) {
+        const ans = appState.inputs[`3-2`].answers;
+        const right = c.statements.filter((s) => ans[s.id] === s.correct).length;
+        if (right === 4) {
+          status = `ok`; points = 10;
+          explanation = `Верно! На базе 9 кл. ССЗ требует 225–300 кр. (включая 75 кр. ООД); на базе ССЗ в ПО требуется 75 кр. (1800 ч); результаты предыдущего формального образования признаются автоматически, а неформального (микроквалификаций) — организацией самостоятельно.`;
+        } else {
+          points = Math.round((right / 4) * 8);
+          explanation = `Верно оценено ${right} из 4 утверждений. По п. 24 Прил. 5 и п. 20 Прил. 6 результаты предыдущего формального образования (ТиПО, ПО, ВО) признаются автоматически с сокращением кредитов, а неформальное образование организация ТиПО признает самостоятельно.`;
+        }
+      } else if (caseId === `3-3`) {
+        const map = appState.inputs[`3-3`].mapping;
+        const right = c.items.filter((it) => map[it.id] === it.answer).length;
+        if (right === 3) {
+          status = `ok`; points = 10;
+          explanation = `Производственные кейсы соотнесены точно по уровням Национальной рамки и дескрипторам ГОСО № 348!`;
+        } else {
+          points = Math.round((right / 3) * 8);
+          explanation = `Верно соотнесено ${right} из 3 ситуаций. Сварка по готовой карте — уровень рабочего; организация смены после дипломного проекта — ССЗ; стратегическое руководство и альтернативное решение проблем — прикладной бакалавр.`;
+        }
+      } else if (caseId === `4-1`) {
+        const inp = appState.inputs[`4-1`];
+        const reqIds = c.subjects.filter((s) => s.required).map((s) => s.id);
+        const badIds = c.subjects.filter((s) => !s.required).map((s) => s.id);
+        const subjOk = reqIds.every((id) => inp.subjects.includes(id)) && badIds.every((id) => !inp.subjects.includes(id));
+        const srcOk = inp.hourSource === `src_mod`;
+        if (subjOk && srcOk) {
+          status = `ok`; points = 10;
+          explanation = `Пакет экзаменов сформирован безупречно! Для групп с казахским языком обучения по п. 9 Прил. 5 сдаются: Казахский язык, Русский язык и литература, История Казахстана, Математика и дисциплина по выбору профиля — строго за счет кредитов/часов модуля «Общеобразовательные дисциплины».`;
+        } else {
+          points = subjOk || srcOk ? 5 : 0;
+          explanation = `Есть ошибки в списке экзаменов или источнике часов. По п. 9 Прил. 5 для казахских групп обязательны: Казахский язык, Русский язык и литература, История Казахстана, Математика и профильная дисциплина по выбору — за счет часов/кредитов модуля ООД.`;
+        }
+      } else if (caseId === `4-2`) {
+        const ans = appState.inputs[`4-2`].answers;
+        const right = c.questions.filter((q) => {
+          const correctOpt = q.options.find((o) => o.correct);
+          return correctOpt && ans[q.id] === correctOpt.id;
+        }).length;
+        if (right === 3) {
+          status = `ok`; points = 10;
+          explanation = `Протокол утвержден! Квалификационный экзамен проводится после каждой рабочей квалификации в форме практической работы или демонстрационного экзамена (в мастерских/центрах или на предприятиях), а по итогам промежуточной аттестации модулей одной квалификации выдается Свидетельство о профессиональной подготовке (ст. 39 п. 5 Закона).`;
+        } else {
+          points = Math.round((right / 3) * 8);
+          explanation = `Верно выбрано ${right} из 3 пунктов. Проверьте п. 9 Прил. 5 ГОСО ТиПО и ст. 39 п. 5 Закона «Об образовании».`;
+        }
+      } else if (caseId === `4-3`) {
+        const map = appState.inputs[`4-3`].mapping;
+        const right = c.pairs.filter((p) => map[p.id] === p.answer).length;
+        if (right === 4) {
+          status = `ok`; points = 10;
+          explanation = `Все 4 особых режима аттестации согласованы верно: искусство/культура — творческие задания; ВСУЗ — комплексный спецэкзамен + физподготовка; ООП (с несохранным интеллектом в ТиПО / с ООП в ПО) — практическая работа; курсовые и зачеты — за счет времени дисциплины/модуля.`;
+        } else {
+          points = Math.round((right / 4) * 8);
+          explanation = `Верно соотнесено ${right} из 4 категорий. Сверьте распределение с п. 9 Приложения 5 и п. 9 Приложения 6 ГОСО.`;
+        }
+      }
+
+      appState.results[caseId] = {
+        status,
+        points,
+        maxPoints: 10,
+        feedback: explanation,
+        normRef: c.normRef
+      };
+
+      renderAll();
+      persistState(`Заключение по кейсу сохранено`);
+    }
+
+    // =========================================================================
+    // CERTIFICATE EXPORT & PRINT
+    // =========================================================================
+    function downloadCertificateReport() {
+      const stats = computeStats();
+      const name = (appState.expertName || `Эксперт УМУ`).trim();
+      const lines = [
+        `====================================================================`,
+        `ОФИЦИАЛЬНЫЙ ПРОТОКОЛ И СЕРТИФИКАТ ЭКСПЕРТА ГОСО ТиПО И ПО`,
+        `====================================================================`,
+        `ФИО эксперта: ${name}`,
+        `Дата аттестации: 18.11.2026`,
+        `Присвоенный ранг: ${stats.rank}`,
+        `Итоговый балл: ${stats.points} из ${stats.maxPoints} (${stats.overallPct}%)`,
+        `Затраченное время: ${formatTime(appState.elapsedSeconds)}`,
+        `Нормативная база: Приказ МП РК от 03.08.2022 № 348 (Прил. 5, 6),`,
+        `                  Приказ МП РК от 31.08.2022 № 385, Закон РК «Об образовании», ТК РК`,
+        ``,
+        `РЕЗУЛЬТАТЫ ПО КЕЙСАМ:`
+      ];
+      Object.keys(CASES).forEach((id) => {
+        const c = CASES[id];
+        const r = appState.results[id];
+        const resStr = r ? `${r.points}/10 (${r.status === `ok` ? `Соответствует` : `Требует доработки`})` : `Не пройден`;
+        lines.push(`- ${c.title}: ${resStr}`);
+        if (r) lines.push(`  Норма: ${r.normRef}`);
+      });
+      lines.push(`====================================================================`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `goso_expert_protocol.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `goso_expert_protocol.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      persistState(`Протокол скачан`);
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    // =========================================================================
+    // RENDERING FUNCTIONS
+    // =========================================================================
+    function renderHUD() {
+      const stats = computeStats();
+      const progVal = document.getElementById(`hud-progress-val`);
+      const progBar = document.getElementById(`hud-progress-bar`);
+      const scoreVal = document.getElementById(`hud-score-val`);
+      const accSub = document.getElementById(`hud-accuracy-sub`);
+      const timerVal = document.getElementById(`hud-timer-val`);
+      const rankVal = document.getElementById(`hud-rank-val`);
+      const rankSub = document.getElementById(`hud-rank-sub`);
+
+      if (progVal) progVal.textContent = `${stats.solved} / ${stats.total}`;
+      if (progBar) progBar.style.width = `${Math.round((stats.solved / stats.total) * 100)}%`;
+      if (scoreVal) scoreVal.textContent = `${stats.points} / ${stats.maxPoints}`;
+      if (accSub) accSub.textContent = `Точность по пройденным: ${stats.accuracy}%`;
+      if (timerVal) timerVal.textContent = formatTime(appState.elapsedSeconds);
+      if (rankVal) rankVal.textContent = stats.rank;
+      if (rankSub) {
+        rankSub.textContent = stats.solved === 12
+          ? `Экспертиза завершена (${stats.overallPct}%)`
+          : `Осталось кейсов: ${stats.total - stats.solved}`;
+      }
+
+      // Stepper status
+      for (let lvl = 1; lvl <= 5; lvl += 1) {
+        const tab = document.getElementById(`nav-lvl-${lvl}`);
+        if (tab) {
+          tab.classList.toggle(`active`, appState.currentLevel === lvl);
+        }
+        if (lvl <= 4) {
+          const st = document.getElementById(`nav-status-${lvl}`);
+          const lvlIds = Object.keys(CASES).filter((id) => CASES[id].level === lvl);
+          const done = lvlIds.filter((id) => Boolean(appState.results[id])).length;
+          if (st) st.textContent = `${done}/${lvlIds.length}`;
+        }
+      }
+    }
+
+    function renderAside() {
+      const aside = document.getElementById(`norm-aside-container`);
+      if (!aside) return;
+      const meta = LEVEL_META[appState.currentLevel];
+      if (!meta) return;
+
+      const itemsHtml = meta.norms.map((n) => `
+        <li class="norm-item">
+          <strong>${n.code}</strong>
+          <span>${n.text}</span>
+        </li>
+      `).join(``);
+
+      aside.innerHTML = `
+        <div class="aside-title">
+          <span>Справочник нормоконтроля</span>
+          <span class="index-num">№ 348</span>
+        </div>
+        <ul class="norm-list">
+          ${itemsHtml}
+        </ul>
+      `;
+    }
+
+    function renderCaseBody(caseId) {
+      const c = CASES[caseId];
+      if (!c) return ``;
+      const res = appState.results[caseId];
+
+      if (caseId === `1-1`) {
+        const inp = appState.inputs[`1-1`];
+        const totalCr = inp.audCredits + inp.srsCredits;
+        const totalHr = totalCr * 24;
+        const denom = Math.max(totalCr, 75);
+        const wAud = Math.min(100, (inp.audCredits / denom) * 100);
+        const wSrs = Math.min(100, (inp.srsCredits / denom) * 100);
+
+        const checksHtml = c.violations.map((v) => {
+          const isSel = inp.checked.includes(v.id);
+          let extraCls = isSel ? `selected` : ``;
+          if (res) {
+            if (v.correct && isSel) extraCls = `correct-choice`;
+            else if (!v.correct && isSel) extraCls = `wrong-choice`;
+            else if (v.correct && !isSel) extraCls = `wrong-choice`;
+          }
+          return `
+            <button type="button" class="choice-btn ${extraCls}" onclick="toggle11Violation('${v.id}')">
+              <span class="choice-marker">${isSel ? `✓` : `□`}</span>
+              <span>${v.label}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Показатель проекта РУП (1 курс, очно)</th>
+                  <th style="text-align:right;">Подано в проекте</th>
+                  <th style="text-align:right;">Норма ГОСО № 348</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Общая нагрузка за год</td><td class="num-cell">72 кр. / 1728 ч</td><td class="num-cell">≥ 75 кр. / 1800 ч</td></tr>
+                <tr><td>Аудиторная работа + СРСП</td><td class="num-cell">54 кр. / 1296 ч</td><td class="num-cell">60 кр. / 1440 ч</td></tr>
+                <tr><td>Самостоятельная работа студента (СРС)</td><td class="num-cell">18 кр. / 432 ч</td><td class="num-cell">15 кр. / 360 ч</td></tr>
+                <tr><td>Максимальная недельная нагрузка</td><td class="num-cell">56 ч/нед</td><td class="num-cell">≤ 54 ч/нед</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-card">
+              <label for="num-11-aud" class="field-label">Аудиторная + СРСП (кредиты)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-11-aud" min="30" max="80" value="${inp.audCredits}" oninput="sync11AudSlider(this.value)">
+                <input type="number" id="num-11-aud" class="num-input" min="0" max="100" value="${inp.audCredits}" oninput="sync11AudNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-card">
+              <label for="num-11-srs" class="field-label">СРС (кредиты)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-11-srs" min="0" max="30" value="${inp.srsCredits}" oninput="sync11SrsSlider(this.value)">
+                <input type="number" id="num-11-srs" class="num-input" min="0" max="40" value="${inp.srsCredits}" oninput="sync11SrsNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-card">
+              <label for="num-11-week" class="field-label">Пиковая нагрузка (часов в неделю)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-11-week" min="30" max="66" value="${inp.peakWeekHours}" oninput="sync11WeekSlider(this.value)">
+                <input type="number" id="num-11-week" class="num-input" min="20" max="70" value="${inp.peakWeekHours}" oninput="sync11WeekNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="live-meter">
+            <div class="meter-bar-row">
+              <div class="meter-bar-label">
+                <span id="meter-11-summary">Итого: ${totalCr} кр. / ${totalHr} ч (Ауд+СРСП: ${inp.audCredits} кр., СРС: ${inp.srsCredits} кр.)</span>
+                <span id="meter-11-week">Пик недели: ${inp.peakWeekHours} ч (норма ≤ 54 ч)</span>
+              </div>
+              <div class="meter-stacked">
+                <div class="meter-seg-1" id="seg-11-aud" style="width:${wAud}%"></div>
+                <div class="meter-seg-2" id="seg-11-srs" style="width:${wSrs}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="field-label" style="margin-bottom: var(--space-sm);">Отметьте все выявленные нарушения в исходном проекте:</p>
+            <div class="choice-list">${checksHtml}</div>
+          </div>
+        `;
+      }
+
+      if (caseId === `1-2`) {
+        const inp = appState.inputs[`1-2`];
+        const pct = Math.round((inp.srspHours / 240) * 100);
+        const optsHtml = c.options.map((o, idx) => {
+          const isSel = inp.selectedOption === o.id;
+          let cls = isSel ? `selected` : ``;
+          if (res) {
+            if (o.correct) cls = `correct-choice`;
+            else if (isSel && !o.correct) cls = `wrong-choice`;
+          }
+          return `
+            <button type="button" class="choice-btn ${cls}" onclick="select12Option('${o.id}')">
+              <span class="choice-marker">${String.fromCharCode(65 + idx)}</span>
+              <span>${o.label}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="controls-grid">
+            <div class="control-card">
+              <label for="num-12-srsp" class="field-label">СРСП в обычной группе (часов из 240 ч модуля)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-12-srsp" min="0" max="144" step="4" value="${inp.srspHours}" oninput="sync12SrspSlider(this.value)">
+                <input type="number" id="num-12-srsp" class="num-input" min="0" max="240" value="${inp.srspHours}" oninput="sync12SrspNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-card">
+              <label for="num-12-dualsrs" class="field-label">СРС в дуальном учебном плане (часов)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-12-dualsrs" min="0" max="96" step="6" value="${inp.dualSrsHours}" oninput="sync12DualSrsSlider(this.value)">
+                <input type="number" id="num-12-dualsrs" class="num-input" min="0" max="96" value="${inp.dualSrsHours}" oninput="sync12DualSrsNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="live-meter">
+            <div class="meter-bar-row">
+              <div class="meter-bar-label">
+                <span id="meter-12-srsp-lbl">Доля СРСП в модуле (240 ч): ${inp.srspHours} ч (${pct}%, макс. 30% = 72 ч)</span>
+                <span id="meter-12-dual-lbl">СРС в дуальном РУП: ${inp.dualSrsHours} ч (норма: 0 ч)</span>
+              </div>
+              <div class="meter-stacked">
+                <div class="${pct > 30 ? `meter-seg-err` : `meter-seg-3`}" id="seg-12-srsp" style="width:${Math.min(100, pct)}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="field-label" style="margin-bottom: var(--space-sm);">Выберите итоговую формулировку экспертного заключения:</p>
+            <div class="choice-list">${optsHtml}</div>
+          </div>
+        `;
+      }
+
+      if (caseId === `1-3` || caseId === `2-3` || caseId === `3-2`) {
+        const ans = appState.inputs[caseId].answers;
+        const rowsHtml = c.statements.map((s) => {
+          const v = ans[s.id];
+          return `
+            <div class="statement-row">
+              <span>${s.text}</span>
+              <div class="toggle-pair">
+                <button type="button" class="chip-toggle ${v === `yes` ? `active-yes` : ``}" onclick="setStatementAnswer('${caseId}','${s.id}','yes')">Соответствует</button>
+                <button type="button" class="chip-toggle ${v === `no` ? `active-no` : ``}" onclick="setStatementAnswer('${caseId}','${s.id}','no')">Нарушение</button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+        return `<div class="choice-list">${rowsHtml}</div>`;
+      }
+
+      if (caseId === `2-1`) {
+        const inp = appState.inputs[`2-1`];
+        const extraHtml = c.extraOptions.map((o, idx) => {
+          const isSel = inp.extraOption === o.id;
+          let cls = isSel ? `selected` : ``;
+          if (res) {
+            if (o.correct) cls = `correct-choice`;
+            else if (isSel && !o.correct) cls = `wrong-choice`;
+          }
+          return `
+            <button type="button" class="choice-btn ${cls}" onclick="select21Extra('${o.id}')">
+              <span class="choice-marker">${idx + 1}</span>
+              <span>${o.label}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div class="controls-grid">
+            <div class="control-card">
+              <label for="num-21-std" class="field-label">Стандартная программа: доля практики (%)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-21-std" min="10" max="80" value="${inp.stdPracticePct}" oninput="sync21StdSlider(this.value)">
+                <input type="number" id="num-21-std" class="num-input" min="0" max="100" value="${inp.stdPracticePct}" oninput="sync21StdNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-card">
+              <label for="num-21-dual" class="field-label">Дуальное обучение: доля практики на предприятии (%)</label>
+              <div class="slider-pair">
+                <input type="range" id="sl-21-dual" min="20" max="90" value="${inp.dualPracticePct}" oninput="sync21DualSlider(this.value)">
+                <input type="number" id="num-21-dual" class="num-input" min="0" max="100" value="${inp.dualPracticePct}" oninput="sync21DualNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="live-meter">
+            <div class="meter-bar-row">
+              <div class="meter-bar-label">
+                <span id="meter-21-std-lbl">Стандартная программа: ${inp.stdPracticePct}% (${inp.stdPracticePct} кр. из 100 кр.)</span>
+                <span>Порог: ≥ 40%</span>
+              </div>
+              <div class="meter-stacked">
+                <div class="${inp.stdPracticePct >= 40 ? `meter-seg-3` : `meter-seg-err`}" id="seg-21-std" style="width:${inp.stdPracticePct}%"></div>
+              </div>
+            </div>
+            <div class="meter-bar-row">
+              <div class="meter-bar-label">
+                <span id="meter-21-dual-lbl">Дуальное обучение: ${inp.dualPracticePct}% (${Math.round(2000 * inp.dualPracticePct / 100)} ч из 2000 ч)</span>
+                <span>Порог: ≥ 60%</span>
+              </div>
+              <div class="meter-stacked">
+                <div class="${inp.dualPracticePct >= 60 ? `meter-seg-1` : `meter-seg-err`}" id="seg-21-dual" style="width:${inp.dualPracticePct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="field-label" style="margin-bottom: var(--space-sm);">${c.extraQuestion}</p>
+            <div class="choice-list">${extraHtml}</div>
+          </div>
+        `;
+      }
+
+      if (caseId === `2-2`) {
+        const inp = appState.inputs[`2-2`];
+        const buildGroupVisual = (total, groups, limit, isOop) => {
+          const perGroup = Math.ceil(total / groups);
+          const over = perGroup > limit;
+          let boxes = ``;
+          let rem = total;
+          for (let i = 0; i < groups; i += 1) {
+            const count = Math.ceil(rem / (groups - i));
+            rem -= count;
+            let dots = ``;
+            for (let d = 0; d < count; d += 1) {
+              dots += `<span class="student-dot ${over ? `over` : (isOop ? `oop` : ``)}"></span>`;
+            }
+            boxes += `
+              <div class="subgroup-box">
+                <span class="field-label">Подгруппа ${i + 1}: ${count} чел. ${count > limit ? `(> ${limit}!)` : `(норма ≤ ${limit})`}</span>
+                <div class="dots-row">${dots}</div>
+              </div>
+            `;
+          }
+          return boxes;
+        };
+
+        return `
+          <div class="controls-grid">
+            <div class="control-card">
+              <span class="field-label">А) Обычная группа (28 студентов, лимит в мастерских ≤ 15 чел.)</span>
+              <div class="toggle-pair">
+                ${[1, 2, 3].map((n) => `<button type="button" class="chip-toggle ${inp.stdGroups === n ? `active-sel` : ``}" onclick="set22Groups('std', ${n})">${n} подгр.</button>`).join(``)}
+              </div>
+              <div class="subgroup-grid">${buildGroupVisual(28, inp.stdGroups, 15, false)}</div>
+            </div>
+
+            <div class="control-card">
+              <span class="field-label">Б) Группа с ООП (14 студентов, лимит в мастерских ≤ 8 чел.)</span>
+              <div class="toggle-pair">
+                ${[1, 2, 3].map((n) => `<button type="button" class="chip-toggle ${inp.oopGroups === n ? `active-sel` : ``}" onclick="set22Groups('oop', ${n})">${n} подгр.</button>`).join(``)}
+              </div>
+              <div class="subgroup-grid">${buildGroupVisual(14, inp.oopGroups, 8, true)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `3-1` || caseId === `3-3`) {
+        const map = appState.inputs[caseId].mapping;
+        const tiers = [`worker`, `specialist`, `bachelor`];
+        const rowsHtml = c.items.map((it) => {
+          const sel = map[it.id];
+          const btns = tiers.map((t) => {
+            let cls = sel === t ? `selected` : ``;
+            return `<button type="button" class="tier-btn ${cls}" onclick="setMappingChoice('${caseId}','${it.id}','${t}')">${TIER_LABELS[t]}</button>`;
+          }).join(``);
+          return `
+            <div class="descriptor-row">
+              <div>${it.text}</div>
+              <div class="tier-selector-group">${btns}</div>
+            </div>
+          `;
+        }).join(``);
+        return `<div class="choice-list">${rowsHtml}</div>`;
+      }
+
+      if (caseId === `4-1`) {
+        const inp = appState.inputs[`4-1`];
+        const subHtml = c.subjects.map((s) => {
+          const isSel = inp.subjects.includes(s.id);
+          let cls = isSel ? `selected` : ``;
+          if (res) {
+            if (s.required && isSel) cls = `correct-choice`;
+            else if (!s.required && isSel) cls = `wrong-choice`;
+            else if (s.required && !isSel) cls = `wrong-choice`;
+          }
+          return `
+            <button type="button" class="choice-btn ${cls}" onclick="toggle41Subject('${s.id}')">
+              <span class="choice-marker">${isSel ? `✓` : `□`}</span>
+              <span>${s.label}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const srcHtml = c.hourSourceOptions.map((o, idx) => {
+          const isSel = inp.hourSource === o.id;
+          let cls = isSel ? `selected` : ``;
+          if (res) {
+            if (o.correct) cls = `correct-choice`;
+            else if (isSel && !o.correct) cls = `wrong-choice`;
+          }
+          return `
+            <button type="button" class="choice-btn ${cls}" onclick="select41Source('${o.id}')">
+              <span class="choice-marker">${idx + 1}</span>
+              <span>${o.label}</span>
+            </button>
+          `;
+        }).join(``);
+
+        return `
+          <div>
+            <p class="field-label" style="margin-bottom: var(--space-sm);">1. Отметьте обязательные экзамены для группы с казахским языком обучения (5 позиций):</p>
+            <div class="choice-list">${subHtml}</div>
+          </div>
+          <div>
+            <p class="field-label" style="margin-bottom: var(--space-sm);">2. За счет каких часов/кредитов проводятся экзамены по общеобразовательным дисциплинам?</p>
+            <div class="choice-list">${srcHtml}</div>
+          </div>
+        `;
+      }
+
+      if (caseId === `4-2`) {
+        const ans = appState.inputs[`4-2`].answers;
+        const qHtml = c.questions.map((q) => {
+          const opts = q.options.map((o, idx) => {
+            const isSel = ans[q.id] === o.id;
+            let cls = isSel ? `selected` : ``;
+            if (res) {
+              if (o.correct) cls = `correct-choice`;
+              else if (isSel && !o.correct) cls = `wrong-choice`;
+            }
+            return `
+              <button type="button" class="choice-btn ${cls}" onclick="set42Answer('${q.id}','${o.id}')">
+                <span class="choice-marker">${String.fromCharCode(65 + idx)}</span>
+                <span>${o.label}</span>
+              </button>
+            `;
+          }).join(``);
+          return `
+            <div>
+              <p class="field-label" style="margin-bottom: var(--space-xs); color: var(--on-surface);">${q.prompt}</p>
+              <div class="choice-list">${opts}</div>
+            </div>
+          `;
+        }).join(``);
+        return qHtml;
+      }
+
+      if (caseId === `4-3`) {
+        const map = appState.inputs[`4-3`].mapping;
+        const rowsHtml = c.pairs.map((p) => {
+          const sel = map[p.id] || ``;
+          const optsHtml = `<option value="">— Выберите правило аттестации —</option>` + p.options.map((o) =>
+            `<option value="${o.id}" ${sel === o.id ? `selected` : ``}>${o.label}</option>`
+          ).join(``);
+          return `
+            <div class="control-card">
+              <label for="sel-43-${p.id}" class="field-label" style="color: var(--on-surface);">${p.category}</label>
+              <select id="sel-43-${p.id}" class="select-input" onchange="set43Mapping('${p.id}', this.value)">
+                ${optsHtml}
+              </select>
+            </div>
+          `;
+        }).join(``);
+        return `<div class="choice-list">${rowsHtml}</div>`;
+      }
+
+      return ``;
+    }
+
+    function renderCertificateView() {
+      const stats = computeStats();
+      const name = (appState.expertName || `Эксперт УМУ`).trim();
+      const rows = [1, 2, 3, 4].map((lvl) => {
+        const ids = Object.keys(CASES).filter((id) => CASES[id].level === lvl);
+        let pts = 0;
+        let done = 0;
+        ids.forEach((id) => {
+          if (appState.results[id]) {
+            done += 1;
+            pts += appState.results[id].points;
+          }
+        });
+        const badgeCls = pts >= 25 ? `badge-ok` : (done === 0 ? `badge-warn` : `badge-err`);
+        const statusTxt = done < 3 ? `Пройдено ${done}/3` : (pts >= 25 ? `Зачтено` : `Есть замечания`);
+        return `
+          <tr>
+            <td><strong>${LEVEL_META[lvl].title}</strong></td>
+            <td class="num-cell">${done} / 3</td>
+            <td class="num-cell">${pts} / 30</td>
+            <td><span class="badge-status ${badgeCls}">${statusTxt}</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      return `
+        <div class="certificate-frame">
+          <div class="cert-header">
+            <div>
+              <span class="dossier-pill">СЕРТИФИКАТ ЭКСПЕРТА ГОСО ТиПО И ПО</span>
+              <h2 class="quest-title" style="margin-top: var(--space-sm);">Свидетельство о прохождении экспертизы</h2>
+              <p class="quest-subtitle">День 2 Интенсива · Приказ МП РК № 348 · Приказ МП РК № 385</p>
+            </div>
+            <div class="cert-seal">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              <span>№ 348-АТТ</span>
+              <span>18.11.2026</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Выдан участнику симулятора:</span>
+            <div class="cert-recipient">${name}</div>
+            <p style="margin: var(--space-xs) 0 0;">
+              Присвоенный статус: <strong>${stats.rank}</strong> · Итоговый результат: <strong>${stats.points} из ${stats.maxPoints} баллов (${stats.overallPct}%)</strong> · Время сессии: <strong>${formatTime(appState.elapsedSeconds)}</strong>.
+            </p>
+          </div>
+
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Модуль / Уровень экспертизы</th>
+                  <th style="text-align:right;">Кейсов</th>
+                  <th style="text-align:right;">Баллы</th>
+                  <th>Статус нормоконтроля</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="case-footer-actions no-print">
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="downloadCertificateReport()">
+                Скачать протокол (.txt)
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="printCertificate()">
+                Распечатать сертификат
+              </button>
+            </div>
+            ${stats.solved < 12 ? `<span class="inline-notice">Выполнено ${stats.solved} из 12 кейсов. Вы можете вернуться к незавершенным уровням для повышения ранга.</span>` : `<span class="inline-notice">Все 12 кейсов экспертизы успешно завершены!</span>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMainWorkspace() {
+      const container = document.getElementById(`main-quest-container`);
+      if (!container) return;
+      const lvl = appState.currentLevel;
+      if (lvl === 5) {
+        container.innerHTML = renderCertificateView();
+        return;
+      }
+
+      const meta = LEVEL_META[lvl];
+      const lvlCaseIds = Object.keys(CASES).filter((id) => CASES[id].level === lvl);
+      const curCaseId = appState.currentCaseByLevel[lvl] || lvlCaseIds[0];
+      const curCase = CASES[curCaseId];
+      const res = appState.results[curCaseId];
+
+      const casePillsHtml = lvlCaseIds.map((id) => {
+        const c = CASES[id];
+        const r = appState.results[id];
+        const activeCls = id === curCaseId ? `active` : ``;
+        const statusCls = r ? (r.status === `ok` ? `solved-ok` : `solved-err`) : ``;
+        const mark = r ? (r.status === `ok` ? `✓` : `!`) : `0${c.num}`;
+        return `
+          <button type="button" class="case-pill ${activeCls} ${statusCls}" onclick="selectCase('${id}')">
+            <span>${mark}</span>
+            <span>Кейс ${lvl}.${c.num}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackHtml = res ? `
+        <div class="feedback-box ${res.status === `ok` ? `ok` : `err`}">
+          <div class="feedback-title">
+            <span>${res.status === `ok` ? `Заключение нормоконтроля: Соответствует (${res.points}/10 б.)` : `Заключение нормоконтроля: Выявлены расхождения (${res.points}/10 б.)`}</span>
+          </div>
+          <p style="margin:0;">${res.feedback}</p>
+          <span class="norm-tag">${res.normRef}</span>
+        </div>
+      ` : ``;
+
+      container.innerHTML = `
+        <div class="quest-header">
+          <div>
+            <h2 class="quest-title">${meta.title}</h2>
+            <p class="quest-subtitle">${meta.subtitle}</p>
+          </div>
+          <div class="case-tabs">${casePillsHtml}</div>
+        </div>
+
+        <div class="case-dossier-box">
+          <h3>${curCase.title}</h3>
+          <p>${curCase.scenario}</p>
+        </div>
+
+        ${renderCaseBody(curCaseId)}
+
+        ${feedbackHtml}
+
+        <div class="case-footer-actions">
+          <button type="button" class="btn btn-primary" onclick="verifyCase('${curCaseId}')">
+            ${res ? `Перепроверить заключение` : `Подписать заключение экспертизы`}
+          </button>
+          <button type="button" class="btn btn-accent" onclick="goNextStep()">
+            Следующий шаг →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderMainWorkspace();
+      renderAside();
+    }
+
+    // =========================================================================
+    // STARTUP & TIMER
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...createDefaultState(),
+              ...saved,
+              currentCaseByLevel: { ...createDefaultState().currentCaseByLevel, ...(saved.currentCaseByLevel || {}) },
+              results: saved.results || {},
+              inputs: { ...createDefaultState().inputs, ...(saved.inputs || {}) }
+            };
+          }
+        } catch (e) {
+          // Use defaults
+        }
+      }
+
+      const nameInput = document.getElementById(`expert-name-input`);
+      if (nameInput) nameInput.value = appState.expertName || `Айгерим Нурланова`;
+
+      const timerBtn = document.getElementById(`btn-timer-toggle`);
+      if (timerBtn) timerBtn.textContent = appState.timerRunning ? `Пауза таймера` : `Возобновить таймер`;
+
+      renderAll();
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!appState.timerRunning) return;
+        appState.elapsedSeconds += 1;
+        const timerEl = document.getElementById(`hud-timer-val`);
+        if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+        if (appState.elapsedSeconds % 15 === 0) {
+          persistState();
+        }
+      }, 1000);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

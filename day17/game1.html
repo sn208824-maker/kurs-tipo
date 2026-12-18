@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Генеральный экзаменационный тренинг руководителей и педагогов ТиПО</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-container: #e3eef2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fceae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #8a5300;
+      --warning-bg: #fdf2dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Cyrillic-complete Google Fonts matching Briefing) */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      max-width: 78ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tag-bg);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--border-subtle);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Readiness KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card--highlight {
+      border-top: 3px solid var(--primary-container);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .status-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+    }
+    .status-tag--neutral { background: var(--surface-container); color: var(--on-surface); }
+    .status-tag--amber { background: var(--tag-bg); color: var(--tertiary); }
+    .status-tag--positive { background: var(--positive-bg); color: var(--positive); }
+    .status-tag--error { background: var(--error-bg); color: var(--error); }
+    .status-tag--secondary { background: var(--secondary-container); color: var(--secondary); }
+
+    /* Mode Switcher */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .mode-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab:hover {
+      background: var(--surface-container);
+    }
+    .mode-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 0 -4px 0 var(--primary-container);
+    }
+    .mode-tab-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .mode-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .mode-tab[aria-selected="true"] .mode-tab-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .mode-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+    }
+    .mode-tab-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .mode-tab[aria-selected="true"] .mode-tab-desc {
+      color: var(--surface-container-high);
+    }
+
+    /* Panels */
+    .workspace-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .workspace-panel.is-active {
+      display: flex;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+    }
+    .section-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Controls & Inputs (always-visible labels above inputs, align-items: end) */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    /* Quick Numbers Ribbon */
+    .quick-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quick-num-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quick-num-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .quick-num-caption {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Matrix Table / Cards */
+    .matrix-wrapper {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .matrix-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .matrix-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+    .matrix-table tr.is-mastered {
+      background: var(--positive-bg);
+    }
+    .norm-metric {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .norm-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .norm-body {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      max-width: 60ch;
+    }
+    .norm-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .check-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+    }
+    .check-btn:hover {
+      background: var(--surface-container);
+    }
+    .check-btn[aria-pressed="true"] {
+      background: var(--positive);
+      color: var(--on-error);
+      border-color: var(--positive);
+    }
+
+    /* Simulator Layout */
+    .sim-setup-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spec-table th, .spec-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      font-size: 0.875rem;
+    }
+    .spec-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      background: var(--surface-container);
+    }
+    .spec-table td.num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-active-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .timer-readout.is-urgent {
+      color: var(--error);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .question-stem {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      min-width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 4px 0 0 var(--positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-error);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 4px 0 0 var(--error);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .explanation-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .explanation-box.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .explanation-box.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .explanation-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-pill {
+      min-height: 44px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .q-pill.is-current {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      background: var(--tag-bg);
+    }
+    .q-pill.is-correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .q-pill.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Cases Layout */
+    .cases-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .case-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-nav-btn {
+      width: 100%;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .case-nav-btn:hover {
+      background: var(--surface-container);
+    }
+    .case-nav-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .case-nav-btn.is-active .kpi-label,
+    .case-nav-btn.is-active .case-nav-sub {
+      color: var(--surface-container-high);
+    }
+    .case-nav-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .case-nav-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .case-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .case-brief {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      max-width: 75ch;
+    }
+    .case-step-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-step-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Block Breakdown Chart */
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1.3fr) 2fr auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.is-good { background: var(--positive); }
+    .bar-fill.is-warn { background: var(--data-2); }
+    .bar-fill.is-low { background: var(--error); }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .controls-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sim-setup-grid, .sim-active-grid, .cases-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .mode-nav {
+        grid-template-columns: 1fr;
+      }
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+      .breakdown-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">АТТЕСТАЦИОННОЕ ДОСЬЕ ТИПО</span>
+          <span class="dossier-meta">6 НОРМАТИВНЫХ БЛОКОВ · РЕДАКЦИЯ 2026 · СПЕЦИФИКАЦИЯ 26/60/14</span>
+        </div>
+        <div class="dossier-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export" onclick="exportProgressReport()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Экспорт отчета (.csv)
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Генеральный экзаменационный тренинг руководителей и педагогов ТиПО</h1>
+      <p class="standfirst">Единая среда подготовки к тестированию на знание законодательства РК: матрица сроков и запретов, таймер-симулятор на 25 случайных вопросов и юридические кейсы руководителя колледжа.</p>
+    </header>
+
+    <!-- Readiness KPI Strip -->
+    <section aria-label="Сводный рейтинг готовности к экзамену" class="kpi-grid">
+      <div class="figure-card figure-card--highlight">
+        <div class="kpi-top">
+          <span class="kpi-label">Итоговый рейтинг готовности</span>
+          <span class="index-num">KPI</span>
+        </div>
+        <div class="figure-value" id="kpi-readiness">0%</div>
+        <div class="kpi-sub">
+          <span class="status-tag status-tag--neutral" id="kpi-readiness-badge">Стартовый профиль</span>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Матрица норм (20% веса)</span>
+          <span class="index-num">01</span>
+        </div>
+        <div class="figure-value" id="kpi-matrix">0 / 36</div>
+        <div class="kpi-sub" id="kpi-matrix-sub">Отметьте изученные нормы и сроки</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Симулятор (45% веса)</span>
+          <span class="index-num">02</span>
+        </div>
+        <div class="figure-value" id="kpi-sim">—</div>
+        <div class="kpi-sub" id="kpi-sim-sub">Пройдите пробный тест из 25 вопросов</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Юридические кейсы (35% веса)</span>
+          <span class="index-num">03</span>
+        </div>
+        <div class="figure-value" id="kpi-cases">0 / 12</div>
+        <div class="kpi-sub" id="kpi-cases-sub">6 управленческих кейсов (12 решений)</div>
+      </div>
+    </section>
+
+    <!-- 3-Mode Switcher -->
+    <nav class="mode-nav" role="tablist" aria-label="Интерактивные режимы тренинга">
+      <button type="button" role="tab" class="mode-tab" id="tab-matrix" aria-selected="true" onclick="switchMode('matrix')">
+        <span class="mode-tab-head">
+          <span class="mode-tab-num">01</span>
+          <span class="mode-tab-title">Матрица-шпаргалка</span>
+        </span>
+        <span class="mode-tab-desc">36 ключевых норм, сроков и запретов по 6 блокам с фильтрами</span>
+      </button>
+
+      <button type="button" role="tab" class="mode-tab" id="tab-simulator" aria-selected="false" onclick="switchMode('simulator')">
+        <span class="mode-tab-head">
+          <span class="mode-tab-num">02</span>
+          <span class="mode-tab-title">Экзаменационный симулятор</span>
+        </span>
+        <span class="mode-tab-desc">25 случайных вопросов на время (45 мин) и мгновенный разбор</span>
+      </button>
+
+      <button type="button" role="tab" class="mode-tab" id="tab-cases" aria-selected="false" onclick="switchMode('cases')">
+        <span class="mode-tab-head">
+          <span class="mode-tab-num">03</span>
+          <span class="mode-tab-title">Юридические кейсы</span>
+        </span>
+        <span class="mode-tab-desc">Спорные увольнения, ГОСО, дуальный договор и антикоррупция</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODE 1: MATRIX ==================== -->
+    <section id="panel-matrix" class="workspace-panel is-active" aria-labelledby="tab-matrix">
+      <div class="section-head">
+        <h2 class="section-title">Сводная матрица норм, сроков и новелл 2026 года</h2>
+        <span class="section-note" id="matrix-count-label">Показано: 36 из 36 норм</span>
+      </div>
+
+      <div class="quick-numbers" aria-label="Опорные числовые нормативы">
+        <div class="quick-num-item">
+          <div class="quick-num-val">5 раб. дней</div>
+          <div class="quick-num-caption">Обсуждение акта с профсоюзом (ст. 12 ТК)</div>
+        </div>
+        <div class="quick-num-item">
+          <div class="quick-num-val">1 год / 3 года</div>
+          <div class="quick-num-caption">Cooling-off госслужбы / адм. коррупция (ст. 26 ТК)</div>
+        </div>
+        <div class="quick-num-item">
+          <div class="quick-num-val">До 1 августа</div>
+          <div class="quick-num-caption">Доставка учебников МИО для ТиПО</div>
+        </div>
+        <div class="quick-num-item">
+          <div class="quick-num-val">225 / 150 / 75</div>
+          <div class="quick-num-caption">Кредиты обязательного блока ПО (ГОСО)</div>
+        </div>
+        <div class="quick-num-item">
+          <div class="quick-num-val">≥ 60% практики</div>
+          <div class="quick-num-caption">На базе предприятия при дуальном обучении</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="matrix-search">Поиск по норме, статье, цифре</label>
+          <input type="search" id="matrix-search" class="input-control" placeholder="Например: 60%, ИИ, дуальное, 5 рабочих, коррупция…" oninput="renderMatrix()">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="matrix-block">Нормативный блок</label>
+          <select id="matrix-block" class="select-control" onchange="renderMatrix()">
+            <option value="all">Все 6 блоков</option>
+            <option value="tk">Блок 1. Трудовой кодекс РК</option>
+            <option value="anticorr">Блок 2. Противодействие коррупции</option>
+            <option value="pedagog">Блок 3. Статус педагога</option>
+            <option value="education">Блок 4. Закон «Об образовании»</option>
+            <option value="goso">Блок 5. ГОСО ТиПО и ПО</option>
+            <option value="rules">Блок 6. Типовые правила № 385</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="matrix-cat">Категория нормы</label>
+          <select id="matrix-cat" class="select-control" onchange="renderMatrix()">
+            <option value="all">Все категории</option>
+            <option value="deadlines">Сроки и числовые нормы</option>
+            <option value="bans">Запреты и ограничения</option>
+            <option value="governance">Полномочия и органы</option>
+            <option value="novels">Новеллы 2025–2026</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="btn-matrix-unmastered" aria-pressed="false" onclick="toggleUnmasteredFilter(this)">
+          Только неизученные
+        </button>
+      </div>
+
+      <div id="matrix-container"></div>
+    </section>
+
+    <!-- ==================== MODE 2: SIMULATOR ==================== -->
+    <section id="panel-simulator" class="workspace-panel" aria-labelledby="tab-simulator">
+      <div class="section-head">
+        <h2 class="section-title">Экзаменационный тренажер-симулятор</h2>
+        <span class="section-note">По спецификации: 1 балл за верный ответ · 45 минут · мгновенный разбор</span>
+      </div>
+
+      <!-- View A: Setup & History -->
+      <div id="sim-setup-view" class="sim-setup-grid">
+        <div class="figure-card">
+          <span class="kpi-label">Параметры запуска</span>
+          <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0;">Сформировать экзаменационный билет</h3>
+          <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant);">
+            Генеральный вариант случайным образом отбирает <strong>25 вопросов</strong> из банка (42 вопроса по 6 блокам) в пропорции спецификации и перемешивает варианты ответов. После каждого ответа сразу открывается разбор ошибки со ссылкой на НПА.
+          </p>
+
+          <div class="field-group" style="margin-bottom: var(--space-md);">
+            <label class="field-label" for="sim-mode-select">Формат тестирования</label>
+            <select id="sim-mode-select" class="select-control">
+              <option value="general">Генеральный экзамен (25 вопросов · все 6 блоков · 45 мин)</option>
+              <option value="blitz_tk">Блиц по Блоку 1: Трудовой кодекс РК (7 вопросов · 12 мин)</option>
+              <option value="blitz_anticorr">Блиц по Блоку 2: Противодействие коррупции (7 вопросов · 12 мин)</option>
+              <option value="blitz_pedagog">Блиц по Блоку 3: Статус педагога (7 вопросов · 12 мин)</option>
+              <option value="blitz_education">Блиц по Блоку 4: Закон «Об образовании» (7 вопросов · 12 мин)</option>
+              <option value="blitz_goso">Блиц по Блоку 5: ГОСО ТиПО и ПО (7 вопросов · 12 мин)</option>
+              <option value="blitz_rules">Блиц по Блоку 6: Типовые правила № 385 (7 вопросов · 12 мин)</option>
+              <option value="mistakes" id="opt-mistakes">Работа над ошибками (по неверно решенным)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="startSimulator()">Начать тестирование</button>
+            <button type="button" class="btn btn-secondary" id="btn-resume-sim" style="display: none;" onclick="resumeActiveSimulator()">Продолжить незавершенный билет</button>
+          </div>
+          <p id="sim-inline-msg" style="margin: var(--space-sm) 0 0; font-size: 0.875rem; color: var(--error); display: none;"></p>
+        </div>
+
+        <div class="aside-box">
+          <span class="kpi-label">Спецификация тестирования</span>
+          <table class="spec-table" style="margin-top: var(--space-sm);">
+            <thead>
+              <tr>
+                <th>Уровень сложности</th>
+                <th style="text-align: right;">Доля</th>
+                <th style="text-align: right;">В билете (25)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Базовый уровень</td>
+                <td class="num">26%</td>
+                <td class="num">6 вопр.</td>
+              </tr>
+              <tr>
+                <td>Средний уровень</td>
+                <td class="num">60%</td>
+                <td class="num">15 вопр.</td>
+              </tr>
+              <tr>
+                <td>Высокий уровень</td>
+                <td class="num">14%</td>
+                <td class="num">4 вопр.</td>
+              </tr>
+              <tr>
+                <td><strong>Итого (1,5–2 мин/вопр.)</strong></td>
+                <td class="num"><strong>100%</strong></td>
+                <td class="num"><strong>25 вопр.</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: var(--space-md);">
+            <span class="kpi-label">История попыток</span>
+            <div id="sim-history-list" style="margin-top: var(--space-xs); font-size: 0.875rem; color: var(--on-surface-variant);">
+              Пока нет завершенных попыток.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View B: Active Quiz -->
+      <div id="sim-active-view" style="display: none;">
+        <div class="sim-hud">
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+            <div class="timer-readout" id="sim-timer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="sim-timer-text">45:00</span>
+            </div>
+            <span class="dossier-meta" id="sim-progress-text">ВОПРОС 1 ИЗ 25</span>
+            <span class="status-tag status-tag--secondary" id="sim-score-live">Баллы: 0</span>
+          </div>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="finishSimulatorEarly()">Завершить досрочно</button>
+          </div>
+        </div>
+
+        <div class="sim-active-grid" style="margin-top: var(--space-md);">
+          <div class="question-card" id="sim-question-card">
+            <div class="question-meta">
+              <span class="index-num" id="q-index-badge">01</span>
+              <span class="status-tag status-tag--amber" id="q-block-badge">Блок</span>
+              <span class="status-tag status-tag--neutral" id="q-diff-badge">Сложность</span>
+            </div>
+            <h3 class="question-stem" id="q-stem">Текст вопроса</h3>
+            <div class="options-list" id="q-options"></div>
+            <div id="q-explanation" style="display: none;"></div>
+            <div style="display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; padding-top: var(--space-sm); border-top: var(--card-border);">
+              <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="stepQuestion(-1)">← Назад</button>
+              <button type="button" class="btn btn-primary" id="btn-next-q" onclick="stepQuestion(1)">Следующий вопрос →</button>
+            </div>
+          </div>
+
+          <aside class="aside-box">
+            <span class="kpi-label">Навигатор по билету</span>
+            <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-sm);">
+              Нажмите на номер для перехода. Зеленый — верно, красный — ошибка.
+            </p>
+            <div class="nav-grid" id="sim-nav-grid"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- View C: Results Report -->
+      <div id="sim-results-view" style="display: none; flex-direction: column; gap: var(--space-lg);">
+        <div class="figure-card figure-card--highlight">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <span class="kpi-label">Итоговый протокол тестирования</span>
+              <div class="figure-value" id="res-score-main">0 / 25 (0%)</div>
+              <p id="res-verdict-text" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);"></p>
+            </div>
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" onclick="startSimulator()">Новый случайный билет</button>
+              <button type="button" class="btn btn-secondary" onclick="showSimSetup()">К настройкам</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="kpi-label">Результативность по 6 нормативным блокам</span>
+          <div class="breakdown-list" id="res-block-breakdown" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <span class="kpi-label">Разбор допущенных ошибок и ответов</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-filter-mistakes" aria-pressed="true" onclick="toggleResultsMistakesOnly(this)">Показаны только ошибки</button>
+          </div>
+          <div id="res-review-list" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: LEGAL CASES ==================== -->
+    <section id="panel-cases" class="workspace-panel" aria-labelledby="tab-cases">
+      <div class="section-head">
+        <h2 class="section-title">Ситуационные юридические кейсы руководителя колледжа</h2>
+        <span class="section-note" id="cases-score-note">Верных решений: 0 из 12</span>
+      </div>
+
+      <div class="cases-layout">
+        <div>
+          <span class="kpi-label" style="display: block; margin-bottom: var(--space-sm);">Выберите управленческую ситуацию</span>
+          <div class="case-selector-list" id="case-selector-list"></div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <span class="kpi-label">Влияние на рейтинг готовности</span>
+            <p style="font-size: 0.8125rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+              Каждый кейс содержит 2 последовательные контрольные точки: правовую квалификацию нарушения и выбор законного приказа/действия директора. Кейсы формируют 35% итогового рейтинга готовности.
+            </p>
+          </div>
+        </div>
+
+        <div class="case-stage" id="case-stage"></div>
+      </div>
+    </section>
+
+    <footer class="sources-footer">
+      <strong>Нормативная база тренажера (редакции 2026 года):</strong>
+      <span>Трудовой кодекс Республики Казахстан от 23.11.2015 № 414-V ЗРК (в ред. Закона РК от 24.06.2026 № 326-VIII); Закон РК «О противодействии коррупции»; Закон РК «О статусе педагога» (в ред. 13.08.2026); Закон РК «Об образовании» от 27.07.2007 № 319-III (в ред. 06.09.2026); ГОСО ТиПО и ПО (Приказ от 03.08.2022 № 348, ред. от 16.09.2026 № 258-НҚ и 25.05.2026 № 137-НҚ); Типовые правила деятельности организаций ТиПО и ПО (Приказ МП РК от 31.08.2022 № 385, ред. от 17.09.2026 № 263-НҚ); Спецификации тестирования «Знание законодательства» и «Для организаций ТиПО».</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BLOCKS = {
+      tk: { id: `tk`, name: `Трудовой кодекс РК`, short: `Блок 1 · ТК РК` },
+      anticorr: { id: `anticorr`, name: `Противодействие коррупции`, short: `Блок 2 · Антикоррупция` },
+      pedagog: { id: `pedagog`, name: `Статус педагога`, short: `Блок 3 · Статус педагога` },
+      education: { id: `education`, name: `Закон «Об образовании»`, short: `Блок 4 · Образование` },
+      goso: { id: `goso`, name: `ГОСО ТиПО и ПО`, short: `Блок 5 · ГОСО ТиПО/ПО` },
+      rules: { id: `rules`, name: `Типовые правила № 385`, short: `Блок 6 · Правила ТиПО` }
+    };
+
+    const NORMS = [
+      // Блок 1. ТК РК
+      {
+        id: `n_tk_1`, block: `tk`, category: `deadlines`, isNovel: false,
+        metric: `5 рабочих дней`,
+        title: `Учет мнения представителей работников при издании актов`,
+        norm: `Проект акта работодателя и обоснование к нему обсуждаются представителями работников не более 5 рабочих дней со дня представления. При непредставлении решения в срок работодатель вправе принять акт без учета мнения; при разногласиях оформляется протокол разногласий.`,
+        source: `Ст. 12 пп. 2–6 ТК РК`
+      },
+      {
+        id: `n_tk_2`, block: `tk`, category: `governance`, isNovel: false,
+        metric: `≥ 2/3 работников`,
+        title: `Кворум для избрания выборных представителей и роль профсоюза`,
+        norm: `Выборные представители избираются большинством голосов на общем собрании (допускается дистанционное голосование с ЭЦП) при присутствии не менее 2/3 от общего числа работников. Если в организации создан профсоюз, ведение коллективных переговоров без его участия не допускается.`,
+        source: `Ст. 1 п. 44, ст. 20 п. 1 ТК РК`
+      },
+      {
+        id: `n_tk_3`, block: `tk`, category: `deadlines`, isNovel: true,
+        metric: `3 рабочих дня`,
+        title: `Уведомление о воинской службе в резерве и исчисление сроков`,
+        norm: `Работник обязан в течение 3 рабочих дней письменно уведомить работодателя о заключении контракта о прохождении воинской службы в резерве. Течение любого срока по ТК РК начинается на следующий день после даты/события; при окончании в нерабочий день срок переносится на первый следующий рабочий день.`,
+        source: `Ст. 13, ст. 22 п. 2 пп. 8 ТК РК`
+      },
+      {
+        id: `n_tk_4`, block: `tk`, category: `bans`, isNovel: false,
+        metric: `Дети до 3 лет / отказ`,
+        title: `Гарантии равенства при заключении трудового договора`,
+        norm: `Беременность, наличие детей в возрасте до 3 лет, несовершеннолетие и инвалидность не могут ограничивать право заключения ТД. По требованию такого лица работодатель обязан в письменном виде сообщить причину отказа в заключении ТД.`,
+        source: `Ст. 25 п. 2 ТК РК`
+      },
+      {
+        id: `n_tk_5`, block: `tk`, category: `bans`, isNovel: false,
+        metric: `Запрет подмены ТД на ГПХ`,
+        title: `Переквалификация гражданско-правового договора в трудовой`,
+        norm: `Не допускается заключение с физическим лицом гражданско-правового договора (ГПХ), если в нем присутствует хотя бы один отличительный признак трудового договора по ст. 27 ТК РК. Такой договор признается трудовым независимо от его названия.`,
+        source: `Ст. 26 п. 1-1 ТК РК`
+      },
+      {
+        id: `n_tk_6`, block: `tk`, category: `novels`, isNovel: true,
+        metric: `Честь, кибербезопасность, 2026`,
+        title: `Новеллы ТК РК 2026–2027 и обязательность согласительной комиссии`,
+        norm: `Введены принцип защиты чести и достоинства работника (Закон от 03.06.2026), обязанность ознакомления с требованиями кибербезопасности (ст. 23), термин «иностранный гражданин» вместо «иностранец» (с 01.07.2026), а также отпуск для скрининга (с 01.01.2027). Индивидуальные споры рассматриваются последовательно: согласительная комиссия, затем суд.`,
+        source: `Ст. 4 пп. 12, ст. 22, 23 ТК РК (ред. 2026)`
+      },
+
+      // Блок 2. Антикоррупция
+      {
+        id: `n_ac_1`, block: `anticorr`, category: `bans`, isNovel: false,
+        metric: `Пожизненный запрет`,
+        title: `Коррупционное преступление: запрет на управление и закупки`,
+        norm: `Лицо, совершившее коррупционное преступление, не допускается на управленческие должности в госорганизациях и субъектах квазигоссектора (в т.ч. не ниже руководителя структурного подразделения, связанного с организацией закупок, отбором/финансированием бюджетных проектов).`,
+        source: `Ст. 26 п. 1 пп. 2, п. 2 пп. 2 ТК РК; НП КС РК № 26-НП`
+      },
+      {
+        id: `n_ac_2`, block: `anticorr`, category: `deadlines`, isNovel: false,
+        metric: `3 года до приема`,
+        title: `Запрет при административном коррупционном правонарушении`,
+        norm: `Не допускается заключение трудового договора на управленческие, финансовые и закупочные должности в госорганизациях, квазигоссекторе, Нацбанке и «Правительстве для граждан» с лицом, на которое в течение 3 лет до трудоустройства налагалось адмвзыскание за адм. коррупционное правонарушение.`,
+        source: `Ст. 26 п. 1 пп. 2-1 ТК РК`
+      },
+      {
+        id: `n_ac_3`, block: `anticorr`, category: `deadlines`, isNovel: false,
+        metric: `1 год (Cooling-off)`,
+        title: `Ограничение для бывших госслужащих в коммерческих организациях`,
+        norm: `В течение 1 года после прекращения госслужбы запрещено принимать бывшего госслужащего на управленческую должность в коммерческую организацию (кроме квазигоссектора), если в последний год службы он непосредственно проверял ее или принимал решения, затрагивающие ее интересы.`,
+        source: `Ст. 26 п. 1 пп. 1, п. 2 пп. 1 ТК РК`
+      },
+      {
+        id: `n_ac_4`, block: `anticorr`, category: `novels`, isNovel: true,
+        metric: `Обязательное соглашение`,
+        title: `Защита работника, сообщившего о факте коррупции`,
+        norm: `При обращении работника с сообщением о факте коррупционного правонарушения или оказании содействия в противодействии коррупции в организации работодатель обязан (при наличии намерения работника) заключить с ним соглашение о неразглашении информации об оказании содействия.`,
+        source: `Ст. 22 п. 1 пп. 26, ст. 23 п. 2 пп. 29 ТК РК`
+      },
+      {
+        id: `n_ac_5`, block: `anticorr`, category: `governance`, isNovel: false,
+        metric: `Госуслуги и персданные`,
+        title: `Круг лиц под антикоррупционным контролем в организациях`,
+        norm: `Антикоррупционные требования распространяются на работников, чьи обязанности связаны с оказанием госуслуг или доступом к персональным данным/ограниченной информации, а также на членов коллегиальных органов, участвующих в отборе или финансировании бюджетных проектов и программ.`,
+        source: `Закон РК «О противодействии коррупции»`
+      },
+      {
+        id: `n_ac_6`, block: `anticorr`, category: `governance`, isNovel: false,
+        metric: `Обязанность проверки`,
+        title: `Кадровый фильтр руководителя при назначении на должности ТиПО`,
+        norm: `При назначении заместителей директора, главного бухгалтера, руководителей отделов закупок и членов конкурсных комиссий руководитель колледжа обязан проверить отсутствие коррупционных преступлений (пожизненно) и адм. коррупционных взысканий (за 3 года).`,
+        source: `Ст. 26 ТК РК; Закон «О противодействии коррупции»`
+      },
+
+      // Блок 3. Статус педагога
+      {
+        id: `n_pd_1`, block: `pedagog`, category: `bans`, isNovel: false,
+        metric: `Запрет НГО и покупок`,
+        title: `Запрет на привлечение педагогов к несвойственным функциям`,
+        norm: `Привлечение педагогов государственных организаций образования при осуществлении профессиональной деятельности к проведению мероприятий негосударственных организаций не допускается. Также запрещено возложение обязанности по приобретению товаров и услуг.`,
+        source: `Закон РК «О статусе педагога» (п. 3, пп. 4)`
+      },
+      {
+        id: `n_pd_2`, block: `pedagog`, category: `governance`, isNovel: true,
+        metric: `Только в период проф. работы`,
+        title: `Пределы ответственности педагога и руководителя за происшествия`,
+        norm: `Педагог и (или) руководитель организации образования несут ответственность за происшествия с обучающимися исключительно в период осуществления ими профессиональной деятельности, в том числе в процессе выполнения должностных обязанностей, связанных с образовательной деятельностью.`,
+        source: `Закон РК «О статусе педагога» (п. 4, ред. 2026)`
+      },
+      {
+        id: `n_pd_3`, block: `pedagog`, category: `deadlines`, isNovel: false,
+        metric: `Незамедлительно`,
+        title: `Обязанность сообщения о правонарушениях в отношении детей`,
+        norm: `Педагог обязан незамедлительно информировать руководство о выявлении ребенка, нуждающегося в специальных соц. услугах, а также незамедлительно сообщать правоохранительным органам и руководству о признаках уголовного/адм. правонарушения с участием несовершеннолетних, даже если это стало известно вне колледжа.`,
+        source: `Закон РК «О статусе педагога» (пп. 9–10)`
+      },
+      {
+        id: `n_pd_4`, block: `pedagog`, category: `bans`, isNovel: false,
+        metric: `Абсолютный запрет судимости`,
+        title: `Ограничение допуска к работе с несовершеннолетними`,
+        norm: `В организации образования с участием несовершеннолетних не допускаются лица, имеющие или имевшие судимость, подвергающиеся или подвергавшиеся уголовному преследованию (кроме прекращения по реабилитирующим основаниям пп. 1–2 ч. 1 ст. 35 УПК РК) за тяжкие, половые, экстремистские и др. преступления.`,
+        source: `Ст. 26 п. 2 пп. 3 ТК РК`
+      },
+      {
+        id: `n_pd_5`, block: `pedagog`, category: `governance`, isNovel: false,
+        metric: `Авторские ОП и защита`,
+        title: `Академическая свобода и защита от вмешательства`,
+        norm: `Педагог имеет право на защиту от незаконного вмешательства должностных и иных лиц, выбор учебных пособий, творческую инициативу и разработку авторских программ и методик (при условии соблюдения требований ГОСО), а также на участие в разработке учебных планов.`,
+        source: `Закон РК «О статусе педагога» (пп. 2, 5–8)`
+      },
+      {
+        id: `n_pd_6`, block: `pedagog`, category: `governance`, isNovel: false,
+        metric: `Творческий отпуск и отсрочка`,
+        title: `Социальные гарантии и защита чести педагога`,
+        norm: `Педагогу гарантируются: защита профессиональной чести и достоинства, уважительное отношение со стороны обучающихся и родителей, отсрочка от призыва на воинскую службу, творческий отпуск для научной деятельности с сохранением педстажа, право обжалования приказов администрации.`,
+        source: `Закон «Об образовании» / «О статусе педагога»`
+      },
+
+      // Блок 4. Закон об образовании
+      {
+        id: `n_ed_1`, block: `education`, category: `deadlines`, isNovel: false,
+        metric: `Ежегодно до 1 августа`,
+        title: `Обеспечение учебниками и УМК организаций ТиПО`,
+        norm: `Местные исполнительные органы (МИО) ежегодно до 1 августа организуют приобретение и доставку учебников и учебно-методических комплексов для государственных организаций среднего образования, а также организаций, реализующих программы ТиПО и спецучебные программы.`,
+        source: `Закон РК «Об образовании» (компетенция МИО)`
+      },
+      {
+        id: `n_ed_2`, block: `education`, category: `deadlines`, isNovel: false,
+        metric: `До 3 лет / ВКК / повестка`,
+        title: `Основания предоставления академических отпусков`,
+        norm: `Организации образования предоставляют обучающимся академические отпуска на основании: заключения врачебно-консультативной комиссии (ВКК), повестки о призыве на воинскую службу, а также в случаях рождения или усыновления (удочерения) ребенка до достижения им возраста 3 лет.`,
+        source: `Закон РК «Об образовании»`
+      },
+      {
+        id: `n_ed_3`, block: `education`, category: `governance`, isNovel: false,
+        metric: `Журналы и табели часов`,
+        title: `Учет учебно-воспитательной работы и квалификаций ТиПО`,
+        norm: `Учет учебно-воспитательной работы в ТиПО ведется через журналы учета теоретического и производственного обучения и табели учета выполнения программ в учебных часах. Организации ТиПО/ПО самостоятельно присваивают рабочие квалификации, квалификации «специалист среднего звена» и «прикладной бакалавр».`,
+        source: `Закон РК «Об образовании» (ст. 32, п. 3)`
+      },
+      {
+        id: `n_ed_4`, block: `education`, category: `governance`, isNovel: false,
+        metric: `За счет платных услуг`,
+        title: `Страхование обучающихся в период производственной практики`,
+        norm: `Страхование обучающихся от несчастных случаев в период прохождения производственного обучения и профессиональной практики на предприятиях осуществляется на добровольной основе за счет доходов, полученных организацией образования от платных услуг.`,
+        source: `Закон РК «Об образовании» (п. 3 пп. 21)`
+      },
+      {
+        id: `n_ed_5`, block: `education`, category: `deadlines`, isNovel: false,
+        metric: `Без исковой давности`,
+        title: `Возмещение бюджетных расходов при неотработке гранта`,
+        norm: `При неисполнении молодыми специалистами обязанности по отработке возмещение бюджетных средств осуществляется соразмерно фактически отработанному периоду. На требования оператора о возмещении этих расходов исковая давность не распространяется.`,
+        source: `Закон РК «Об образовании» (п. 17-5)`
+      },
+      {
+        id: `n_ed_6`, block: `education`, category: `novels`, isNovel: true,
+        metric: `Цифровые данные (пп. 5-1)`,
+        title: `Персональная ответственность руководителя колледжа`,
+        norm: `Руководитель несет ответственность за нарушение прав участников, невыполнение функций, нарушение ГОСО, жизнь и здоровье во время учебного процесса, несоздание спецусловий (ООП), состояние фин.-хоз. деятельности, а также за недостоверное и (или) несвоевременное представление административных данных в цифровые объекты образования.`,
+        source: `Закон РК «Об образовании» (п. 3 пп. 1–6)`
+      },
+
+      // Блок 5. ГОСО ТиПО и ПО
+      {
+        id: `n_gs_1`, block: `goso`, category: `deadlines`, isNovel: false,
+        metric: `225 / 150 / 75 кредитов`,
+        title: `Обязательный объем кредитов в послесреднем образовании (ПО)`,
+        norm: `Обязательное обучение в ПО: на базе общего среднего — 225 кредитов (5400 ч, из них 45 кред. СРС); на базе рабочего ТиПО — 150 кредитов (3600 ч); на базе специалиста среднего звена или ВО — 75 кредитов (1800 ч, общеобязательные модули «–», не изучаются).`,
+        source: `Приложение 1 к ГОСО ПО`
+      },
+      {
+        id: `n_gs_2`, block: `goso`, category: `deadlines`, isNovel: false,
+        metric: `≤ 4 ч/нед и ≤ 100 ч/год`,
+        title: `Предельные нормы факультативов и консультаций в ПО`,
+        norm: `В модели учебного плана ПО объем факультативных занятий составляет не более 4 часов в неделю (за счет них возможна программа Minor), а объем консультаций — не более 100 часов на учебный год. Суммарный объем с факультативами достигает 252 / 168 / 84 кредитов.`,
+        source: `Модель учебного плана ПО (ГОСО)`
+      },
+      {
+        id: `n_gs_3`, block: `goso`, category: `governance`, isNovel: false,
+        metric: `4 общеобязательных модуля`,
+        title: `Структура модулей ОП и обязательность социальных наук`,
+        norm: `ОП ТиПО включает 4 общеобязательных модуля: 1) физические качества; 2) цифровые технологии; 3) базовая экономика и предпринимательство; 4) основы социальных наук для социализации и адаптации. Модуль социальных наук обязателен при подготовке специалистов среднего звена.`,
+        source: `ГОСО ТиПО (п. 6–7)`
+      },
+      {
+        id: `n_gs_4`, block: `goso`, category: `novels`, isNovel: true,
+        metric: `Major / Minor / Микроквалификации`,
+        title: `Гибкость программ и признание неформального образования`,
+        norm: `В рамках основной ОП (Major) по усмотрению колледжа может присваиваться дополнительная микроквалификация; для допкомпетенций реализуется Minor. Организация ТиПО самостоятельно признает результаты неформального образования, в т.ч. микроквалификации.`,
+        source: `ГОСО ТиПО и ПО (п. 2–3, 14, ред. 25.05.2026)`
+      },
+      {
+        id: `n_gs_5`, block: `goso`, category: `governance`, isNovel: false,
+        metric: `Демэкзамен / практика`,
+        title: `Формы квалификационного экзамена и итоговой аттестации`,
+        norm: `Квалификационный экзамен после каждой рабочей квалификации проводится в форме практической работы или демонстрационного экзамена в мастерских/на предприятиях. Для искусства и культуры — творческие задания; для лиц с несохранным интеллектом — практическая работа.`,
+        source: `ГОСО ТиПО и ПО (п. 8–9)`
+      },
+      {
+        id: `n_gs_6`, block: `goso`, category: `novels`, isNovel: true,
+        metric: `Начало года + ИИ (16.09.2026)`,
+        title: `Ежегодная актуализация ОП и интеграция компетенций ИИ`,
+        norm: `ОП ТиПО/ПО актуализируются в начале каждого учебного года под требования работодателей и WorldSkills; ОП ПО согласовываются с вузами. С 01.09.2026 (Приказ № 258-НҚ) в ГОСО закреплены навыки работы с ИИ, проверка достоверности ответов ИИ и кибербезопасность.`,
+        source: `ГОСО (п. 5, 34, 46, ред. от 16.09.2026 № 258-НҚ)`
+      },
+
+      // Блок 6. Типовые правила № 385
+      {
+        id: `n_rl_1`, block: `rules`, category: `deadlines`, isNovel: false,
+        metric: `Не менее 60%`,
+        title: `Минимальная доля практики на предприятии при дуальном обучении`,
+        norm: `Образовательные программы ТиПО с использованием дуального обучения предусматривают производственное обучение в форме профессиональной практики на базе предприятия в объеме не менее 60% от учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей.`,
+        source: `Типовые правила № 385, Прил. 3 п. 11`
+      },
+      {
+        id: `n_rl_2`, block: `rules`, category: `governance`, isNovel: false,
+        metric: `Компенсация + равная отв.`,
+        title: `Обязательные условия дуального обучения`,
+        norm: `Дуальное обучение сочетает учебу в колледже с обязательной практикой на предприятии с предоставлением рабочих мест и компенсационной выплатой обучающимся при равной ответственности трех сторон: предприятия (организации), учебного заведения и обучающегося.`,
+        source: `Типовые правила № 385, Прил. 3 п. 2`
+      },
+      {
+        id: `n_rl_3`, block: `rules`, category: `deadlines`, isNovel: false,
+        metric: `Не менее 2 раз в год`,
+        title: `Каникулы и продолжительность академических периодов`,
+        norm: `Каникулы для обучающихся в организациях ТиПО устанавливаются не менее 2 раз в течение учебного года. Продолжительность академических периодов и каникул определяется организацией ТиПО самостоятельно в графике учебного процесса.`,
+        source: `Типовые правила № 385, Прил. 3 п. 22`
+      },
+      {
+        id: `n_rl_4`, block: `rules`, category: `governance`, isNovel: false,
+        metric: `4 совета (вкл. этику)`,
+        title: `Коллегиальные органы управления в ТиПО и ПО`,
+        norm: `В организациях ТиПО и ПО создаются коллегиальные органы управления: педагогический совет, учебно-методический совет, попечительский совет и совет по педагогической этике.`,
+        source: `Типовые правила № 385, Прил. 3 п. 45 / п. 41`
+      },
+      {
+        id: `n_rl_5`, block: `rules`, category: `governance`, isNovel: false,
+        metric: `Согласование с бизнесом`,
+        title: `Учебно-производственные мастерские и базы практики`,
+        norm: `Перечень, содержание и требования по выполнению учебно-производственных работ в мастерских, учебных хозяйствах, полигонах или центрах компетенций определяются колледжем самостоятельно по согласованию с работодателями, для которых ведется подготовка.`,
+        source: `Типовые правила № 385, Прил. 3 п. 40`
+      },
+      {
+        id: `n_rl_6`, block: `rules`, category: `novels`, isNovel: true,
+        metric: `Регламент цифр. обмена (2026)`,
+        title: `Автоматизированный обмен с цифровой системой и формы для ООП`,
+        norm: `Организации ТиПО обеспечивают автоматизированный обмен информацией и актуализацию данных с цифровой системой уполномоченного органа и утверждают регламент цифрового взаимодействия. Для лиц с ООП доступны очная, вечерняя, заочная, экстернат и дистанционная формы.`,
+        source: `Типовые правила № 385, Прил. 3 п. 47, 49 (ред. от 17.09.2026 № 263-НҚ)`
+      }
+    ];
+
+    // 42 Questions across 6 blocks (7 per block) and 3 difficulty levels:
+    // easy (Базовый): 11 questions; medium (Средний): 23 questions; hard (Высокий): 8 questions.
+    // General 25-question generator draws: 6 easy (24%) + 15 medium (60%) + 4 hard (16%) = 25!
+    const QUESTIONS = [
+      // --- БЛОК 1: ТК РК (7 вопросов) ---
+      {
+        id: `q_tk_1`, block: `tk`, difficulty: `easy`,
+        stem: `В течение какого максимального срока представители работников обсуждают представленный работодателем проект акта?`,
+        options: [
+          `Не более 5 рабочих дней со дня представления`,
+          `Не более 3 рабочих дней со дня представления`,
+          `Не более 10 календарных дней со дня представления`,
+          `Не более 15 рабочих дней со дня представления`
+        ],
+        correct: 0,
+        explanation: `Согласно п. 3 ст. 12 ТК РК проект акта работодателя обсуждается представителями работников не более 5 рабочих дней со дня его представления. Если решение не представлено в срок, работодатель вправе принять акт без учета мнения.`
+      },
+      {
+        id: `q_tk_2`, block: `tk`, difficulty: `easy`,
+        stem: `Какой кворум от общего числа работников организации необходим на общем собрании для избрания выборных представителей работников?`,
+        options: [
+          `Не менее двух третей (2/3) от общего числа работников`,
+          `Более половины (50% + 1 голос) от штатной численности`,
+          `Не менее трех четвертей (3/4) от общего числа работников`,
+          `Не менее одной трети (1/3) работников при участии профсоюза`
+        ],
+        correct: 0,
+        explanation: `Пункт 1 ст. 20 и пп. 44 п. 1 ст. 1 ТК РК устанавливают, что выборные представители избираются большинством голосов при присутствии на общем собрании (конференции) не менее двух третей работников (допускается дистанционное голосование с ЭЦП).`
+      },
+      {
+        id: `q_tk_3`, block: `tk`, difficulty: `medium`,
+        stem: `Какую обязанность несет работодатель, если он отказывает в заключении трудового договора беременной женщине или лицу с ребенком до 3 лет?`,
+        options: [
+          `По требованию такого лица обязан в письменном виде сообщить причину отказа`,
+          `Обязан в течение 3 дней направить уведомление в инспекцию труда`,
+          `Не вправе отказывать ни при каких обстоятельствах, даже при отсутствии квалификации`,
+          `Обязан выплатить компенсацию в размере одного минимального размера зарплаты`
+        ],
+        correct: 0,
+        explanation: `Согласно п. 2 ст. 25 ТК РК беременность, наличие детей до 3 лет, несовершеннолетие и инвалидность не могут ограничивать право заключения ТД (кроме случаев, предусмотренных ТК). По требованию такого лица работодатель обязан в письменном виде сообщить причину отказа.`
+      },
+      {
+        id: `q_tk_4`, block: `tk`, difficulty: `medium`,
+        stem: `В какой последовательности согласно ТК РК работник и работодатель вправе обращаться за рассмотрением индивидуального трудового спора?`,
+        options: [
+          `Последовательно в согласительную комиссию, затем в суд`,
+          `Непосредственно в суд, минуя согласительную комиссию по выбору сторон`,
+          `Сначала в территориальное подразделение по труду, затем в трудовой арбитраж`,
+          `Исключительно в примирительную комиссию при участии посредника`
+        ],
+        correct: 0,
+        explanation: `Подпункт 16 п. 1 ст. 22 и пп. 12 п. 1 ст. 23 ТК РК закрепляют право обращения за рассмотрением индивидуального трудового спора последовательно в согласительную комиссию, затем в суд. Работодатель обязан создавать согласительную комиссию (пп. 26 п. 2 ст. 23).`
+      },
+      {
+        id: `q_tk_5`, block: `tk`, difficulty: `medium`,
+        stem: `В какой срок работник обязан письменно уведомить работодателя о заключении контракта о прохождении воинской службы в резерве?`,
+        options: [
+          `В течение 3 рабочих дней`,
+          `В течение 5 рабочих дней`,
+          `В течение 7 календарных дней`,
+          `Не позднее 14 календарных дней`
+        ],
+        correct: 0,
+        explanation: `Подпункт 8 п. 2 ст. 22 ТК РК обязывает работника в течение 3 рабочих дней письменно уведомить работодателя о заключении контракта о прохождении воинской службы в резерве.`
+      },
+      {
+        id: `q_tk_6`, block: `tk`, difficulty: `medium`,
+        stem: `Что происходит, если организация заключает с физическим лицом договор ГПХ, содержащий отличительные признаки трудового договора (ст. 27 ТК РК)?`,
+        options: [
+          `Заключение такого ГПХ не допускается, он признается трудовым договором независимо от названия`,
+          `Договор действует как ГПХ до окончания срока, после чего перезаключается как трудовой`,
+          `Договор признается ничтожным без возникновения трудовых прав и стажа`,
+          `Такой договор допускается с письменного согласия физического лица на срок до 6 месяцев`
+        ],
+        correct: 0,
+        explanation: `Пункт 1-1 ст. 26 ТК РК прямо запрещает заключение ГПХ при наличии хотя бы одного отличительного признака ТД по ст. 27 и устанавливает, что такой договор признается трудовым договором независимо от фактического наименования.`
+      },
+      {
+        id: `q_tk_7`, block: `tk`, difficulty: `hard`,
+        stem: `Согласно поправкам 2026 года к ТК РК, какое сочетание норм вступило (или предусмотрено к введению) в перечне принципов и обязанностей сторон?`,
+        options: [
+          `Право на защиту чести и достоинства (ст. 4, 22), ознакомление с требованиями кибербезопасности (ст. 23) и замена слова «иностранец» на «иностранный гражданин»`,
+          `Отмена ЕСУТД для организаций образования и перевод трудовых книжек в бумажный формат`,
+          `Разрешение одностороннего изменения условий ТД актом работодателя без уведомления профсоюза`,
+          `Увеличение квоты трудовых иммигрантов в домашнем хозяйстве до 10 человек и отмена согласительных комиссий`
+        ],
+        correct: 0,
+        explanation: `Законами РК от 03.06.2026 № 295-VIII, от 11.06.2026 № 306-VIII и от 07.04.2026 № 277-VIII в ТК РК закреплены принцип уважения и защиты чести и достоинства работника, обязанность работодателя ознакомить с требованиями кибербезопасности и осуществлять внутренний контроль, а термин «иностранец» заменен на «иностранный гражданин».`
+      },
+
+      // --- БЛОК 2: ПРОТИВОДЕЙСТВИЕ КОРРУПЦИИ (7 вопросов) ---
+      {
+        id: `q_ac_1`, block: `anticorr`, difficulty: `easy`,
+        stem: `В течение какого срока после прекращения государственной службы бывший госслужащий не может быть принят на управленческую должность в коммерческую организацию, которую он проверял в последний год службы?`,
+        options: [
+          `В течение 1 года`,
+          `В течение 6 месяцев`,
+          `В течение 3 лет`,
+          `В течение 5 лет`
+        ],
+        correct: 0,
+        explanation: `Подпункт 1 п. 1 и пп. 1 п. 2 ст. 26 ТК РК устанавливают 1-летний период ограничения («cooling-off») на занятие управленческой должности в коммерческой организации (кроме квазигоссектора), если в последний год госслужащий проверял ее или принимал решения, затрагивающие ее интересы.`
+      },
+      {
+        id: `q_ac_2`, block: `anticorr`, difficulty: `easy`,
+        stem: `Какой срок ограничения при приеме на управленческую или закупочную должность в госорганизации и квазигоссекторе действует для лица, привлекавшегося к административной ответственности за коррупционное правонарушение?`,
+        options: [
+          `3 года до трудоустройства`,
+          `1 год до трудоустройства`,
+          `5 лет до трудоустройства`,
+          `Пожизненно без права снятия`
+        ],
+        correct: 0,
+        explanation: `Согласно пп. 2-1 п. 1 ст. 26 ТК РК не допускается заключение трудового договора на должности, указанные в пп. 2 (управленческие, закупочные, финансовые), с лицом, на которое в течение 3 лет до трудоустройства налагалось административное взыскание за адм. коррупционное правонарушение.`
+      },
+      {
+        id: `q_ac_3`, block: `anticorr`, difficulty: `medium`,
+        stem: `Какие обязанности возникают у директора колледжа при обращении сотрудника для сообщения о факте коррупционного правонарушения в организации?`,
+        options: [
+          `При наличии намерения работника заключить с ним соглашение о неразглашении информации об оказании содействия в противодействии коррупции`,
+          `Незамедлительно отстранить работника от должности на период внутренней служебной проверки`,
+          `Опубликовать данные информатора в протоколе педагогического совета в течение 5 рабочих дней`,
+          `Передать трудовой договор работника в попечительский совет для прекращения по инициативе работодателя`
+        ],
+        correct: 0,
+        explanation: `Подпункт 26 п. 1 ст. 22 и пп. 29 п. 2 ст. 23 ТК РК прямо обязывают работодателя при обращении работника в целях сообщения о коррупции заключить с ним (при его намерении) соглашение о неразглашении информации об оказании содействия в противодействии коррупции.`
+      },
+      {
+        id: `q_ac_4`, block: `anticorr`, difficulty: `medium`,
+        stem: `Какие должности в государственных организациях и субъектах квазигоссектора запрещены лицам, совершившим коррупционное преступление?`,
+        options: [
+          `Управленческие должности, а также должности не ниже руководителя структурного подразделения, связанные с закупками, отбором или финансированием бюджетных проектов`,
+          `Только должности первых руководителей, тогда как заместителям и руководителям закупок запрет не применяется`,
+          `Запрет действует исключительно в течение 3 лет после отбытия наказания`,
+          `Только должности в банковском секторе и авиации`
+        ],
+        correct: 0,
+        explanation: `Согласно пп. 2 п. 1 и пп. 2 п. 2 ст. 26 ТК РК (с учетом истолкования в НП Конституционного Суда РК от 31.08.2023 № 26-НП) лица, совершившие коррупционное преступление, пожизненно не допускаются на управленческие должности в субъектах квазигоссектора и госорганизациях, а также на должности по организации госзакупок и бюджетному финансированию.`
+      },
+      {
+        id: `q_ac_5`, block: `anticorr`, difficulty: `medium`,
+        stem: `Кто из перечисленных категорий работников подпадает под специальные антикоррупционные требования согласно материалам о противодействии коррупции?`,
+        options: [
+          `Работники, оказывающие госуслуги или имеющие доступ к персональным данным/ограниченной информации, а также члены коллегиальных органов по отбору и финансированию бюджетных программ`,
+          `Только педагоги, ведущие общеобразовательные дисциплины в 1–4 классах`,
+          `Исключительно технический персонал без доступа к документам и финансовым средствам`,
+          `Только студенты, проходящие производственную практику по дуальному договору`
+        ],
+        correct: 0,
+        explanation: `Законодательство о противодействии коррупции относит к субъектам антикоррупционных ограничений лиц, чьи обязанности связаны с оказанием госуслуг, доступом к персональным данным и информации ограниченного доступа, а также членов коллегиальных органов по отбору/финансированию проектов из госбюджета.`
+      },
+      {
+        id: `q_ac_6`, block: `anticorr`, difficulty: `medium`,
+        stem: `Может ли коммерческая организация принять бывшего госслужащего на рядовую (неуправленческую) должность через 3 месяца после его увольнения с госслужбы, если он проверял эту компанию?`,
+        options: [
+          `Да, так как 1-летний запрет в ст. 26 ТК РК распространяется на должности, связанные с выполнением управленческих функций`,
+          `Нет, любой контакт с проверяемой компанией запрещен в течение 5 лет на любую должность`,
+          `Нет, запрет действует в течение 3 лет даже для должностей технического обслуживания`,
+          `Да, но только после получения согласия профсоюза организации`
+        ],
+        correct: 0,
+        explanation: `Подпункт 1 п. 1 ст. 26 ТК РК формулирует запрет в течение 1 года именно на заключение трудового договора «на должность, связанную с выполнением управленческих функций» (при условии соблюдения остальных норм закона о конфликте интересов).`
+      },
+      {
+        id: `q_ac_7`, block: `anticorr`, difficulty: `hard`,
+        stem: `Как соотносится запрет на трудоустройство в субъекты квазигоссектора для лица, совершившего коррупционное преступление, с Нормативным постановлением Конституционного Суда РК от 31.08.2023 № 26-НП?`,
+        options: [
+          `Ограничение признано конституционным и применимо в отношении лиц, претендующих на должности, связанные с исполнением управленческих функций в субъектах квазигоссектора`,
+          `Ограничение признано неконституционным и полностью отменено для всех колледжей на ПХВ`,
+          `Запрет распространен абсолютно на все должности, включая дворников и лаборантов без управленческих функций`,
+          `Срок запрета сокращен Конституционным Судом до 1 года после погашения судимости`
+        ],
+        correct: 0,
+        explanation: `НП Конституционного Суда РК от 31.08.2023 № 26-НП разъяснило, что пп. 2 п. 2 ст. 26 ТК РК соответствует Конституции в следующем истолковании: ограничение применимо в отношении лиц, претендующих на должности, связанные с исполнением управленческих функций в субъектах квазигоссектора.`
+      },
+
+      // --- БЛОК 3: СТАТУС ПЕДАГОГА (7 вопросов) ---
+      {
+        id: `q_pd_1`, block: `pedagog`, difficulty: `easy`,
+        stem: `Допускается ли привлечение педагогов государственных организаций образования при осуществлении профессиональной деятельности к проведению мероприятий негосударственных организаций?`,
+        options: [
+          `Не допускается`,
+          `Допускается по устному поручению директора колледжа`,
+          `Допускается в выходные дни с согласия попечительского совета`,
+          `Допускается не более 2 раз в учебном полугодии`
+        ],
+        correct: 0,
+        explanation: `Пункт 3 соответствующей статьи Закона РК «О статусе педагога» (в ред. 2026 г.) прямо устанавливает: «Привлечение педагогов государственных организаций образования при осуществлении ими профессиональной деятельности к проведению мероприятий негосударственных организаций не допускается».`
+      },
+      {
+        id: `q_pd_2`, block: `pedagog`, difficulty: `easy`,
+        stem: `Какую обязанность в части материального обеспечения запрещено возлагать на педагога при осуществлении его профессиональной деятельности?`,
+        options: [
+          `Обязанность по приобретению товаров и услуг`,
+          `Обязанность по разработке рабочих учебных программ`,
+          `Обязанность по выбору учебных пособий в рамках ОП`,
+          `Обязанность по развитию жизненных навыков обучающихся`
+        ],
+        correct: 0,
+        explanation: `Закон РК «О статусе педагога» (пп. 4) запрещает возложение на педагога обязанности по приобретению товаров и услуг, а также закрепляет право педагога на организационное и материально-техническое обеспечение профессиональной деятельности за счет организации.`
+      },
+      {
+        id: `q_pd_3`, block: `pedagog`, difficulty: `medium`,
+        stem: `В каких границах педагог и (или) руководитель организации образования несут ответственность за происшествия, произошедшие с обучающимися?`,
+        options: [
+          `Исключительно в период осуществления ими профессиональной деятельности, в т.ч. выполнения должностных обязанностей, связанных с образовательной деятельностью`,
+          `Круглосуточно 7 дней в неделю, включая каникулярный период и время нахождения дома с родителями`,
+          `Только в момент нахождения обучающегося в учебном кабинете, исключая производственную практику`,
+          `Несут полную ответственность за любые события в течение учебного года независимо от времени суток`
+        ],
+        correct: 0,
+        explanation: `Согласно п. 4 Закона РК «О статусе педагога» педагог и (или) руководитель несут ответственность за происшествия с обучающимися и воспитанниками исключительно в период осуществления ими профессиональной деятельности, в том числе в процессе выполнения должностных обязанностей, связанных с образовательной деятельностью.`
+      },
+      {
+        id: `q_pd_4`, block: `pedagog`, difficulty: `medium`,
+        stem: `Как должен действовать педагог, если ему стало известно о факте совершения в отношении несовершеннолетнего действий с признаками уголовного или административного правонарушения (в т.ч. вне колледжа)?`,
+        options: [
+          `Незамедлительно сообщить правоохранительным органам и руководству организации образования`,
+          `Сообщить только родителям и дождаться заседания совета по педагогической этике`,
+          `Не вмешиваться, если факт произошел вне территории и рабочего времени колледжа`,
+          `Направить письменный отчет в акимат в течение 5 рабочих дней`
+        ],
+        correct: 0,
+        explanation: `Подпункт 10 Закона РК «О статусе педагога» обязывает педагога незамедлительно сообщать правоохранительным органам и руководству организации образования о фактах совершения несовершеннолетними или в отношении них действий (бездействия), содержащих признаки уголовного либо адм. правонарушения, в т.ч. ставших известными вне организации.`
+      },
+      {
+        id: `q_pd_5`, block: `pedagog`, difficulty: `medium`,
+        stem: `При каком условии педагог вправе разрабатывать и применять авторские программы и новые методы обучения и воспитания?`,
+        options: [
+          `При условии соблюдения требований государственного общеобязательного стандарта (ГОСО) соответствующего уровня образования`,
+          `Только после получения отдельного разрешения Правительства РК`,
+          `Без каких-либо ограничений и без привязки к ГОСО и типовым программам`,
+          `Только при стаже педагогической работы не менее 10 лет`
+        ],
+        correct: 0,
+        explanation: `Подпункт 6 статьи о правах педагога Закона «О статусе педагога» гарантирует право на творческую инициативу, разработку и применение авторских программ и методов при условии соблюдения требований ГОСО соответствующего уровня образования.`
+      },
+      {
+        id: `q_pd_6`, block: `pedagog`, difficulty: `medium`,
+        stem: `Кого из перечисленных лиц ЗАПРЕЩЕНО допускать к трудовой деятельности в организациях образования с участием несовершеннолетних?`,
+        options: [
+          `Лиц, имеющих или имевших судимость (или подвергавшихся уголовному преследованию без реабилитирующих оснований) за убийство, половую неприкосновенность, экстремизм, терроризм, торговлю людьми`,
+          `Лиц, имевших административный штраф за нарушение правил дорожного движения в течение последнего года`,
+          `Выпускников зарубежных вузов без стажа педагогической работы`,
+          `Иностранных граждан, имеющих вид на жительство в Республике Казахстан`
+        ],
+        correct: 0,
+        explanation: `Подпункт 3 п. 2 ст. 26 ТК РК запрещает трудоустройство в организации образования с участием несовершеннолетних лиц, имеющих или имевших судимость либо подвергавшихся уголовному преследованию (кроме прекращения по пп. 1, 2 ч. 1 ст. 35 УПК РК) за указанные категории преступлений.`
+      },
+      {
+        id: `q_pd_7`, block: `pedagog`, difficulty: `hard`,
+        stem: `Какое сочетание социальных и академических гарантий педагога прямо закреплено в законодательстве об образовании и статусе педагога?`,
+        options: [
+          `Отсрочка от призыва на воинскую службу, творческий отпуск для научной деятельности с сохранением педстажа, защита от незаконного вмешательства должностных лиц`,
+          `Освобождение от обязательного социального страхования и право не проходить повышение квалификации`,
+          `Автоматическое продление трудового договора пожизненно без аттестации`,
+          `Запрет руководству проверять рабочие учебные программы на соответствие ГОСО`
+        ],
+        correct: 0,
+        explanation: `Закон «Об образовании» и Закон «О статусе педагога» закрепляют права педагога на отсрочку от призыва на воинскую службу, творческий отпуск для научной деятельности с сохранением педагогического стажа, защиту профессиональной чести и защиту от незаконного вмешательства должностных и иных лиц.`
+      },
+
+      // --- БЛОК 4: ЗАКОН РК «ОБ ОБРАЗОВАНИИ» (7 вопросов) ---
+      {
+        id: `q_ed_1`, block: `education`, difficulty: `easy`,
+        stem: `До какого срока местные исполнительные органы ежегодно организуют приобретение и доставку учебников и УМК для организаций среднего образования и ТиПО?`,
+        options: [
+          `Ежегодно до 1 августа`,
+          `Ежегодно до 1 сентября`,
+          `Ежегодно до 15 июля`,
+          `Ежегодно до 25 августа`
+        ],
+        correct: 0,
+        explanation: `Согласно Закону РК «Об образовании» (полномочия МИО, пп. 9) местные исполнительные органы ежегодно до 1 августа организуют приобретение и доставку учебников и учебно-методических комплексов для государственных организаций среднего образования и ТиПО.`
+      },
+      {
+        id: `q_ed_2`, block: `education`, difficulty: `easy`,
+        stem: `Кто в Законе РК «Об образовании» определяется как «наставник» в системе подготовки кадров?`,
+        options: [
+          `Квалифицированный работник предприятия (организации), владеющий технологиями производства или сферы услуг, руководящий производственным обучением и практикой`,
+          `Преподаватель общеобразовательных дисциплин со стажем не менее 5 лет, назначенный директором колледжа`,
+          `Заведующий учебно-производственной мастерской внутри организации ТиПО`,
+          `Инспектор территориального подразделения уполномоченного органа по труду`
+        ],
+        correct: 0,
+        explanation: `Подпункт 53-6 ст. 1 Закона РК «Об образовании» определяет наставника как квалифицированного работника предприятия (организации), владеющего технологиями производства или сферы услуг, осуществляющего руководство производственным обучением и профессиональной практикой.`
+      },
+      {
+        id: `q_ed_3`, block: `education`, difficulty: `medium`,
+        stem: `Какими документами осуществляется учет учебно-воспитательной работы в организациях ТиПО согласно Закону РК «Об образовании»?`,
+        options: [
+          `Журналами учета теоретического и производственного обучения и табелями учета выполнения учебных программ в учебных часах`,
+          `Только электронным дневником посещаемости без учета часов производственного обучения`,
+          `Протоколами заседаний попечительского совета и договорами об оказании платных услуг`,
+          `Исключительно трудовыми книжками мастеров производственного обучения`
+        ],
+        correct: 0,
+        explanation: `Закон РК «Об образовании» устанавливает, что учет учебно-воспитательной работы в организациях ТиПО осуществляется путем ведения журналов учета теоретического и производственного обучения и табелей учета выполнения учебных программ в учебных часах.`
+      },
+      {
+        id: `q_ed_4`, block: `education`, difficulty: `medium`,
+        stem: `За счет каких средств и на какой основе осуществляется страхование обучающихся ТиПО от несчастных случаев в период производственного обучения и практики на предприятиях?`,
+        options: [
+          `На добровольной основе за счет доходов, полученных организацией образования от платных услуг`,
+          `В обязательном порядке исключительно за счет личных средств родителей обучающихся`,
+          `За счет удержания 5% из стипендии обучающегося`,
+          `За счет обязательного пенсионного фонда Республики Казахстан`
+        ],
+        correct: 0,
+        explanation: `В соответствии с Законом РК «Об образовании» (пп. 21 п. 3) и Типовыми правилами № 385 страхование обучающихся от несчастных случаев в период прохождения производственного обучения и профессиональной практики на предприятиях осуществляется на добровольной основе за счет доходов от платных услуг.`
+      },
+      {
+        id: `q_ed_5`, block: `education`, difficulty: `medium`,
+        stem: `В каких случаях обучающемуся предоставляется академический отпуск по Закону РК «Об образовании»?`,
+        options: [
+          `На основании заключения ВКК, повестки о призыве на воинскую службу, рождения или усыновления ребенка до достижения им возраста 3 лет`,
+          `По устному заявлению студента на любой срок до 5 лет для смены профессии`,
+          `Только при наличии академической задолженности по трем и более модулям`,
+          `Исключительно для выезда на туристические стажировки в период сессии`
+        ],
+        correct: 0,
+        explanation: `Согласно Закону РК «Об образовании» (пп. 11) академические отпуска предоставляются на основании заключения врачебно-консультативной комиссии (ВКК), в случаях рождения, усыновления (удочерения) ребенка до достижения им возраста 3 лет, а также в связи с призывом на воинскую службу.`
+      },
+      {
+        id: `q_ed_6`, block: `education`, difficulty: `medium`,
+        stem: `Какая особенность установлена в отношении требований оператора по возмещению бюджетных средств, если молодой специалист не исполнил обязанность по отработке?`,
+        options: [
+          `Возмещение осуществляется соразмерно фактически отработанному периоду, а исковая давность на такие требования не распространяется`,
+          `Срок исковой давности составляет 1 год с момента выпуска из организации образования`,
+          `Специалист обязан вернуть 200% от суммы гранта независимо от отработанного срока`,
+          `Обязанность по отработке отменяется автоматически при переезде в другой город`
+        ],
+        correct: 0,
+        explanation: `Пункт 17-5 статьи Закона РК «Об образовании» устанавливает, что возмещение расходов бюджетных средств осуществляется соразмерно фактически отработанному периоду, и на требования оператора уполномоченного органа о возмещении таких расходов исковая давность не распространяется.`
+      },
+      {
+        id: `q_ed_7`, block: `education`, difficulty: `hard`,
+        stem: `Какое новое цифровое основание ответственности руководителя организации образования закреплено в пункте 3 соответствующей статьи Закона РК «Об образовании»?`,
+        options: [
+          `Ответственность за недостоверное и (или) несвоевременное представление административных данных в цифровые объекты в области образования`,
+          `Ответственность за отсутствие собственного сайта организации на трех языках`,
+          `Ответственность за отказ от внедрения коммерческих онлайн-курсов сторонних платформ`,
+          `Ответственность за использование бумажных бланков дипломов при их наличии в архиве`
+        ],
+        correct: 0,
+        explanation: `Подпункт 5-1 п. 3 Закона РК «Об образовании» прямо устанавливает ответственность руководителя организации образования за недостоверное и (или) несвоевременное представление административных данных в цифровые объекты в области образования (наряду с ответственностью за ГОСО, жизнь и здоровье, спецусловия и фин.-хоз. деятельность).`
+      },
+
+      // --- БЛОК 5: ГОСО ТиПО и ПО (7 вопросов) ---
+      {
+        id: `q_gs_1`, block: `goso`, difficulty: `easy`,
+        stem: `Каков общий объем кредитов/часов на обязательное обучение в модели учебного плана послесреднего образования (ПО) на базе общего среднего образования?`,
+        options: [
+          `225 кредитов (180 + 45 СРС) / 5400 часов`,
+          `150 кредитов (120 + 30 СРС) / 3600 часов`,
+          `75 кредитов (60 + 15 СРС) / 1800 часов`,
+          `252 кредита / 6048 часов`
+        ],
+        correct: 0,
+        explanation: `Согласно Модели учебного плана послесреднего образования (Приложение к ГОСО ПО), итого на обязательное обучение на базе общего среднего образования отводится 225 кредитов (180 + 45 СРС) / 5400 часов (а «Всего» с факультативами и консультациями — 252 кредита / 6048 часов).`
+      },
+      {
+        id: `q_gs_2`, block: `goso`, difficulty: `easy`,
+        stem: `Какие предельные объемы установлены в модели учебного плана ПО для факультативных занятий и консультаций?`,
+        options: [
+          `Факультативы — не более 4 часов в неделю; консультации — не более 100 часов на учебный год`,
+          `Факультативы — не более 6 часов в неделю; консультации — не более 150 часов в год`,
+          `Факультативы — не более 2 часов в неделю; консультации — не более 50 часов в год`,
+          `Оба вида нагрузки не нормируются и определяются студентом`
+        ],
+        correct: 0,
+        explanation: `В строках 6 и 7 Модели учебного плана послесреднего образования прямо указано: факультативные занятия — не более 4 часов в неделю; консультации — не более 100 часов на учебный год.`
+      },
+      {
+        id: `q_gs_3`, block: `goso`, difficulty: `medium`,
+        stem: `Какой из общеобязательных модулей ГОСО ТиПО в обязательном порядке включается в образовательные программы подготовки специалистов среднего звена?`,
+        options: [
+          `«Применение основ социальных наук для социализации и адаптации в обществе и трудовом коллективе»`,
+          `«Высшая математика и дискретное моделирование систем»`,
+          `«Основы военного управления и строевой подготовки»`,
+          `«Методика преподавания общеобразовательных дисциплин в начальной школе»`
+        ],
+        correct: 0,
+        explanation: `Пункт ГОСО ТиПО прямо предписывает: включение модуля «Применение основ социальных наук для социализации и адаптации в обществе и трудовом коллективе» необходимо предусмотреть в образовательных программах по подготовке специалистов среднего звена.`
+      },
+      {
+        id: `q_gs_4`, block: `goso`, difficulty: `medium`,
+        stem: `В каких формах проводится квалификационный экзамен после освоения каждой рабочей квалификации в организациях ТиПО и ПО?`,
+        options: [
+          `В форме практической работы или демонстрационного экзамена в мастерских/лабораториях/учебных центрах ТиПО и/или на производственных площадках предприятий`,
+          `Только в форме письменного тестирования из 100 вопросов без практической части`,
+          `Исключительно в форме защиты устного реферата перед попечительским советом`,
+          `В форме единого национального тестирования (ЕНТ) на базе вуза`
+        ],
+        correct: 0,
+        explanation: `Пункт 9 ГОСО ПО и аналогичная норма ГОСО ТиПО устанавливают, что квалификационный экзамен проводится после освоения каждой рабочей квалификации в форме практической работы или демонстрационного экзамена в учебно-производственных мастерских, лабораториях, учебных центрах и/или на предприятиях.`
+      },
+      {
+        id: `q_gs_5`, block: `goso`, difficulty: `medium`,
+        stem: `Какова структура обязательных блоков в модели учебного плана ПО для лиц, поступающих на базе ТиПО с квалификацией специалиста среднего звена или на базе высшего образования?`,
+        options: [
+          `Итого 75 кредитов (1800 ч) на обязательное обучение; общеобязательные модули исключены («–»), изучаются базовые и профессиональные модули`,
+          `Итого 150 кредитов (3600 ч) с обязательным повторным изучением всех 4 общеобязательных модулей`,
+          `Итого 225 кредитов (5400 ч), за исключением производственной практики`,
+          `Итого 45 кредитов без проведения итоговой аттестации`
+        ],
+        correct: 0,
+        explanation: `В таблице «Модель учебного плана послесреднего образования» в столбцах 5 и 6 (на базе специалиста среднего звена и на базе ВО) напротив общеобязательных модулей стоит «–», а итог на обязательное обучение составляет 75 (60 + 15 СРС) кредитов / 1800 (1440 + 360 СРС) часов.`
+      },
+      {
+        id: `q_gs_6`, block: `goso`, difficulty: `medium`,
+        stem: `Как в ГОСО ТиПО и ПО (в ред. 2025–2026 гг.) разграничены программы Major и Minor и кто признает микроквалификации неформального образования?`,
+        options: [
+          `В рамках Major по усмотрению организации возможно получение микроквалификации, Minor реализуется за счет часов факультативов, а неформальные микроквалификации организация признает самостоятельно`,
+          `Minor является обязательным для всех студентов вместо базовых модулей, а микроквалификации признает только Министерство труда`,
+          `Микроквалификации выдаются исключительно по завершении докторантуры, а не в колледжах`,
+          `Программы Major и Minor запрещены к реализации в организациях ТиПО`
+        ],
+        correct: 0,
+        explanation: `Пункты 3, 14 ГОСО ТиПО и п. 3 ГОСО ПО закрепляют: в рамках основной ОП (Major) предусматривается получение доп. микроквалификации; для допкомпетенций реализуется Minor за счет часов факультативных занятий; организация ТиПО самостоятельно признает результаты неформального образования, в т.ч. микроквалификаций.`
+      },
+      {
+        id: `q_gs_7`, block: `goso`, difficulty: `hard`,
+        stem: `Какие изменения внесены в ГОСО приказом и.о. Министра просвещения РК от 16.09.2026 № 258-НҚ (с распространением на правоотношения с 01.09.2026)?`,
+        options: [
+          `Интеграция в ожидаемые результаты обучения навыков использования ИИ, проверки достоверности ответов ИИ, выявления алгоритмической предвзятости, цифровой этики и кибербезопасности`,
+          `Полная отмена кредитно-модульной системы и возврат к годовым тарифным сеткам 1990-х годов`,
+          `Исключение информатики и правовых основ из типовых учебных планов`,
+          `Передача полномочий по утверждению рабочих учебных программ от колледжей в попечительские советы`
+        ],
+        correct: 0,
+        explanation: `Приказ от 16.09.2026 № 258-НҚ обновил пункты 34, 46, 55 и др. ГОСО, закрепив сквозное применение цифровых технологий и ИИ, критическую оценку достоверности результатов ИИ, выявление алгоритмической предвзятости, академическую честность и защиту персональных данных.`
+      },
+
+      // --- БЛОК 6: ТИПОВЫЕ ПРАВИЛА ТиПО и ПО № 385 (7 вопросов) ---
+      {
+        id: `q_rl_1`, block: `rules`, difficulty: `easy`,
+        stem: `Какая минимальная доля учебного времени при дуальном обучении в ТиПО должна отводиться на производственное обучение в форме практики на базе предприятия?`,
+        options: [
+          `Не менее 60% от объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей`,
+          `Не менее 30% от общего объема всех общеобразовательных дисциплин`,
+          `Не более 40% от объема профессиональных модулей`,
+          `Ровно 50% по усмотрению мастера производственного обучения`
+        ],
+        correct: 0,
+        explanation: `Пункт 11 Приложения 3 (Типовые правила деятельности организаций ТиПО) приказа № 385 устанавливает: не менее 60% от объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей проводится на базе предприятия (организации).`
+      },
+      {
+        id: `q_rl_2`, block: `rules`, difficulty: `easy`,
+        stem: `Сколько раз в течение учебного года в организациях ТиПО устанавливаются каникулы для обучающихся?`,
+        options: [
+          `Не менее двух раз в течение учебного года`,
+          `Строго один раз в году (летом)`,
+          `Четыре раза в году в фиксированные даты министерства`,
+          `Каникулы для рабочих квалификаций не предусмотрены`
+        ],
+        correct: 0,
+        explanation: `Согласно п. 22 Приложения 3 к приказу № 385 не менее двух раз в течение учебного года для обучающихся устанавливаются каникулы, а продолжительность академических периодов и каникул определяется организацией ТиПО самостоятельно.`
+      },
+      {
+        id: `q_rl_3`, block: `rules`, difficulty: `medium`,
+        stem: `Какие три ключевых элемента определяют понятие «дуальное обучение» в Типовых правилах № 385?`,
+        options: [
+          `Сочетание обучения в колледже с обязательной практикой на предприятии, предоставление рабочих мест и компенсационная выплата обучающимся при равной ответственности предприятия, колледжа и обучающегося`,
+          `Онлайн-обучение в колледже без выезда на предприятие и без выплаты компенсаций`,
+          `Заключение срочного трудового договора только с выпускниками без участия учебного заведения`,
+          `Обучение в школьных мастерских с полной ответственностью исключительно родителей`
+        ],
+        correct: 0,
+        explanation: `Подпункт 2 п. 2 Приложений к приказу № 385 определяет дуальное обучение как форму подготовки кадров, сочетающую обучение в организации образования с обязательными периодами практики на предприятии с предоставлением рабочих мест и компенсационной выплатой обучающимся при равной ответственности всех трех сторон.`
+      },
+      {
+        id: `q_rl_4`, block: `rules`, difficulty: `medium`,
+        stem: `Какие формы коллегиального управления создаются в организациях ТиПО и ПО согласно Типовым правилам № 385?`,
+        options: [
+          `Педагогический, учебно-методический, попечительский советы и совет по педагогической этике`,
+          `Только педагогический совет и родительский комитет`,
+          `Ученый совет и наблюдательный совет предприятия-спонсора`,
+          `Согласительная комиссия и примирительная комиссия по тарификации`
+        ],
+        correct: 0,
+        explanation: `Пункт 45 Типовых правил ТиПО и п. 41 Типовых правил ПО закрепляют одинаковый перечень форм коллегиального управления: педагогический, учебно-методический, попечительские советы и совет по педагогической этике.`
+      },
+      {
+        id: `q_rl_5`, block: `rules`, difficulty: `medium`,
+        stem: `Кто определяет перечень, содержание и требования по выполнению учебно-производственных работ в мастерских, учебных хозяйствах и центрах компетенций ТиПО и ПО?`,
+        options: [
+          `Непосредственно организация образования по согласованию с работодателями, для которых осуществляется подготовка кадров`,
+          `Ежегодным приказом акимата области без участия работодателей`,
+          `Исключительно мастер производственного обучения в одностороннем порядке`,
+          `Уполномоченный орган по труду в рамках ЕТКС`
+        ],
+        correct: 0,
+        explanation: `Пункт 40 Типовых правил ТиПО (и п. 35 Типовых правил ПО) устанавливает, что перечень, содержание и требования к таким работам определяются непосредственно организацией образования по согласованию с работодателями.`
+      },
+      {
+        id: `q_rl_6`, block: `rules`, difficulty: `medium`,
+        stem: `Какие формы обучения предусмотрены Типовыми правилами ТиПО (п. 47) для обеспечения доступности образования, включая лиц с особыми образовательными потребностями?`,
+        options: [
+          `Очная, вечерняя, заочная, экстернат и дистанционная форма обучения для лиц (детей) с ООП`,
+          `Только очная форма обучения без возможности экстерната`,
+          `Очная и вахтовая формы обучения`,
+          `Только заочная и комбинированная дистанционная работа по ТК РК`
+        ],
+        correct: 0,
+        explanation: `Пункт 47 Приложения 3 к приказу № 385 перечисляет формы обучения: очное, вечернее, заочное, экстернат и дистанционная форма обучения для лиц (детей) с особыми образовательными потребностями.`
+      },
+      {
+        id: `q_rl_7`, block: `rules`, difficulty: `hard`,
+        stem: `Какую новую обязанность в сфере цифровизации возлагает пункт 49 Типовых правил ТиПО (в ред. приказа от 17.09.2026 № 263-НҚ) на организации образования?`,
+        options: [
+          `Обеспечивать автоматизированный обмен информацией и актуализацию данных с цифровой системой уполномоченного органа и утверждать регламент цифрового взаимодействия`,
+          `Передать все учебно-производственные мастерские в управление частным IT-компаниям`,
+          `Запретить использование бумажных журналов учета производственного обучения без согласия МИО`,
+          `Публиковать персональные оценки всех студентов в открытом реестре без защиты данных`
+        ],
+        correct: 0,
+        explanation: `Пункт 49 Приложения 3 к приказу № 385 обязывает организации ТиПО обеспечивать автоматизированный обмен информацией и актуализацию данных с цифровой системой уполномоченного органа в области образования, а также утверждать регламент цифрового взаимодействия.`
+      }
+    ];
+
+    const CASES = [
+      {
+        id: `case_1`,
+        code: `КЕЙС 01`,
+        category: `Трудовой кодекс РК`,
+        risk: `Критический риск (суд и восстановление)`,
+        title: `Спорное увольнение, подмена ТД на ГПХ и игнорирование профсоюза`,
+        brief: `В государственном колледже возникла конфликтная кадровая ситуация: 1) Преподавателю спецдисциплин, работавшему 8 месяцев по договору ГПХ с обязательным расписанием занятий, подчинением заведующему отделением и ежемесячной оплатой, отказали в оплачиваемом отпуске и прекратили допуск к парам. 2) Одновременно администрация издала приказ о новом графике сменности, направив проект в профком за 2 рабочих дня до введения и не дождавшись ответа. 3) Уволенный лаборант сразу подал иск в районный суд.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Дайте правовую квалификацию договору ГПХ с преподавателем и процедуре принятия графика сменности.`,
+            options: [
+              {
+                text: `Договор ГПХ при наличии признаков трудового (расписание, подчинение, личное выполнение трудовой функции) запрещен и признается трудовым договором (ст. 26 п. 1-1 ТК РК); для обсуждения акта профсоюзу должно быть дано до 5 рабочих дней (ст. 12 ТК РК).`,
+                isCorrect: true,
+                feedback: `Верная правовая квалификация! Суд переквалифицирует такой ГПХ в трудовой договор со всеми гарантиями (отпуск, ЕСУТД, компенсации). А приказ о сменности без выжидания 5-дневного срока обсуждения с профсоюзом (ст. 12 п. 3 ТК РК) может быть обжалован в госинспекцию труда или суд.`
+              },
+              {
+                text: `Договор ГПХ правомерен, если в заголовке написано «Оказание услуг» и работник подписал его добровольно; профсоюз обязан ответить в течение 24 часов.`,
+                isCorrect: false,
+                feedback: `Ошибочное решение. Пункт 1-1 ст. 26 ТК РК прямо указывает, что договор с признаками ст. 27 признается трудовым независимо от его фактического наименования. Срок обсуждения проекта акта работодателя представителями работников по ст. 12 п. 3 ТК РК — до 5 рабочих дней.`
+              },
+              {
+                text: `Договор ГПХ признается трудовым только после 12 месяцев работы, а график сменности вообще не требует учета мнения профсоюза ни при каких условиях.`,
+                isCorrect: false,
+                feedback: `Неверно. Запрет подмены ТД на ГПХ действует с первого дня наличия признаков трудовых отношений (ст. 26 п. 1-1 ТК РК), а график сменности относится к актам работодателя (ст. 1 п. 41 ТК РК), по которым при наличии нормы в колдоговоре требуется учет мнения по ст. 12 ТК РК.`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Какое управленческое решение должен принять директор колледжа по иску лаборанта и отказу беременной кандидатке на вакансию методиста?`,
+            options: [
+              {
+                text: `Заявить в суде о нарушении досудебного порядка, так как индивидуальный трудовой спор сначала рассматривается согласительной комиссией (ст. 22, 23 ТК РК); а беременной кандидатке при наличии законного отказа (например, несоответствие квалификации) выдать письменный отказ по ее требованию (ст. 25 ТК РК).`,
+                isCorrect: true,
+                feedback: `Правомерное управленческое решение! Согласительная комиссия обязательна до обращения в суд (пп. 16 п. 1 ст. 22 ТК РК). По ст. 25 п. 2 ТК РК беременность не может ограничивать прием, а по требованию претендентки причина отказа обязательно сообщается письменно.`
+              },
+              {
+                text: `Отказать беременной кандидатке устно со ссылкой на тяжелую нагрузку, а лаборанту предложить обратиться в трудовой арбитраж вместо суда.`,
+                isCorrect: false,
+                feedback: `Двойное нарушение. Устный отказ при наличии обстоятельств ст. 25 п. 2 ТК РК при требовании письменного ответа незаконен; трудовой арбитраж рассматривает коллективные трудовые споры, а не индивидуальные (для индивидуальных создана согласительная комиссия).`
+              },
+              {
+                text: `Ликвидировать согласительную комиссию приказом директора, чтобы все споры сразу уходили в суд.`,
+                isCorrect: false,
+                feedback: `Грубое нарушение закона: согласно пп. 26 п. 2 ст. 23 ТК РК создание согласительной комиссии является прямой обязанностью работодателя.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_2`,
+        code: `КЕЙС 02`,
+        category: `ГОСО ТиПО и ПО`,
+        risk: `Высокий риск (предписание госконтроля)`,
+        title: `Проверка ГОСО: учебный план ПО, модули и квалификационный экзамен`,
+        brief: `В ходе плановой проверки колледжа, реализующего программы ТиПО и послесреднего образования (прикладной бакалавриат), выявлено: 1) В рабочем учебном плане подготовки «специалиста среднего звена» исключен модуль «Применение основ социальных наук для социализации и адаптации»; 2) По программе ПО на базе общего среднего образования запланировано 190 кредитов обязательного обучения и 6 часов факультативов в неделю; 3) По рабочей квалификации студентам поставили итоговую оценку без проведения практического или демонстрационного экзамена.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Оцените выявленные отклонения по модулям и нагрузке ГОСО.`,
+            options: [
+              {
+                text: `Допущены три нарушения ГОСО: модуль социальных наук обязателен для специалистов среднего звена (п. 6 ГОСО ТиПО); для ПО на базе общего среднего требуется ровно 225 кредитов обязательного блока (5400 ч), а факультативы не могут превышать 4 часов в неделю.`,
+                isCorrect: true,
+                feedback: `Точный аудит ГОСО! Для специалиста среднего звена включение 4-го общеобязательного модуля (основы социальных наук) обязательно. Модель учебного плана ПО на базе 11 классов требует 225 кредитов (180 + 45 СРС) и ограничивает факультативы до 4 ч/нед (консультации — до 100 ч/год).`
+              },
+              {
+                text: `Нарушений нет: колледж самостоятельно определяет общее количество кредитов на обязательное обучение и может сокращать его до 190 кредитов за счет факультативов.`,
+                isCorrect: false,
+                feedback: `Неверно. Организация ТиПО/ПО самостоятельна в содержании модулей, но строго обязана сохранять общее количество кредитов/часов, отведенное на обязательное обучение по модели учебного плана ГОСО (п. 12–13 ГОСО).`
+              },
+              {
+                text: `Нарушением является только объем факультативов (6 ч вместо 5 ч), тогда как модуль социальных наук обязателен только для рабочих квалификаций.`,
+                isCorrect: false,
+                feedback: `Ошибка в обеих частях: факультативы ограничены 4 часами в неделю, а модуль «Применение основ социальных наук…» обязателен именно для подготовки специалистов среднего звена.`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Как исправить порядок аттестации по рабочей квалификации и актуализацию ОП под новые требования 2026 года?`,
+            options: [
+              {
+                text: `Провести квалификационный экзамен в форме практической работы или демонстрационного экзамена (в мастерских или на предприятии), актуализировать ОП в начале учебного года под требования работодателей/WorldSkills и включить компетенции ИИ и кибербезопасности (Приказ № 258-НҚ).`,
+                isCorrect: true,
+                feedback: `Образцовый план устранения нарушений! Квалификационный экзамен после каждой рабочей квалификации обязателен в форме практической работы или демэкзамена (п. 9 ГОСО). Актуализация ОП проводится в начале учебного года (п. 5 ГОСО) с учетом новых требований по ИИ от 16.09.2026.`
+              },
+              {
+                text: `Заменить квалификационный экзамен средним баллом по текущему контролю и перенести актуализацию ОП на конец июня после выпуска.`,
+                isCorrect: false,
+                feedback: `Нарушение п. 5 и п. 9 ГОСО: текущий контроль не заменяет квалификационный экзамен, а актуализация ОП проводится в начале учебного года (причем ОП ПО дополнительно согласовываются с вузами по профилю).`
+              },
+              {
+                text: `Провести экзамен в форме творческого задания для любой технической специальности и исключить ОП из реестра образовательных программ.`,
+                isCorrect: false,
+                feedback: `Неправомерно: творческие задания предусмотрены для специальностей сферы искусства и культуры, а ОП ТиПО/ПО (кроме военных, мед. и фарм.) подлежат включению в реестр образовательных программ.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_3`,
+        code: `КЕЙС 03`,
+        category: `Типовые правила ТиПО`,
+        risk: `Высокий риск (аудит дуального договора)`,
+        title: `Аудит договора о дуальном обучении с промышленным предприятием`,
+        brief: `Колледж готовит к подписанию новый договор о дуальном обучении с машиностроительным заводом. Юрист завода предложил три правки в типовую форму: А) Ограничить долю практики на заводе до 35% от объема специальных дисциплин и профессиональных модулей; Б) Исключить компенсационную выплату обучающимся и указать, что за безопасность и итоги практики отвечает исключительно колледж; В) Обязать студентов за свой счет оформить страхование от несчастных случаев как условие допуска в цех.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Какие условия юриста завода противоречат Типовым правилам деятельности организаций ТиПО № 385?`,
+            options: [
+              {
+                text: `Противоречат все три правки: на предприятии должно проходить не менее 60% объема общепрофессиональных/спецдисциплин и (или) базовых/профессиональных модулей (п. 11 Прил. 3); обязательны рабочие места, компенсационная выплата и равная ответственность сторон (п. 2 Прил. 3).`,
+                isCorrect: true,
+                feedback: `Абсолютно верно! Без 60% производственного обучения на базе предприятия, предоставления рабочих мест, компенсационных выплат обучающимся и равной ответственности предприятия, колледжа и обучающегося программа не соответствует статусу дуального обучения по Приказу № 385.`
+              },
+              {
+                text: `Противоречит только доля 35% (минимум — 50%), тогда как компенсационная выплата и ответственность завода полностью отдаются на усмотрение предприятия.`,
+                isCorrect: false,
+                feedback: `Неверно: минимум практики на предприятии при дуальном обучении — 60% (не 50%), а компенсационная выплата обучающимся и равная ответственность предприятия, колледжа и обучающегося прямо закреплены в определении дуального обучения (п. 2 Прил. 3 Приказа № 385).`
+              },
+              {
+                text: `При дуальном обучении доля практики не нормируется, если на заводе назначен наставник.`,
+                isCorrect: false,
+                feedback: `Ошибка: п. 11 Приложения 3 Приказа № 385 устанавливает четкий порог — не менее 60% учебного времени указанных циклов/модулей.`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Как правомерно урегулировать вопрос страхования практикантов от несчастных случаев и содержания учебно-производственных работ?`,
+            options: [
+              {
+                text: `Страхование обучающегося на период практики осуществляется на добровольной основе за счет доходов колледжа от платных услуг (ст. 32 / п. 21 Закона «Об образовании»); а перечень и требования к учебно-производственным работам колледж определяет по согласованию с работодателем (п. 40 Прил. 3).`,
+                isCorrect: true,
+                feedback: `Безупречное решение! Закон прямо разрешает добровольное страхование практикантов за счет доходов колледжа от платных услуг (не перекладывая принудительно на студента), а содержание работ в мастерских/центрах компетенций согласовывается с работодателем.`
+              },
+              {
+                text: `Заставить студентов оплатить страховку из стипендии под угрозой недопуска к итоговой аттестации, а перечень работ утвердить в одностороннем порядке без завода.`,
+                isCorrect: false,
+                feedback: `Нарушение норм Закона «Об образовании» и п. 40 Типовых правил № 385.`
+              },
+              {
+                text: `Включить затраты на практику только в устные договоренности с мастером без закрепления в договоре и табелях учета часов.`,
+                isCorrect: false,
+                feedback: `Нарушение: затраты на профессиональную практику определяются заключенными договорами, а учет выполнения программ ведется в журналах и табелях в учебных часах.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_4`,
+        code: `КЕЙС 04`,
+        category: `Антикоррупционный контроль`,
+        risk: `Критический риск (нарушение ст. 26 ТК РК)`,
+        title: `Кадровый аудит кандидатов и сигнал о коррупции в закупках колледжа`,
+        brief: `На рассмотрение директора колледжа поступили два кадровых документа и одно заявление: 1) Кандидат на должность заместителя директора по АХЧ (курирующего госзакупки колледжа) 2 года назад привлекался к административной ответственности за административное коррупционное правонарушение; 2) Заведующая лабораторией письменно обратилась к директору, сообщая о факте вымогательства отката при закупке оборудования, и попросила обеспечить конфиденциальность своего обращения.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Можно ли заключить трудовой договор с кандидатом на должность замдиректора по АХЧ, курирующим закупки?`,
+            options: [
+              {
+                text: `Категорически запрещено: в течение 3 лет до трудоустройства на управленческие и закупочные должности в госорганизации/квазигоссекторе не допускаются лица, на которых налагалось адмвзыскание за адм. коррупционное правонарушение (ст. 26 п. 1 пп. 2-1 ТК РК).`,
+                isCorrect: true,
+                feedback: `Верно! Поскольку с момента наложения адм. взыскания прошло 2 года (менее 3 лет), а должность замдиректора связана с управлением и закупками, прием на работу прямо запрещен пп. 2-1 п. 1 ст. 26 ТК РК.`
+              },
+              {
+                text: `Можно принять с испытательным сроком 3 месяца, так как адм. правонарушение не является уголовным преступлением.`,
+                isCorrect: false,
+                feedback: `Грубое нарушение ст. 26 п. 1 пп. 2-1 ТК РК! Пожизненный запрет действует для коррупционных преступлений, но для административных коррупционных правонарушений установлен строгий 3-летний запрет.`
+              },
+              {
+                text: `Можно принять, если кандидат уволился с госслужбы более 1 года назад.`,
+                isCorrect: false,
+                feedback: `Вы перепутали 1-летний cooling-off для коммерческих организаций (пп. 1 п. 1 ст. 26) с 3-летним запретом за адм. коррупционное правонарушение (пп. 2-1 п. 1 ст. 26).`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Каковы обязательные действия директора по обращению заведующей лабораторией о факте коррупции?`,
+            options: [
+              {
+                text: `При намерении работника незамедлительно заключить с ней соглашение о неразглашении информации об оказании содействия в противодействии коррупции (ст. 23 п. 2 пп. 29 ТК РК) и обеспечить передачу сигнала уполномоченным органам без раскрытия личности информатора.`,
+                isCorrect: true,
+                feedback: `Законное и точное действие! Заключение соглашения о неразглашении информации об оказании содействия в противодействии коррупции — прямая обязанность работодателя по пп. 29 п. 2 ст. 23 ТК РК и право работника по пп. 26 п. 1 ст. 22 ТК РК.`
+              },
+              {
+                text: `Вынести заявление на открытое обсуждение педагогического совета с оглашением фамилии заявительницы для коллективного голосования.`,
+                isCorrect: false,
+                feedback: `Недопустимо! Разглашение данных лица, оказывающего содействие в противодействии коррупции, нарушает его права и антикоррупционное законодательство.`
+              },
+              {
+                text: `Отказать в заключении соглашения, так как такие соглашения подписывает только суд после вынесения приговора.`,
+                isCorrect: false,
+                feedback: `Ошибка: по ст. 23 п. 2 пп. 29 ТК РК такое соглашение заключает именно работодатель организации, в которой работает обратившийся сотрудник.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_5`,
+        code: `КЕЙС 05`,
+        category: `Статус педагога`,
+        risk: `Высокий риск (нарушение прав педагога)`,
+        title: `Мероприятие негосударственного фонда и инцидент со студентом вечером`,
+        brief: `Частная общественная организация направила в государственный колледж письмо с просьбой направить 10 преподавателей в учебное время для массовки на коммерческом форуме, а также приобрести за счет кафедры сувенирные буклеты. В этот же вечер в 22:30 несовершеннолетний студент колледжа в городском парке стал участником драки, а на следующее утро куратор группы узнала, что в отношении подростка совершаются вымогательства со стороны посторонних лиц.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Как директор должен отреагировать на запрос негосударственной организации и на ночной инцидент в парке в части ответственности колледжа?`,
+            options: [
+              {
+                text: `Отказать в направлении педагогов и закупке буклетов, так как привлечение педагогов госорганизаций к мероприятиям НГО и возложение обязанности по покупке товаров/услуг запрещены Законом «О статусе педагога» (п. 3, пп. 4); а ответственность педагога и директора наступает исключительно в период осуществления проф. деятельности (п. 4).`,
+                isCorrect: true,
+                feedback: `Правомерная позиция! Закон «О статусе педагога» четко защищает педагогов от привлечения к мероприятиям негосударственных организаций, покупки товаров/услуг и от неправомерного возложения ответственности за события вне исполнения должностных обязанностей.`
+              },
+              {
+                text: `Направить педагогов в обязательном порядке приказом по колледжу и объявить куратору строгий выговор за драку студента в парке в 22:30.`,
+                isCorrect: false,
+                feedback: `Двойное нарушение Закона «О статусе педагога» (п. 3 и п. 4): направление на мероприятия НГО в проф. время запрещено, а за инцидент в 22:30 вне образовательной деятельности педагог и руководитель ответственности не несут.`
+              },
+              {
+                text: `Разрешить участие в мероприятии НГО только за счет часов факультативов с обязательной покупкой буклетов со скидкой.`,
+                isCorrect: false,
+                feedback: `Нарушение прямых запретов Закона «О статусе педагога».`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Что обязаны сделать куратор и директор, когда стало известно о вымогательстве в отношении несовершеннолетнего студента?`,
+            options: [
+              {
+                text: `Незамедлительно сообщить в правоохранительные органы и руководству колледжа о фактах совершения в отношении несовершеннолетнего действий с признаками уголовного/адм. правонарушения, даже если они стали известны вне организации (пп. 10 Закона «О статусе педагога»).`,
+                isCorrect: true,
+                feedback: `Верно! Хотя за саму драку вне учебного времени педагог не несет ответственности, обязанность незамедлительно сообщить в правоохранительные органы и руководству о признаках правонарушения в отношении несовершеннолетнего действует безусловно, в т.ч. если факты стали известны вне организации образования.`
+              },
+              {
+                text: `Ограничиться профилактической беседой со студентом, так как вымогательство происходит за пределами колледжа.`,
+                isCorrect: false,
+                feedback: `Опасное бездействие: пп. 10 прямо обязывает незамедлительно сообщать правоохранительным органам, в т.ч. по фактам, ставшим известными в связи с профдеятельностью вне организации.`
+              },
+              {
+                text: `Рассмотреть вопрос на совете по педагогической этике через две недели без обращения в полицию.`,
+                isCorrect: false,
+                feedback: `Нарушение требования о незамедлительном информировании правоохранительных органов.`
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_6`,
+        code: `КЕЙС 06`,
+        category: `Кадры и цифровизация`,
+        risk: `Критический риск (ответственность руководителя)`,
+        title: `Проверка судимости мастера и сбой передачи данных в цифровую систему`,
+        brief: `При аудите личных дел и цифровых отчетов в колледже обнаружено: 1) Мастер производственного обучения, обучающий несовершеннолетних студентов 1–2 курса, 12 лет назад был судим за умышленное причинение тяжкого вреда здоровью (судимость погашена); 2) Заместитель по ИТ второй месяц подряд не вносит актуальные сведения об отпусках без сохранения зарплаты и изменениях ТД в ЕСУТД и задерживает передачу административных данных в цифровую систему уполномоченного органа.`,
+        steps: [
+          {
+            prompt: `Контрольная точка 1. Подлежит ли допуску к обучению несовершеннолетних мастер с погашенной судимостью за умышленное причинение вреда здоровью?`,
+            options: [
+              {
+                text: `Не допускается: по пп. 3 п. 2 ст. 26 ТК РК в организации образования с участием несовершеннолетних запрещен допуск лиц, как имеющих, так и ИМЕВШИХ судимость за умышленное причинение вреда здоровью (даже при погашении судимости).`,
+                isCorrect: true,
+                feedback: `Точное прочтение закона! Формулировка «имеющие или имевшие судимость» в пп. 3 п. 2 ст. 26 ТК РК означает пожизненный запрет независимо от погашения или снятия судимости (исключение только прекращение дела по реабилитирующим основаниям пп. 1, 2 ч. 1 ст. 35 УПК РК).`
+              },
+              {
+                text: `Допускается без ограничений, так как судимость погашена более 10 лет назад, а работа связана с мастерскими.`,
+                isCorrect: false,
+                feedback: `Опасно! Погашение судимости не снимает запрета ст. 26 п. 2 пп. 3 ТК РК для организаций образования с участием несовершеннолетних.`
+              },
+              {
+                text: `Допускается после одобрения попечительского совета колледжа.`,
+                isCorrect: false,
+                feedback: `Неверно: коллегиальные органы не вправе отменять императивный запрет Трудового кодекса РК.`
+              }
+            ]
+          },
+          {
+            prompt: `Контрольная точка 2. Какие цифровые обязанности работодателя и руководителя колледжа нарушены во втором эпизоде?`,
+            options: [
+              {
+                text: `Нарушена обязанность работодателя вносить в ЕСУТД сведения о ТД, изменениях и отпусках по ст. 99 (пп. 27 п. 2 ст. 23 ТК РК), требование п. 49 Типовых правил № 385 об автоматизированном обмене данными и регламенте цифрового взаимодействия (ред. 17.09.2026), за что директор несет личную ответственность (пп. 5-1 п. 3 Закона «Об образовании»).`,
+                isCorrect: true,
+                feedback: `Комплексный и безошибочный управленческий аудит! Директор обязан немедленно организовать актуализацию ЕСУТД, утвердить регламент цифрового взаимодействия с цифровой системой уполномоченного органа и обеспечить достоверность адмданных, поскольку несет за это персональную ответственность.`
+              },
+              {
+                text: `Нарушения нет: в ЕСУТД вносятся только первичные трудовые договоры без изменений и отпусков, а регламент цифрового взаимодействия доброволен.`,
+                isCorrect: false,
+                feedback: `Неверно: пп. 27 п. 2 ст. 23 ТК РК требует вносить и изменения/дополнения, и отпуска по ст. 99 ТК РК, а п. 49 Типовых правил № 385 в ред. от 17.09.2026 делает утверждение регламента цифрового взаимодействия обязательным.`
+              },
+              {
+                text: `Ответственность за задержку адмданных несет исключительно местный исполнительный орган, а не директор колледжа.`,
+                isCorrect: false,
+                feedback: `Ошибка: подпункт 5-1 п. 3 Закона «Об образовании» прямо возлагает ответственность за недостоверное и (или) несвоевременное представление административных данных в цифровые объекты на руководителя организации образования.`
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let appState = {
+      activeMode: `matrix`,
+      masteredNormIds: [],
+      examHistory: [], // { date, score, total, pct, durationSec, mode, blockStats }
+      wrongQuestionIds: [],
+      activeExam: null, // { mode, questions, currentIdx, answers: {}, remainingSec, startedAt }
+      caseProgress: {} // { 'case_1_0': { selectedIdx, isCorrect } }
+    };
+
+    let matrixOnlyUnmastered = false;
+    let lastCompletedResult = null;
+    let resultsMistakesOnly = true;
+    let activeCaseId = `case_1`;
+    let simTimerInterval = null;
+
+    // ==================== PERSISTENCE HELPERS ====================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fail-safe in standalone preview
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeMode: saved.activeMode || `matrix`,
+              masteredNormIds: Array.isArray(saved.masteredNormIds) ? saved.masteredNormIds : [],
+              examHistory: Array.isArray(saved.examHistory) ? saved.examHistory : [],
+              wrongQuestionIds: Array.isArray(saved.wrongQuestionIds) ? saved.wrongQuestionIds : [],
+              activeExam: saved.activeExam || null,
+              caseProgress: saved.caseProgress && typeof saved.caseProgress === `object` ? saved.caseProgress : {}
+            };
+          }
+        }
+      } catch (e) {
+        // Ignore and use default state
+      }
+    }
+
+    // ==================== READINESS SCORE & KPI ====================
+    function computeReadiness() {
+      const matrixPct = NORMS.length > 0 ? (appState.masteredNormIds.length / NORMS.length) * 100 : 0;
+
+      let simPct = 0;
+      let bestExam = null;
+      if (appState.examHistory.length > 0) {
+        bestExam = appState.examHistory.reduce((best, cur) => (cur.pct > best.pct ? cur : best), appState.examHistory[0]);
+        simPct = bestExam.pct;
+      }
+
+      const totalCaseSteps = CASES.reduce((sum, c) => sum + c.steps.length, 0);
+      let correctCaseSteps = 0;
+      let answeredCaseSteps = 0;
+      Object.keys(appState.caseProgress).forEach((k) => {
+        answeredCaseSteps += 1;
+        if (appState.caseProgress[k] && appState.caseProgress[k].isCorrect) {
+          correctCaseSteps += 1;
+        }
+      });
+      const casesPct = totalCaseSteps > 0 ? (correctCaseSteps / totalCaseSteps) * 100 : 0;
+
+      const totalReadiness = Math.round(matrixPct * 0.2 + simPct * 0.45 + casesPct * 0.35);
+      return {
+        totalReadiness,
+        matrixPct: Math.round(matrixPct),
+        bestExam,
+        correctCaseSteps,
+        answeredCaseSteps,
+        totalCaseSteps
+      };
+    }
+
+    function updateKPIs() {
+      const r = computeReadiness();
+
+      const elReadiness = document.getElementById(`kpi-readiness`);
+      const elBadge = document.getElementById(`kpi-readiness-badge`);
+      if (elReadiness) elReadiness.textContent = `${r.totalReadiness}%`;
+      if (elBadge) {
+        elBadge.className = `status-tag`;
+        if (r.totalReadiness >= 85) {
+          elBadge.classList.add(`status-tag--positive`);
+          elBadge.textContent = `Экспертная готовность`;
+        } else if (r.totalReadiness >= 60) {
+          elBadge.classList.add(`status-tag--amber`);
+          elBadge.textContent = `Уверенная подготовка`;
+        } else if (r.totalReadiness > 0) {
+          elBadge.classList.add(`status-tag--secondary`);
+          elBadge.textContent = `В процессе тренинга`;
+        } else {
+          elBadge.classList.add(`status-tag--neutral`);
+          elBadge.textContent = `Стартовый профиль`;
+        }
+      }
+
+      const elMatrix = document.getElementById(`kpi-matrix`);
+      const elMatrixSub = document.getElementById(`kpi-matrix-sub`);
+      if (elMatrix) elMatrix.textContent = `${appState.masteredNormIds.length} / ${NORMS.length}`;
+      if (elMatrixSub) elMatrixSub.textContent = `Изучено ${r.matrixPct}% ключевых норм`;
+
+      const elSim = document.getElementById(`kpi-sim`);
+      const elSimSub = document.getElementById(`kpi-sim-sub`);
+      if (r.bestExam) {
+        if (elSim) elSim.textContent = `${r.bestExam.score} / ${r.bestExam.total} (${r.bestExam.pct}%)`;
+        if (elSimSub) elSimSub.textContent = `Лучший результат · попыток: ${appState.examHistory.length}`;
+      } else {
+        if (elSim) elSim.textContent = `—`;
+        if (elSimSub) elSimSub.textContent = `Пройдите тест из 25 вопросов`;
+      }
+
+      const elCases = document.getElementById(`kpi-cases`);
+      const elCasesSub = document.getElementById(`kpi-cases-sub`);
+      if (elCases) elCases.textContent = `${r.correctCaseSteps} / ${r.totalCaseSteps}`;
+      if (elCasesSub) elCasesSub.textContent = `Пройдено шагов: ${r.answeredCaseSteps} из ${r.totalCaseSteps}`;
+
+      const casesNote = document.getElementById(`cases-score-note`);
+      if (casesNote) casesNote.textContent = `Верных решений: ${r.correctCaseSteps} из ${r.totalCaseSteps}`;
+
+      updateMistakesOption();
+    }
+
+    function updateMistakesOption() {
+      const opt = document.getElementById(`opt-mistakes`);
+      if (opt) {
+        const count = appState.wrongQuestionIds.length;
+        opt.textContent = count > 0
+          ? `Работа над ошибками (${count} вопр.)`
+          : `Работа над ошибками (пока нет ошибок)`;
+      }
+      const resumeBtn = document.getElementById(`btn-resume-sim`);
+      if (resumeBtn) {
+        resumeBtn.style.display = appState.activeExam ? `inline-flex` : `none`;
+      }
+    }
+
+    // ==================== MODE NAVIGATION ====================
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      const modes = [`matrix`, `simulator`, `cases`];
+      modes.forEach((m) => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        const active = m === mode;
+        if (tab) tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+        if (panel) panel.classList.toggle(`is-active`, active);
+      });
+
+      if (mode !== `simulator` && simTimerInterval) {
+        clearInterval(simTimerInterval);
+        simTimerInterval = null;
+      } else if (mode === `simulator` && appState.activeExam) {
+        const activeView = document.getElementById(`sim-active-view`);
+        if (activeView && activeView.style.display !== `none`) {
+          startTimerLoop();
+        }
+      }
+      saveState();
+    }
+
+    // ==================== MODE 1: MATRIX ====================
+    function toggleUnmasteredFilter(btn) {
+      matrixOnlyUnmastered = !matrixOnlyUnmastered;
+      btn.setAttribute(`aria-pressed`, matrixOnlyUnmastered ? `true` : `false`);
+      btn.classList.toggle(`btn-accent`, matrixOnlyUnmastered);
+      btn.classList.toggle(`btn-secondary`, !matrixOnlyUnmastered);
+      renderMatrix();
+    }
+
+    function toggleNormMastered(normId) {
+      const idx = appState.masteredNormIds.indexOf(normId);
+      if (idx === -1) {
+        appState.masteredNormIds.push(normId);
+      } else {
+        appState.masteredNormIds.splice(idx, 1);
+      }
+      updateKPIs();
+      renderMatrix();
+      saveState();
+    }
+
+    function renderMatrix() {
+      const container = document.getElementById(`matrix-container`);
+      const countLabel = document.getElementById(`matrix-count-label`);
+      if (!container) return;
+
+      const qInput = document.getElementById(`matrix-search`);
+      const bSelect = document.getElementById(`matrix-block`);
+      const cSelect = document.getElementById(`matrix-cat`);
+
+      const query = qInput ? qInput.value.trim().toLowerCase() : ``;
+      const blockFilter = bSelect ? bSelect.value : `all`;
+      const catFilter = cSelect ? cSelect.value : `all`;
+
+      const filtered = NORMS.filter((item) => {
+        if (blockFilter !== `all` && item.block !== blockFilter) return false;
+        if (catFilter !== `all` && item.category !== catFilter) return false;
+        if (matrixOnlyUnmastered && appState.masteredNormIds.includes(item.id)) return false;
+        if (query) {
+          const hay = `${item.metric} ${item.title} ${item.norm} ${item.source} ${BLOCKS[item.block].name}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `Показано: ${filtered.length} из ${NORMS.length} норм`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <strong>По заданным фильтрам нормы не найдены</strong>
+            <span style="color: var(--on-surface-variant);">Сбросьте строку поиска или выберите «Все 6 блоков».</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetMatrixFilters()">Сбросить фильтры матрицы</button>
+          </div>`;
+        return;
+      }
+
+      const rowsHtml = filtered.map((item) => {
+        const mastered = appState.masteredNormIds.includes(item.id);
+        const blockLabel = BLOCKS[item.block] ? BLOCKS[item.block].short : item.block;
+        const novelTag = item.isNovel ? `<span class="status-tag status-tag--amber">Новелла 2026</span>` : ``;
+        return `
+          <tr class="${mastered ? `is-mastered` : ``}">
+            <td>
+              <span class="status-tag status-tag--secondary">${escapeHtml(blockLabel)}</span>
+              ${novelTag ? `<div style="margin-top: var(--space-xs);">${novelTag}</div>` : ``}
+            </td>
+            <td>
+              <div class="norm-metric">${escapeHtml(item.metric)}</div>
+            </td>
+            <td>
+              <div class="norm-title">${escapeHtml(item.title)}</div>
+              <div class="norm-body">${escapeHtml(item.norm)}</div>
+              <div class="norm-source">Источник: ${escapeHtml(item.source)}</div>
+            </td>
+            <td style="text-align: right;">
+              <button type="button" class="check-btn" aria-pressed="${mastered ? `true` : `false`}" onclick="toggleNormMastered('${item.id}')">
+                ${mastered ? `✓ Изучено` : `Отметить`}
+              </button>
+            </td>
+          </tr>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="matrix-wrapper">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Блок</th>
+                <th>Норма / Срок</th>
+                <th>Содержание нормы и правовая опора</th>
+                <th style="text-align: right;">Статус</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function resetMatrixFilters() {
+      const qInput = document.getElementById(`matrix-search`);
+      const bSelect = document.getElementById(`matrix-block`);
+      const cSelect = document.getElementById(`matrix-cat`);
+      const btnUnm = document.getElementById(`btn-matrix-unmastered`);
+      if (qInput) qInput.value = ``;
+      if (bSelect) bSelect.value = `all`;
+      if (cSelect) cSelect.value = `all`;
+      matrixOnlyUnmastered = false;
+      if (btnUnm) {
+        btnUnm.setAttribute(`aria-pressed`, `false`);
+        btnUnm.classList.remove(`btn-accent`);
+        btnUnm.classList.add(`btn-secondary`);
+      }
+      renderMatrix();
+    }
+
+    // ==================== MODE 2: SIMULATOR ====================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function prepareQuestionInstance(q) {
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        id: q.id,
+        block: q.block,
+        difficulty: q.difficulty,
+        stem: q.stem,
+        options: shuffled.map((o) => o.text),
+        correct: shuffled.findIndex((o) => o.isCorrect),
+        explanation: q.explanation
+      };
+    }
+
+    function buildTicket(modeKey) {
+      if (modeKey === `general`) {
+        const easyPool = shuffleArray(QUESTIONS.filter((q) => q.difficulty === `easy`)).slice(0, 6);
+        const medPool = shuffleArray(QUESTIONS.filter((q) => q.difficulty === `medium`)).slice(0, 15);
+        const hardPool = shuffleArray(QUESTIONS.filter((q) => q.difficulty === `hard`)).slice(0, 4);
+        const combined = shuffleArray([...easyPool, ...medPool, ...hardPool]);
+        return {
+          questions: combined.map(prepareQuestionInstance),
+          seconds: 45 * 60
+        };
+      }
+
+      if (modeKey.startsWith(`blitz_`)) {
+        const blockId = modeKey.replace(`blitz_`, ``);
+        const pool = shuffleArray(QUESTIONS.filter((q) => q.block === blockId));
+        return {
+          questions: pool.map(prepareQuestionInstance),
+          seconds: 12 * 60
+        };
+      }
+
+      if (modeKey === `mistakes`) {
+        const pool = QUESTIONS.filter((q) => appState.wrongQuestionIds.includes(q.id));
+        if (pool.length === 0) return null;
+        return {
+          questions: shuffleArray(pool).map(prepareQuestionInstance),
+          seconds: Math.max(5, pool.length * 2) * 60
+        };
+      }
+      return null;
+    }
+
+    function startSimulator() {
+      const select = document.getElementById(`sim-mode-select`);
+      const msg = document.getElementById(`sim-inline-msg`);
+      const modeKey = select ? select.value : `general`;
+      if (msg) msg.style.display = `none`;
+
+      const ticket = buildTicket(modeKey);
+      if (!ticket || ticket.questions.length === 0) {
+        if (msg) {
+          msg.textContent = `В базе ошибок пока нет неверных вопросов. Сначала пройдите генеральный экзамен или блиц.`;
+          msg.style.display = `block`;
+        }
+        return;
+      }
+
+      appState.activeExam = {
+        mode: modeKey,
+        questions: ticket.questions,
+        currentIdx: 0,
+        answers: {},
+        remainingSec: ticket.seconds,
+        totalSec: ticket.seconds
+      };
+      saveState();
+      openActiveSimulatorView();
+    }
+
+    function resumeActiveSimulator() {
+      if (!appState.activeExam) return;
+      openActiveSimulatorView();
+    }
+
+    function openActiveSimulatorView() {
+      const setup = document.getElementById(`sim-setup-view`);
+      const active = document.getElementById(`sim-active-view`);
+      const results = document.getElementById(`sim-results-view`);
+      if (setup) setup.style.display = `none`;
+      if (results) results.style.display = `none`;
+      if (active) active.style.display = `block`;
+      renderActiveQuestion();
+      startTimerLoop();
+    }
+
+    function showSimSetup() {
+      if (simTimerInterval) {
+        clearInterval(simTimerInterval);
+        simTimerInterval = null;
+      }
+      const setup = document.getElementById(`sim-setup-view`);
+      const active = document.getElementById(`sim-active-view`);
+      const results = document.getElementById(`sim-results-view`);
+      if (setup) setup.style.display = `grid`;
+      if (active) active.style.display = `none`;
+      if (results) results.style.display = `none`;
+      renderSimHistory();
+      updateKPIs();
+    }
+
+    function startTimerLoop() {
+      if (simTimerInterval) clearInterval(simTimerInterval);
+      updateTimerDisplay();
+      simTimerInterval = setInterval(() => {
+        if (!appState.activeExam) {
+          clearInterval(simTimerInterval);
+          return;
+        }
+        appState.activeExam.remainingSec -= 1;
+        updateTimerDisplay();
+        if (appState.activeExam.remainingSec <= 0) {
+          clearInterval(simTimerInterval);
+          simTimerInterval = null;
+          finalizeSimulator();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById(`sim-timer-text`);
+      const wrap = document.getElementById(`sim-timer`);
+      if (!el || !appState.activeExam) return;
+      const sec = Math.max(0, appState.activeExam.remainingSec);
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      el.textContent = `${String(mins).padStart(2, `0`)}:${String(rem).padStart(2, `0`)}`;
+      if (wrap) {
+        wrap.classList.toggle(`is-urgent`, sec <= 300);
+      }
+    }
+
+    function renderActiveQuestion() {
+      const exam = appState.activeExam;
+      if (!exam) return;
+      const q = exam.questions[exam.currentIdx];
+      if (!q) return;
+
+      const total = exam.questions.length;
+      const prog = document.getElementById(`sim-progress-text`);
+      if (prog) prog.textContent = `ВОПРОС ${exam.currentIdx + 1} ИЗ ${total}`;
+
+      let liveScore = 0;
+      exam.questions.forEach((item, idx) => {
+        if (exam.answers[idx] !== undefined && exam.answers[idx] === item.correct) {
+          liveScore += 1;
+        }
+      });
+      const scoreEl = document.getElementById(`sim-score-live`);
+      if (scoreEl) scoreEl.textContent = `Баллы: ${liveScore}`;
+
+      const idxBadge = document.getElementById(`q-index-badge`);
+      const blockBadge = document.getElementById(`q-block-badge`);
+      const diffBadge = document.getElementById(`q-diff-badge`);
+      const stemEl = document.getElementById(`q-stem`);
+      if (idxBadge) idxBadge.textContent = String(exam.currentIdx + 1).padStart(2, `0`);
+      if (blockBadge) blockBadge.textContent = BLOCKS[q.block] ? BLOCKS[q.block].short : q.block;
+      if (diffBadge) {
+        const diffMap = { easy: `Базовый (26%)`, medium: `Средний (60%)`, hard: `Высокий (14%)` };
+        diffBadge.textContent = diffMap[q.difficulty] || q.difficulty;
+      }
+      if (stemEl) stemEl.textContent = q.stem;
+
+      const userChoice = exam.answers[exam.currentIdx];
+      const hasAnswered = userChoice !== undefined;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const optsContainer = document.getElementById(`q-options`);
+      if (optsContainer) {
+        optsContainer.innerHTML = q.options.map((optText, i) => {
+          let cls = `option-btn`;
+          if (hasAnswered) {
+            if (i === q.correct) cls += ` is-correct`;
+            else if (i === userChoice) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectAnswer(${i})">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>`;
+        }).join(``);
+      }
+
+      const expEl = document.getElementById(`q-explanation`);
+      if (expEl) {
+        if (hasAnswered) {
+          const isRight = userChoice === q.correct;
+          expEl.style.display = `flex`;
+          expEl.className = `explanation-box ${isRight ? `is-correct` : `is-wrong`}`;
+          expEl.innerHTML = `
+            <span class="explanation-title">${isRight ? `Верный ответ (+1 балл)` : `Ошибка (0 баллов) · Правильный вариант: ${letters[q.correct]}`}</span>
+            <span>${escapeHtml(q.explanation)}</span>`;
+        } else {
+          expEl.style.display = `none`;
+          expEl.innerHTML = ``;
+        }
+      }
+
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      if (prevBtn) prevBtn.disabled = exam.currentIdx === 0;
+      if (nextBtn) {
+        nextBtn.textContent = exam.currentIdx === total - 1 ? `Завершить и показать итог →` : `Следующий вопрос →`;
+      }
+
+      // Render nav grid
+      const navGrid = document.getElementById(`sim-nav-grid`);
+      if (navGrid) {
+        navGrid.innerHTML = exam.questions.map((item, idx) => {
+          const ans = exam.answers[idx];
+          let cls = `q-pill`;
+          if (idx === exam.currentIdx) cls += ` is-current`;
+          if (ans !== undefined) {
+            cls += ans === item.correct ? ` is-correct` : ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})">${String(idx + 1).padStart(2, `0`)}</button>`;
+        }).join(``);
+      }
+    }
+
+    function selectAnswer(optionIndex) {
+      const exam = appState.activeExam;
+      if (!exam) return;
+      if (exam.answers[exam.currentIdx] !== undefined) return;
+      exam.answers[exam.currentIdx] = optionIndex;
+
+      const q = exam.questions[exam.currentIdx];
+      if (optionIndex !== q.correct) {
+        if (!appState.wrongQuestionIds.includes(q.id)) {
+          appState.wrongQuestionIds.push(q.id);
+        }
+      } else {
+        const wIdx = appState.wrongQuestionIds.indexOf(q.id);
+        if (wIdx !== -1 && exam.mode === `mistakes`) {
+          appState.wrongQuestionIds.splice(wIdx, 1);
+        }
+      }
+      renderActiveQuestion();
+      saveState();
+    }
+
+    function jumpToQuestion(idx) {
+      if (!appState.activeExam) return;
+      appState.activeExam.currentIdx = idx;
+      renderActiveQuestion();
+      saveState();
+    }
+
+    function stepQuestion(delta) {
+      const exam = appState.activeExam;
+      if (!exam) return;
+      const next = exam.currentIdx + delta;
+      if (next < 0) return;
+      if (next >= exam.questions.length) {
+        finalizeSimulator();
+        return;
+      }
+      exam.currentIdx = next;
+      renderActiveQuestion();
+      saveState();
+    }
+
+    function finishSimulatorEarly() {
+      finalizeSimulator();
+    }
+
+    function finalizeSimulator() {
+      if (simTimerInterval) {
+        clearInterval(simTimerInterval);
+        simTimerInterval = null;
+      }
+      const exam = appState.activeExam;
+      if (!exam) return;
+
+      let score = 0;
+      const blockStats = {};
+      Object.keys(BLOCKS).forEach((b) => {
+        blockStats[b] = { correct: 0, total: 0 };
+      });
+
+      const reviewItems = exam.questions.map((q, idx) => {
+        const userAns = exam.answers[idx];
+        const isCorrect = userAns !== undefined && userAns === q.correct;
+        if (isCorrect) score += 1;
+        if (blockStats[q.block]) {
+          blockStats[q.block].total += 1;
+          if (isCorrect) blockStats[q.block].correct += 1;
+        }
+        return {
+          idx: idx + 1,
+          q,
+          userAns,
+          isCorrect
+        };
+      });
+
+      const total = exam.questions.length;
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const spentSec = Math.max(0, exam.totalSec - exam.remainingSec);
+
+      const record = {
+        date: new Date().toLocaleDateString(`ru-RU`),
+        mode: exam.mode,
+        score,
+        total,
+        pct,
+        durationSec: spentSec,
+        blockStats
+      };
+
+      if (exam.mode === `general` || exam.mode.startsWith(`blitz_`)) {
+        appState.examHistory.unshift(record);
+        if (appState.examHistory.length > 10) appState.examHistory.pop();
+      }
+
+      lastCompletedResult = { record, reviewItems };
+      appState.activeExam = null;
+      saveState();
+      updateKPIs();
+      renderSimulatorResults();
+    }
+
+    function toggleResultsMistakesOnly(btn) {
+      resultsMistakesOnly = !resultsMistakesOnly;
+      btn.setAttribute(`aria-pressed`, resultsMistakesOnly ? `true` : `false`);
+      btn.textContent = resultsMistakesOnly ? `Показаны только ошибки` : `Показаны все вопросы`;
+      renderResultsReviewList();
+    }
+
+    function renderSimulatorResults() {
+      const setup = document.getElementById(`sim-setup-view`);
+      const active = document.getElementById(`sim-active-view`);
+      const results = document.getElementById(`sim-results-view`);
+      if (setup) setup.style.display = `none`;
+      if (active) active.style.display = `none`;
+      if (results) results.style.display = `flex`;
+
+      if (!lastCompletedResult) return;
+      const { record } = lastCompletedResult;
+
+      const elMain = document.getElementById(`res-score-main`);
+      const elVerdict = document.getElementById(`res-verdict-text`);
+      if (elMain) elMain.textContent = `${record.score} / ${record.total} (${record.pct}%)`;
+      if (elVerdict) {
+        const mins = Math.floor(record.durationSec / 60);
+        const secs = record.durationSec % 60;
+        const statusMsg = record.pct >= 80
+          ? `Уверенный проходной результат выше целевого порога.`
+          : record.pct >= 60
+            ? `Базовый уровень достигнут; рекомендуем проработать проблемные блоки и повторить ошибки.`
+            : `Результат ниже целевого уровня; используйте матрицу норм и режим «Работа над ошибками».`;
+        elVerdict.textContent = `Затрачено времени: ${mins} мин ${secs} сек. ${statusMsg}`;
+      }
+
+      const bList = document.getElementById(`res-block-breakdown`);
+      if (bList) {
+        bList.innerHTML = Object.keys(BLOCKS).map((bKey) => {
+          const st = record.blockStats[bKey];
+          if (!st || st.total === 0) return ``;
+          const bPct = Math.round((st.correct / st.total) * 100);
+          const barCls = bPct >= 80 ? `is-good` : bPct >= 50 ? `is-warn` : `is-low`;
+          return `
+            <div class="breakdown-row">
+              <span style="font-weight: 600; font-size: 0.875rem;">${escapeHtml(BLOCKS[bKey].short)}</span>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill ${barCls}" style="width: ${bPct}%;"></div>
+              </div>
+              <span style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;">${st.correct}/${st.total} (${bPct}%)</span>
+            </div>`;
+        }).join(``);
+      }
+
+      renderResultsReviewList();
+    }
+
+    function renderResultsReviewList() {
+      const list = document.getElementById(`res-review-list`);
+      if (!list || !lastCompletedResult) return;
+      const items = resultsMistakesOnly
+        ? lastCompletedResult.reviewItems.filter((i) => !i.isCorrect)
+        : lastCompletedResult.reviewItems;
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state"><strong>Ошибок в этом билете нет!</strong><span style="color: var(--on-surface-variant);">Все выбранные ответы верны.</span></div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      list.innerHTML = items.map((item) => {
+        const userText = item.userAns !== undefined ? `${letters[item.userAns]}. ${item.q.options[item.userAns]}` : `Ответ не выбран`;
+        const rightText = `${letters[item.q.correct]}. ${item.q.options[item.q.correct]}`;
+        return `
+          <div class="explanation-box ${item.isCorrect ? `is-correct` : `is-wrong`}">
+            <div style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap;">
+              <span class="index-num">${String(item.idx).padStart(2, `0`)}</span>
+              <span class="status-tag status-tag--neutral">${escapeHtml(BLOCKS[item.q.block].short)}</span>
+            </div>
+            <strong>${escapeHtml(item.q.stem)}</strong>
+            <div style="font-size: 0.875rem;">Ваш ответ: <strong>${escapeHtml(userText)}</strong></div>
+            ${!item.isCorrect ? `<div style="font-size: 0.875rem;">Верный ответ: <strong>${escapeHtml(rightText)}</strong></div>` : ``}
+            <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${escapeHtml(item.q.explanation)}</div>
+          </div>`;
+      }).join(``);
+    }
+
+    function renderSimHistory() {
+      const el = document.getElementById(`sim-history-list`);
+      if (!el) return;
+      if (appState.examHistory.length === 0) {
+        el.textContent = `Пока нет завершенных попыток.`;
+        return;
+      }
+      el.innerHTML = appState.examHistory.slice(0, 5).map((h, i) => `
+        <div style="display: flex; justify-content: space-between; padding: var(--space-xs) 0; border-bottom: var(--card-border);">
+          <span>${i + 1}. ${escapeHtml(h.date)} (${h.mode === `general` ? `25 вопр.` : `Блиц`})</span>
+          <strong style="font-family: var(--font-label);">${h.score}/${h.total} (${h.pct}%)</strong>
+        </div>`).join(``);
+    }
+
+    // ==================== MODE 3: LEGAL CASES ====================
+    function selectCase(caseId) {
+      activeCaseId = caseId;
+      renderCases();
+    }
+
+    function selectCaseOption(caseId, stepIdx, optIdx) {
+      const c = CASES.find((x) => x.id === caseId);
+      if (!c) return;
+      const step = c.steps[stepIdx];
+      if (!step) return;
+      const key = `${caseId}_${stepIdx}`;
+      appState.caseProgress[key] = {
+        selectedIdx: optIdx,
+        isCorrect: Boolean(step.options[optIdx] && step.options[optIdx].isCorrect)
+      };
+      updateKPIs();
+      renderCases();
+      saveState();
+    }
+
+    function renderCases() {
+      const selector = document.getElementById(`case-selector-list`);
+      const stage = document.getElementById(`case-stage`);
+      if (!selector || !stage) return;
+
+      selector.innerHTML = CASES.map((c) => {
+        const isActive = c.id === activeCaseId;
+        let done = 0;
+        let right = 0;
+        c.steps.forEach((_, idx) => {
+          const p = appState.caseProgress[`${c.id}_${idx}`];
+          if (p) {
+            done += 1;
+            if (p.isCorrect) right += 1;
+          }
+        });
+        const badge = done === c.steps.length
+          ? `${right}/${c.steps.length} верно`
+          : done > 0
+            ? `${done}/${c.steps.length} шага`
+            : `Не решен`;
+        return `
+          <button type="button" class="case-nav-btn ${isActive ? `is-active` : ``}" onclick="selectCase('${c.id}')">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); width: 100%;">
+              <span class="kpi-label">${escapeHtml(c.code)} · ${escapeHtml(c.category)}</span>
+              <span class="status-tag ${right === c.steps.length ? `status-tag--positive` : `status-tag--amber`}">${escapeHtml(badge)}</span>
+            </div>
+            <span class="case-nav-title">${escapeHtml(c.title)}</span>
+          </button>`;
+      }).join(``);
+
+      const currentCase = CASES.find((c) => c.id === activeCaseId) || CASES[0];
+      const stepsHtml = currentCase.steps.map((step, sIdx) => {
+        const key = `${currentCase.id}_${sIdx}`;
+        const saved = appState.caseProgress[key];
+        const letters = [`1`, `2`, `3`];
+
+        const optsHtml = step.options.map((opt, oIdx) => {
+          let cls = `option-btn`;
+          if (saved) {
+            if (opt.isCorrect) cls += ` is-correct`;
+            else if (saved.selectedIdx === oIdx) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectCaseOption('${currentCase.id}', ${sIdx}, ${oIdx})">
+              <span class="option-letter">${letters[oIdx]}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (saved) {
+          const chosenOpt = step.options[saved.selectedIdx];
+          feedbackHtml = `
+            <div class="explanation-box ${saved.isCorrect ? `is-correct` : `is-wrong`}">
+              <span class="explanation-title">${saved.isCorrect ? `Правомерное управленческое решение` : `Правовой риск / нарушение законодательства`}</span>
+              <span>${escapeHtml(chosenOpt ? chosenOpt.feedback : ``)}</span>
+            </div>`;
+        }
+
+        return `
+          <div class="case-step-card">
+            <div class="case-step-header">
+              <strong>${escapeHtml(step.prompt)}</strong>
+              ${saved ? `<span class="status-tag ${saved.isCorrect ? `status-tag--positive` : `status-tag--error`}">${saved.isCorrect ? `Зачтено` : `Ошибка`}</span>` : `<span class="status-tag status-tag--neutral">Ожидает решения</span>`}
+            </div>
+            <div class="options-list">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>`;
+      }).join(``);
+
+      stage.innerHTML = `
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin-bottom: var(--space-xs);">
+            <span class="index-num">${escapeHtml(currentCase.code)}</span>
+            <span class="status-tag status-tag--secondary">${escapeHtml(currentCase.category)}</span>
+            <span class="status-tag status-tag--error">${escapeHtml(currentCase.risk)}</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); font-size: var(--headline-size); margin: 0;">${escapeHtml(currentCase.title)}</h3>
+        </div>
+        <div class="case-brief">
+          <span class="kpi-label" style="display: block; margin-bottom: var(--space-xs);">Фабула ситуации</span>
+          <p style="margin: 0;">${escapeHtml(currentCase.brief)}</p>
+        </div>
+        ${stepsHtml}`;
+    }
+
+    // ==================== EXPORT & RESET ====================
+    function exportProgressReport() {
+      const r = computeReadiness();
+      const lines = [
+        `Показатель;Значение`,
+        `Итоговый рейтинг готовности;${r.totalReadiness}%`,
+        `Изучено норм в матрице;${appState.masteredNormIds.length} из ${NORMS.length} (${r.matrixPct}%)`,
+        `Лучший балл симулятора;${r.bestExam ? `${r.bestExam.score}/${r.bestExam.total} (${r.bestExam.pct}%)` : `Не пройден`}`,
+        `Решено юридических кейсов (шагов);${r.correctCaseSteps} из ${r.totalCaseSteps}`,
+        `Количество ошибок к повторению;${appState.wrongQuestionIds.length}`
+      ];
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `tipo_exam_readiness_report.csv`
+        });
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+
+      if (simTimerInterval) {
+        clearInterval(simTimerInterval);
+        simTimerInterval = null;
+      }
+      appState = {
+        activeMode: `matrix`,
+        masteredNormIds: [],
+        examHistory: [],
+        wrongQuestionIds: [],
+        activeExam: null,
+        caseProgress: {}
+      };
+      lastCompletedResult = null;
+      saveState();
+      updateKPIs();
+      renderMatrix();
+      showSimSetup();
+      renderCases();
+      switchMode(`matrix`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // ==================== INIT ====================
+    async function initApp() {
+      await loadState();
+      updateKPIs();
+      renderMatrix();
+      renderSimHistory();
+      renderCases();
+      switchMode(appState.activeMode || `matrix`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

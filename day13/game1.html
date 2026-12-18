@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>День 1 Интенсив: Закон РК «Об образовании» и основы ГОСО ТиПО — Симулятор НКТ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fbeae8;
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f2ec;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Cyrillic-complete matching Briefing editorial voice) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid var(--data-context);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & Dossier Bar */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 72ch;
+    }
+
+    /* HUD / Status Strip */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+      border-radius: var(--rounded);
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: var(--card-border);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--input-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+    .btn-danger {
+      background-color: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Level Navigation Strip */
+    .level-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .level-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .level-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .level-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .level-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .level-tab.is-active .index-num {
+      color: var(--primary-container);
+    }
+    .level-score-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: 2px var(--space-xs);
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .level-tab.is-active .level-score-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .level-tab.is-complete .level-score-badge {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .level-tab.is-active.is-complete .level-score-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .level-tab-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.3;
+    }
+
+    /* Main Workspace Layout */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    /* Section Header */
+    .level-intro {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .level-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-amber {
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-petrol {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Case / Question Card */
+    .case-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-card.is-correct {
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .case-card.is-wrong {
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .case-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .case-status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .case-status-pill.ok {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .case-status-pill.err {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+    .case-prompt {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Option list */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.selected-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.selected-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.reveal-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Hint & Explanation */
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hint-box {
+      background-color: var(--tertiary-soft);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.ok {
+      background-color: var(--positive-soft);
+      border-left: 3px solid var(--positive);
+    }
+    .feedback-box.err {
+      background-color: var(--error-soft);
+      border-left: 3px solid var(--error);
+    }
+    .legal-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Audit Table (Level 2) */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .audit-row {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .audit-verdict-group {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Calculator & Simulator (Level 3) */
+    .calc-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .calc-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .calc-metric {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 2px solid var(--secondary);
+    }
+    .calc-metric.is-alert {
+      background-color: var(--error-soft);
+      border-top-color: var(--error);
+    }
+    .calc-metric.is-ok {
+      background-color: var(--positive-soft);
+      border-top-color: var(--positive);
+    }
+    .calc-metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .calc-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-high);
+      border: var(--card-border);
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-aud { background-color: var(--data-1); }
+    .bar-srsp { background-color: var(--data-2); }
+    .bar-srs { background-color: var(--data-3); }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Curriculum Builder (Level 4) */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .module-check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .module-check-card:hover {
+      background-color: var(--surface-container);
+    }
+    .module-check-card.is-picked {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+    .module-check-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Certificate View */
+    .certificate-frame {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .certificate-inner {
+      border: var(--card-border);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: var(--background);
+    }
+    .cert-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .cert-seal {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      color: var(--secondary);
+    }
+    .cert-breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cert-breakdown-table th,
+    .cert-breakdown-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--card-border);
+      text-align: left;
+    }
+    .cert-breakdown-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+    }
+    .cert-breakdown-table td.num,
+    .cert-breakdown-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    /* Sidebar Reference List */
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .ref-item {
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .ref-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .ref-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Container query adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .audit-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile & Print */
+    @media (max-width: 900px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .certificate-frame {
+        padding: var(--space-md);
+      }
+      .certificate-inner {
+        padding: var(--space-md);
+      }
+    }
+    @media print {
+      .level-nav, .aside-box, .timer-controls, .no-print {
+        display: none !important;
+      }
+      .workspace-layout {
+        grid-template-columns: 1fr !important;
+      }
+      body {
+        background-color: var(--surface-container-low);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ДЕНЬ 1 ИНТЕНСИВ</span>
+          <span class="dossier-meta">НКТ · ЗАКОН РК «ОБ ОБРАЗОВАНИИ» &amp; ГОСО ТИПО</span>
+        </div>
+        <span class="dossier-meta">НОРМАТИВНАЯ БАЗА: РЕД. 2026</span>
+      </div>
+      <h1 class="title">Правовой симулятор ТиПО: от гарантий до учебного плана</h1>
+      <p class="standfirst">Интерактивная подготовка к национальному квалификационному тестированию: четыре практических модуля по завершению Закона РК «Об образовании» и основам ГОСО ТиПО.</p>
+    </header>
+
+    <!-- Live Status HUD -->
+    <section class="hud-grid" aria-label="Показатели симуляции">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>ИТОГОВЫЙ БАЛЛ</span>
+          <span class="index-num">НКТ</span>
+        </div>
+        <div class="figure-value" id="hud-score">0 / 24</div>
+        <div class="figure-sub" id="hud-accuracy">Точность: 0% · Решено: 0 из 24</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>ДИНАМИЧЕСКИЙ ПРОГРЕСС</span>
+          <span class="index-num" id="hud-progress-pct">0%</span>
+        </div>
+        <div class="figure-value" id="hud-levels-done">0 / 4 модулей</div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progress-bar">
+          <div class="progress-fill" id="hud-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>ТАЙМЕР &amp; ТЕМП НКТ</span>
+          <span class="index-num" id="hud-pace">норма 1,5–2 мин</span>
+        </div>
+        <div class="figure-value" id="hud-timer">00:00</div>
+        <div class="timer-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-timer-toggle" onclick="toggleTimer()">Пауза</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>НОРМАТИВНЫЕ ПОДСКАЗКИ</span>
+          <span class="index-num">СПРАВКА</span>
+        </div>
+        <div class="figure-value" id="hud-hints">0 открыто</div>
+        <div class="figure-sub">Ссылки на статьи Закона и пункты ГОСО без штрафа</div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="level-nav" aria-label="Модули симулятора">
+      <button type="button" class="level-tab is-active" id="tab-1" onclick="switchView('level1')">
+        <div class="level-tab-top">
+          <span class="index-num">УРОВЕНЬ 01</span>
+          <span class="level-score-badge" id="badge-level1">0/6</span>
+        </div>
+        <span class="level-tab-title">Социальный инспектор колледжа</span>
+      </button>
+
+      <button type="button" class="level-tab" id="tab-2" onclick="switchView('level2')">
+        <div class="level-tab-top">
+          <span class="index-num">УРОВЕНЬ 02</span>
+          <span class="level-score-badge" id="badge-level2">0/6</span>
+        </div>
+        <span class="level-tab-title">Финансовый аудитор</span>
+      </button>
+
+      <button type="button" class="level-tab" id="tab-3" onclick="switchView('level3')">
+        <div class="level-tab-top">
+          <span class="index-num">УРОВЕНЬ 03</span>
+          <span class="level-score-badge" id="badge-level3">0/6</span>
+        </div>
+        <span class="level-tab-title">Архитектор кредитно-модульной системы</span>
+      </button>
+
+      <button type="button" class="level-tab" id="tab-4" onclick="switchView('level4')">
+        <div class="level-tab-top">
+          <span class="index-num">УРОВЕНЬ 04</span>
+          <span class="level-score-badge" id="badge-level4">0/6</span>
+        </div>
+        <span class="level-tab-title">Эксперт стандартов ТиПО</span>
+      </button>
+
+      <button type="button" class="level-tab" id="tab-cert" onclick="switchView('cert')">
+        <div class="level-tab-top">
+          <span class="index-num">ИТОГ</span>
+          <span class="level-score-badge" id="badge-cert">Сертификат</span>
+        </div>
+        <span class="level-tab-title">Сертификат правовой грамотности</span>
+      </button>
+    </nav>
+
+    <!-- Workspace -->
+    <main class="workspace-layout">
+      <div class="main-column" id="main-stage">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Contextual Legal & Exam Sidebar -->
+      <aside class="aside-box" aria-label="Памятка НКТ и ключевые нормы">
+        <h2 class="aside-title" id="aside-title">Ориентир модуля</h2>
+        <div id="aside-content"></div>
+        <div style="border-top: var(--card-border); padding-top: var(--space-sm);">
+          <span class="ref-code">СПЕЦИФИКАЦИЯ НКТ (ДЕНЬ 1)</span>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.8125rem; color: var(--on-surface-variant);">
+            Структура теста: 26% базовый, 60% средний, 14% высокий уровень. 1 балл за точный ответ из 4 вариантов; темп — 1,5–2 минуты на задание.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA & NORMATIVE BASE (100% grounded in user sources)
+       ========================================================================= */
+
+    const LEVEL_META = {
+      level1: {
+        num: `01`,
+        title: `Уровень 1: «Социальный инспектор колледжа»`,
+        badge: `ЗАКОН РК «ОБ ОБРАЗОВАНИИ» · СТ. 8, 26, 47`,
+        desc: `Проведите правовую экспертизу 6 кейсов по социальным гарантиям обучающихся: повышенная стипендия, 20-летний мораторий на смену назначения общежитий, компенсация проезда на каникулах и отработка по сельской квоте.`,
+        refs: [
+          { code: `П. 7 СТ. 47 ЗАКОНА`, text: `Повышенная госстипендия: лица с инвалидностью по зрению/слуху, дети-сироты под опекой и отличники по итогам промежуточной аттестации.` },
+          { code: `П. 2-2 СТ. 8 ЗАКОНА`, text: `Договор госзаказа на места в общежитии обязательно содержит запрет на изменение его целевого назначения на срок не менее 20 лет.` },
+          { code: `П. 13 СТ. 47 & ПП. 51 СТ. 5`, text: `Компенсация льготного проезда в зимние и летние каникулы на междугородном ж/д и автотранспорте (кроме такси) для обучающихся по госзаказу.` },
+          { code: `П. 17–17-3 СТ. 47`, text: `Обязательная отработка по сельской квоте (пп. 3, 6 п. 8 ст. 26) и госзаказу; освобождение и отсрочка по решению комиссии, контроль оператором.` }
+        ]
+      },
+      level2: {
+        num: `02`,
+        title: `Уровень 2: «Финансовый аудитор»`,
+        badge: `ЗАКОН РК «ОБ ОБРАЗОВАНИИ» · СТ. 43, 63, 64`,
+        desc: `Проверьте смету и имущественные решения государственного колледжа ТиПО (ГП на ПХВ): отделите запрещенные платные услуги в рамках ГОСО от разрешенных сверх стандарта и пресеките незаконное отчуждение активов.`,
+        refs: [
+          { code: `П. 1–2 СТ. 63 ЗАКОНА`, text: `Бюджетные услуги бесплатны. Запрещено оказывать платные образовательные услуги в рамках ГОСО и взимать деньги с учащихся и педагогов.` },
+          { code: `П. 3-2 СТ. 63 & П. 37 ПРАВИЛ ТИПО`, text: `ГП на ПХВ и ОУ вправе сверх ГОСО оказывать переподготовку, полиграфию, подготовительные курсы, предоставлять свободные места в общежитии, продавать продукцию мастерских и ЦОР.` },
+          { code: `П. 3-1 & П. 3-3 СТ. 63`, text: `Аренда спортивных сооружений разрешена; доходы от платных услуг сверх ГОСО используются организациями ТиПО самостоятельно.` },
+          { code: `П. 3-3 & П. 4 СТ. 64`, text: `Государственные организации ТиПО с принадлежащими им имущественными комплексами не подлежат отчуждению.` }
+        ]
+      },
+      level3: {
+        num: `03`,
+        title: `Уровень 3: «Архитектор кредитно-модульной системы»`,
+        badge: `ГОСО ТИПО (ПРИКАЗ № 348) · ГЛ. 3, ПП. 16–21`,
+        desc: `Сначала смоделируйте корректный учебный план в интерактивном калькуляторе ГОСО, а затем решите 5 расчетных задач НКТ на кредиты, часы, лимиты СРСП, заочную/вечернюю формы и предельную недельную нагрузку.`,
+        refs: [
+          { code: `П. 20 ГОСО ТИПО & П. 22 ПРАВИЛ`, text: `1 академический кредит = 24 академическим часам; 1 академический час = 45 минутам (в военных СУЗ — не менее 40 минут).` },
+          { code: `П. 16 & П. 19 ГОСО ТИПО`, text: `Макс. недельная нагрузка — не более 54 часов. В обычном году ≥ 75 кредитов (1800 ч): 60 кр. (1440 ч) аудиторная + СРСП (СРСП ≤ 30% модуля) и 15 кр. (360 ч) СРС.` },
+          { code: `П. 19 ГОСО ТИПО (ДУАЛЬНОЕ & ВЫПУСК)`, text: `При дуальном обучении СРС в учебных планах не предусматривается. На выпускном курсе — не менее 45 кредитов.` },
+          { code: `П. 21 & П. 4 ГОСО ТИПО`, text: `Обязательные занятия: вечерняя форма — 70%, заочная — 30% от очной. Физкультура обязательна не менее 3 часов в неделю.` }
+        ]
+      },
+      level4: {
+        num: `04`,
+        title: `Уровень 4: «Эксперт стандартов ТиПО»`,
+        badge: `ГОСО ТИПО · ПП. 2–9 & ТИПОВЫЕ ПРАВИЛА № 385`,
+        desc: `Соберите эталонный учебный план из 4 общеобязательных, базовых и профессиональных модулей для стандартной и дуальной траекторий, а затем разберите 3 кейса по демонстрационному экзамену и микроквалификациям.`,
+        refs: [
+          { code: `П. 6 ГОСО ТИПО (РЕД. № 182-НҚ)`, text: `4 общеобязательных модуля: 1) физ. качества, 2) цифровые технологии, 3) базовая экономика и предпринимательство, 4) основы социальных наук (обязательно для специалистов среднего звена).` },
+          { code: `П. 8 ГОСО ТИПО & П. 13 ПРАВИЛ`, text: `Производственное обучение и практика: ≥ 40% от базовых и проф. модулей в стандартных программах; ≥ 60% на предприятии при дуальном обучении (без СРС).` },
+          { code: `П. 2 & П. 9 ГОСО ТИПО`, text: `Квалификационный экзамен проводится после освоения каждой рабочей квалификации в форме практической работы или демонстрационного экзамена.` },
+          { code: `П. 2, 3, 24 ГОСО ТИПО`, text: `В рамках Major возможна дополнительная микроквалификация, за счет факультативов — Minor; на базе ТиПО/ПО/ВО действует автоматический перезачет кредитов.` }
+        ]
+      },
+      cert: {
+        num: `ИТОГ`,
+        title: `Сертификат правовой грамотности и диагностика к НКТ`,
+        badge: `ОЦЕНКА ГОТОВНОСТИ · ПЛАН ПОДГОТОВКИ`,
+        desc: `Сводная аналитика по всем 4 модулям интенсива, темпу выполнения заданий и персональный план устранения пробелов перед национальным квалификационным тестированием.`,
+        refs: [
+          { code: `ФОРМУЛА ПОДГОТОВКИ (95 МИН/ДЕНЬ)`, text: `30 мин — документ, 20 мин — разбор статей, 15 мин — памятка, 20 мин — тест, 10 мин — анализ ошибок.` },
+          { code: `ОЦЕНИВАНИЕ НКТ`, text: `1 балл за верный ответ, 0 — в остальных случаях. Ориентир скорости: 1,5–2 минуты на один тестовый вопрос.` }
+        ]
+      }
+    };
+
+    const LEVEL1_CASES = [
+      {
+        id: `l1_q1`,
+        title: `Кейс 1.1 · Назначение повышенной государственной стипендии`,
+        prompt: `В стипендиальную комиссию колледжа поступили 4 заявления от студентов очной формы, обучающихся по государственному образовательному заказу. Кому из перечисленных студентов положена повышенная государственная стипендия?`,
+        options: [
+          `Студенту из многодетной семьи, сдавшему промежуточную аттестацию на «хорошо» и «отлично»`,
+          `Студенту с инвалидностью по слуху, а также студенту, имеющему по итогам очередной промежуточной аттестации только оценки «отлично»`,
+          `Победителю областного спортивного соревнования, имеющему одну оценку «удовлетворительно» за семестр`,
+          `Исключительно студентам, обучающимся по именным стипендиям частных предприятий`
+        ],
+        correct: 1,
+        hint: `Обратитесь к пункту 7 статьи 47 Закона РК «Об образовании»: там перечислены категории лиц, имеющих право на повышенную государственную стипендию.`,
+        explain: `Согласно п. 7 ст. 47 Закона РК «Об образовании», право на повышенную государственную стипендию имеют лица с инвалидностью по зрению и лица с инвалидностью по слуху, дети-сироты и дети, оставшиеся без попечения родителей и находящиеся под опекой (попечительством), а также студенты и магистранты, имеющие по итогам очередной промежуточной аттестации только оценки «отлично».`,
+        ref: `п. 7 ст. 47 Закона РК «Об образовании»`
+      },
+      {
+        id: `l1_q2`,
+        title: `Кейс 1.2 · Запрет смены целевого назначения общежития`,
+        prompt: `Собственник нового студенческого общежития заключил договор государственного заказа на обеспечение студентов ТиПО местами с оператором уполномоченного органа. Через 12 лет он решил переоборудовать здание под гостиницу. На какой минимальный срок в договоре обязательно устанавливается запрет на изменение целевого назначения общежития?`,
+        options: [
+          `На срок не менее 5 лет с момента ввода в эксплуатацию`,
+          `На срок не менее 10 лет при условии возврата субсидии`,
+          `На срок не менее 20 лет — обязательное условие договора госзаказа`,
+          `Запрет действует только в течение первого учебного года после заселения`
+        ],
+        correct: 2,
+        hint: `Проверьте пункт 2-2 статьи 8 Закона РК «Об образовании», регулирующий условия договора государственного заказа на обеспечение местами в общежитиях.`,
+        explain: `В соответствии с п. 2-2 ст. 8 Закона РК «Об образовании», обязательным условием договора государственного заказа на обеспечение студентов, магистрантов и докторантов местами в общежитиях является наличие запрета на изменение целевого назначения общежития на срок не менее двадцати лет.`,
+        ref: `п. 2-2 ст. 8 Закона РК «Об образовании»`
+      },
+      {
+        id: `l1_q3`,
+        title: `Кейс 1.3 · Компенсация льготного проезда в каникулярный период`,
+        prompt: `Студент колледжа, обучающийся на основе государственного образовательного заказа, в период зимних каникул ездил домой и обратно. Какой вид транспорта и механизм льготы предусмотрены для него законом?`,
+        options: [
+          `Бесплатный проезд на любом транспорте, включая междугороднее такси, в течение всего учебного года`,
+          `Льготный проезд в период зимних и летних каникул на междугородном железнодорожном и автомобильном транспорте (кроме такси) путем выплаты компенсаций`,
+          `Скидка 50% на авиаперелеты внутри страны без привязки к каникулам`,
+          `Компенсация распространяется только на городской автобус, а на междугородные маршруты не действует`
+        ],
+        correct: 1,
+        hint: `Сопоставьте пункт 13 статьи 47 и подпункт 51) статьи 5 Закона РК «Об образовании».`,
+        explain: `Согласно п. 13 ст. 47 Закона РК «Об образовании», обучающиеся на основе госзаказа в ТиПО, ПО и ВО имеют право на льготный проезд в период зимних и летних каникул на междугородном железнодорожном и автомобильном транспорте (кроме такси). Согласно пп. 51) ст. 5, это обеспечивается путем выплаты компенсаций.`,
+        ref: `п. 13 ст. 47 и пп. 51) ст. 5 Закона РК «Об образовании»`
+      },
+      {
+        id: `l1_q4`,
+        title: `Кейс 1.4 · Разграничение городского и междугороднего льготного проезда`,
+        prompt: `Студент очной формы платного отделения колледжа требует компенсацию за поездку домой на междугородном автобусе в летние каникулы, ссылаясь на право на льготный проезд для всех очников. Какой вердикт должен вынести социальный инспектор?`,
+        options: [
+          `Удовлетворить требование: все очники имеют право на междугороднюю компенсацию`,
+          `Отказать в каникулярной междугородней компенсации (она только для госзаказа), но разъяснить право на льготный проезд в городском общественном транспорте по решению маслихата`,
+          `Выплатить 50% стоимости билета за счет стипендиального фонда колледжа`,
+          `Отказать во всех видах транспортных льгот, включая городской транспорт`
+        ],
+        correct: 1,
+        hint: `Сравните пункт 4 (для всех обучающихся очной формы) и пункт 13 (только для госзаказа) статьи 47 Закона.`,
+        explain: `По п. 4 ст. 47 все обучающиеся очной формы (независимо от ведомственной подчиненности) имеют право на льготный проезд на общественном транспорте (кроме такси) по решению местных представительных органов. А право на льготный проезд в каникулы на междугородном транспорте (п. 13 ст. 47) закреплено именно за обучающимися на основе государственного образовательного заказа.`,
+        ref: `п. 4 и п. 13 ст. 47 Закона РК «Об образовании»`
+      },
+      {
+        id: `l1_q5`,
+        title: `Кейс 1.5 · Отработка по сельской квоте и поступление за рубеж`,
+        prompt: `Выпускник, обучившийся по квоте для сельской молодежи (пп. 3 п. 8 ст. 26) по ветеринарной специальности, после диплома поступил в магистратуру зарубежного вуза. Каков правовой статус его обязанности по отработке?`,
+        options: [
+          `Полностью освобождается от отработки без решения комиссии`,
+          `Ему предоставляется отсрочка по отработке на период обучения за рубежом`,
+          `Обязан немедленно возместить бюджетные расходы до выезда на обучение`,
+          `Квота для сельской молодежи не предусматривает обязательной отработки`
+        ],
+        correct: 1,
+        hint: `Смотрите пункты 17 и 17-2 статьи 47 Закона РК «Об образовании» — отличите зарубежную магистратуру от отечественной по госзаказу.`,
+        explain: `Сельская молодежь, обучившаяся по квоте по педагогическим, медицинским, ветеринарным и с/х специальностям (п. 17 ст. 47), обязана отработать. При этом согласно части второй п. 17-2 ст. 47, лицам, поступившим в магистратуру, резидентуру или докторантуру в зарубежных организациях образования, предоставляется отсрочка по отработке на период обучения (тогда как завершение магистратуры/докторантуры по госзаказу в РК дает освобождение решением комиссии).`,
+        ref: `пп. 3 п. 8 ст. 26; п. 17 и п. 17-2 ст. 47 Закона РК «Об образовании»`
+      },
+      {
+        id: `l1_q6`,
+        title: `Кейс 1.6 · Освобождение от отработки и контроль со стороны государства`,
+        prompt: `Выпускница педагогического профиля (госзаказ) распределяется по месту службы супруга, но в данном населенном пункте вакансии отсутствуют. Кто принимает решение об освобождении от отработки и кто контролирует выполнение отработки/возмещение бюджетных средств в целом?`,
+        options: [
+          `Решение принимает ректор/директор, а контроль ведет акимат района`,
+          `Освобождение предоставляет комиссия по персональному распределению молодых специалистов, а мониторинг и контроль ведет оператор уполномоченного органа в области образования`,
+          `Решение принимает сама выпускница в уведомительном порядке, контроль ведет налоговый орган`,
+          `Отсутствие вакансий не является основанием для освобождения — обязательна выплата в бюджет`
+        ],
+        correct: 1,
+        hint: `Проверьте подпункт 1) пункта 17-2 и абзац 3 пункта 17 статьи 47 Закона РК «Об образовании».`,
+        explain: `По пп. 1) п. 17-2 ст. 47 комиссия по персональному распределению молодых специалистов освобождает от отработки при отсутствии вакансий в населенном пункте по месту проживания, работы или прохождения службы супруга(и). А мониторинг и контроль выполнения отработки или возмещения расходов бюджета согласно п. 17 ст. 47 возлагается на оператора уполномоченного органа в области образования.`,
+        ref: `п. 17, п. 17-1 и п. 17-2 ст. 47 Закона РК «Об образовании»`
+      }
+    ];
+
+    const LEVEL2_AUDIT_ITEMS = [
+      {
+        id: `l2_a1`,
+        label: `Позиция № 1 · Платные допзанятия по обязательным дисциплинам ГОСО`,
+        detail: `Колледж ТиПО (ГП на ПХВ) ввел платную доплату для студентов-бюджетников за лабораторные практикумы, предусмотренные обязательной программой ГОСО ТиПО.`,
+        correct: `forbidden`,
+        hint: `См. п. 1 и п. 2 ст. 63 Закона: допустимы ли платные услуги в рамках требований ГОСО?`,
+        explain: `Запрещено! Согласно п. 2 ст. 63 Закона РК «Об образовании», образовательные услуги за счет бюджета бесплатны, а предоставлять платные образовательные услуги в рамках ГОСО и взимать деньги с учащихся запрещается.`,
+        ref: `п. 1, п. 2 ст. 63 Закона РК «Об образовании»`
+      },
+      {
+        id: `l2_a2`,
+        label: `Позиция № 2 · Переподготовка кадров и продукция мастерских`,
+        detail: `Государственный колледж на ПХВ заключил договор на платную переподготовку сварщиков для завода (сверх ГОСО) и реализовал партию изделий из учебной мастерской.`,
+        correct: `allowed`,
+        hint: `Проверьте подпункты 1) и 9) пункта 3-2 статьи 63 Закона РК «Об образовании».`,
+        explain: `Разрешено сверх ГОСО! Пункт 3-2 ст. 63 прямо разрешает организациям ТиПО на ПХВ/ОУ на договорной основе организовывать профессиональную переподготовку и повышение квалификации, а также реализовывать товары (работы, услуги) собственного производства учебно-производственных мастерских, хозяйств и полигонов.`,
+        ref: `пп. 1, 9 п. 3-2 ст. 63 Закона; п. 37 Типовых правил ТиПО`
+      },
+      {
+        id: `l2_a3`,
+        label: `Позиция № 3 · Сдача свободных мест в общежитии и аренда спортзала`,
+        detail: `При наличии свободных мест в общежитии колледж предоставил их по договору платникам и своим работникам, а также сдал спортзал в аренду в вечернее время.`,
+        correct: `allowed`,
+        hint: `См. п. 3-1 и пп. 7) п. 3-2 ст. 63 Закона РК «Об образовании».`,
+        explain: `Разрешено! По пп. 7) п. 3-2 ст. 63 разрешено предоставлять места в общежитии на время учебы платникам и работникам ТиПО при наличии свободных мест; по п. 3-1 ст. 63 государственные организации ТиПО вправе сдавать спортивные сооружения в имущественный наем (аренду).`,
+        ref: `п. 3-1 и пп. 7 п. 3-2 ст. 63 Закона РК «Об образовании»`
+      },
+      {
+        id: `l2_a4`,
+        label: `Позиция № 4 · Продажа части имущественного комплекса колледжа`,
+        detail: `Колледж выставил на приватизацию и отчуждение неиспользуемое здание учебного корпуса вместе с участком, входящее в его имущественный комплекс.`,
+        correct: `forbidden`,
+        hint: `Проверьте норму о неделимости (неотчуждаемости) в пункте 3-3 статьи 64 Закона РК «Об образовании».`,
+        explain: `Запрещено! Согласно п. 3-3 ст. 64 Закона РК «Об образовании», государственные организации среднего, технического и профессионального, послесреднего образования с принадлежащими им имущественными комплексами НЕ подлежат отчуждению.`,
+        ref: `п. 3-3 ст. 64 Закона РК «Об образовании»`
+      }
+    ];
+
+    const LEVEL2_CASES = [
+      {
+        id: `l2_q1`,
+        title: `Кейс 2.1 · Распоряжение доходами от платных услуг и грантом «Лучшая организация ТиПО»`,
+        prompt: `Колледж на ПХВ заработал средства от издательской деятельности и подготовительных курсов для абитуриентов (сверх ГОСО), а также выиграл конкурсный грант «Лучшая организация ТиПО». Как по закону распоряжаются этими средствами?`,
+        options: [
+          `Все доходы от платных услуг изымаются в местный бюджет, а грант можно потратить на премии руководству`,
+          `Доходы от платных услуг по п. 3-2 ст. 63 колледж использует самостоятельно, а грант «Лучшая организация ТиПО» расходуется на материально-техническое и научно-методическое обеспечение образовательного процесса`,
+          `Грант используется на оплату аренды сторонних помещений, а платные доходы замораживаются на спецсчете`,
+          `Организациям ТиПО на ПХВ запрещено вести издательскую деятельность и подготовительные курсы`
+        ],
+        correct: 1,
+        hint: `Изучите пункт 3-3 статьи 63 и пункт 4 статьи 64 Закона РК «Об образовании».`,
+        explain: `Согласно п. 3-3 ст. 63, доходы, полученные государственными организациями ТиПО в форме ГП на ПХВ или ОУ по п. 3-2, используются ими самостоятельно. А согласно п. 4 ст. 64, грант «Лучшая организация ТиПО» расходуется на материально-техническое и научно-методическое обеспечение образовательного процесса.`,
+        ref: `п. 3-2, 3-3 ст. 63; п. 4 ст. 64 Закона РК «Об образовании»`
+      },
+      {
+        id: `l2_q2`,
+        title: `Кейс 2.2 · Страхование обучающихся на производственной практике и сборы с педагогов`,
+        prompt: `Во время подготовки к производственной практике администрация собрала наличные деньги со студентов на обязательную страховку и с педагогов на методические пособия. Что здесь соответствует закону, а что нарушает его?`,
+        options: [
+          `Сбор наличных со студентов на страховку законен, если он оформлен приказом директора`,
+          `Взимать деньги с учащихся и педагогов запрещено; страхование обучающихся от несчастных случаев на практике осуществляется на добровольной основе за счет доходов от платных услуг колледжа`,
+          `Страхование от несчастных случаев на практике полностью запрещено для организаций ТиПО`,
+          `Сборы с педагогов разрешены в размере до 2% от бюджетного финансирования`
+        ],
+        correct: 1,
+        hint: `Сопоставьте пп. 2) п. 2 ст. 63 и пп. 21) п. 3 ст. 43 Закона РК «Об образовании» (а также п. 14 Типовых правил ПО).`,
+        explain: `По пп. 2) п. 2 ст. 63 Закона взимать с учащихся и педагогов деньги запрещается. При этом по пп. 21) п. 3 ст. 43 Закона страхование обучающихся от несчастных случаев в период производственного обучения и практики на предприятиях осуществляется на добровольной основе за счет доходов, полученных от платных услуг.`,
+        ref: `пп. 2 п. 2 ст. 63; пп. 21 п. 3 ст. 43 Закона РК «Об образовании»`
+      }
+    ];
+
+    const LEVEL3_QUESTIONS = [
+      {
+        id: `l3_q2`,
+        title: `Задача 3.2 · Базовый эквивалент академического кредита и часа`,
+        prompt: `В модуле образовательной программы ТиПО заложено 3 академических кредита. Сколько это академических часов и какова продолжительность одного академического часа для аудиторных занятий (в гражданских колледжах)?`,
+        options: [
+          `90 академических часов по 50 минут`,
+          `72 академических часа по 45 минут (1 кредит = 24 часа)`,
+          `60 академических часов по 40 минут`,
+          `108 академических часов по 45 минут`
+        ],
+        correct: 1,
+        hint: `Смотрите пункт 20 ГОСО ТиПО и пункт 22 Типовых правил деятельности организаций ТиПО.`,
+        explain: `Согласно п. 20 ГОСО ТиПО, 1 академический кредит равен 24 академическим часам, 1 академический час равен 45 минутам (3 × 24 = 72 часа по 45 минут; в военных СУЗ — не менее 40 минут).`,
+        ref: `п. 20 ГОСО ТиПО; п. 22 Типовых правил ТиПО`
+      },
+      {
+        id: `l3_q3`,
+        title: `Задача 3.3 · Структура годовой нагрузки (75 кредитов) и лимит СРСП`,
+        prompt: `В учебном году (не выпускном) предусмотрено 75 кредитов (1800 ч), при этом один из модулей имеет объем 120 часов. Как распределяются 75 кредитов между аудиторной+СРСП и СРС, и какой максимум часов можно отвести на СРСП в 120-часовом модуле?`,
+        options: [
+          `50 кр. (1200 ч) аудиторная+СРСП и 25 кр. (600 ч) СРС; максимум СРСП — 60 часов (50%)`,
+          `60 кр. (1440 ч) аудиторная+СРСП и 15 кр. (360 ч) СРС; максимум СРСП — 36 часов (не более 30%)`,
+          `65 кр. (1560 ч) аудиторная+СРСП и 10 кр. (240 ч) СРС; максимум СРСП — 24 часа (20%)`,
+          `75 кр. целиком на аудиторную работу, СРСП не лимитируется`
+        ],
+        correct: 1,
+        hint: `Проверьте пункт 19 ГОСО ТиПО: там зафиксированы точные пропорции 60/15 и предельный процент СРСП от объема дисциплины/модуля.`,
+        explain: `По п. 19 ГОСО ТиПО из 75 кредитов (1800 ч) объем аудиторной работы и СРСП составляет 60 кредитов (1440 ч), а СРС — 15 кредитов (360 ч). При этом объем СРСП составляет не более 30% от объема каждой дисциплины/модуля (30% от 120 ч = 36 часов).`,
+        ref: `п. 19 ГОСО ТиПО`
+      },
+      {
+        id: `l3_q4`,
+        title: `Задача 3.4 · Недельная нагрузка, дуальное обучение и СРС`,
+        prompt: `Методист колледжа заложил в очный учебный план 56 часов нагрузки в неделю и сохранил 15 кредитов СРС в группе дуального обучения. Какие два нарушения допустил методист?`,
+        options: [
+          `Превышен максимум 48 часов в неделю, а при дуальном обучении СРС нужно увеличить до 30 кредитов`,
+          `Максимальная учебная нагрузка не может превышать 54 часа в неделю, а при дуальном обучении СРС в учебных планах не предусматривается`,
+          `Недельная нагрузка ограничена 36 часами (как в школе), а СРС при дуальном обучении равна 10 кредитам`,
+          `Нарушений нет — для дуального обучения лимиты часов не действуют`
+        ],
+        correct: 1,
+        hint: `Сверьтесь с пунктами 16 и 19 ГОСО ТиПО (обратите внимание на отдельный абзац о дуальном обучении).`,
+        explain: `Согласно п. 16 ГОСО ТиПО максимальный объем учебной нагрузки обучающихся составляет не более 54 часов в неделю. По п. 19 ГОСО ТиПО при дуальном обучении самостоятельная работа студента (СРС) не предусматривается в учебных планах.`,
+        ref: `п. 16 и п. 19 ГОСО ТиПО`
+      },
+      {
+        id: `l3_q5`,
+        title: `Задача 3.5 · Вечерняя и заочная формы обучения`,
+        prompt: `Какую долю от соответствующего объема учебного времени обязательных учебных занятий очной формы составляет объем для вечерней и для заочной форм обучения в ТиПО?`,
+        options: [
+          `Для вечерней — 80%, для заочной — 40%`,
+          `Для вечерней — 70%, для заочной — 30%`,
+          `Для вечерней — 60%, для заочной — 25%`,
+          `Для вечерней — 50%, для заочной — 15%`
+        ],
+        correct: 1,
+        hint: `Смотрите пункт 21 ГОСО ТиПО.`,
+        explain: `Согласно п. 21 ГОСО ТиПО, объем учебного времени обязательных учебных занятий составляет для вечерней формы обучения 70% и для заочной формы обучения 30% от соответствующего объема учебного времени, предусмотренного для очной формы обучения.`,
+        ref: `п. 21 ГОСО ТиПО`
+      },
+      {
+        id: `l3_q6`,
+        title: `Задача 3.6 · Выпускной курс, физкультура и педспециальность`,
+        prompt: `Какой минимальный объем кредитов предусмотрен для учебного года выпуска, сколько часов в неделю минимум отводится на «Физическую культуру» в период теоретического обучения и сколько кредитов минимум нужно для «Педагогики и методики начального обучения» на базе 9 класса?`,
+        options: [
+          `Выпуск — 30 кр.; физкультура — 2 ч/нед; начальное обучение (9 кл.) — 225 кр.`,
+          `Выпуск — не менее 45 кр.; физкультура — не менее 3 ч/нед (до 1 ч за счет факультатива/секции); начальное обучение (9 кл.) — не менее 300 кр.`,
+          `Выпуск — не менее 60 кр.; физкультура — 4 ч/нед; начальное обучение (9 кл.) — 240 кр.`,
+          `Выпуск — 45 кр.; физкультура не обязательна на 2 курсе; начальное обучение — 180 кр.`
+        ],
+        correct: 1,
+        hint: `Проверьте пункты 4 и 19 ГОСО ТиПО (включая специальное условие для педагогической специальности).`,
+        explain: `По п. 19 ГОСО ТиПО учебный год выпуска составляет не менее 45 кредитов; для «Педагогики и методики начального обучения» на базе основного среднего (9 кл.) — не менее 300 кредитов (на базе 11 кл. — не менее 225 кр.). По п. 4 занятия по физкультуре обязательны не менее 3 часов в неделю в период теоретического обучения (1 час может планироваться за счет факультативов или секций).`,
+        ref: `п. 4 и п. 19 ГОСО ТиПО`
+      }
+    ];
+
+    const LEVEL4_BUILDER_MODULES = [
+      { id: `mod_phys`, label: `Развитие и совершенствование физических качеств`, valid: true },
+      { id: `mod_dig`, label: `Применение цифровых технологий`, valid: true },
+      { id: `mod_econ`, label: `Применение базовых знаний экономики и основ предпринимательства`, valid: true },
+      { id: `mod_soc`, label: `Применение основ социальных наук для социализации и адаптации в обществе и трудовом коллективе`, valid: true },
+      { id: `mod_hist`, label: `Зарубежное патентное право и международный арбитраж`, valid: false },
+      { id: `mod_corp`, label: `Корпоративный аудит фондовых бирж`, valid: false }
+    ];
+
+    const LEVEL4_CASES = [
+      {
+        id: `l4_q4`,
+        title: `Кейс 4.4 · Проведение демонстрационного и квалификационного экзамена`,
+        prompt: `В какой момент и на каких площадках проводится квалификационный экзамен в форме практической работы или демонстрационного экзамена?`,
+        options: [
+          `Только в конце последнего курса обучения исключительно в Министерстве просвещения`,
+          `После освоения каждой рабочей квалификации — в учебно-производственных мастерских, лабораториях, учебных центрах ТиПО и/или на производственных площадках предприятий`,
+          `Перед поступлением в колледж в рамках конкурсного отбора абитуриентов`,
+          `Только для выпускников заочной формы обучения в тестовом формате`
+        ],
+        correct: 1,
+        hint: `Изучите пункты 2 (пп. 7) и 9 ГОСО ТиПО, регламентирующие аттестацию и демонстрационный экзамен.`,
+        explain: `По п. 2 и п. 9 ГОСО ТиПО демонстрационный экзамен позволяет обучающемуся практически продемонстрировать освоенные профессиональные компетенции. Квалификационный экзамен проводится после освоения каждой рабочей квалификации в форме практической работы или демонстрационного экзамена в учебно-производственных мастерских, лабораториях, учебных центрах ТиПО и/или на производственных площадках предприятий.`,
+        ref: `пп. 7 п. 2 и п. 9 ГОСО ТиПО`
+      },
+      {
+        id: `l4_q5`,
+        title: `Кейс 4.5 · Обязательные признаки дуального обучения`,
+        prompt: `Предприятие и колледж запускают дуальную подготовку мехатроников. Какие условия, помимо минимум 60% практики на производстве, обязательно должны выполняться при дуальном обучении?`,
+        options: [
+          `Отмена договоров между предприятием и колледжем, сохранение 15 кредитов СРС в год`,
+          `Предоставление рабочих мест, компенсационная выплата обучающимся при равной ответственности предприятия, учебного заведения и обучающегося (и без СРС в учебном плане)`,
+          `Обучение на предприятии проводится только в виде лекций без выплат обучающимся`,
+          `Перевод студентов на платное обучение сверх требований ГОСО`
+        ],
+        correct: 1,
+        hint: `Сопоставьте определение дуального обучения в пп. 2) п. 2 Типовых правил ТиПО (№ 385) и п. 19 ГОСО ТиПО.`,
+        explain: `Согласно пп. 2) п. 2 Типовых правил ТиПО, дуальное обучение сочетает обучение в организации образования с обязательными периодами производственного обучения и практики на предприятии (≥60% от базовых и проф. модулей) с предоставлением рабочих мест и компенсационной выплатой обучающимся при равной ответственности предприятия, учебного заведения и обучающегося. По п. 19 ГОСО СРС в учебном плане не предусматривается.`,
+        ref: `пп. 2 п. 2 Типовых правил ТиПО (№ 385); п. 8, 19 ГОСО ТиПО`
+      },
+      {
+        id: `l4_q6`,
+        title: `Кейс 4.6 · Major, Minor, микроквалификация и перезачет образования`,
+        prompt: `В колледж на базе предыдущего ТиПО поступил абитуриент, а действующим студентам в рамках основной программы (Major) предлагают освоить короткий практический блок для отдельной трудовой функции и дополнительную программу за счет факультативных часов. Как эти элементы называются в ГОСО?`,
+        options: [
+          `Инвариантный компонент и коррекционный блок; повторное прохождение всех кредитов`,
+          `Дополнительная микроквалификация и программа Minor; при поступлении на базе ТиПО/ПО/ВО результаты предыдущего формального образования признаются автоматически с сокращением кредитов и срока обучения`,
+          `Экстернат и профильная школа; кредиты не перезачитываются`,
+          `Войсковая стажировка и вариативный компонент начальной школы`
+        ],
+        correct: 1,
+        hint: `Проверьте пункты 2 (пп. 20), 3 и 24 ГОСО ТиПО.`,
+        explain: `По п. 2 и п. 3 ГОСО ТиПО в рамках Major по усмотрению ТиПО может осваиваться дополнительная микроквалификация (набор компетенций для отдельных трудовых функций за короткий период), а за счет факультативных часов — программа Minor. По п. 24 при поступлении на базе ТиПО, ПО или ВО результаты формального образования признаются автоматически, а количество кредитов и срок обучения сокращаются.`,
+        ref: `п. 2 (пп. 20), п. 3, п. 24 ГОСО ТиПО`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+
+    function createDefaultState() {
+      return {
+        activeView: `level1`,
+        elapsedSeconds: 0,
+        timerRunning: true,
+        hintsOpened: {},
+        answers: {},       // { questionId: selectedIndex }
+        auditAnswers: {},  // { auditId: 'allowed' | 'forbidden' }
+        calc: {
+          mode: `regular`, // 'regular' | 'evening' | 'zaoch' | 'dual' | 'grad'
+          audCredits: 48,
+          srspPercent: 25,
+          srsCredits: 15,
+          weeklyHours: 48,
+          facultHours: 4,
+          consultHours: 80
+        },
+        calcChallengePassed: false,
+        calcChallengeFeedback: ``,
+        builder: {
+          selectedModules: [`mod_phys`, `mod_dig`],
+          stdPracticePct: 40,
+          stdSrsEnabled: `yes`,
+          stdExamType: `demo`,
+          dualPracticePct: 60,
+          dualSrsEnabled: `no`,
+          dualCompPay: `yes`,
+          passedSteps: {
+            step1: false,
+            step2: false,
+            step3: false
+          },
+          feedback: {
+            step1: ``,
+            step2: ``,
+            step3: ``
+          }
+        },
+        certProfile: {
+          fullName: ``,
+          role: `Преподаватель специальных дисциплин / методист ТиПО`,
+          college: ``
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+    let timerIntervalId = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in standalone view
+      }
+    }
+
+    function mergeDeep(target, source) {
+      if (!source || typeof source !== `object`) return target;
+      for (const key of Object.keys(source)) {
+        if (
+          source[key] &&
+          typeof source[key] === `object` &&
+          !Array.isArray(source[key]) &&
+          target[key] &&
+          typeof target[key] === `object`
+        ) {
+          target[key] = mergeDeep(Object.assign({}, target[key]), source[key]);
+        } else {
+          target[key] = source[key];
+        }
+      }
+      return target;
+    }
+
+    /* =========================================================================
+       SCORE & PROGRESS CALCULATIONS
+       ========================================================================= */
+
+    function computeScores() {
+      // Level 1: 6 MCQ
+      let l1Score = 0;
+      let l1Done = 0;
+      for (const q of LEVEL1_CASES) {
+        if (typeof appState.answers[q.id] === `number`) {
+          l1Done++;
+          if (appState.answers[q.id] === q.correct) l1Score++;
+        }
+      }
+
+      // Level 2: 4 Audit rows + 2 MCQ
+      let l2Score = 0;
+      let l2Done = 0;
+      for (const item of LEVEL2_AUDIT_ITEMS) {
+        if (appState.auditAnswers[item.id]) {
+          l2Done++;
+          if (appState.auditAnswers[item.id] === item.correct) l2Score++;
+        }
+      }
+      for (const q of LEVEL2_CASES) {
+        if (typeof appState.answers[q.id] === `number`) {
+          l2Done++;
+          if (appState.answers[q.id] === q.correct) l2Score++;
+        }
+      }
+
+      // Level 3: 1 Calculator validation + 5 MCQ
+      let l3Score = appState.calcChallengePassed ? 1 : 0;
+      let l3Done = appState.calcChallengePassed ? 1 : 0;
+      for (const q of LEVEL3_QUESTIONS) {
+        if (typeof appState.answers[q.id] === `number`) {
+          l3Done++;
+          if (appState.answers[q.id] === q.correct) l3Score++;
+        }
+      }
+
+      // Level 4: 3 Builder checks + 3 MCQ
+      let l4Score = 0;
+      let l4Done = 0;
+      const steps = appState.builder.passedSteps;
+      if (steps.step1) { l4Score++; l4Done++; }
+      if (steps.step2) { l4Score++; l4Done++; }
+      if (steps.step3) { l4Score++; l4Done++; }
+      for (const q of LEVEL4_CASES) {
+        if (typeof appState.answers[q.id] === `number`) {
+          l4Done++;
+          if (appState.answers[q.id] === q.correct) l4Score++;
+        }
+      }
+
+      const totalScore = l1Score + l2Score + l3Score + l4Score;
+      const totalDone = l1Done + l2Done + l3Done + l4Done;
+      const totalItems = 24;
+      const levelsDoneCount =
+        (l1Done === 6 ? 1 : 0) +
+        (l2Done === 6 ? 1 : 0) +
+        (l3Done === 6 ? 1 : 0) +
+        (l4Done === 6 ? 1 : 0);
+
+      return {
+        l1Score, l1Done,
+        l2Score, l2Done,
+        l3Score, l3Done,
+        l4Score, l4Done,
+        totalScore, totalDone, totalItems, levelsDoneCount
+      };
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, `0`) + `:` + String(s).padStart(2, `0`);
+    }
+
+    function updateHUD() {
+      const s = computeScores();
+      const scoreEl = document.getElementById(`hud-score`);
+      const accEl = document.getElementById(`hud-accuracy`);
+      const pctEl = document.getElementById(`hud-progress-pct`);
+      const levelsEl = document.getElementById(`hud-levels-done`);
+      const barEl = document.getElementById(`hud-progress-bar`);
+      const fillEl = document.getElementById(`hud-progress-fill`);
+      const timerEl = document.getElementById(`hud-timer`);
+      const paceEl = document.getElementById(`hud-pace`);
+      const hintsEl = document.getElementById(`hud-hints`);
+      const timerBtn = document.getElementById(`btn-timer-toggle`);
+
+      const pct = Math.round((s.totalDone / s.totalItems) * 100);
+      const acc = s.totalDone > 0 ? Math.round((s.totalScore / s.totalDone) * 100) : 0;
+
+      if (scoreEl) scoreEl.textContent = `${s.totalScore} / ${s.totalItems}`;
+      if (accEl) accEl.textContent = `Точность: ${acc}% · Выполнено: ${s.totalDone} из ${s.totalItems}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (levelsEl) levelsEl.textContent = `${s.levelsDoneCount} / 4 модулей`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (timerEl) timerEl.textContent = formatDuration(appState.elapsedSeconds);
+      if (timerBtn) timerBtn.textContent = appState.timerRunning ? `Пауза` : `Продолжить`;
+
+      if (paceEl) {
+        if (s.totalDone > 0) {
+          const avgSec = Math.round(appState.elapsedSeconds / s.totalDone);
+          paceEl.textContent = `темп ~${avgSec} сек/зад.`;
+        } else {
+          paceEl.textContent = `норма 1,5–2 мин`;
+        }
+      }
+
+      const hintsCount = Object.keys(appState.hintsOpened).filter(k => appState.hintsOpened[k]).length;
+      if (hintsEl) hintsEl.textContent = `${hintsCount} открыто`;
+
+      // Update badges on nav tabs
+      const badges = [
+        { id: `badge-level1`, tab: `tab-1`, score: s.l1Score, done: s.l1Done },
+        { id: `badge-level2`, tab: `tab-2`, score: s.l2Score, done: s.l2Done },
+        { id: `badge-level3`, tab: `tab-3`, score: s.l3Score, done: s.l3Done },
+        { id: `badge-level4`, tab: `tab-4`, score: s.l4Score, done: s.l4Done }
+      ];
+      for (const b of badges) {
+        const bel = document.getElementById(b.id);
+        const tel = document.getElementById(b.tab);
+        if (bel) bel.textContent = `${b.score}/6`;
+        if (tel) {
+          if (b.done === 6) tel.classList.add(`is-complete`);
+          else tel.classList.remove(`is-complete`);
+        }
+      }
+
+      const tabMap = {
+        level1: `tab-1`,
+        level2: `tab-2`,
+        level3: `tab-3`,
+        level4: `tab-4`,
+        cert: `tab-cert`
+      };
+      for (const key of Object.keys(tabMap)) {
+        const el = document.getElementById(tabMap[key]);
+        if (el) {
+          if (appState.activeView === key) el.classList.add(`is-active`);
+          else el.classList.remove(`is-active`);
+        }
+      }
+    }
+
+    /* =========================================================================
+       COMMON QUESTION RENDERING & ACTIONS
+       ========================================================================= */
+
+    function renderMcqCard(q, indexLabel) {
+      const selected = appState.answers[q.id];
+      const isAnswered = typeof selected === `number`;
+      const isCorrect = isAnswered && selected === q.correct;
+      const hintOpen = !!appState.hintsOpened[q.id];
+      const letters = [`А`, `Б`, `В`, `Г`];
+
+      let cardClass = `case-card`;
+      let statusText = `Ожидает решения`;
+      let pillClass = `case-status-pill`;
+      if (isAnswered) {
+        cardClass += isCorrect ? ` is-correct` : ` is-wrong`;
+        statusText = isCorrect ? `+1 балл · Верно` : `0 баллов · Ошибка`;
+        pillClass += isCorrect ? ` ok` : ` err`;
+      }
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let optClass = `option-btn`;
+        if (isAnswered) {
+          if (idx === selected && idx === q.correct) optClass += ` selected-correct`;
+          else if (idx === selected && idx !== q.correct) optClass += ` selected-wrong`;
+          else if (idx === q.correct) optClass += ` reveal-correct`;
+        }
+        return `
+          <button
+            type="button"
+            class="${optClass}"
+            ${isAnswered ? `disabled` : ``}
+            onclick="selectMcqOption('${q.id}', ${idx})"
+          >
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const hintHtml = hintOpen ? `
+        <div class="hint-box">
+          <strong>Нормативная подсказка:</strong> ${q.hint}
+        </div>
+      ` : ``;
+
+      const feedbackHtml = isAnswered ? `
+        <div class="feedback-box ${isCorrect ? `ok` : `err`}">
+          <div><strong>${isCorrect ? `Решение верное.` : `Есть правовая ошибка.`}</strong> ${q.explain}</div>
+          <span class="legal-ref">Основание: ${q.ref}</span>
+        </div>
+      ` : ``;
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="case-header">
+            <h3 class="case-title">${indexLabel ? indexLabel + ` · ` : ``}${q.title}</h3>
+            <span class="${pillClass}">${statusText}</span>
+          </div>
+          <p class="case-prompt">${q.prompt}</p>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="case-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleHint('${q.id}')">
+              ${hintOpen ? `Скрыть подсказку` : `Показать статью / пункт`}
+            </button>
+            ${isAnswered ? `<button type="button" class="btn btn-secondary btn-sm" onclick="retryQuestion('${q.id}')">Перерешать кейс</button>` : ``}
+          </div>
+          ${hintHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function selectMcqOption(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      persistState();
+      renderCurrentView();
+    }
+
+    function retryQuestion(qId) {
+      delete appState.answers[qId];
+      persistState();
+      renderCurrentView();
+    }
+
+    function toggleHint(hintId) {
+      appState.hintsOpened[hintId] = !appState.hintsOpened[hintId];
+      persistState();
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       LEVEL 1 RENDERER
+       ========================================================================= */
+
+    function renderLevel1() {
+      const meta = LEVEL_META.level1;
+      const cards = LEVEL1_CASES.map((q, i) => renderMcqCard(q, ``)).join(``);
+      return `
+        <section class="level-intro">
+          <div class="level-kicker">
+            <span class="tag-amber">УРОВЕНЬ ${meta.num}</span>
+            <span class="tag-petrol">${meta.badge}</span>
+          </div>
+          <h2 class="section-heading">${meta.title}</h2>
+          <p class="section-desc">${meta.desc}</p>
+        </section>
+        ${cards}
+        <div style="display:flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" onclick="switchView('level2')">Перейти к Уровню 02: Финансовый аудитор →</button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       LEVEL 2 RENDERER (Audit sheet + 2 cases)
+       ========================================================================= */
+
+    function renderLevel2() {
+      const meta = LEVEL_META.level2;
+      const auditRowsHtml = LEVEL2_AUDIT_ITEMS.map((item) => {
+        const chosen = appState.auditAnswers[item.id];
+        const isAnswered = !!chosen;
+        const isCorrect = isAnswered && chosen === item.correct;
+        const hintOpen = !!appState.hintsOpened[item.id];
+
+        return `
+          <div class="audit-row">
+            <div>
+              <div style="font-weight: 700; margin-bottom: var(--space-xs);">${item.label}</div>
+              <div style="font-size: 0.9rem; color: var(--on-surface-variant);">${item.detail}</div>
+              <div style="margin-top: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleHint('${item.id}')">
+                  ${hintOpen ? `Скрыть норму` : `Подсказка (ст. Закона)`}
+                </button>
+              </div>
+              ${hintOpen ? `<div class="hint-box" style="margin-top: var(--space-sm);"><strong>Подсказка:</strong> ${item.hint}</div>` : ``}
+              ${isAnswered ? `
+                <div class="feedback-box ${isCorrect ? `ok` : `err`}" style="margin-top: var(--space-sm);">
+                  <div><strong>${isCorrect ? `Аудит точен (+1 балл).` : `Ошибка квалификации (0 баллов).`}</strong> ${item.explain}</div>
+                  <span class="legal-ref">Основание: ${item.ref}</span>
+                </div>
+              ` : ``}
+            </div>
+            <div class="audit-verdict-group">
+              <button
+                type="button"
+                class="btn btn-sm ${chosen === `allowed` ? (item.correct === `allowed` ? `btn-primary` : `btn-danger`) : `btn-secondary`}"
+                onclick="setAuditVerdict('${item.id}', 'allowed')"
+              >Разрешено сверх ГОСО</button>
+              <button
+                type="button"
+                class="btn btn-sm ${chosen === `forbidden` ? (item.correct === `forbidden` ? `btn-primary` : `btn-danger`) : `btn-secondary`}"
+                onclick="setAuditVerdict('${item.id}', 'forbidden')"
+              >Запрещено законом</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      const casesHtml = LEVEL2_CASES.map((q) => renderMcqCard(q, ``)).join(``);
+
+      return `
+        <section class="level-intro">
+          <div class="level-kicker">
+            <span class="tag-amber">УРОВЕНЬ ${meta.num}</span>
+            <span class="tag-petrol">${meta.badge}</span>
+          </div>
+          <h2 class="section-heading">${meta.title}</h2>
+          <p class="section-desc">${meta.desc}</p>
+        </section>
+
+        <article class="case-card card-wrapper">
+          <div class="case-header">
+            <h3 class="case-title">Задание 2.1 · Аудиторская ведомость сметы и активов ГП на ПХВ (4 балла)</h3>
+            <span class="case-status-pill">Отметьте вердикт по каждой операции</span>
+          </div>
+          <div class="audit-list">${auditRowsHtml}</div>
+        </article>
+
+        ${casesHtml}
+
+        <div style="display:flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="switchView('level1')">← Назад к Уровню 01</button>
+          <button type="button" class="btn btn-primary" onclick="switchView('level3')">Перейти к Уровню 03: Кредитно-модульный архитектор →</button>
+        </div>
+      `;
+    }
+
+    function setAuditVerdict(itemId, verdict) {
+      appState.auditAnswers[itemId] = verdict;
+      persistState();
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       LEVEL 3 RENDERER (Calculator + 5 math/policy questions)
+       ========================================================================= */
+
+    function computeCalcDerived() {
+      const c = appState.calc;
+      const isDual = c.mode === `dual`;
+      const isGrad = c.mode === `grad`;
+      const factor = c.mode === `evening` ? 0.70 : (c.mode === `zaoch` ? 0.30 : 1.0);
+
+      const effectiveSrsCredits = isDual ? 0 : Number(c.srsCredits);
+      const audPlusSrspCredits = Number(c.audCredits);
+      const totalCredits = audPlusSrspCredits + effectiveSrsCredits;
+
+      const audPlusSrspHours = audPlusSrspCredits * 24;
+      const srsHours = effectiveSrsCredits * 24;
+      const totalHours = totalCredits * 24;
+      const mandatoryHoursAdjusted = Math.round(audPlusSrspHours * factor);
+
+      const srspHours = Math.round(audPlusSrspHours * (Number(c.srspPercent) / 100));
+      const pureAudHours = audPlusSrspHours - srspHours;
+      const astroMinutes = totalHours * 45;
+
+      const minYearCredits = isGrad ? 45 : 75;
+      const errors = [];
+      if (totalCredits < minYearCredits && c.mode === `regular`) {
+        errors.push(`Годовая нагрузка ${totalCredits} кр. меньше минимума 75 кр. (1800 ч).`);
+      }
+      if (isGrad && totalCredits < 45) {
+        errors.push(`На выпускном курсе объем должен быть не менее 45 кредитов.`);
+      }
+      if (Number(c.srspPercent) > 30) {
+        errors.push(`Доля СРСП (${c.srspPercent}%) превышает предел 30% от модуля/дисциплины.`);
+      }
+      if (Number(c.weeklyHours) > 54) {
+        errors.push(`Недельная нагрузка (${c.weeklyHours} ч) превышает максимум 54 часа/нед.`);
+      }
+      if (Number(c.facultHours) > 4) {
+        errors.push(`Факультативы (${c.facultHours} ч/нед) превышают норму не более 4 ч/нед.`);
+      }
+      if (Number(c.consultHours) > 100) {
+        errors.push(`Консультации (${c.consultHours} ч/год) превышают лимит 100 часов в год.`);
+      }
+      if (!isDual && !isGrad && c.mode === `regular`) {
+        if (audPlusSrspCredits !== 60 || effectiveSrsCredits !== 15) {
+          errors.push(`По стандарту п. 19 для очного года: 60 кр. (аудиторная+СРСП) и 15 кр. (СРС).`);
+        }
+      }
+
+      return {
+        isDual, isGrad, factor,
+        effectiveSrsCredits, audPlusSrspCredits, totalCredits,
+        audPlusSrspHours, srsHours, totalHours, mandatoryHoursAdjusted,
+        srspHours, pureAudHours, astroMinutes,
+        errors
+      };
+    }
+
+    function renderLevel3() {
+      const meta = LEVEL_META.level3;
+      const c = appState.calc;
+      const d = computeCalcDerived();
+
+      const totalForBar = Math.max(d.totalHours, 1);
+      const wAud = Math.round((d.pureAudHours / totalForBar) * 100);
+      const wSrsp = Math.round((d.srspHours / totalForBar) * 100);
+      const wSrs = Math.max(0, 100 - wAud - wSrsp);
+
+      const statusBadge = d.errors.length === 0
+        ? `<span class="case-status-pill ok">Соответствует ГОСО ТиПО</span>`
+        : `<span class="case-status-pill err">Нарушений: ${d.errors.length}</span>`;
+
+      const errorsHtml = d.errors.length > 0
+        ? `<div class="feedback-box err"><strong>Выявлены отклонения от ГОСО ТиПО:</strong><ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">${d.errors.map(e => `<li>${e}</li>`).join(``)}</ul></div>`
+        : `<div class="feedback-box ok"><strong>Эталонная модель!</strong> Все параметры укладываются в требования пунктов 16, 19, 20 и 21 ГОСО ТиПО.</div>`;
+
+      const questionsHtml = LEVEL3_QUESTIONS.map((q) => renderMcqCard(q, ``)).join(``);
+
+      return `
+        <section class="level-intro">
+          <div class="level-kicker">
+            <span class="tag-amber">УРОВЕНЬ ${meta.num}</span>
+            <span class="tag-petrol">${meta.badge}</span>
+          </div>
+          <h2 class="section-heading">${meta.title}</h2>
+          <p class="section-desc">${meta.desc}</p>
+        </section>
+
+        <section class="calc-panel" aria-label="Калькулятор-симулятор нагрузки ГОСО ТиПО">
+          <div class="case-header">
+            <h3 class="case-title">Задание 3.1 · Калькулятор-симулятор учебной нагрузки (1 балл за эталонный план)</h3>
+            ${statusBadge}
+          </div>
+
+          <p class="case-prompt">
+            Сконструируйте корректный очный план <strong>обычного учебного года</strong>: ровно 75 кредитов (1800 академ. часов), распределение 60 кр. аудиторная+СРСП и 15 кр. СРС, СРСП не выше 30%, недельная нагрузка не более 54 ч, факультативы ≤ 4 ч/нед, консультации ≤ 100 ч/год — и нажмите «Утвердить модель плана». Также протестируйте режимы дуального, вечернего (70%) и заочного (30%) обучения.
+          </p>
+
+          <!-- Live Outputs First -->
+          <div class="calc-outputs">
+            <div class="calc-metric ${d.totalCredits >= (d.isGrad ? 45 : 75) ? `is-ok` : `is-alert`}">
+              <div class="calc-metric-label">Итого кредитов / часов</div>
+              <div class="calc-metric-val" id="out-total">${d.totalCredits} кр. / ${d.totalHours} ч</div>
+            </div>
+            <div class="calc-metric">
+              <div class="calc-metric-label">Аудиторная + СРСП</div>
+              <div class="calc-metric-val" id="out-aud">${d.audPlusSrspCredits} кр. / ${d.audPlusSrspHours} ч</div>
+            </div>
+            <div class="calc-metric ${d.srspPercent > 30 ? `is-alert` : ``}">
+              <div class="calc-metric-label">Лимит СРСП (${c.srspPercent}%)</div>
+              <div class="calc-metric-val" id="out-srsp">${d.srspHours} ч (макс. 30%)</div>
+            </div>
+            <div class="calc-metric ${c.weeklyHours > 54 ? `is-alert` : `is-ok`}">
+              <div class="calc-metric-label">Недельная / Обязат.</div>
+              <div class="calc-metric-val" id="out-weekly">${c.weeklyHours} ч/нед (${Math.round(d.factor * 100)}%)</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="stacked-bar" aria-label="Структура часов учебного года">
+              <div class="bar-seg bar-aud" style="width: ${wAud}%;"></div>
+              <div class="bar-seg bar-srsp" style="width: ${wSrsp}%;"></div>
+              <div class="bar-seg bar-srs" style="width: ${wSrs}%;"></div>
+            </div>
+            <div class="bar-legend" style="margin-top: var(--space-xs);">
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-1);"></span>Аудиторная: ${d.pureAudHours} ч</span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-2);"></span>СРСП: ${d.srspHours} ч</span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-3);"></span>СРС: ${d.srsHours} ч ${d.isDual ? `(отключена при дуальном)` : ``}</span>
+              <span class="legend-item">Обязат. занятия по форме: ${d.mandatoryHoursAdjusted} ч · ${Math.round(d.astroMinutes / 60)} астрон. ч (по 45 мин)</span>
+            </div>
+          </div>
+
+          <!-- Presets -->
+          <div style="display:flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="field-hint">Сценарии:</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset('error_demo')">Проблемный проект (с ошибками)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset('standard')">Эталон очный (75 кр.)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset('dual')">Дуальный режим (без СРС)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset('grad')">Выпускной курс (45 кр.)</button>
+          </div>
+
+          <!-- Inputs -->
+          <div class="calc-inputs-grid">
+            <div class="field-group">
+              <label class="field-label" for="calc-mode">Режим / форма обучения</label>
+              <select id="calc-mode" class="select-control" onchange="updateCalcField('mode', this.value)">
+                <option value="regular" ${c.mode === `regular` ? `selected` : ``}>Очная форма — обычный год (100%)</option>
+                <option value="evening" ${c.mode === `evening` ? `selected` : ``}>Вечерняя форма (70% обязательных)</option>
+                <option value="zaoch" ${c.mode === `zaoch` ? `selected` : ``}>Заочная форма (30% обязательных)</option>
+                <option value="dual" ${c.mode === `dual` ? `selected` : ``}>Дуальное обучение (СРС = 0)</option>
+                <option value="grad" ${c.mode === `grad` ? `selected` : ``}>Выпускной курс (≥ 45 кредитов)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-aud-num">Кредиты: аудиторная + СРСП</label>
+              <div class="dual-control">
+                <input type="range" id="calc-aud-range" min="20" max="80" step="1" value="${c.audCredits}" oninput="syncAudFromSlider(this.value)">
+                <input type="number" id="calc-aud-num" class="input-control" min="20" max="80" value="${c.audCredits}" oninput="syncAudFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-srs-num">Кредиты: СРС (самостоятельная)</label>
+              <div class="dual-control">
+                <input type="range" id="calc-srs-range" min="0" max="30" step="1" value="${d.isDual ? 0 : c.srsCredits}" ${d.isDual ? `disabled` : ``} oninput="syncSrsFromSlider(this.value)">
+                <input type="number" id="calc-srs-num" class="input-control" min="0" max="30" value="${d.isDual ? 0 : c.srsCredits}" ${d.isDual ? `disabled` : ``} oninput="syncSrsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-srsp-num">Доля СРСП в дисциплине (%)</label>
+              <div class="dual-control">
+                <input type="range" id="calc-srsp-range" min="0" max="60" step="1" value="${c.srspPercent}" oninput="syncSrspFromSlider(this.value)">
+                <input type="number" id="calc-srsp-num" class="input-control" min="0" max="60" value="${c.srspPercent}" oninput="syncSrspFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-week-num">Недельная нагрузка (ч/нед)</label>
+              <div class="dual-control">
+                <input type="range" id="calc-week-range" min="18" max="64" step="1" value="${c.weeklyHours}" oninput="syncWeekFromSlider(this.value)">
+                <input type="number" id="calc-week-num" class="input-control" min="18" max="64" value="${c.weeklyHours}" oninput="syncWeekFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-fac-num">Факультативы (ч/нед) / Консульт. (ч/год)</label>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+                <input type="number" id="calc-fac-num" class="input-control" min="0" max="12" value="${c.facultHours}" oninput="updateCalcField('facultHours', this.value)" aria-label="Факультативные занятия в неделю">
+                <input type="number" id="calc-cons-num" class="input-control" min="0" max="200" value="${c.consultHours}" oninput="updateCalcField('consultHours', this.value)" aria-label="Консультации часов в год">
+              </div>
+            </div>
+          </div>
+
+          ${errorsHtml}
+
+          <div class="case-actions">
+            <button type="button" class="btn btn-primary" onclick="verifyCalcChallenge()">Утвердить модель плана (проверка задания 3.1)</button>
+            <span class="case-status-pill ${appState.calcChallengePassed ? `ok` : ``}">
+              ${appState.calcChallengePassed ? `+1 балл · Утверждено` : `Задание 3.1 не зачтено`}
+            </span>
+          </div>
+          ${appState.calcChallengeFeedback ? `<div class="feedback-box ${appState.calcChallengePassed ? `ok` : `err`}">${appState.calcChallengeFeedback}</div>` : ``}
+        </section>
+
+        ${questionsHtml}
+
+        <div style="display:flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="switchView('level2')">← Назад к Уровню 02</button>
+          <button type="button" class="btn btn-primary" onclick="switchView('level4')">Перейти к Уровню 04: Эксперт стандартов ТиПО →</button>
+        </div>
+      `;
+    }
+
+    function updateCalcField(field, val) {
+      if (field === `mode`) {
+        appState.calc.mode = val;
+      } else {
+        const num = Math.max(0, Number(val) || 0);
+        appState.calc[field] = num;
+      }
+      persistState();
+      renderCurrentView();
+    }
+
+    function syncAudFromSlider(val) {
+      appState.calc.audCredits = Number(val);
+      const numEl = document.getElementById(`calc-aud-num`);
+      if (numEl) numEl.value = val;
+      persistState();
+      renderCurrentView();
+    }
+    function syncAudFromNumber(val) {
+      const clamped = Math.min(80, Math.max(20, Number(val) || 20));
+      appState.calc.audCredits = clamped;
+      const slEl = document.getElementById(`calc-aud-range`);
+      if (slEl) slEl.value = clamped;
+      persistState();
+      renderCurrentView();
+    }
+
+    function syncSrsFromSlider(val) {
+      appState.calc.srsCredits = Number(val);
+      const numEl = document.getElementById(`calc-srs-num`);
+      if (numEl) numEl.value = val;
+      persistState();
+      renderCurrentView();
+    }
+    function syncSrsFromNumber(val) {
+      const clamped = Math.min(30, Math.max(0, Number(val) || 0));
+      appState.calc.srsCredits = clamped;
+      const slEl = document.getElementById(`calc-srs-range`);
+      if (slEl) slEl.value = clamped;
+      persistState();
+      renderCurrentView();
+    }
+
+    function syncSrspFromSlider(val) {
+      appState.calc.srspPercent = Number(val);
+      const numEl = document.getElementById(`calc-srsp-num`);
+      if (numEl) numEl.value = val;
+      persistState();
+      renderCurrentView();
+    }
+    function syncSrspFromNumber(val) {
+      const clamped = Math.min(60, Math.max(0, Number(val) || 0));
+      appState.calc.srspPercent = clamped;
+      const slEl = document.getElementById(`calc-srsp-range`);
+      if (slEl) slEl.value = clamped;
+      persistState();
+      renderCurrentView();
+    }
+
+    function syncWeekFromSlider(val) {
+      appState.calc.weeklyHours = Number(val);
+      const numEl = document.getElementById(`calc-week-num`);
+      if (numEl) numEl.value = val;
+      persistState();
+      renderCurrentView();
+    }
+    function syncWeekFromNumber(val) {
+      const clamped = Math.min(64, Math.max(18, Number(val) || 18));
+      appState.calc.weeklyHours = clamped;
+      const slEl = document.getElementById(`calc-week-range`);
+      if (slEl) slEl.value = clamped;
+      persistState();
+      renderCurrentView();
+    }
+
+    function applyCalcPreset(name) {
+      if (name === `error_demo`) {
+        appState.calc = { mode: `regular`, audCredits: 48, srspPercent: 40, srsCredits: 15, weeklyHours: 58, facultHours: 6, consultHours: 120 };
+      } else if (name === `standard`) {
+        appState.calc = { mode: `regular`, audCredits: 60, srspPercent: 25, srsCredits: 15, weeklyHours: 50, facultHours: 4, consultHours: 100 };
+      } else if (name === `dual`) {
+        appState.calc = { mode: `dual`, audCredits: 75, srspPercent: 20, srsCredits: 0, weeklyHours: 52, facultHours: 2, consultHours: 60 };
+      } else if (name === `grad`) {
+        appState.calc = { mode: `grad`, audCredits: 36, srspPercent: 20, srsCredits: 9, weeklyHours: 48, facultHours: 2, consultHours: 80 };
+      }
+      persistState();
+      renderCurrentView();
+    }
+
+    function verifyCalcChallenge() {
+      const c = appState.calc;
+      const d = computeCalcDerived();
+      const ok =
+        c.mode === `regular` &&
+        d.errors.length === 0 &&
+        c.audCredits === 60 &&
+        c.srsCredits === 15 &&
+        c.srspPercent <= 30 &&
+        c.weeklyHours <= 54 &&
+        c.facultHours <= 4 &&
+        c.consultHours <= 100;
+
+      appState.calcChallengePassed = ok;
+      if (ok) {
+        appState.calcChallengeFeedback = `Модель плана утверждена (+1 балл)! 60 кр. (1440 ч) аудиторной и СРСП + 15 кр. (360 ч) СРС = 75 кр. (1800 ч), доля СРСП ${c.srspPercent}% ≤ 30%, недельная нагрузка ${c.weeklyHours} ч ≤ 54 ч.`;
+      } else {
+        appState.calcChallengeFeedback = `План отклонен: для зачета задания 3.1 выберите «Очная форма — обычный год», установите 60 кр. аудиторной+СРСП, 15 кр. СРС, долю СРСП ≤ 30%, недельную нагрузку ≤ 54 ч, факультативы ≤ 4 ч и консультации ≤ 100 ч.`;
+      }
+      persistState();
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       LEVEL 4 RENDERER (Curriculum Builder + 3 cases)
+       ========================================================================= */
+
+    function renderLevel4() {
+      const meta = LEVEL_META.level4;
+      const b = appState.builder;
+
+      const modulesGridHtml = LEVEL4_BUILDER_MODULES.map((m) => {
+        const picked = b.selectedModules.indexOf(m.id) !== -1;
+        return `
+          <label class="module-check-card ${picked ? `is-picked` : ``}">
+            <input type="checkbox" ${picked ? `checked` : ``} onchange="toggleBuilderModule('${m.id}')">
+            <span>${m.label}</span>
+          </label>
+        `;
+      }).join(``);
+
+      const casesHtml = LEVEL4_CASES.map((q) => renderMcqCard(q, ``)).join(``);
+
+      return `
+        <section class="level-intro">
+          <div class="level-kicker">
+            <span class="tag-amber">УРОВЕНЬ ${meta.num}</span>
+            <span class="tag-petrol">${meta.badge}</span>
+          </div>
+          <h2 class="section-heading">${meta.title}</h2>
+          <p class="section-desc">${meta.desc}</p>
+        </section>
+
+        <!-- Step 1: 4 Mandatory Modules -->
+        <article class="case-card ${b.passedSteps.step1 ? `is-correct` : ``}">
+          <div class="case-header">
+            <h3 class="case-title">Задание 4.1 · Сборка блока «Общеобязательные модули» (1 балл)</h3>
+            <span class="case-status-pill ${b.passedSteps.step1 ? `ok` : ``}">${b.passedSteps.step1 ? `+1 балл · Собрано` : `Выберите 4 модуля`}</span>
+          </div>
+          <p class="case-prompt">Согласно пункту 6 ГОСО ТиПО (в редакции от 26.06.2026 № 182-НҚ), отметьте ровно <strong>4 действующих общеобязательных модуля</strong>, убрав 2 лишних дистрактора:</p>
+          <div class="builder-grid">${modulesGridHtml}</div>
+          <div class="case-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="verifyBuilderStep1()">Проверить 4 модуля</button>
+            <span class="field-hint">Выбрано: ${b.selectedModules.length} из 4</span>
+          </div>
+          ${b.feedback.step1 ? `<div class="feedback-box ${b.passedSteps.step1 ? `ok` : `err`}">${b.feedback.step1}</div>` : ``}
+        </article>
+
+        <!-- Step 2: Standard Program Parameters -->
+        <article class="case-card ${b.passedSteps.step2 ? `is-correct` : ``}">
+          <div class="case-header">
+            <h3 class="case-title">Задание 4.2 · Конфигурация стандартной модульной программы ТиПО (1 балл)</h3>
+            <span class="case-status-pill ${b.passedSteps.step2 ? `ok` : ``}">${b.passedSteps.step2 ? `+1 балл · Верно` : `Требует настройки`}</span>
+          </div>
+          <p class="case-prompt">Задайте нормативные параметры базовых/профессиональных модулей, практики, СРС и итоговой проверки квалификации для <strong>стандартной программы</strong>:</p>
+          <div class="calc-inputs-grid">
+            <div class="field-group">
+              <label class="field-label" for="b-std-prac">Мин. доля производственного обучения и практики (%)</label>
+              <select id="b-std-prac" class="select-control" onchange="updateBuilderField('stdPracticePct', Number(this.value))">
+                <option value="20" ${b.stdPracticePct === 20 ? `selected` : ``}>Не менее 20% от базовых и проф. модулей</option>
+                <option value="40" ${b.stdPracticePct === 40 ? `selected` : ``}>Не менее 40% от базовых и проф. модулей</option>
+                <option value="60" ${b.stdPracticePct === 60 ? `selected` : ``}>Не менее 60% от базовых и проф. модулей</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-std-srs">Наличие СРС в учебном плане</label>
+              <select id="b-std-srs" class="select-control" onchange="updateBuilderField('stdSrsEnabled', this.value)">
+                <option value="yes" ${b.stdSrsEnabled === `yes` ? `selected` : ``}>Да, предусмотрена (15 кредитов / 360 ч в год)</option>
+                <option value="no" ${b.stdSrsEnabled === `no` ? `selected` : ``}>Нет, полностью исключена</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-std-exam">Форма квалификационного экзамена</label>
+              <select id="b-std-exam" class="select-control" onchange="updateBuilderField('stdExamType', this.value)">
+                <option value="demo" ${b.stdExamType === `demo` ? `selected` : ``}>Практическая работа или демонстрационный экзамен</option>
+                <option value="essay" ${b.stdExamType === `essay` ? `selected` : ``}>Только устный реферат по общегуманитарным темам</option>
+              </select>
+            </div>
+          </div>
+          <div class="case-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="verifyBuilderStep2()">Проверить стандартный план</button>
+          </div>
+          ${b.feedback.step2 ? `<div class="feedback-box ${b.passedSteps.step2 ? `ok` : `err`}">${b.feedback.step2}</div>` : ``}
+        </article>
+
+        <!-- Step 3: Dual Program Parameters -->
+        <article class="case-card ${b.passedSteps.step3 ? `is-correct` : ``}">
+          <div class="case-header">
+            <h3 class="case-title">Задание 4.3 · Конфигурация программы дуального обучения (1 балл)</h3>
+            <span class="case-status-pill ${b.passedSteps.step3 ? `ok` : ``}">${b.passedSteps.step3 ? `+1 балл · Верно` : `Требует настройки`}</span>
+          </div>
+          <p class="case-prompt">Переключите параметры учебного плана на <strong>дуальное обучение</strong> на базе предприятия:</p>
+          <div class="calc-inputs-grid">
+            <div class="field-group">
+              <label class="field-label" for="b-dual-prac">Мин. доля практики на предприятии (%)</label>
+              <select id="b-dual-prac" class="select-control" onchange="updateBuilderField('dualPracticePct', Number(this.value))">
+                <option value="40" ${b.dualPracticePct === 40 ? `selected` : ``}>Не менее 40% объема модулей</option>
+                <option value="50" ${b.dualPracticePct === 50 ? `selected` : ``}>Не менее 50% объема модулей</option>
+                <option value="60" ${b.dualPracticePct === 60 ? `selected` : ``}>Не менее 60% объема базовых и проф. модулей</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-dual-srs">СРС в учебном плане при дуальном обучении</label>
+              <select id="b-dual-srs" class="select-control" onchange="updateBuilderField('dualSrsEnabled', this.value)">
+                <option value="yes" ${b.dualSrsEnabled === `yes` ? `selected` : ``}>Включена (15 кредитов СРС)</option>
+                <option value="no" ${b.dualSrsEnabled === `no` ? `selected` : ``}>Не предусматривается в учебных планах</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="b-dual-pay">Условия предприятия для обучающегося</label>
+              <select id="b-dual-pay" class="select-control" onchange="updateBuilderField('dualCompPay', this.value)">
+                <option value="yes" ${b.dualCompPay === `yes` ? `selected` : ``}>Рабочее место + компенсационная выплата и равная ответственность</option>
+                <option value="no" ${b.dualCompPay === `no` ? `selected` : ``}>Без рабочего места и без компенсационной выплаты</option>
+              </select>
+            </div>
+          </div>
+          <div class="case-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="verifyBuilderStep3()">Проверить дуальный план</button>
+          </div>
+          ${b.feedback.step3 ? `<div class="feedback-box ${b.passedSteps.step3 ? `ok` : `err`}">${b.feedback.step3}</div>` : ``}
+        </article>
+
+        ${casesHtml}
+
+        <div style="display:flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="switchView('level3')">← Назад к Уровню 03</button>
+          <button type="button" class="btn btn-accent" onclick="switchView('cert')">Получить Сертификат правовой грамотности →</button>
+        </div>
+      `;
+    }
+
+    function toggleBuilderModule(modId) {
+      const list = appState.builder.selectedModules;
+      const idx = list.indexOf(modId);
+      if (idx === -1) list.push(modId);
+      else list.splice(idx, 1);
+      persistState();
+      renderCurrentView();
+    }
+
+    function updateBuilderField(field, val) {
+      appState.builder[field] = val;
+      persistState();
+      renderCurrentView();
+    }
+
+    function verifyBuilderStep1() {
+      const picked = appState.builder.selectedModules;
+      const validIds = LEVEL4_BUILDER_MODULES.filter(m => m.valid).map(m => m.id);
+      const ok = picked.length === 4 && validIds.every(id => picked.indexOf(id) !== -1);
+      appState.builder.passedSteps.step1 = ok;
+      appState.builder.feedback.step1 = ok
+        ? `Верно (+1 балл)! По п. 6 ГОСО ТиПО в блок входят: развитие физ. качеств, цифровые технологии, экономика и предпринимательство, а также основы социальных наук для социализации и адаптации.`
+        : `Неточный состав: проверьте пункт 6 ГОСО ТиПО — нужно выбрать ровно 4 указанных в стандарте модуля и исключить вымышленные дистракторы.`;
+      persistState();
+      renderCurrentView();
+    }
+
+    function verifyBuilderStep2() {
+      const b = appState.builder;
+      const ok = b.stdPracticePct === 40 && b.stdSrsEnabled === `yes` && b.stdExamType === `demo`;
+      b.passedSteps.step2 = ok;
+      b.feedback.step2 = ok
+        ? `Верно (+1 балл)! Стандартная программа включает не менее 40% производственного обучения и практики от базовых и проф. модулей, 15 кредитов СРС в год и квалификационный/демонстрационный экзамен.`
+        : `Есть ошибка: для стандартной программы минимум практики — 40%, СРС составляет 15 кр./год, а квалификационный экзамен проходит как практическая работа или демонстрационный экзамен (пп. 8, 9, 19 ГОСО).`;
+      persistState();
+      renderCurrentView();
+    }
+
+    function verifyBuilderStep3() {
+      const b = appState.builder;
+      const ok = b.dualPracticePct === 60 && b.dualSrsEnabled === `no` && b.dualCompPay === `yes`;
+      b.passedSteps.step3 = ok;
+      b.feedback.step3 = ok
+        ? `Верно (+1 балл)! Дуальное обучение требует не менее 60% объема модулей на предприятии, исключает СРС из учебного плана (п. 19 ГОСО) и гарантирует рабочее место с компенсационной выплатой (п. 2 Типовых правил).`
+        : `Проверьте нормы дуального обучения: практика на предприятии не менее 60%, СРС в учебном плане не предусматривается, обучающемуся предоставляется рабочее место и компенсационная выплата.`;
+      persistState();
+      renderCurrentView();
+    }
+
+    /* =========================================================================
+       CERTIFICATE & DIAGNOSTICS VIEW
+       ========================================================================= */
+
+    function getReadinessEvaluation(score, total) {
+      const pct = Math.round((score / total) * 100);
+      if (pct >= 85) {
+        return {
+          grade: `Высокая готовность к НКТ (Эксперт)`,
+          pillClass: `ok`,
+          summary: `Уверенный результат (${pct}%): вы свободно ориентируетесь в социальных гарантиях обучающихся, платных услугах ГП на ПХВ, кредитно-модульной арифметике и дуальном обучении по ГОСО ТиПО.`
+        };
+      }
+      if (pct >= 65) {
+        return {
+          grade: `Базовая готовность (Хороший уровень)`,
+          pillClass: `ok`,
+          summary: `Результат ${pct}%: основные нормы усвоены, однако перед экзаменом стоит уделить 10–15 минут анализу допущенных ошибок и точным процентным порогам (30% СРСП, 40%/60% практика, 70%/30% формы обучения).`
+        };
+      }
+      return {
+        grade: `Требуется закрепление Дня 1`,
+        pillClass: `err`,
+        summary: `Текущий результат ${pct}%: рекомендуем пройти ежедневную формулу подготовки (30 мин изучение статей + 20 мин разбор норм + повторное прохождение модулей с красными пометками).`
+      };
+    }
+
+    function renderCertView() {
+      const meta = LEVEL_META.cert;
+      const s = computeScores();
+      const evalInfo = getReadinessEvaluation(s.totalScore, s.totalItems);
+      const pct = Math.round((s.totalScore / s.totalItems) * 100);
+      const avgTime = s.totalDone > 0 ? Math.round(appState.elapsedSeconds / s.totalDone) : 0;
+      const todayStr = new Date().toLocaleDateString(`ru-RU`, { year: `numeric`, month: `long`, day: `numeric` });
+
+      const weakAreas = [];
+      if (s.l1Score < 5) weakAreas.push(`Уровень 1 (Социальные гарантии: ст. 8, 26, 47 Закона РК «Об образовании»)`);
+      if (s.l2Score < 5) weakAreas.push(`Уровень 2 (Платные услуги ПХВ и неотчуждаемость имущества: ст. 63, 64 Закона)`);
+      if (s.l3Score < 5) weakAreas.push(`Уровень 3 (Кредитно-модульные расчеты: пп. 16–21 ГОСО ТиПО)`);
+      if (s.l4Score < 5) weakAreas.push(`Уровень 4 (Модули, дуальное обучение 60% без СРС и демэкзамен: пп. 2–9 ГОСО ТиПО)`);
+
+      const recHtml = weakAreas.length === 0
+        ? `<p style="margin:0;">Все 4 блока пройдены на высоком уровне. Поддерживайте темп 1,5–2 мин на вопрос и переходите к следующему дню плана подготовки к НКТ.</p>`
+        : `<ul style="margin: var(--space-xs) 0 0; padding-left: var(--space-lg);">${weakAreas.map(w => `<li>Повторить: <strong>${w}</strong></li>`).join(``)}</ul>`;
+
+      return `
+        <section class="level-intro no-print">
+          <div class="level-kicker">
+            <span class="tag-amber">ИТОГОВАЯ ДИАГНОСТИКА</span>
+            <span class="tag-petrol">${meta.badge}</span>
+          </div>
+          <h2 class="section-heading">${meta.title}</h2>
+          <p class="section-desc">${meta.desc}</p>
+        </section>
+
+        <!-- Personalization Inputs (visible labels above inputs) -->
+        <section class="case-card no-print">
+          <h3 class="case-title">Персонализация сертификата</h3>
+          <div class="calc-inputs-grid">
+            <div class="field-group">
+              <label class="field-label" for="cert-name">ФИО аттестуемого</label>
+              <input type="text" id="cert-name" class="input-control" value="${escapeHtml(appState.certProfile.fullName)}" oninput="updateCertProfile('fullName', this.value)" placeholder="Например: Серикбаева Айгуль Нурлановна">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cert-role">Должность / категория</label>
+              <input type="text" id="cert-role" class="input-control" value="${escapeHtml(appState.certProfile.role)}" oninput="updateCertProfile('role', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cert-college">Организация образования (колледж)</label>
+              <input type="text" id="cert-college" class="input-control" value="${escapeHtml(appState.certProfile.college)}" oninput="updateCertProfile('college', this.value)" placeholder="Например: Высший политехнический колледж">
+            </div>
+          </div>
+        </section>
+
+        <!-- Certificate Document -->
+        <section class="certificate-frame" aria-label="Сертификат правовой грамотности">
+          <div class="certificate-inner">
+            <div class="cert-header">
+              <div>
+                <div class="dossier-pill" style="margin-bottom: var(--space-sm);">СЕРТИФИКАТ ПРАВОВОЙ ГРАМОТНОСТИ · ДЕНЬ 1</div>
+                <h2 class="section-heading" style="margin-bottom: var(--space-xs);">
+                  ${appState.certProfile.fullName.trim() ? escapeHtml(appState.certProfile.fullName) : `Кандидат на национальное квалификационное тестирование`}
+                </h2>
+                <div style="color: var(--secondary); font-weight: 600;">
+                  ${escapeHtml(appState.certProfile.role)}${appState.certProfile.college.trim() ? ` · ` + escapeHtml(appState.certProfile.college) : ``}
+                </div>
+                <div class="dossier-meta" style="margin-top: var(--space-xs);">ДАТА ПРОХОЖДЕНИЯ: ${todayStr} · ЗАТРАЧЕНО ВРЕМЕНИ: ${formatDuration(appState.elapsedSeconds)}</div>
+              </div>
+
+              <!-- Crisp geometric SVG seal -->
+              <svg class="cert-seal" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/>
+                <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M22 33L29 40L43 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="calc-outputs">
+              <div class="calc-metric is-ok">
+                <div class="calc-metric-label">Итоговый результат</div>
+                <div class="calc-metric-val">${s.totalScore} / ${s.totalItems} (${pct}%)</div>
+              </div>
+              <div class="calc-metric">
+                <div class="calc-metric-label">Средний темп</div>
+                <div class="calc-metric-val">${s.totalDone > 0 ? avgTime + ` сек / задание` : `—`}</div>
+              </div>
+              <div class="calc-metric">
+                <div class="calc-metric-label">Выполнено заданий</div>
+                <div class="calc-metric-val">${s.totalDone} из ${s.totalItems}</div>
+              </div>
+            </div>
+
+            <div class="feedback-box ${evalInfo.pillClass}">
+              <div><strong>Статус готовности к НКТ: ${evalInfo.grade}</strong></div>
+              <div>${evalInfo.summary}</div>
+            </div>
+
+            <table class="cert-breakdown-table">
+              <thead>
+                <tr>
+                  <th>Модуль интенсива</th>
+                  <th>Ключевая база</th>
+                  <th class="num">Выполнено</th>
+                  <th class="num">Баллы</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>01. Социальный инспектор колледжа</td>
+                  <td>ст. 8, 26, 47 Закона РК «Об образовании»</td>
+                  <td class="num">${s.l1Done}/6</td>
+                  <td class="num">${s.l1Score}/6</td>
+                </tr>
+                <tr>
+                  <td>02. Финансовый аудитор</td>
+                  <td>ст. 43, 63, 64 Закона РК «Об образовании»</td>
+                  <td class="num">${s.l2Done}/6</td>
+                  <td class="num">${s.l2Score}/6</td>
+                </tr>
+                <tr>
+                  <td>03. Архитектор кредитно-модульной системы</td>
+                  <td>пп. 4, 16–21 ГОСО ТиПО (№ 348)</td>
+                  <td class="num">${s.l3Done}/6</td>
+                  <td class="num">${s.l3Score}/6</td>
+                </tr>
+                <tr>
+                  <td>04. Эксперт стандартов ТиПО</td>
+                  <td>пп. 2–9, 24 ГОСО ТиПО &amp; Правила № 385</td>
+                  <td class="num">${s.l4Done}/6</td>
+                  <td class="num">${s.l4Score}/6</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="aside-box" style="margin-top: var(--space-xs);">
+              <strong>План работы над ошибками (Этап 5 формулы подготовки — 10 минут):</strong>
+              ${recHtml}
+            </div>
+          </div>
+
+          <div class="case-actions no-print">
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="downloadCertificateText()">Скачать протокол (.txt)</button>
+              <button type="button" class="btn btn-secondary" onclick="window.print()">Распечатать / PDF</button>
+            </div>
+            <span class="field-hint" id="cert-download-msg"></span>
+          </div>
+        </section>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function updateCertProfile(field, val) {
+      appState.certProfile[field] = val;
+      persistState();
+      // Update heading dynamically without losing focus on input
+      const certSection = document.querySelector(`.certificate-frame`);
+      if (certSection) {
+        const h2 = certSection.querySelector(`.section-heading`);
+        const sub = h2 ? h2.nextElementSibling : null;
+        if (h2) {
+          h2.textContent = appState.certProfile.fullName.trim()
+            ? appState.certProfile.fullName
+            : `Кандидат на национальное квалификационное тестирование`;
+        }
+        if (sub) {
+          sub.textContent = `${appState.certProfile.role}${appState.certProfile.college.trim() ? ` · ` + appState.certProfile.college : ``}`;
+        }
+      }
+    }
+
+    function downloadCertificateText() {
+      const s = computeScores();
+      const pct = Math.round((s.totalScore / s.totalItems) * 100);
+      const evalInfo = getReadinessEvaluation(s.totalScore, s.totalItems);
+      const name = appState.certProfile.fullName.trim() || `Кандидат НКТ`;
+      const content = [
+        `СЕРТИФИКАТ ПРАВОВОЙ ГРАМОТНОСТИ — ДЕНЬ 1 ИНТЕНСИВ`,
+        `Тема: Завершение Закона РК "Об образовании" и основы ГОСО ТиПО`,
+        `============================================================`,
+        `Участник: ${name}`,
+        `Должность: ${appState.certProfile.role}`,
+        `Организация: ${appState.certProfile.college || `не указана`}`,
+        `Время работы: ${formatDuration(appState.elapsedSeconds)}`,
+        `Итоговый балл: ${s.totalScore} / ${s.totalItems} (${pct}%)`,
+        `Оценка готовности: ${evalInfo.grade}`,
+        ``,
+        `РЕЗУЛЬТАТЫ ПО МОДУЛЯМ:`,
+        `- Уровень 1 (Социальный инспектор колледжа): ${s.l1Score}/6`,
+        `- Уровень 2 (Финансовый аудитор): ${s.l2Score}/6`,
+        `- Уровень 3 (Архитектор кредитно-модульной системы): ${s.l3Score}/6`,
+        `- Уровень 4 (Эксперт стандартов ТиПО): ${s.l4Score}/6`,
+        ``,
+        `Рекомендация: ${evalInfo.summary}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `sertifikat_nkt_day1.txt`
+        });
+      }
+      const msg = document.getElementById(`cert-download-msg`);
+      if (msg) msg.textContent = `Протокол сформирован для скачивания.`;
+    }
+
+    /* =========================================================================
+       NAVIGATION, TIMER & RESET
+       ========================================================================= */
+
+    function switchView(viewKey) {
+      appState.activeView = viewKey;
+      persistState();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function renderSidebar() {
+      const meta = LEVEL_META[appState.activeView] || LEVEL_META.level1;
+      const titleEl = document.getElementById(`aside-title`);
+      const contentEl = document.getElementById(`aside-content`);
+      if (titleEl) titleEl.textContent = `Нормативные опоры: модуль ${meta.num}`;
+      if (contentEl) {
+        contentEl.innerHTML = `
+          <ul class="ref-list">
+            ${meta.refs.map(r => `
+              <li class="ref-item">
+                <span class="ref-code">${r.code}</span>
+                <span>${r.text}</span>
+              </li>
+            `).join(``)}
+          </ul>
+        `;
+      }
+    }
+
+    function renderCurrentView() {
+      const stage = document.getElementById(`main-stage`);
+      if (!stage) return;
+
+      if (appState.activeView === `level1`) stage.innerHTML = renderLevel1();
+      else if (appState.activeView === `level2`) stage.innerHTML = renderLevel2();
+      else if (appState.activeView === `level3`) stage.innerHTML = renderLevel3();
+      else if (appState.activeView === `level4`) stage.innerHTML = renderLevel4();
+      else stage.innerHTML = renderCertView();
+
+      renderSidebar();
+      updateHUD();
+    }
+
+    function toggleTimer() {
+      appState.timerRunning = !appState.timerRunning;
+      persistState();
+      updateHUD();
+    }
+
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        btn.classList.add(`btn-danger`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить прогресс`;
+            btn.classList.remove(`btn-danger`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      btn.classList.remove(`btn-danger`);
+      appState = createDefaultState();
+      persistState();
+      renderCurrentView();
+    }
+
+    function startTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(() => {
+        if (appState.timerRunning) {
+          appState.elapsedSeconds += 1;
+          const timerEl = document.getElementById(`hud-timer`);
+          if (timerEl) timerEl.textContent = formatDuration(appState.elapsedSeconds);
+          if (appState.elapsedSeconds % 10 === 0) {
+            persistState();
+          }
+        }
+      }, 1000);
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            appState = mergeDeep(createDefaultState(), saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      renderCurrentView();
+      startTimerLoop();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

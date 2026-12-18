@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Правовой тренажер: ТиПО и послесреднее образование (День 3)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fef0ef;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --positive-soft: #eaf4ef;
+      --warning: #8f5600;
+      --warning-soft: #fcf3de;
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header */
+    .dossier-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-soft);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger-armed:hover:not(:disabled) {
+      background: var(--error);
+      border-color: var(--error);
+    }
+    .btn-approve {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-approve:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-reject {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-reject:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Telemetry Figure Cards */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .progress-seg {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-seg.done { background: var(--positive); }
+    .progress-seg.active { background: var(--primary-container); }
+
+    /* Input Field */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+
+    /* Level Stepper Navigation */
+    .level-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .level-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .level-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .level-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .level-tab-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .level-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .level-tab.is-active .level-tab-num {
+      color: var(--primary-container);
+    }
+    .level-tab-status {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.125rem var(--space-xs);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .level-tab.is-active .level-tab-status {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .level-tab.is-complete .level-tab-status {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .level-tab.is-active.is-complete .level-tab-status {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .level-tab-title {
+      font-weight: 600;
+      font-size: 0.875rem;
+      line-height: 1.25;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Stage Panel */
+    .stage-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .stage-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .case-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .case-dot {
+      min-width: 32px;
+      min-height: 32px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-dot.is-current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .case-dot.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .case-dot.is-wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .stage-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Case Dossier Document Box */
+    .case-dossier {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-dossier-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .tag-chip--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .case-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Choice Cards (Level 1 & Compliance) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-card:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-card.is-selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+    .option-card.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: inset 0 0 0 1px var(--positive);
+    }
+    .option-card.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+    .option-card:disabled { cursor: default; }
+    .option-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .option-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Level 1 Multi-Parameter Constructor */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-sm);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+
+    /* Level 2 Dispatcher Simulator */
+    .dispatcher-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+      min-height: 44px;
+    }
+    .stepper-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper-btn:hover:not(:disabled) { background: var(--surface-container-high); }
+    .stepper-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stepper-val {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0 var(--space-sm);
+    }
+
+    /* Visual Classroom / Subgroup Diagram */
+    .room-viz {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .room-viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .subgroups-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .subgroup-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .subgroup-box.is-over {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+    .subgroup-title {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .seats-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .seat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--secondary);
+    }
+    .subgroup-box.is-over .seat-dot { background: var(--error); }
+
+    /* Level 3 Compliance Document Card */
+    .doc-sheet {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      position: relative;
+    }
+    .doc-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: var(--space-sm);
+    }
+    .doc-stamp {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border: 2px solid var(--outline);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+    .doc-stamp--ok {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .doc-stamp--bad {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-soft);
+    }
+    .verdict-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Level 4 Admissions Sorting Terminal */
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .bin-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .bin-btn:hover:not(:disabled) {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .bin-btn.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .bin-btn.is-wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+    .bin-code {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .bin-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .bin-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Legal Feedback Callout */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--secondary);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-success {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-box.is-error {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .feedback-law {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    /* Sidebar Aside Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .aside-heading {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .law-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .law-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .law-item-ref {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+    }
+    .log-badge-ok { color: var(--positive); font-weight: 700; font-family: var(--font-label); }
+    .log-badge-err { color: var(--error); font-weight: 700; font-family: var(--font-label); }
+
+    /* Certificate View */
+    .cert-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .cert-paper {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .cert-inner-frame {
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .cert-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+    .cert-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.3rem + 1.1vw, 2.2rem);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    .cert-recipient {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 600;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .cert-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cert-metric {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .cert-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm);
+    }
+    .cert-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--card-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .cert-table td.num, .cert-table th.num { text-align: right; }
+
+    .cert-seal {
+      width: 82px;
+      height: 82px;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .inline-notice {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .level-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .level-nav { grid-template-columns: 1fr; }
+      .verdict-row { grid-template-columns: 1fr; }
+      .cert-paper { padding: var(--space-md); }
+      .cert-inner-frame { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: var(--surface-container-low); }
+      .dossier-header, .telemetry-grid, .level-nav, .no-print, .source-footer { display: none !important; }
+      .page-grid { max-width: 100%; padding: 0; }
+      .cert-paper { border: 2px solid var(--outline); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Briefing Dossier Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">День 3 интенсива</span>
+          <span class="dossier-meta">Приказ МП РК № 385 · Закон «Об образовании» · «О статусе педагога»</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-sound" class="btn btn-secondary btn-compact" onclick="toggleSound()" aria-pressed="true">
+            <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+            <span id="sound-label">Звук: вкл</span>
+          </button>
+          <button type="button" id="btn-timer-toggle" class="btn btn-secondary btn-compact" onclick="toggleTimerPause()">
+            <i data-lucide="pause" width="16" height="16" aria-hidden="true"></i>
+            <span id="timer-btn-label">Пауза</span>
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-secondary btn-compact" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Сбросить</span>
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Тренажер правового комплаенса: ТиПО и послесреднее образование</h1>
+      <p class="standfirst">Четыре практические миссии для руководителей, методистов и членов приемной комиссии по нормативно-правовым актам Республики Казахстан</p>
+    </header>
+
+    <!-- Live Telemetry & Profile Row -->
+    <section class="telemetry-grid" aria-label="Показатели тренировки">
+      <div class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">01 / Счет</span>
+          <span class="figure-label">Баллы</span>
+        </div>
+        <div class="figure-value"><span id="stat-score">0</span> / 1000</div>
+        <div class="figure-sub" id="stat-accuracy">Точность: 0% · Серия: 0</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">02 / Таймер</span>
+          <span class="figure-label">Время</span>
+        </div>
+        <div class="figure-value" id="stat-timer">00:00</div>
+        <div class="figure-sub" id="stat-timer-state">Отсчет активен</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-card-head">
+          <span class="index-num">03 / Прогресс</span>
+          <span class="figure-label">Уровни</span>
+        </div>
+        <div class="figure-value" id="stat-progress">0 / 4</div>
+        <div class="progress-segments" id="progress-segments" aria-hidden="true">
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+          <div class="progress-seg"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="field-group">
+          <label class="field-label" for="input-participant">04 / ФИО для сертификата</label>
+          <input id="input-participant" class="text-input" type="text" maxlength="80" placeholder="Введите имя и фамилию" oninput="handleNameInput(this.value)">
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Navigation Stepper -->
+    <nav class="level-nav" aria-label="Выбор уровня тренажера">
+      <button type="button" class="level-tab is-active" id="tab-0" onclick="switchView(0)">
+        <span class="level-tab-top">
+          <span class="level-tab-num">УРОВЕНЬ 01</span>
+          <span class="level-tab-status" id="tab-status-0">0/4</span>
+        </span>
+        <span class="level-tab-title">Архитектор колледжа</span>
+      </button>
+      <button type="button" class="level-tab" id="tab-1" onclick="switchView(1)">
+        <span class="level-tab-top">
+          <span class="level-tab-num">УРОВЕНЬ 02</span>
+          <span class="level-tab-status" id="tab-status-1">0/4</span>
+        </span>
+        <span class="level-tab-title">Диспетчер учебной части</span>
+      </button>
+      <button type="button" class="level-tab" id="tab-2" onclick="switchView(2)">
+        <span class="level-tab-top">
+          <span class="level-tab-num">УРОВЕНЬ 03</span>
+          <span class="level-tab-status" id="tab-status-2">0/5</span>
+        </span>
+        <span class="level-tab-title">Правовой комплаенс директора</span>
+      </button>
+      <button type="button" class="level-tab" id="tab-3" onclick="switchView(3)">
+        <span class="level-tab-top">
+          <span class="level-tab-num">УРОВЕНЬ 04</span>
+          <span class="level-tab-status" id="tab-status-3">0/6</span>
+        </span>
+        <span class="level-tab-title">Приемная комиссия</span>
+      </button>
+      <button type="button" class="level-tab" id="tab-4" onclick="switchView(4)">
+        <span class="level-tab-top">
+          <span class="level-tab-num">ИТОГИ</span>
+          <span class="level-tab-status" id="tab-status-4">Сертификат</span>
+        </span>
+        <span class="level-tab-title">Сертификат готовности</span>
+      </button>
+    </nav>
+
+    <!-- Main Interactive Workspace -->
+    <main id="main-workspace" class="workspace-grid">
+      <section id="level-stage" class="stage-card" aria-live="polite"></section>
+      <aside id="level-aside" class="aside-box"></aside>
+    </main>
+
+    <!-- Certificate Section (Hidden when viewing levels 0..3) -->
+    <section id="certificate-view" class="cert-wrapper" style="display: none;"></section>
+
+    <footer class="source-footer">
+      <span>Источники: Приказ МП РК от 31.08.2022 № 385 (приложения 3, 4); Приказ МП РК от 03.08.2022 № 348 (ГОСО ТиПО и ПО); Закон РК «Об образовании» от 27.07.2007 № 319-III (ст. 20, 26, 32, 33, 44); Закон РК «О статусе педагога» от 27.12.2019 № 293-VI (ст. 8).</span>
+      <span>Тренажер День 3 · Автономное сохранение прогресса</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER (Zero external audio files)
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!appState.soundEnabled) return null;
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const startTime = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.08, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function sfxClick() {
+      playTone(620, 0.045, 'triangle', 0.05, 0);
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.14, 'sine', 0.09, 0);
+      playTone(783.99, 0.22, 'sine', 0.09, 0.09);
+    }
+
+    function sfxWrong() {
+      playTone(210, 0.14, 'triangle', 0.08, 0);
+      playTone(165, 0.22, 'triangle', 0.08, 0.11);
+    }
+
+    function sfxLevelComplete() {
+      playTone(523.25, 0.14, 'sine', 0.08, 0);
+      playTone(659.25, 0.14, 'sine', 0.08, 0.09);
+      playTone(783.99, 0.16, 'sine', 0.08, 0.18);
+      playTone(1046.5, 0.34, 'sine', 0.09, 0.27);
+    }
+
+    /* =========================================================================
+       CURRICULUM DATA (100% Grounded in KZ Legislation Sources)
+       ========================================================================= */
+    const LEVELS = [
+      {
+        id: 'architect',
+        num: '01',
+        title: 'Архитектор колледжа',
+        subtitle: 'Статусы организаций ТиПО и программы прикладного бакалавриата',
+        mission: 'Проанализируйте характеристики учебного заведения и определите его точный правовой статус (училище, колледж, высший колледж) и параметры программы прикладного бакалавриата.',
+        laws: [
+          { ref: 'Приказ МП РК № 385, Прил. 3, п. 2', text: 'Определяет понятия «училище» (сфера культуры), «колледж» (общее среднее и ТиПО) и «высший колледж» (интегрированные модульные программы).' },
+          { ref: 'Приказ МП РК № 385, Прил. 4, п. 2–3', text: 'Закрепляет понятие «прикладной бакалавриат» и реализацию программ послесреднего образования в высших колледжах и училищах.' },
+          { ref: 'Закон РК «Об образовании», ст. 20, 32, 33', text: 'Устанавливает уровни ТиПО и послесреднего образования, а также присваиваемую квалификацию «прикладной бакалавр».' }
+        ],
+        cases: [
+          {
+            id: 'l1_c1',
+            type: 'choice',
+            tag: 'Профиль: Культура и искусство',
+            code: 'КЕЙС 1.1',
+            title: 'Определение статуса творческого учебного заведения',
+            prompt: `Учебное заведение реализует образовательные программы основного среднего, общего среднего, технического и профессионального, а также послесреднего образования исключительно в области культуры (хореография, музыкальное и изобразительное искусство). Какой статус соответствует данной организации?`,
+            options: [
+              { id: 'uchilische', title: 'Училище', desc: 'Реализует программы основного среднего, общего среднего, ТиПО или послесреднего образования в области культуры' },
+              { id: 'college', title: 'Колледж', desc: 'Реализует программы общего среднего и технического и профессионального образования' },
+              { id: 'higher_college', title: 'Высший колледж', desc: 'Реализует интегрированные модульные программы общего среднего, ТиПО и послесреднего образования' }
+            ],
+            correct: 'uchilische',
+            lawRef: 'Приказ МП РК № 385 (Прил. 3 п. 2, Прил. 4 п. 2); Закон «Об образовании» ст. 32, 33',
+            explanation: `Верный статус — «Училище». Согласно подпункту 5) пункта 2 Типовых правил деятельности организаций ТиПО и ПО (Приказ МП РК № 385), училищем признается учебное заведение, реализующее образовательные программы основного среднего, общего среднего, ТиПО или послесреднего образования именно в области культуры.`
+          },
+          {
+            id: 'l1_c2',
+            type: 'choice',
+            tag: 'Профиль: Рабочие кадры и ССЗ',
+            code: 'КЕЙС 1.2',
+            title: 'Статус базовой организации ТиПО',
+            prompt: `Политехническое учебное заведение принимает выпускников 9 и 11 классов, реализует программы общего среднего и технического и профессионального образования, присваивает выпускникам рабочие квалификации и квалификацию «специалист среднего звена». Программы послесреднего образования в реестре отсутствуют. Выберите верный тип организации.`,
+            options: [
+              { id: 'uchilische', title: 'Училище', desc: 'Специализируется на программах в области культуры' },
+              { id: 'college', title: 'Колледж', desc: 'Реализует программы общего среднего и технического и профессионального образования' },
+              { id: 'higher_college', title: 'Высший колледж', desc: 'Включает уровень послесреднего образования (прикладной бакалавр)' }
+            ],
+            correct: 'college',
+            lawRef: 'Приказ МП РК № 385 (Прил. 3 п. 2 пп. 3, п. 50); Закон «Об образовании» ст. 32',
+            explanation: `Верный статус — «Колледж». Колледж реализует образовательные программы общего среднего и ТиПО, подготавливая квалифицированных рабочих кадров и специалистов среднего звена. Наличие программ послесреднего образования отличает высший колледж или училище культуры от обычного колледжа.`
+          },
+          {
+            id: 'l1_c3',
+            type: 'choice',
+            tag: 'Профиль: Интегрированные модули',
+            code: 'КЕЙС 1.3',
+            title: 'Трансформация учебного заведения',
+            prompt: `Учебное заведение разработало и внедрило интегрированные модульные образовательные программы, охватывающие одновременно уровни общего среднего, технического и профессионального и послесреднего образования с подготовкой прикладных бакалавров. Какой статус должно иметь данное учебное заведение?`,
+            options: [
+              { id: 'uchilische', title: 'Училище', desc: 'Программы в области культуры от основного среднего до ПО' },
+              { id: 'college', title: 'Колледж', desc: 'Общее среднее и ТиПО без уровня послесреднего образования' },
+              { id: 'higher_college', title: 'Высший колледж', desc: 'Интегрированные модульные программы общего среднего, ТиПО и послесреднего образования' }
+            ],
+            correct: 'higher_college',
+            lawRef: 'Приказ МП РК № 385 (Прил. 3 п. 2 пп. 1); Закон «Об образовании» ст. 1 пп. 21-5), ст. 33',
+            explanation: `Верный статус — «Высший колледж». Согласно подпункту 21-5) статьи 1 Закона «Об образовании» и пункту 2 Приложения 3 Приказа № 385, высший колледж — это учебное заведение, реализующее интегрированные модульные образовательные программы общего среднего, ТиПО и послесреднего образования.`
+          },
+          {
+            id: 'l1_c4',
+            type: 'builder',
+            tag: 'Послесреднее образование',
+            code: 'КЕЙС 1.4',
+            title: 'Конструктор программы прикладного бакалавриата',
+            prompt: `Соберите юридически безупречную формулу программы послесреднего образования (прикладного бакалавриата), выбрав верную базу приема, допустимые типы организаций и итоговую квалификацию выпускника.`,
+            fields: [
+              {
+                id: 'base',
+                label: '1. На базе какого образования принимают абитуриентов?',
+                options: [
+                  { value: '', label: '— Выберите базу приема —' },
+                  { value: 'basic9', label: 'Только на базе основного среднего (9 классов)' },
+                  { value: 'sec_tvet', label: 'Граждане со средним образованием (общее среднее или ТиПО)' },
+                  { value: 'higher', label: 'Только на базе высшего образования' }
+                ],
+                correct: 'sec_tvet'
+              },
+              {
+                id: 'org',
+                label: '2. Какие организации реализуют программы ПО?',
+                options: [
+                  { value: '', label: '— Выберите тип организаций —' },
+                  { value: 'all_colleges', label: 'Любые колледжи и общеобразовательные школы' },
+                  { value: 'hc_or_uch', label: 'Высшие колледжи или училища' },
+                  { value: 'ovpo_only', label: 'Исключительно университеты (ОВПО)' }
+                ],
+                correct: 'hc_or_uch'
+              },
+              {
+                id: 'qual',
+                label: '3. Какая квалификация присваивается по итогам аттестации?',
+                options: [
+                  { value: '', label: '— Выберите квалификацию —' },
+                  { value: 'mid_spec', label: '«Специалист среднего звена»' },
+                  { value: 'applied_bach', label: '«Прикладной бакалавр»' },
+                  { value: 'academic_bach', label: 'Степень «Бакалавр» высшего образования' }
+                ],
+                correct: 'applied_bach'
+              }
+            ],
+            lawRef: 'Закон «Об образовании» ст. 20, ст. 33; Приказ МП РК № 385 (Прил. 4 п. 2, 3)',
+            explanation: `Согласно ст. 20 и ст. 33 Закона РК «Об образовании» и п. 3 Приложения 4 Приказа МП РК № 385, программы послесреднего образования принимают граждан, имеющих среднее образование (общее среднее или ТиПО), реализуются в высших колледжах или училищах и завершаются присвоением квалификации «прикладной бакалавр».`
+          }
+        ]
+      },
+      {
+        id: 'dispatcher',
+        num: '02',
+        title: 'Диспетчер учебной части',
+        subtitle: 'Деление групп на подгруппы, нормативы академического часа и каникул',
+        mission: 'Настройте деление учебных групп в симуляторе расписания, соблюдая пределы наполняемости подгрупп (до 15 чел. и до 8 чел. для лиц с ООП), длительность академического часа и правила установления каникул.',
+        laws: [
+          { ref: 'Приказ МП РК № 385, Прил. 3 п. 13 / Прил. 4 п. 14', text: 'Деление на подгруппы не более 15 человек на языках, информатике, физкультуре, лабораторных и практике; не более 8 человек — в мастерских и на практике для лиц с ООП.' },
+          { ref: 'Приказ МП РК № 385, Прил. 3 п. 22 / Прил. 4 п. 19', text: 'Для всех видов аудиторных занятий устанавливается академический час продолжительностью 45 минут (для военных специальностей ТиПО — не менее 40 минут).' },
+          { ref: 'ГОСО ТиПО (Приказ МП РК № 348), гл. 3 п. 16, 17, 20', text: 'Максимальная нагрузка — не более 54 часов в неделю; 1 кредит = 24 академических часа; продолжительность академических периодов и каникул определяется организацией ТиПО самостоятельно.' }
+        ],
+        cases: [
+          {
+            id: 'l2_c1',
+            type: 'subgroups',
+            tag: 'Языки и информатика',
+            code: 'КЕЙС 2.1',
+            title: 'Расчет подгрупп по казахскому языку и информатике',
+            prompt: `В группе с неказахским языком обучения числится 28 студентов (общий контингент). В расписании стоят занятия по казахскому языку и литературе, а также практическое занятие по информатике. Укажите оптимальное число подгрупп и допустимый норматив предельной наполняемости одной подгруппы.`,
+            totalStudents: 28,
+            correctGroups: 2,
+            correctLimit: 15,
+            minGroups: 1,
+            maxGroups: 4,
+            limitOptions: [8, 10, 12, 15, 20, 25],
+            lawRef: 'Приказ МП РК № 385, Приложение 3, п. 13',
+            explanation: `По пункту 13 Приложения 3 Приказа МП РК № 385 при проведении занятий по казахскому языку и литературе (в группах с неказахским языком обучения), русскому языку и литературе (в группах с нерусским языком обучения), иностранному языку, информатике, физической культуре, а также лабораторных, практических и занятий в мастерских учебные группы делятся на подгруппы численностью не более 15 человек. Для 28 студентов достаточно 2 подгруппы (по 14 человек ≤ 15).`
+          },
+          {
+            id: 'l2_c2',
+            type: 'subgroups',
+            tag: 'Инклюзивное обучение (ООП)',
+            code: 'КЕЙС 2.2',
+            title: 'Производственное обучение в мастерской для лиц с ООП',
+            prompt: `В инклюзивной / специальной учебной группе обучается 16 студентов с особыми образовательными потребностями (ООП). Предстоит производственное обучение в учебно-производственной мастерской. На сколько подгрупп необходимо разделить группу и какой предельный лимит действует?`,
+            totalStudents: 16,
+            correctGroups: 2,
+            correctLimit: 8,
+            minGroups: 1,
+            maxGroups: 4,
+            limitOptions: [6, 8, 10, 12, 15, 20],
+            lawRef: 'Приказ МП РК № 385, Приложение 3, п. 13 и Приложение 4, п. 14',
+            explanation: `Для лиц с особыми образовательными потребностями при проведении производственного обучения в мастерских (лабораториях, организациях образования, на учебных полигонах и в учебных хозяйствах) и на практических занятиях учебные группы делятся на подгруппы численностью не более 8 человек. Для 16 человек требуется 2 подгруппы (ровно по 8 человек).`
+          },
+          {
+            id: 'l2_c3',
+            type: 'norm_pair',
+            tag: 'Регламент времени и кредитов',
+            code: 'КЕЙС 2.3',
+            title: 'Норматив академического часа и кредита в гражданском ТиПО',
+            prompt: `Вы формируете сетку звонков и академический календарь гражданского колледжа ТиПО (не военного учебного заведения). Выставьте нормативную продолжительность одного академического часа (в минутах) для всех видов аудиторных занятий и объем 1 академического кредита (в академических часах).`,
+            fieldA: {
+              label: 'Длительность 1 академического часа (мин.)',
+              options: [35, 40, 45, 50, 60],
+              correct: 45
+            },
+            fieldB: {
+              label: 'Сколько академических часов в 1 кредите?',
+              options: [15, 20, 24, 30, 36],
+              correct: 24
+            },
+            lawRef: 'Приказ МП РК № 385 (Прил. 3 п. 22, Прил. 4 п. 19); ГОСО ТиПО № 348 (гл. 3 п. 20)',
+            explanation: `Согласно Приказу МП РК № 385 для всех видов аудиторных занятий устанавливается академический час продолжительностью 45 минут (исключение: для военных специальностей ТиПО — не менее 40 минут). Согласно п. 20 ГОСО ТиПО (Приказ МП РК № 348) 1 кредит равен 24 академическим часам.`
+          },
+          {
+            id: 'l2_c4',
+            type: 'choice_with_num',
+            tag: 'Учебный график и нагрузка',
+            code: 'КЕЙС 2.4',
+            title: 'Утверждение каникул и предельная недельная нагрузка',
+            prompt: `Заместитель директора по УР сверяет календарный график на учебный год. Кто определяет продолжительность академических периодов и каникул в организации ТиПО (ПО), и каков предельный объем учебной нагрузки обучающегося в неделю?`,
+            options: [
+              { id: 'org_self', title: 'Организация ТиПО (ПО) самостоятельно', desc: 'Фиксируется в утвержденном графике учебно-воспитательного процесса организации' },
+              { id: 'ministry_fixed', title: 'Ежегодно единым приказом Министерства просвещения для всех колледжей', desc: 'Колледжи не вправе менять даты каникул самостоятельно' },
+              { id: 'akimat_only', title: 'Исключительно маслихат района или области', desc: 'Утверждается решением местного представительного органа' }
+            ],
+            correctOption: 'org_self',
+            numLabel: 'Максимальная учебная нагрузка в неделю (часов):',
+            numOptions: [36, 40, 48, 54, 60],
+            correctNum: 54,
+            lawRef: 'ГОСО ТиПО и ПО (Приказ МП РК № 348, гл. 3 п. 16, 17 и п. 14, 15)',
+            explanation: `Согласно пунктам 16 и 17 Главы 3 ГОСО ТиПО (а также п. 14 ГОСО ПО) продолжительность академических периодов и каникул определяется организацией ТиПО (ПО) самостоятельно, при этом максимальный объем учебной нагрузки обучающихся составляет не более 54 часов в неделю.`
+          }
+        ]
+      },
+      {
+        id: 'compliance',
+        num: '03',
+        title: 'Правовой комплаенс директора',
+        subtitle: 'Запрет совместительства, главный бухгалтер, НПП «Атамекен» и ставки 18 ч / 30 ч',
+        mission: 'Проведите юридический аудит 5 кадровых и управленческих документов. По каждому акту вынесите вердикт («Законно» или «Нарушение») и укажите точное правовое основание.',
+        laws: [
+          { ref: 'Закон «Об образовании», ст. 44 п. 6, 7, 8', text: 'Запрет совмещения руководящих должностей (кроме научного и научно-методического руководства) и совместительства для руководителей гос. организаций; назначение главного бухгалтера по согласованию с органом госуправления.' },
+          { ref: 'ГОСО ТиПО № 348 п. 5; Приказ № 385 Прил. 3 п. 45', text: 'Обязательное участие работодателей / социальных партнеров (НПП «Атамекен») в разработке и актуализации образовательных программ ТиПО и коллегиальном управлении (попечительском совете).' },
+          { ref: 'Закон «О статусе педагога», ст. 8 п. 3 (и ст. 20)', text: 'Нормативная нагрузка в неделю: 18 часов — для преподавателей среднего образования, ТиПО и ПО; 30 часов — для воспитателей общежитий организаций ТиПО и ПО.' }
+        ],
+        cases: [
+          {
+            id: 'l3_c1',
+            type: 'audit',
+            tag: 'Акт № 104-К · Совместительство',
+            code: 'ДОКУМЕНТ 3.1',
+            docTitle: 'Проект договора о внешнем совместительстве руководителя',
+            docText: `Директор государственного высшего колледжа подал заявление о приеме на работу по внешнему совместительству на должность заместителя директора по учебной работе (0,5 ставки) в частный колледж в вечернее время после окончания основного рабочего дня.`,
+            correctVerdict: 'violation',
+            reasons: [
+              { id: 'r1', text: 'Нарушение ст. 44 п. 7–8 Закона «Об образовании»: руководителям гос. организаций образования запрещено совместительство и совмещение руководящих должностей (кроме научного и научно-методического руководства).' },
+              { id: 'r2', text: 'Нарушение норм: требуется только письменное согласие попечительского совета.' },
+              { id: 'r3', text: 'Нарушений нет: в свободное от основной работы время совместительство руководителя допускается без ограничений.' }
+            ],
+            correctReason: 'r1',
+            lawRef: 'Закон РК «Об образовании», ст. 44 п. 7, п. 8',
+            explanation: `Вердикт: НАРУШЕНИЕ. Согласно пунктам 7 и 8 статьи 44 Закона РК «Об образовании», руководителям государственных организаций образования запрещается совмещение их должности с другими руководящими должностями (кроме научного и научно-методического руководства) внутри или вне организации образования, а их должностные обязанности не могут исполняться по совместительству.`
+          },
+          {
+            id: 'l3_c2',
+            type: 'audit',
+            tag: 'Акт № 218-К · Главный бухгалтер',
+            code: 'ДОКУМЕНТ 3.2',
+            docTitle: 'Приказ о назначении главного бухгалтера государственного колледжа',
+            docText: `Директор государственного колледжа (не медицинского и не фармацевтического профиля) своим единоличным приказом назначил на вакантную должность нового главного бухгалтера без направления представления и согласования кандидатуры с областным управлением образования.`,
+            correctVerdict: 'violation',
+            reasons: [
+              { id: 'r1', text: 'Нарушений нет: директор назначает всех административных работников единолично на основании принципа единоначалия.' },
+              { id: 'r2', text: 'Нарушение ст. 44 п. 6 Закона «Об образовании»: руководитель гос. организации образования (кроме медицинских и фармацевтических) назначает и освобождает главного бухгалтера по согласованию с органом государственного управления.' },
+              { id: 'r3', text: 'Нарушение: назначение главного бухгалтера согласуется только с профсоюзом студентов.' }
+            ],
+            correctReason: 'r2',
+            lawRef: 'Закон РК «Об образовании», ст. 44 п. 6',
+            explanation: `Вердикт: НАРУШЕНИЕ. Согласно пункту 6 статьи 44 Закона РК «Об образовании», руководитель государственной организации образования (кроме медицинских и фармацевтических организаций образования) назначает на должность и освобождает от должности главного бухгалтера исключительно по согласованию с органом государственного управления.`
+          },
+          {
+            id: 'l3_c3',
+            type: 'audit',
+            tag: 'Акт № 305-УМ · Совет и работодатели',
+            code: 'ДОКУМЕНТ 3.3',
+            docTitle: 'Утверждение новой образовательной программы ТиПО и состава Попечительского совета',
+            docText: `Колледж самостоятельно разработал новую модульную образовательную программу ТиПО и сформировал Попечительский / Индустриальный совет только из числа своих штатных преподавателей и бухгалтерии, не привлекая работодателей и представителей региональной палаты предпринимателей НПП «Атамекен».`,
+            correctVerdict: 'violation',
+            reasons: [
+              { id: 'r1', text: 'Нарушений нет: согласно п. 13 ГОСО ТиПО колледж полностью автономен и не обязан привлекать внешних партнеров.' },
+              { id: 'r2', text: 'Нарушение п. 5 ГОСО ТиПО (№ 348) и принципов социального партнерства: образовательные программы ТиПО разрабатываются и актуализируются с обязательным участием работодателей и бизнес-сообщества (НПП «Атамекен»), а попечительский совет включает внешних социальных партнеров.' },
+              { id: 'r3', text: 'Нарушение: программы ТиПО должен подписывать только аким района.' }
+            ],
+            correctReason: 'r2',
+            lawRef: 'ГОСО ТиПО (Приказ МП РК № 348, п. 5, 24); Приказ МП РК № 385 (Прил. 3 п. 45, 52)',
+            explanation: `Вердикт: НАРУШЕНИЕ. Пункт 5 ГОСО ТиПО прямо устанавливает, что образовательные программы разрабатываются организациями ТиПО с участием работодателей, а механизмы социального партнерства и попечительские советы требуют участия представителей работодателей и НПП «Атамекен» для соответствия запросам рынка труда.`
+          },
+          {
+            id: 'l3_c4',
+            type: 'audit',
+            tag: 'Акт № 412-Т · Тарификация преподавателя',
+            code: 'ДОКУМЕНТ 3.4',
+            docTitle: 'Тарификационный лист преподавателя специальных дисциплин колледжа',
+            docText: `В тарификации на учебный год преподавателю специальных дисциплин организации ТиПО и послесреднего образования для исчисления месячной заработной платы установлена нормативная учебная нагрузка (1 ставка) в объеме 18 часов в неделю.`,
+            correctVerdict: 'valid',
+            reasons: [
+              { id: 'r1', text: 'Законно (ст. 8 п. 3 пп. 2 и ст. 20 Закона «О статусе педагога»): для организаций среднего образования, ТиПО и послесреднего образования нормативная учебная нагрузка составляет 18 часов в неделю.' },
+              { id: 'r2', text: 'Нарушение: для преподавателей колледжей ТиПО минимальная ставка равна 24 часам в неделю.' },
+              { id: 'r3', text: 'Нарушение: ставка педагога в ТиПО составляет 30 часов в неделю.' }
+            ],
+            correctReason: 'r1',
+            lawRef: 'Закон РК «О статусе педагога», ст. 8 п. 3 и ст. 20',
+            explanation: `Вердикт: ЗАКОННО. Согласно пункту 3 статьи 8 (с учетом положений статьи 20) Закона РК «О статусе педагога», нормативная учебная нагрузка в неделю для исчисления месячной заработной платы составляет 18 часов для организаций среднего, технического и профессионального, послесреднего образования (для сравнения: 24 часа — для дошкольных и спортивных организаций, 30 часов — для воспитателей интернатов и общежитий).`
+          },
+          {
+            id: 'l3_c5',
+            type: 'audit',
+            tag: 'Акт № 519-Т · Воспитатель общежития',
+            code: 'ДОКУМЕНТ 3.5',
+            docTitle: 'Штатная нагрузка воспитателя студенческого общежития ТиПО',
+            docText: `Бухгалтерия и учебная часть колледжа установили воспитателю студенческого общежития организации технического и профессионального образования нормативную учебную нагрузку на 1 ставку в размере 18 часов в неделю, приравняв его к преподавателям спецдисциплин.`,
+            correctVerdict: 'violation',
+            reasons: [
+              { id: 'r1', text: 'Нарушений нет: все педагогические работники в колледже ТиПО работают по нормативу 18 часов в неделю.' },
+              { id: 'r2', text: 'Нарушение ст. 8 п. 3 пп. 4 Закона «О статусе педагога»: для воспитателей интернатных организаций, лагерей отдыха и общежитий организаций ТиПО и ПО нормативная учебная нагрузка составляет 30 часов в неделю.' },
+              { id: 'r3', text: 'Нарушение: для воспитателей общежитий установлена норма 24 часа в неделю.' }
+            ],
+            correctReason: 'r2',
+            lawRef: 'Закон РК «О статусе педагога», ст. 8 п. 3 пп. 4',
+            explanation: `Вердикт: НАРУШЕНИЕ. Подпункт 4) пункта 3 статьи 8 Закона РК «О статусе педагога» прямо устанавливает нормативную учебную нагрузку 30 часов в неделю для воспитателей интернатных организаций, лагерей отдыха и общежитий организаций технического и профессионального, послесреднего образования.`
+          }
+        ]
+      },
+      {
+        id: 'admissions',
+        num: '04',
+        title: 'Приемная комиссия',
+        subtitle: 'Сортировка заявлений по квотам приема, преимущественному праву и внеконкурсному зачислению',
+        mission: 'Распределите 6 поступивших личных дел абитуриентов по верным категориям приема согласно статье 26 Закона РК «Об образовании».',
+        laws: [
+          { ref: 'Закон «Об образовании», ст. 26 п. 3', text: 'Общее правило: прием в организации ТиПО, послесреднего, высшего и послевузовского образования осуществляется по заявлениям граждан на конкурсной основе.' },
+          { ref: 'Закон «Об образовании», ст. 26 п. 5', text: 'Преимущественное право при равенстве баллов: знак «Алтын белгі», знак за патриотизм, выпускники ТиПО/ПО со стажем работы по специальности ≥ 1 года, победители олимпиад.' },
+          { ref: 'Закон «Об образовании», ст. 26 п. 8 и нормы вне конкурса', text: 'Квота приема: лица с инвалидностью I–II групп и с детства, дети с инвалидностью; ветераны боевых действий; отслужившие срочную воинскую службу; сельская молодежь. Внеконкурсное зачисление — дети погибших при исполнении обязанностей военнослужащих.' }
+        ],
+        bins: [
+          { id: 'out_of_contest', code: 'ЛОТОК А', name: 'Внеконкурсное зачисление', hint: 'Дети погибших военнослужащих (исключение из общего конкурса)' },
+          { id: 'quota', code: 'ЛОТОК Б', name: 'Квота приема (п. 8 ст. 26)', hint: 'Инвалидность I–II гр., ветераны боевых действий, отслужившие срочную службу, сельская квота' },
+          { id: 'priority', code: 'ЛОТОК В', name: 'Преимущественное право (п. 5 ст. 26)', hint: 'При равенстве баллов: «Алтын белгі», стаж после ТиПО ≥ 1 года, олимпиадники' },
+          { id: 'general', code: 'ЛОТОК Г', name: 'Общий конкурс (п. 3 ст. 26)', hint: 'Поступление на общих конкурсных основаниях' }
+        ],
+        cases: [
+          {
+            id: 'l4_c1',
+            tag: 'Личное дело № 001',
+            code: 'ДЕЛО 4.1',
+            title: 'Абитуриент Тимур К.',
+            prompt: `Поступающий представил подтверждающий документ о том, что является ребенком военнослужащего, погибшего при исполнении обязанностей воинской службы. В какой поток зачисления необходимо направить заявление?`,
+            correctBin: 'out_of_contest',
+            lawRef: 'Закон РК «Об образовании», ст. 26 (гарантии детям погибших военнослужащих)',
+            explanation: `Верный поток — «Внеконкурсное зачисление». Дети военнослужащих и сотрудников, погибших при исполнении воинской (служебной) обязанности, зачисляются в рамках государственного образовательного заказа вне конкурса в соответствии с гарантиями законодательства РК.`
+          },
+          {
+            id: 'l4_c2',
+            tag: 'Личное дело № 002',
+            code: 'ДЕЛО 4.2',
+            title: 'Абитуриентка Айгерим С.',
+            prompt: `Поступающая на программу ТиПО предъявила справку медико-социальной экспертизы (МСЭ) об установлении инвалидности II группы (лицо с инвалидностью с детства). Какой режим приема применяется?`,
+            correctBin: 'quota',
+            lawRef: 'Закон РК «Об образовании», ст. 26 п. 8 пп. 1)',
+            explanation: `Верный поток — «Квота приема». Согласно подпункту 1) пункта 8 статьи 26 Закона РК «Об образовании», при поступлении в организации ТиПО, послесреднего и высшего образования предусматривается квота приема для граждан из числа лиц с инвалидностью I или II группы, лиц с инвалидностью с детства и детей с инвалидностью.`
+          },
+          {
+            id: 'l4_c3',
+            tag: 'Личное дело № 003',
+            code: 'ДЕЛО 4.3',
+            title: 'Абитуриент Ерлан М.',
+            prompt: `Гражданин Республики Казахстан приложил к заявлению военный билет, подтверждающий прохождение и выслугу установленного срока срочной воинской службы по призыву. Куда распределить его дело?`,
+            correctBin: 'quota',
+            lawRef: 'Закон РК «Об образовании», ст. 26 п. 3, п. 8 пп. 2-1)',
+            explanation: `Верный поток — «Квота приема». Подпункт 2-1) пункта 8 статьи 26 Закона РК «Об образовании» предусматривает квоту приема для граждан Республики Казахстан, выслуживших установленный срок срочной воинской службы по призыву.`
+          },
+          {
+            id: 'l4_c4',
+            tag: 'Личное дело № 004',
+            code: 'ДЕЛО 4.4',
+            title: 'Абитуриентка Динара А.',
+            prompt: `Выпускница колледжа ТиПО, подтвердившая квалификацию и отработавшая по специальности 1 год и 4 месяца, набрала в конкурсе грантов одинаковое количество баллов с другим претендентом. Какая норма ст. 26 решает спорную ситуацию?`,
+            correctBin: 'priority',
+            lawRef: 'Закон РК «Об образовании», ст. 26 п. 5 пп. 2-1)',
+            explanation: `Верный поток — «Преимущественное право при равенстве баллов». Согласно подпункту 2-1) пункта 5 статьи 26 Закона РК «Об образовании», при равенстве баллов преимущественное право имеют лица, окончившие организации ТиПО/ПО, подтвердившие квалификацию и имеющие стаж работы по специальности не менее 1 года.`
+          },
+          {
+            id: 'l4_c5',
+            tag: 'Личное дело № 005',
+            code: 'ДЕЛО 4.5',
+            title: 'Абитуриент Нурлан Б.',
+            prompt: `Абитуриент предъявил удостоверение ветерана боевых действий на территории других государств. К какой категории приема относится данное заявление?`,
+            correctBin: 'quota',
+            lawRef: 'Закон РК «Об образовании», ст. 26 п. 8 пп. 2)',
+            explanation: `Верный поток — «Квота приема». Подпункт 2) пункта 8 статьи 26 Закона РК «Об образовании» устанавливает квоту приема для ветеранов боевых действий на территории других государств и ветеранов, приравненных по льготам к ветеранам ВОВ.`
+          },
+          {
+            id: 'l4_c6',
+            tag: 'Личное дело № 006',
+            code: 'ДЕЛО 4.6',
+            title: 'Абитуриент Арман Д.',
+            prompt: `Выпускник городской средней школы с аттестатом о среднем образовании, не относящийся к квотным категориям, обладателям знака «Алтын белгі» или победителям олимпиад, подает документы на общих основаниях. Выберите категорию.`,
+            correctBin: 'general',
+            lawRef: 'Закон РК «Об образовании», ст. 26 п. 3',
+            explanation: `Верный поток — «Общий конкурс». Согласно пункту 3 статьи 26 Закона РК «Об образовании», прием в организации ТиПО, послесреднего и высшего образования в общем порядке осуществляется по заявлениям граждан на конкурсной основе.`
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      userName: '',
+      activeView: 0, // 0..3 = levels, 4 = certificate
+      caseIndices: [0, 0, 0, 0],
+      answers: {}, // key: caseId -> { isCorrect: bool, points: int, choiceSummary: string }
+      tempSelection: {}, // UI transient choices before submit
+      score: 0,
+      streak: 0,
+      bonusClaimed: false,
+      elapsedSeconds: 0,
+      timerPaused: false,
+      soundEnabled: true,
+      certId: ''
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+    let timerInterval = null;
+    let isBootstrapped = false;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function generateCertId() {
+      const n = Math.floor(100000 + Math.random() * 899999);
+      return 'KZ-TIPO-D3-' + n;
+    }
+
+    async function persistState() {
+      if (!isBootstrapped) return;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            userName: appState.userName,
+            activeView: appState.activeView,
+            caseIndices: appState.caseIndices,
+            answers: appState.answers,
+            score: appState.score,
+            streak: appState.streak,
+            bonusClaimed: appState.bonusClaimed,
+            elapsedSeconds: appState.elapsedSeconds,
+            timerPaused: appState.timerPaused,
+            soundEnabled: appState.soundEnabled,
+            certId: appState.certId
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in non-hosted previews
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+            if (!Array.isArray(appState.caseIndices) || appState.caseIndices.length !== 4) {
+              appState.caseIndices = [0, 0, 0, 0];
+            }
+            if (!appState.answers || typeof appState.answers !== 'object') {
+              appState.answers = {};
+            }
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+      if (!appState.certId) {
+        appState.certId = generateCertId();
+      }
+      isBootstrapped = true;
+    }
+
+    /* =========================================================================
+       TIMER & TELEMETRY
+       ========================================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(function() {
+        if (!appState.timerPaused && !isAllLevelsCompleted()) {
+          appState.elapsedSeconds += 1;
+          updateTimerDisplay();
+          if (appState.elapsedSeconds % 10 === 0) {
+            persistState();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('stat-timer');
+      if (el) el.textContent = formatTime(appState.elapsedSeconds);
+      const st = document.getElementById('stat-timer-state');
+      if (st) {
+        if (isAllLevelsCompleted()) {
+          st.textContent = 'Финальное время зафиксировано';
+        } else {
+          st.textContent = appState.timerPaused ? 'На паузе' : 'Отсчет активен';
+        }
+      }
+    }
+
+    function toggleTimerPause() {
+      sfxClick();
+      appState.timerPaused = !appState.timerPaused;
+      const btnLabel = document.getElementById('timer-btn-label');
+      if (btnLabel) btnLabel.textContent = appState.timerPaused ? 'Продолжить' : 'Пауза';
+      updateTimerDisplay();
+      persistState();
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      if (appState.soundEnabled) sfxClick();
+      updateSoundButton();
+      persistState();
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('btn-sound');
+      const label = document.getElementById('sound-label');
+      if (btn) btn.setAttribute('aria-pressed', appState.soundEnabled ? 'true' : 'false');
+      if (label) label.textContent = appState.soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
+    }
+
+    function handleNameInput(val) {
+      appState.userName = val;
+      if (appState.activeView === 4) {
+        renderCertificateView();
+      }
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        sfxClick();
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = 'Подтвердить сброс?';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            const sp = btn.querySelector('span');
+            if (sp) sp.textContent = 'Сбросить';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      const sp = btn.querySelector('span');
+      if (sp) sp.textContent = 'Сбросить';
+
+      const keepName = appState.userName;
+      const keepSound = appState.soundEnabled;
+      appState = cloneState(DEFAULT_STATE);
+      appState.userName = keepName;
+      appState.soundEnabled = keepSound;
+      appState.certId = generateCertId();
+      sfxClick();
+      renderAll();
+      persistState();
+    }
+
+    /* =========================================================================
+       PROGRESS & SCORE CALCULATIONS
+       ========================================================================= */
+    function getLevelStats(levelIdx) {
+      const lvl = LEVELS[levelIdx];
+      let answered = 0;
+      let correct = 0;
+      let points = 0;
+      for (let i = 0; i < lvl.cases.length; i++) {
+        const c = lvl.cases[i];
+        const ans = appState.answers[c.id];
+        if (ans) {
+          answered += 1;
+          if (ans.isCorrect) correct += 1;
+          points += ans.points || 0;
+        }
+      }
+      return {
+        total: lvl.cases.length,
+        answered: answered,
+        correct: correct,
+        points: points,
+        completed: answered === lvl.cases.length
+      };
+    }
+
+    function isAllLevelsCompleted() {
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (!getLevelStats(i).completed) return false;
+      }
+      return true;
+    }
+
+    function getTotalAccuracy() {
+      const keys = Object.keys(appState.answers);
+      if (keys.length === 0) return 0;
+      let right = 0;
+      for (let i = 0; i < keys.length; i++) {
+        if (appState.answers[keys[i]].isCorrect) right += 1;
+      }
+      return Math.round((right / keys.length) * 100);
+    }
+
+    function recordAnswer(caseObj, isCorrect, summaryText) {
+      if (appState.answers[caseObj.id]) return; // Already answered
+      const pts = isCorrect ? 50 : 0;
+      appState.answers[caseObj.id] = {
+        isCorrect: isCorrect,
+        points: pts,
+        choiceSummary: summaryText
+      };
+      if (isCorrect) {
+        appState.score += pts;
+        appState.streak += 1;
+        sfxCorrect();
+      } else {
+        appState.streak = 0;
+        sfxWrong();
+      }
+
+      if (isAllLevelsCompleted() && !appState.bonusClaimed) {
+        appState.bonusClaimed = true;
+        appState.score += 50;
+        sfxLevelComplete();
+      } else if (getLevelStats(appState.activeView).completed) {
+        setTimeout(function() { sfxLevelComplete(); }, 240);
+      }
+
+      updateTelemetryUI();
+      renderCurrentView();
+      persistState();
+    }
+
+    function updateTelemetryUI() {
+      const scoreEl = document.getElementById('stat-score');
+      if (scoreEl) scoreEl.textContent = String(appState.score);
+
+      const accEl = document.getElementById('stat-accuracy');
+      if (accEl) {
+        accEl.textContent = `Точность: ${getTotalAccuracy()}% · Серия: ${appState.streak}`;
+      }
+
+      let doneLevels = 0;
+      const segsEl = document.getElementById('progress-segments');
+      const segDivs = segsEl ? segsEl.children : [];
+
+      for (let i = 0; i < LEVELS.length; i++) {
+        const st = getLevelStats(i);
+        if (st.completed) doneLevels += 1;
+
+        const tab = document.getElementById('tab-' + i);
+        const tabStatus = document.getElementById('tab-status-' + i);
+        if (tabStatus) tabStatus.textContent = `${st.answered}/${st.total}`;
+        if (tab) {
+          tab.classList.toggle('is-active', appState.activeView === i);
+          tab.classList.toggle('is-complete', st.completed);
+        }
+        if (segDivs[i]) {
+          segDivs[i].classList.remove('done', 'active');
+          if (st.completed) segDivs[i].classList.add('done');
+          else if (appState.activeView === i) segDivs[i].classList.add('active');
+        }
+      }
+
+      const certTab = document.getElementById('tab-4');
+      const certTabStatus = document.getElementById('tab-status-4');
+      if (certTab) {
+        certTab.classList.toggle('is-active', appState.activeView === 4);
+        certTab.classList.toggle('is-complete', isAllLevelsCompleted());
+      }
+      if (certTabStatus) {
+        certTabStatus.textContent = isAllLevelsCompleted() ? 'Готов' : 'В процессе';
+      }
+
+      const progEl = document.getElementById('stat-progress');
+      if (progEl) progEl.textContent = `${doneLevels} / 4`;
+
+      const nameInput = document.getElementById('input-participant');
+      if (nameInput && nameInput.value !== appState.userName) {
+        nameInput.value = appState.userName;
+      }
+
+      updateTimerDisplay();
+      updateSoundButton();
+    }
+
+    /* =========================================================================
+       NAVIGATION & VIEW SWITCHING
+       ========================================================================= */
+    function switchView(viewIdx) {
+      sfxClick();
+      appState.activeView = viewIdx;
+      renderAll();
+      persistState();
+    }
+
+    function selectCase(levelIdx, caseIdx) {
+      sfxClick();
+      appState.caseIndices[levelIdx] = caseIdx;
+      renderCurrentView();
+      persistState();
+    }
+
+    function nextStepInLevel() {
+      sfxClick();
+      const lvlIdx = appState.activeView;
+      const lvl = LEVELS[lvlIdx];
+      const cur = appState.caseIndices[lvlIdx];
+      if (cur < lvl.cases.length - 1) {
+        appState.caseIndices[lvlIdx] = cur + 1;
+        renderCurrentView();
+      } else if (lvlIdx < LEVELS.length - 1) {
+        appState.activeView = lvlIdx + 1;
+        renderAll();
+      } else {
+        appState.activeView = 4;
+        renderAll();
+      }
+      persistState();
+    }
+
+    /* =========================================================================
+       LEVEL INTERACTION HANDLERS (ALL HOISTED FUNCTIONS)
+       ========================================================================= */
+    // Level 1 & Simple Choice
+    function answerChoiceCase(optionId) {
+      const lvl = LEVELS[appState.activeView];
+      const c = lvl.cases[appState.caseIndices[appState.activeView]];
+      if (!c || appState.answers[c.id]) return;
+      const chosen = c.options.find(function(o) { return o.id === optionId; });
+      const isCorrect = optionId === c.correct;
+      recordAnswer(c, isCorrect, chosen ? chosen.title : optionId);
+    }
+
+    // Level 1 Builder Case 1.4
+    function submitBuilderCase() {
+      const lvl = LEVELS[appState.activeView];
+      const c = lvl.cases[appState.caseIndices[appState.activeView]];
+      if (!c || appState.answers[c.id]) return;
+
+      let allChosen = true;
+      let allRight = true;
+      const summaryParts = [];
+
+      for (let i = 0; i < c.fields.length; i++) {
+        const f = c.fields[i];
+        const sel = document.getElementById('builder-' + f.id);
+        const val = sel ? sel.value : '';
+        if (!val) {
+          allChosen = false;
+        }
+        if (val !== f.correct) {
+          allRight = false;
+        }
+        const opt = f.options.find(function(o) { return o.value === val; });
+        if (opt) summaryParts.push(opt.label);
+      }
+
+      const stageEl = document.getElementById('level-stage');
+      const msgEl = stageEl ? stageEl.querySelector('[data-role="inline-error"]') : null;
+      if (!allChosen) {
+        sfxWrong();
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.textContent = 'Выберите все три параметра формулы прикладного бакалавриата перед проверкой.';
+        }
+        return;
+      }
+      if (msgEl) msgEl.style.display = 'none';
+
+      recordAnswer(c, allRight, summaryParts.join(' · '));
+    }
+
+    // Level 2 Subgroup Stepper & Limit
+    function changeTempSubgroups(delta) {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { groups: 1, limit: 15 };
+      const next = Math.max(c.minGroups, Math.min(c.maxGroups, temp.groups + delta));
+      temp.groups = next;
+      appState.tempSelection[c.id] = temp;
+      renderCurrentView();
+    }
+
+    function changeTempLimit(val) {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { groups: 1, limit: 15 };
+      temp.limit = parseInt(val, 10);
+      appState.tempSelection[c.id] = temp;
+      renderCurrentView();
+    }
+
+    function submitSubgroupsCase() {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      const temp = appState.tempSelection[c.id] || { groups: 1, limit: 15 };
+      const isCorrect = temp.groups === c.correctGroups && temp.limit === c.correctLimit;
+      recordAnswer(c, isCorrect, `${temp.groups} подгрупп(ы), лимит ≤ ${temp.limit} чел.`);
+    }
+
+    // Level 2 Norm Pair (Case 2.3)
+    function setTempNormPair(key, val) {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { a: 45, b: 24 };
+      temp[key] = parseInt(val, 10);
+      appState.tempSelection[c.id] = temp;
+    }
+
+    function submitNormPairCase() {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      const stageEl = document.getElementById('level-stage');
+      const selA = stageEl ? stageEl.querySelector('[data-role="norm-a"]') : null;
+      const selB = stageEl ? stageEl.querySelector('[data-role="norm-b"]') : null;
+      const valA = selA ? parseInt(selA.value, 10) : 0;
+      const valB = selB ? parseInt(selB.value, 10) : 0;
+      const isCorrect = valA === c.fieldA.correct && valB === c.fieldB.correct;
+      recordAnswer(c, isCorrect, `${valA} мин. / ${valB} ч в 1 кредите`);
+    }
+
+    // Level 2 Choice + Number (Case 2.4)
+    function selectChoiceWithNum(optId) {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { opt: '', num: 54 };
+      temp.opt = optId;
+      appState.tempSelection[c.id] = temp;
+      renderCurrentView();
+    }
+
+    function submitChoiceWithNum() {
+      const lvl = LEVELS[1];
+      const c = lvl.cases[appState.caseIndices[1]];
+      if (!c || appState.answers[c.id]) return;
+      const temp = appState.tempSelection[c.id] || { opt: '', num: 54 };
+      const stageEl = document.getElementById('level-stage');
+      const numSel = stageEl ? stageEl.querySelector('[data-role="choice-num"]') : null;
+      const numVal = numSel ? parseInt(numSel.value, 10) : temp.num;
+
+      const msgEl = stageEl ? stageEl.querySelector('[data-role="inline-error"]') : null;
+      if (!temp.opt) {
+        sfxWrong();
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.textContent = 'Выберите, кто определяет продолжительность каникул и академических периодов.';
+        }
+        return;
+      }
+      if (msgEl) msgEl.style.display = 'none';
+
+      const chosenOpt = c.options.find(function(o) { return o.id === temp.opt; });
+      const isCorrect = temp.opt === c.correctOption && numVal === c.correctNum;
+      recordAnswer(c, isCorrect, `${chosenOpt ? chosenOpt.title : ''} · макс. ${numVal} ч/нед`);
+    }
+
+    // Level 3 Compliance Audit
+    function selectAuditVerdict(verdict) {
+      const lvl = LEVELS[2];
+      const c = lvl.cases[appState.caseIndices[2]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { verdict: '', reason: '' };
+      temp.verdict = verdict;
+      appState.tempSelection[c.id] = temp;
+      renderCurrentView();
+    }
+
+    function selectAuditReason(reasonId) {
+      const lvl = LEVELS[2];
+      const c = lvl.cases[appState.caseIndices[2]];
+      if (!c || appState.answers[c.id]) return;
+      sfxClick();
+      const temp = appState.tempSelection[c.id] || { verdict: '', reason: '' };
+      temp.reason = reasonId;
+      appState.tempSelection[c.id] = temp;
+      renderCurrentView();
+    }
+
+    function submitAuditCase() {
+      const lvl = LEVELS[2];
+      const c = lvl.cases[appState.caseIndices[2]];
+      if (!c || appState.answers[c.id]) return;
+      const temp = appState.tempSelection[c.id] || { verdict: '', reason: '' };
+      const stageEl = document.getElementById('level-stage');
+      const msgEl = stageEl ? stageEl.querySelector('[data-role="inline-error"]') : null;
+      if (!temp.verdict || !temp.reason) {
+        sfxWrong();
+        if (msgEl) {
+          msgEl.style.display = 'block';
+          msgEl.textContent = 'Укажите оба элемента резолюции: вердикт («Законно» или «Нарушение») и правовое основание.';
+        }
+        return;
+      }
+      if (msgEl) msgEl.style.display = 'none';
+      const isCorrect = temp.verdict === c.correctVerdict && temp.reason === c.correctReason;
+      const verdictText = temp.verdict === 'valid' ? 'Законно' : 'Нарушение';
+      recordAnswer(c, isCorrect, `Резолюция: ${verdictText}`);
+    }
+
+    // Level 4 Admissions Sorting
+    function assignApplicantBin(binId) {
+      const lvl = LEVELS[3];
+      const c = lvl.cases[appState.caseIndices[3]];
+      if (!c || appState.answers[c.id]) return;
+      const binObj = lvl.bins.find(function(b) { return b.id === binId; });
+      const isCorrect = binId === c.correctBin;
+      recordAnswer(c, isCorrect, binObj ? binObj.name : binId);
+    }
+
+    /* =========================================================================
+       RENDERERS
+       ========================================================================= */
+    function renderAll() {
+      updateTelemetryUI();
+      const workspace = document.getElementById('main-workspace');
+      const certView = document.getElementById('certificate-view');
+
+      if (appState.activeView === 4) {
+        if (workspace) workspace.style.display = 'none';
+        if (certView) certView.style.display = 'flex';
+        renderCertificateView();
+      } else {
+        if (workspace) workspace.style.display = 'grid';
+        if (certView) certView.style.display = 'none';
+        renderCurrentView();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderCurrentView() {
+      const lvlIdx = appState.activeView;
+      if (lvlIdx < 0 || lvlIdx > 3) return;
+      const lvl = LEVELS[lvlIdx];
+      const caseIdx = appState.caseIndices[lvlIdx];
+      const c = lvl.cases[caseIdx];
+      const stage = document.getElementById('level-stage');
+      const aside = document.getElementById('level-aside');
+      if (!stage || !aside || !c) return;
+
+      const ans = appState.answers[c.id];
+      const st = getLevelStats(lvlIdx);
+
+      // Build case stepper dots
+      let dotsHtml = '';
+      for (let i = 0; i < lvl.cases.length; i++) {
+        const item = lvl.cases[i];
+        const itemAns = appState.answers[item.id];
+        let cls = 'case-dot';
+        if (i === caseIdx) cls += ' is-current';
+        else if (itemAns && itemAns.isCorrect) cls += ' is-correct';
+        else if (itemAns && !itemAns.isCorrect) cls += ' is-wrong';
+        dotsHtml += `<button type="button" class="${cls}" onclick="selectCase(${lvlIdx}, ${i})" title="Задание ${i + 1}">${i + 1}</button>`;
+      }
+
+      let interactiveHtml = '';
+
+      if (c.type === 'choice') {
+        interactiveHtml = renderChoiceBody(c, ans);
+      } else if (c.type === 'builder') {
+        interactiveHtml = renderBuilderBody(c, ans);
+      } else if (c.type === 'subgroups') {
+        interactiveHtml = renderSubgroupsBody(c, ans);
+      } else if (c.type === 'norm_pair') {
+        interactiveHtml = renderNormPairBody(c, ans);
+      } else if (c.type === 'choice_with_num') {
+        interactiveHtml = renderChoiceWithNumBody(c, ans);
+      } else if (c.type === 'audit') {
+        interactiveHtml = renderAuditBody(c, ans);
+      } else if (lvlIdx === 3) {
+        interactiveHtml = renderAdmissionsBody(lvl, c, ans);
+      }
+
+      // Legal feedback block
+      let feedbackHtml = '';
+      if (ans) {
+        const fbClass = ans.isCorrect ? 'feedback-box is-success' : 'feedback-box is-error';
+        const fbTitle = ans.isCorrect ? 'Верное правовое решение (+50 баллов)' : 'Ошибка квалификации (0 баллов)';
+        feedbackHtml = `
+          <div class="${fbClass}">
+            <div class="feedback-head">
+              <span>${fbTitle}</span>
+              <span class="feedback-law">${c.lawRef}</span>
+            </div>
+            <p class="case-text">${c.explanation}</p>
+          </div>
+        `;
+      }
+
+      // Stage footer action
+      let nextBtnLabel = 'Следующий кейс';
+      if (caseIdx === lvl.cases.length - 1) {
+        nextBtnLabel = lvlIdx < 3 ? `Перейти к Уровню 0${lvlIdx + 2}` : 'Открыть сертификат готовности';
+      }
+      const nextBtnHtml = ans
+        ? `<button type="button" class="btn" onclick="nextStepInLevel()"><span>${nextBtnLabel}</span><i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></button>`
+        : `<span class="figure-sub">Выберите ответ для проверки и получения ссылки на норму права</span>`;
+
+      stage.innerHTML = `
+        <div class="stage-header">
+          <span class="stage-kicker">Уровень ${lvl.num} · ${lvl.title} · ${c.code}</span>
+          <div class="case-dots" role="group" aria-label="Задания уровня">${dotsHtml}</div>
+        </div>
+        <h2 class="stage-title">${c.title}</h2>
+        <div class="case-dossier">
+          <div class="case-dossier-meta">
+            <span class="tag-chip">${c.tag}</span>
+            <span>Выполнено в уровне: ${st.answered} из ${st.total}</span>
+          </div>
+          <p class="case-text">${c.prompt}</p>
+        </div>
+        ${interactiveHtml}
+        <div class="inline-notice" data-role="inline-error" style="display: none;"></div>
+        ${feedbackHtml}
+        <div class="stage-footer">
+          <span class="figure-sub">Набрано в этом уровне: <strong>${st.points}</strong> баллов</span>
+          ${nextBtnHtml}
+        </div>
+      `;
+
+      // Render Right Aside (Mission, Legal Reference, Case Log)
+      let lawsHtml = '';
+      for (let i = 0; i < lvl.laws.length; i++) {
+        lawsHtml += `
+          <li class="law-item">
+            <span class="law-item-ref">${lvl.laws[i].ref}</span>
+            <span>${lvl.laws[i].text}</span>
+          </li>
+        `;
+      }
+
+      let logHtml = '';
+      for (let i = 0; i < lvl.cases.length; i++) {
+        const lc = lvl.cases[i];
+        const la = appState.answers[lc.id];
+        let badge = `<span class="figure-sub">Ожидает</span>`;
+        if (la) {
+          badge = la.isCorrect
+            ? `<span class="log-badge-ok">+50 б.</span>`
+            : `<span class="log-badge-err">0 б.</span>`;
+        }
+        logHtml += `
+          <div class="log-row">
+            <span>${lc.code}: ${lc.title}</span>
+            ${badge}
+          </div>
+        `;
+      }
+
+      aside.innerHTML = `
+        <div>
+          <span class="index-num">Задача уровня ${lvl.num}</span>
+          <h3 class="aside-heading">${lvl.subtitle}</h3>
+          <p class="figure-sub" style="margin-top: var(--space-xs); line-height: 1.5;">${lvl.mission}</p>
+        </div>
+        <div>
+          <span class="index-num" style="display:block; margin-bottom: var(--space-sm);">Нормативная опора</span>
+          <ul class="law-list">${lawsHtml}</ul>
+        </div>
+        <div>
+          <span class="index-num" style="display:block; margin-bottom: var(--space-sm);">Журнал решений</span>
+          <div class="log-list">${logHtml}</div>
+        </div>
+      `;
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderChoiceBody(c, ans) {
+      let html = '<div class="options-grid">';
+      for (let i = 0; i < c.options.length; i++) {
+        const opt = c.options[i];
+        let cls = 'option-card';
+        if (ans) {
+          if (opt.id === c.correct) cls += ' is-correct';
+          else if (ans.choiceSummary === opt.title) cls += ' is-wrong';
+        }
+        html += `
+          <button type="button" class="${cls}" onclick="answerChoiceCase('${opt.id}')" ${ans ? 'disabled' : ''}>
+            <span class="option-title">${opt.title}</span>
+            <span class="option-desc">${opt.desc}</span>
+          </button>
+        `;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderBuilderBody(c, ans) {
+      let html = '<div class="builder-grid">';
+      for (let i = 0; i < c.fields.length; i++) {
+        const f = c.fields[i];
+        let optsHtml = '';
+        for (let j = 0; j < f.options.length; j++) {
+          const o = f.options[j];
+          const selectedAttr = (ans && o.value === f.correct) ? 'selected' : '';
+          optsHtml += `<option value="${o.value}" ${selectedAttr}>${o.label}</option>`;
+        }
+        html += `
+          <div class="field-group">
+            <label class="field-label" for="builder-${f.id}">${f.label}</label>
+            <select id="builder-${f.id}" class="select-input" ${ans ? 'disabled' : ''}>
+              ${optsHtml}
+            </select>
+          </div>
+        `;
+      }
+      html += '</div>';
+      if (!ans) {
+        html += `
+          <div>
+            <button type="button" class="btn" onclick="submitBuilderCase()">
+              <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+              <span>Проверить формулу статуса</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderSubgroupsBody(c, ans) {
+      const temp = appState.tempSelection[c.id] || { groups: 1, limit: 15 };
+      const groupsCount = ans ? c.correctGroups : temp.groups;
+      const limitVal = ans ? c.correctLimit : temp.limit;
+
+      // Distribute students across groups visually
+      const baseSize = Math.floor(c.totalStudents / groupsCount);
+      const rem = c.totalStudents % groupsCount;
+      let boxesHtml = '';
+      for (let g = 0; g < groupsCount; g++) {
+        const count = baseSize + (g < rem ? 1 : 0);
+        const isOver = count > limitVal;
+        let dots = '';
+        for (let d = 0; d < count; d++) {
+          dots += '<span class="seat-dot" aria-hidden="true"></span>';
+        }
+        boxesHtml += `
+          <div class="subgroup-box ${isOver ? 'is-over' : ''}">
+            <span class="subgroup-title">Подгруппа ${g + 1}: ${count} чел. ${isOver ? '(превышен лимит!)' : '(норма)'}</span>
+            <div class="seats-wrap">${dots}</div>
+          </div>
+        `;
+      }
+
+      let limitOptsHtml = '';
+      for (let i = 0; i < c.limitOptions.length; i++) {
+        const val = c.limitOptions[i];
+        limitOptsHtml += `<option value="${val}" ${val === limitVal ? 'selected' : ''}>Не более ${val} человек</option>`;
+      }
+
+      let html = `
+        <div class="dispatcher-controls">
+          <div class="field-group">
+            <span class="field-label">Количество подгрупп (для ${c.totalStudents} чел.)</span>
+            <div class="stepper-box">
+              <button type="button" class="stepper-btn" onclick="changeTempSubgroups(-1)" aria-label="Уменьшить число подгрупп" ${ans ? 'disabled' : ''}>−</button>
+              <span class="stepper-val">${groupsCount}</span>
+              <button type="button" class="stepper-btn" onclick="changeTempSubgroups(1)" aria-label="Увеличить число подгрупп" ${ans ? 'disabled' : ''}>+</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="subgroup-limit-select">Предельный норматив Приказа № 385</label>
+            <select id="subgroup-limit-select" class="select-input" onchange="changeTempLimit(this.value)" ${ans ? 'disabled' : ''}>
+              ${limitOptsHtml}
+            </select>
+          </div>
+        </div>
+        <div class="room-viz">
+          <div class="room-viz-header">
+            <span>Схема распределения учебной группы (${c.totalStudents} обучающихся)</span>
+            <span>Лимит: ≤ ${limitVal} чел./подгруппа</span>
+          </div>
+          <div class="subgroups-preview">${boxesHtml}</div>
+        </div>
+      `;
+
+      if (!ans) {
+        html += `
+          <div>
+            <button type="button" class="btn" onclick="submitSubgroupsCase()">
+              <i data-lucide="calendar-check" width="16" height="16" aria-hidden="true"></i>
+              <span>Утвердить деление в расписании</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderNormPairBody(c, ans) {
+      const temp = appState.tempSelection[c.id] || { a: 40, b: 20 };
+      const valA = ans ? c.fieldA.correct : temp.a;
+      const valB = ans ? c.fieldB.correct : temp.b;
+
+      let optsA = '';
+      for (let i = 0; i < c.fieldA.options.length; i++) {
+        const v = c.fieldA.options[i];
+        optsA += `<option value="${v}" ${v === valA ? 'selected' : ''}>${v} минут</option>`;
+      }
+      let optsB = '';
+      for (let i = 0; i < c.fieldB.options.length; i++) {
+        const v = c.fieldB.options[i];
+        optsB += `<option value="${v}" ${v === valB ? 'selected' : ''}>${v} академических часа(ов)</option>`;
+      }
+
+      let html = `
+        <div class="dispatcher-controls">
+          <div class="field-group">
+            <label class="field-label" for="norm-select-a">${c.fieldA.label}</label>
+            <select id="norm-select-a" data-role="norm-a" class="select-input" onchange="setTempNormPair('a', this.value)" ${ans ? 'disabled' : ''}>
+              ${optsA}
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="norm-select-b">${c.fieldB.label}</label>
+            <select id="norm-select-b" data-role="norm-b" class="select-input" onchange="setTempNormPair('b', this.value)" ${ans ? 'disabled' : ''}>
+              ${optsB}
+            </select>
+          </div>
+        </div>
+      `;
+
+      if (!ans) {
+        html += `
+          <div>
+            <button type="button" class="btn" onclick="submitNormPairCase()">
+              <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+              <span>Зафиксировать нормативы</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderChoiceWithNumBody(c, ans) {
+      const temp = appState.tempSelection[c.id] || { opt: '', num: 48 };
+      const activeOpt = ans ? c.correctOption : temp.opt;
+      const activeNum = ans ? c.correctNum : temp.num;
+
+      let optsHtml = '<div class="options-grid">';
+      for (let i = 0; i < c.options.length; i++) {
+        const o = c.options[i];
+        let cls = 'option-card';
+        if (ans) {
+          if (o.id === c.correctOption) cls += ' is-correct';
+        } else if (activeOpt === o.id) {
+          cls += ' is-selected';
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" onclick="selectChoiceWithNum('${o.id}')" ${ans ? 'disabled' : ''}>
+            <span class="option-title">${o.title}</span>
+            <span class="option-desc">${o.desc}</span>
+          </button>
+        `;
+      }
+      optsHtml += '</div>';
+
+      let numOptsHtml = '';
+      for (let i = 0; i < c.numOptions.length; i++) {
+        const v = c.numOptions[i];
+        numOptsHtml += `<option value="${v}" ${v === activeNum ? 'selected' : ''}>Не более ${v} часов в неделю</option>`;
+      }
+
+      let html = `
+        ${optsHtml}
+        <div class="field-group" style="max-width: 340px;">
+          <label class="field-label" for="choice-num-select">${c.numLabel}</label>
+          <select id="choice-num-select" data-role="choice-num" class="select-input" ${ans ? 'disabled' : ''}>
+            ${numOptsHtml}
+          </select>
+        </div>
+      `;
+
+      if (!ans) {
+        html += `
+          <div>
+            <button type="button" class="btn" onclick="submitChoiceWithNum()">
+              <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+              <span>Проверить график и нагрузку</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderAuditBody(c, ans) {
+      const temp = appState.tempSelection[c.id] || { verdict: '', reason: '' };
+      const curVerdict = ans ? c.correctVerdict : temp.verdict;
+      const curReason = ans ? c.correctReason : temp.reason;
+
+      let stampHtml = `<span class="doc-stamp">НА ЭКСПЕРТИЗЕ</span>`;
+      if (ans) {
+        stampHtml = c.correctVerdict === 'valid'
+          ? `<span class="doc-stamp doc-stamp--ok">ОДОБРЕНО (ЗАКОННО)</span>`
+          : `<span class="doc-stamp doc-stamp--bad">ОТКЛОНЕНО (НАРУШЕНИЕ)</span>`;
+      }
+
+      let reasonsHtml = '<div class="options-grid" style="grid-template-columns: 1fr;">';
+      for (let i = 0; i < c.reasons.length; i++) {
+        const r = c.reasons[i];
+        let cls = 'option-card';
+        if (ans) {
+          if (r.id === c.correctReason) cls += ' is-correct';
+        } else if (curReason === r.id) {
+          cls += ' is-selected';
+        }
+        reasonsHtml += `
+          <button type="button" class="${cls}" onclick="selectAuditReason('${r.id}')" ${ans ? 'disabled' : ''}>
+            <span class="option-desc" style="color: var(--on-surface); font-weight: 500;">${r.text}</span>
+          </button>
+        `;
+      }
+      reasonsHtml += '</div>';
+
+      const validCls = 'option-card' + (ans && c.correctVerdict === 'valid' ? ' is-correct' : (curVerdict === 'valid' ? ' is-selected' : ''));
+      const violCls = 'option-card' + (ans && c.correctVerdict === 'violation' ? ' is-correct' : (curVerdict === 'violation' ? ' is-selected' : ''));
+
+      let html = `
+        <div class="doc-sheet">
+          <div class="doc-sheet-head">
+            <div>
+              <span class="index-num">Документ для проверки</span>
+              <h3 style="margin: var(--space-xs) 0 0; font-size: 1.05rem;">${c.docTitle}</h3>
+            </div>
+            ${stampHtml}
+          </div>
+          <p class="case-text">${c.docText}</p>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Шаг 1. Вынесите вердикт</span>
+          <div class="verdict-row">
+            <button type="button" class="${validCls}" onclick="selectAuditVerdict('valid')" ${ans ? 'disabled' : ''}>
+              <span class="option-title">Одобрить (Законно)</span>
+              <span class="option-desc">Приказ или нагрузка соответствует законодательству РК</span>
+            </button>
+            <button type="button" class="${violCls}" onclick="selectAuditVerdict('violation')" ${ans ? 'disabled' : ''}>
+              <span class="option-title">Заблокировать (Нарушение)</span>
+              <span class="option-desc">Выявлено противоречие нормам права</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Шаг 2. Выберите правовое обоснование</span>
+          ${reasonsHtml}
+        </div>
+      `;
+
+      if (!ans) {
+        html += `
+          <div>
+            <button type="button" class="btn" onclick="submitAuditCase()">
+              <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+              <span>Поставить резолюцию на документ</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function renderAdmissionsBody(lvl, c, ans) {
+      let binsHtml = '<div class="bins-grid">';
+      for (let i = 0; i < lvl.bins.length; i++) {
+        const b = lvl.bins[i];
+        let cls = 'bin-btn';
+        if (ans) {
+          if (b.id === c.correctBin) cls += ' is-correct';
+          else if (ans.choiceSummary === b.name) cls += ' is-wrong';
+        }
+        binsHtml += `
+          <button type="button" class="${cls}" onclick="assignApplicantBin('${b.id}')" ${ans ? 'disabled' : ''}>
+            <span class="bin-code">${b.code}</span>
+            <span class="bin-name">${b.name}</span>
+            <span class="bin-hint">${b.hint}</span>
+          </button>
+        `;
+      }
+      binsHtml += '</div>';
+      return `
+        <div class="field-group">
+          <span class="field-label">Направьте личное дело в соответствующий поток приемной комиссии:</span>
+          ${binsHtml}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       CERTIFICATE RENDERING & EXPORT
+       ========================================================================= */
+    function getReadinessStatus() {
+      const done = isAllLevelsCompleted();
+      if (!done) return 'Обучение не завершено';
+      const acc = getTotalAccuracy();
+      if (acc >= 85) return 'Полная готовность к тестированию (с отличием)';
+      if (acc >= 65) return 'Готовность к тестированию подтверждена';
+      return 'Базовый проход — рекомендуется повторная тренировка';
+    }
+
+    function renderCertificateView() {
+      const container = document.getElementById('certificate-view');
+      if (!container) return;
+
+      const allDone = isAllLevelsCompleted();
+      const recipient = (appState.userName || '').trim() || 'Слушатель интенсива (День 3)';
+      const accuracy = getTotalAccuracy();
+      const statusText = getReadinessStatus();
+      const dateStr = new Date().toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      let rowsHtml = '';
+      for (let i = 0; i < LEVELS.length; i++) {
+        const st = getLevelStats(i);
+        rowsHtml += `
+          <tr>
+            <td>Уровень ${LEVELS[i].num}: ${LEVELS[i].title}</td>
+            <td class="num">${st.correct} / ${st.total}</td>
+            <td class="num">${st.points} б.</td>
+            <td class="num">${st.completed ? 'Завершен' : 'В работе'}</td>
+          </tr>
+        `;
+      }
+
+      const pendingBanner = !allDone ? `
+        <div class="inline-notice no-print">
+          <strong>Внимание:</strong> пройдены еще не все задания четырех уровней (${Object.keys(appState.answers).length} из 19). Завершите все 4 уровня, чтобы зафиксировать итоговый балл (включая +50 бонусных баллов за полный курс) и получить финальный статус готовности.
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        ${pendingBanner}
+        <article class="cert-paper" id="certificate-card">
+          <div class="cert-inner-frame">
+            <div class="cert-top">
+              <div>
+                <span class="dossier-pill">Свидетельство о подготовке</span>
+                <h2 class="cert-title">Сертификат о готовности к тестированию</h2>
+                <span class="dossier-meta">ID: ${appState.certId} · Дата выдачи: ${dateStr}</span>
+              </div>
+              <svg class="cert-seal" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="2" />
+                <circle cx="40" cy="40" r="29" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M26 41L36 51L55 31" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div>
+              <span class="figure-label">Настоящий сертификат подтверждает, что</span>
+              <div class="cert-recipient">${escapeHtml(recipient)}</div>
+              <p class="case-text" style="margin-top: var(--space-sm);">
+                прошел(а) практический правовой тренажер по теме Дня 3 Интенсива: «Типовые правила деятельности организаций ТиПО и послесреднего образования (Приказ МП РК № 385, Закон РК «Об образовании» ст. 20, 26, 32, 33, 44, Закон РК «О статусе педагога» ст. 8)».
+              </p>
+            </div>
+
+            <div class="cert-metrics">
+              <div class="cert-metric">
+                <span class="figure-label">Итоговый балл</span>
+                <div class="figure-value" style="font-size: 1.4rem;">${appState.score} / 1000</div>
+              </div>
+              <div class="cert-metric">
+                <span class="figure-label">Точность ответов</span>
+                <div class="figure-value" style="font-size: 1.4rem;">${accuracy}%</div>
+              </div>
+              <div class="cert-metric">
+                <span class="figure-label">Затраченное время</span>
+                <div class="figure-value" style="font-size: 1.4rem;">${formatTime(appState.elapsedSeconds)}</div>
+              </div>
+              <div class="cert-metric">
+                <span class="figure-label">Заключение</span>
+                <div style="font-weight: 700; font-size: 0.9375rem; color: var(--secondary); margin-top: var(--space-xs);">${statusText}</div>
+              </div>
+            </div>
+
+            <table class="cert-table">
+              <thead>
+                <tr>
+                  <th>Модуль тренажера</th>
+                  <th class="num">Верные кейсы</th>
+                  <th class="num">Баллы</th>
+                  <th class="num">Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr>
+                  <td>Бонус за прохождение всех 4 уровней</td>
+                  <td class="num">—</td>
+                  <td class="num">${appState.bonusClaimed ? '50 б.' : '0 б.'}</td>
+                  <td class="num">${appState.bonusClaimed ? 'Начислен' : 'Ожидает'}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="stage-footer no-print">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn" onclick="downloadCertificate()">
+                  <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+                  <span>Скачать выписку (TXT)</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="printCertificate()">
+                  <i data-lucide="printer" width="16" height="16" aria-hidden="true"></i>
+                  <span>Распечатать сертификат</span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="switchView(0)">
+                <span>Вернуться к уровням</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function downloadCertificate() {
+      sfxClick();
+      const recipient = (appState.userName || '').trim() || 'Слушатель интенсива (День 3)';
+      const dateStr = new Date().toLocaleDateString('ru-RU');
+      const lines = [
+        'СЕРТИФИКАТ О ГОТОВНОСТИ К ТЕСТИРОВАНИЮ',
+        '=======================================',
+        `Номер документа: ${appState.certId}`,
+        `Дата: ${dateStr}`,
+        `Участник: ${recipient}`,
+        `Тема: День 3 Интенсива — ТиПО и послесреднее образование (Приказ МП РК № 385, Закон Об образовании, Закон О статусе педагога)`,
+        '',
+        `Итоговый счет: ${appState.score} / 1000 баллов`,
+        `Точность: ${getTotalAccuracy()}%`,
+        `Время выполнения: ${formatTime(appState.elapsedSeconds)}`,
+        `Заключение: ${getReadinessStatus()}`,
+        '',
+        'Детализация по уровням:'
+      ];
+      for (let i = 0; i < LEVELS.length; i++) {
+        const st = getLevelStats(i);
+        lines.push(`- Уровень ${LEVELS[i].num} (${LEVELS[i].title}): ${st.correct}/${st.total} верных, ${st.points} б.`);
+      }
+      lines.push(`- Бонус за полное прохождение: ${appState.bonusClaimed ? '50' : '0'} б.`);
+
+      const txtContent = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: txtContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: `certificate_${appState.certId}.txt`
+        });
+      }
+    }
+
+    function printCertificate() {
+      sfxClick();
+      window.print();
+    }
+
+    /* =========================================================================
+       BOOTSTRAP
+       ========================================================================= */
+    async function initApp() {
+      await loadInitialState();
+      renderAll();
+      startTimerLoop();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

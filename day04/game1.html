@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labor Law RK Arcade: Блок 1 (Дни 1–4)</title>
+  <style>
+    :root {
+      --bg: #16181f;
+      --surface: #1e222d;
+      --surface-light: #262b3a;
+      --neu-shadow-dark: #0f1015;
+      --neu-shadow-light: #252a38;
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-gold: #ffb703;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* Neumorphic mixins */
+    .neu-box {
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: 8px 8px 18px var(--neu-shadow-dark),
+                  -8px -8px 18px var(--neu-shadow-light);
+    }
+
+    .neu-box-inset {
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: inset 5px 5px 10px var(--neu-shadow-dark),
+                  inset -5px -5px 10px var(--neu-shadow-light);
+    }
+
+    .neu-btn {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 6px 6px 14px var(--neu-shadow-dark),
+                  -6px -6px 14px var(--neu-shadow-light);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .neu-btn:hover:not(:disabled) {
+      color: var(--accent-cyan);
+      transform: translateY(-2px);
+      box-shadow: 8px 8px 18px var(--neu-shadow-dark),
+                  -8px -8px 18px var(--neu-shadow-light);
+    }
+
+    .neu-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 4px 4px 8px var(--neu-shadow-dark),
+                  inset -4px -4px 8px var(--neu-shadow-light);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      padding: 24px;
+      position: relative;
+    }
+
+    /* Screen Management */
+    .screen {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header & Arcade Metrics */
+    .arcade-header {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-card {
+      padding: 10px 14px;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .metric-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .combo-badge {
+      color: var(--accent-gold);
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .combo-pulse {
+      animation: pulse 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    /* Progress & Timer Bars */
+    .bar-wrapper {
+      margin-bottom: 14px;
+    }
+
+    .bar-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.25s linear;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    }
+
+    .timer-fill {
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-gold));
+      transition: width 0.1s linear, background 0.3s;
+    }
+
+    .timer-warning {
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-red)) !important;
+    }
+
+    /* Question Box */
+    .question-card {
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .day-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 242, 254, 0.25);
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .opt-btn {
+      padding: 14px 18px;
+      font-size: 0.96rem;
+      text-align: left;
+      line-height: 1.4;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opt-prefix {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 12px;
+      flex-shrink: 0;
+      color: var(--accent-cyan);
+    }
+
+    .opt-btn.correct {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: var(--accent-green) !important;
+      color: #6ee7b7 !important;
+      box-shadow: inset 2px 2px 6px rgba(0,0,0,0.4), inset -2px -2px 6px rgba(16, 185, 129, 0.2);
+    }
+
+    .opt-btn.correct .opt-prefix {
+      background: var(--accent-green);
+      color: #042f2e;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.18) !important;
+      border-color: var(--accent-red) !important;
+      color: #fca5a5 !important;
+      box-shadow: inset 2px 2px 6px rgba(0,0,0,0.4), inset -2px -2px 6px rgba(239, 68, 68, 0.2);
+    }
+
+    .opt-btn.wrong .opt-prefix {
+      background: var(--accent-red);
+      color: #450a0a;
+    }
+
+    /* Law Explanation Box */
+    .feedback-box {
+      display: none;
+      padding: 18px;
+      border-radius: 14px;
+      background: #171b26;
+      border-left: 4px solid var(--accent-cyan);
+      margin-bottom: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.active {
+      display: block;
+    }
+
+    .feedback-box.status-correct {
+      border-left-color: var(--accent-green);
+    }
+
+    .feedback-box.status-wrong {
+      border-left-color: var(--accent-red);
+    }
+
+    .law-head {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .law-quote {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .law-article {
+      display: inline-block;
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+    }
+
+    /* Next Button */
+    .next-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      color: #0b1329;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0, 242, 254, 0.3);
+    }
+
+    .next-btn:hover {
+      box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+      color: #000;
+    }
+
+    /* Start Screen */
+    .hero-card {
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(0, 242, 254, 0.1);
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .rule-item {
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .rule-item b {
+      color: var(--accent-cyan);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .rule-item span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Results Screen */
+    .res-card {
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .rank-badge {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    .rank-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .rank-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .final-score-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    /* Topic Breakdown */
+    .breakdown-section {
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .breakdown-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .topic-row {
+      margin-bottom: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .arcade-header {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .final-score-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ЭКРАН 1: СТАРТ -->
+  <div id="screen-start" class="screen active">
+    <div class="hero-card neu-box">
+      <span class="hero-badge">Трудовое право РК • Интерактивный тренажер</span>
+      <h1 class="hero-title">Трудовой Кодекс РК: Блок 1</h1>
+      <p class="hero-desc">
+        Интенсивная аркадная викторина по первым 4 дням программы: основы, трудовой договор, испытательный срок, режим труда, отпуска, оплата и дисциплинарные меры.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-item neu-box-inset">
+          <b>⚡ 16 Вопросов</b>
+          <span>по 4 вопроса на каждый из 4 дней ТК РК</span>
+        </div>
+        <div class="rule-item neu-box-inset">
+          <b>⏱️ 20 Секунд</b>
+          <span>на каждый вопрос. Скорость дает бонус!</span>
+        </div>
+        <div class="rule-item neu-box-inset">
+          <b>🔥 Combo Streak</b>
+          <span>серия побед умножает твои очки до х2.0</span>
+        </div>
+        <div class="rule-item neu-box-inset">
+          <b>⚖️ Статьи ТК РК</b>
+          <span>детальный юридический разбор каждого хода</span>
+        </div>
+      </div>
+
+      <button class="neu-btn next-btn" onclick="game.start()">Начать аркаду ▶</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: ИГРА -->
+  <div id="screen-game" class="screen">
+    <!-- Верхняя панель аркады -->
+    <div class="arcade-header">
+      <div class="metric-card neu-box">
+        <div class="metric-title">Очки</div>
+        <div class="metric-val" id="hud-score">0</div>
+      </div>
+      <div class="metric-card neu-box">
+        <div class="metric-title">Комбо</div>
+        <div class="metric-val">
+          <span id="hud-combo" class="combo-badge">x1.0</span>
+        </div>
+      </div>
+      <div class="metric-card neu-box">
+        <div class="metric-title">Вопрос</div>
+        <div class="metric-val" id="hud-question">1/16</div>
+      </div>
+      <div class="metric-card neu-box">
+        <div class="metric-title">Таймер</div>
+        <div class="metric-val" id="hud-timer" style="color: var(--accent-gold);">20s</div>
+      </div>
+    </div>
+
+    <!-- Прогресс прохождения викторины -->
+    <div class="bar-wrapper">
+      <div class="bar-info">
+        <span>Общий прогресс</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="bar-track neu-box-inset">
+        <div class="bar-fill progress-fill" id="progress-bar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Таймер-бар текущего вопроса -->
+    <div class="bar-wrapper">
+      <div class="bar-track neu-box-inset" style="height: 6px;">
+        <div class="bar-fill timer-fill" id="timer-bar" style="width: 100%;"></div>
+      </div>
+    </div>
+
+    <!-- Карточка вопроса -->
+    <div class="question-card neu-box">
+      <div class="q-meta">
+        <span class="day-pill" id="q-day">День 1: Основы</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);" id="q-num">Вопрос 1 из 16</span>
+      </div>
+      <div class="q-text" id="q-text">Текст вопроса загружается...</div>
+    </div>
+
+    <!-- Варианты ответов -->
+    <div class="options-grid" id="options-box">
+      <!-- Генерируются в JS -->
+    </div>
+
+    <!-- Блок детального юридического комментария ТК РК -->
+    <div class="feedback-box" id="feedback-box">
+      <div class="law-head" id="feedback-head">
+        <span>✔ ВЕРНО!</span>
+      </div>
+      <div class="law-quote" id="feedback-quote">Цитата нормы...</div>
+      <div class="law-article" id="feedback-article">Статья 00 ТК РК</div>
+    </div>
+
+    <button class="neu-btn next-btn" id="btn-next" style="display: none;" onclick="game.nextQuestion()">Следующий вопрос ➔</button>
+  </div>
+
+  <!-- ЭКРАН 3: ФИНАЛ -->
+  <div id="screen-result" class="screen">
+    <div class="res-card neu-box">
+      <div class="rank-badge" id="res-badge">🏆</div>
+      <h2 class="rank-title" id="res-title">Главный эксперт по трудовому праву</h2>
+      <p class="rank-subtitle" id="res-subtitle">Вы продемонстрировали глубокие знания норм законодательства РК</p>
+
+      <div class="final-score-row">
+        <div class="metric-card neu-box-inset">
+          <div class="metric-title">Итоговые очки</div>
+          <div class="metric-val" id="res-score">0</div>
+        </div>
+        <div class="metric-card neu-box-inset">
+          <div class="metric-title">Точность ответов</div>
+          <div class="metric-val" id="res-accuracy">0%</div>
+        </div>
+        <div class="metric-card neu-box-inset">
+          <div class="metric-title">Макс. комбо-серия</div>
+          <div class="metric-val" id="res-maxcombo" style="color: var(--accent-gold);">0🔥</div>
+        </div>
+      </div>
+
+      <!-- Разбор по 4 тематическим дням программы -->
+      <div class="breakdown-section">
+        <h3 class="breakdown-title">Разбор результатов по дням программы:</h3>
+        
+        <div class="topic-row neu-box-inset">
+          <div class="topic-header">
+            <span>День 1: Основные принципы, субъекты и ЕСУТД</span>
+            <span id="day1-stat">0/4 (0%)</span>
+          </div>
+          <div class="bar-track neu-box" style="height: 6px;">
+            <div class="bar-fill progress-fill" id="day1-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="topic-row neu-box-inset">
+          <div class="topic-header">
+            <span>День 2: Трудовой договор, документы и испытательный срок</span>
+            <span id="day2-stat">0/4 (0%)</span>
+          </div>
+          <div class="bar-track neu-box" style="height: 6px;">
+            <div class="bar-fill progress-fill" id="day2-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="topic-row neu-box-inset">
+          <div class="topic-header">
+            <span>День 3: Рабочее время, сверхурочные и отпуска</span>
+            <span id="day3-stat">0/4 (0%)</span>
+          </div>
+          <div class="bar-track neu-box" style="height: 6px;">
+            <div class="bar-fill progress-fill" id="day3-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="topic-row neu-box-inset">
+          <div class="topic-header">
+            <span>День 4: Оплата труда, дисциплина и материальная ответственность</span>
+            <span id="day4-stat">0/4 (0%)</span>
+          </div>
+          <div class="bar-track neu-box" style="height: 6px;">
+            <div class="bar-fill progress-fill" id="day4-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="neu-btn next-btn" onclick="game.start()">Пройти еще раз ↺</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Генератор звуковых эффектов через встроенный Web Audio API (полный оффлайн)
+  const soundFX = {
+    ctx: null,
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+    },
+    playTone(freq, type, duration) {
+      try {
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      } catch (e) {}
+    },
+    correct() {
+      this.playTone(587.33, 'sine', 0.12);
+      setTimeout(() => this.playTone(880, 'sine', 0.25), 100);
+    },
+    wrong() {
+      this.playTone(220, 'triangle', 0.2);
+      setTimeout(() => this.playTone(146.83, 'triangle', 0.3), 120);
+    },
+    combo() {
+      this.playTone(659.25, 'sine', 0.1);
+      setTimeout(() => this.playTone(987.77, 'sine', 0.25), 80);
+    }
+  };
+
+  // БАЗА ВОПРОСОВ: 16 вопросов по Блоку 1 (по 4 на каждый день программы)
+  const quizQuestions = [
+    // --- ДЕНЬ 1: Основные положения, субъекты, принципы, ЕСУТД ---
+    {
+      day: 1,
+      dayTitle: "День 1: Основные положения и принципы",
+      q: "С какого возраста по общему правилу допускается самостоятельное заключение трудового договора гражданином в Республике Казахстан?",
+      opts: [
+        "С 14 лет (в любых отраслях)",
+        "С 15 лет (без согласия законных представителей)",
+        "С 16 лет",
+        "Исключительно с 18 лет (совершеннолетие)"
+      ],
+      correct: 2,
+      article: "Статья 31 Трудового кодекса РК",
+      quote: "«Заключение трудового договора допускается с гражданами, достигшими шестнадцатилетнего возраста». Лица с 15 и 14 лет могут привлекаться лишь при согласии родителей в свободное от учебы время без вреда для здоровья."
+    },
+    {
+      day: 1,
+      dayTitle: "День 1: Основные положения и принципы",
+      q: "Что из перечисленного НЕ считается дискриминацией в сфере труда согласно трудовому законодательству РК?",
+      opts: [
+        "Отказ в приеме на работу из-за возраста кандидата",
+        "Установление различий, обусловленных свойственными данному виду труда требованиями или особой заботой государства",
+        "Установление более низкой зарплаты сотруднице по признаку пола",
+        "Ограничение в трудовых правах по мотивам религиозных взглядов"
+      ],
+      correct: 1,
+      article: "Статья 6 Трудового кодекса РК",
+      quote: "«Не являются дискриминацией различия, исключения, предпочтения, а также ограничения, которые определяются свойственными данному виду труда требованиями либо обусловлены особой заботой государства о лицах, нуждающихся в повышенной социальной защите»."
+    },
+    {
+      day: 1,
+      dayTitle: "День 1: Основные положения и принципы",
+      q: "Какова обязанность работодателя касательно ЕСУТД (Единой системы учета трудовых договоров) при оформлении сотрудника?",
+      opts: [
+        "Регистрация в ЕСУТД является добровольной и осуществляется на усмотрение компании",
+        "Работодатель обязан вносить информацию о заключении и прекращении трудовых договоров в ЕСУТД",
+        "Вносить данные обязаны исключительно государственные учреждения",
+        "ЕСУТД заполняется только в случае возникновения судебного трудового спора"
+      ],
+      correct: 1,
+      article: "Статья 23 п. 2 пп. 27 Трудового кодекса РК",
+      quote: "Работодатель обязан «вносить информацию о заключении и прекращении с работником трудового договора, вносимых в него изменениях и (или) дополнениях в единую систему учета трудовых договоров в порядке, определенном уполномоченным органом»."
+    },
+    {
+      day: 1,
+      dayTitle: "День 1: Основные положения и принципы",
+      q: "С какими документами работодатель обязан ознакомить работника под роспись (или посредством ЭЦП) при приеме на работу?",
+      opts: [
+        "Только с размером оклада в устной форме",
+        "С правилами внутреннего трудового распорядка (ПВТР) и иными актами, имеющими прямое отношение к работе",
+        "С налоговой отчетностью и балансом предприятия за прошлый год",
+        "С персональными данными и размером зарплат коллег по отделу"
+      ],
+      correct: 1,
+      article: "Статья 23 п. 2 пп. 6 Трудового кодекса РК",
+      quote: "Работодатель обязан «знакомить работника с правилами внутреннего трудового распорядка, иными актами работодателя, имеющими непосредственное отношение к работе (трудовой функции) работника, и коллективным договором»."
+    },
+
+    // --- ДЕНЬ 2: Трудовой договор, испытательный срок, документы ---
+    {
+      day: 2,
+      dayTitle: "День 2: Трудовой договор и испытание",
+      q: "На какой минимальный срок по общему правилу может быть заключен трудовой договор определенного срока с работником?",
+      opts: [
+        "Не менее 6 месяцев",
+        "Не менее 1 года (за исключением замещения временно отсутствующего или сезонных работ)",
+        "Не менее 3 лет",
+        "Срок определяется исключительно работодателем без минимального порога"
+      ],
+      correct: 1,
+      article: "Статья 30 п. 1 пп. 2 Трудового кодекса РК",
+      quote: "Трудовой договор заключается «на определенный срок не менее одного года, кроме случаев замещения временно отсутствующего работника, выполнения определенной работы, сезонной работы или в пределах срока разрешения на привлечение иностранной рабочей силы»."
+    },
+    {
+      day: 2,
+      dayTitle: "День 2: Трудовой договор и испытание",
+      q: "Какова предельная продолжительность испытательного срока по общему правилу для рядовых работников согласно ТК РК?",
+      opts: [
+        "Не более 1 месяца",
+        "Не более 3 месяцев",
+        "До 6 месяцев для всех специалистов",
+        "До 1 года с возможностью продления"
+      ],
+      correct: 1,
+      article: "Статья 36 п. 2 Трудового кодекса РК",
+      quote: "«Испытательный срок не может превышать три месяца. Для руководителей организаций и их заместителей, главных бухгалтеров и их заместителей, руководителей филиалов, представительств испытательный срок может быть увеличен до шести месяцев»."
+    },
+    {
+      day: 2,
+      dayTitle: "День 2: Трудовой договор и испытание",
+      q: "Включается ли период нахождения работника на больничном листе в испытательный срок?",
+      opts: [
+        "Да, испытательный срок истекает строго по календарю в указанную дату",
+        "Нет, в испытательный срок не засчитывается период, когда работник фактически отсутствовал на работе",
+        "Да, но только если больничный длился не более 3 рабочих дней",
+        "Вопрос решается исключительно на усмотрение профсоюзной организации"
+      ],
+      correct: 1,
+      article: "Статья 36 п. 3 Трудового кодекса РК",
+      quote: "«В испытательный срок не засчитывается период, когда работник фактически отсутствовал на работе (временная нетрудоспособность, нахождение в отпуске и др.)». Испытательный срок приостанавливается и продлевается на дни отсутствия."
+    },
+    {
+      day: 2,
+      dayTitle: "День 2: Трудовой договор и испытание",
+      q: "Какой из указанных документов работодатель НЕ ВПРАВЕ требовать от соискателя при трудоустройстве?",
+      opts: [
+        "Документ, удостоверяющий личность",
+        "Документ об образовании или квалификации",
+        "Справку о наличии либо отсутствии судимости (когда это прямо не предусмотрено законом)",
+        "Справку из банка о кредитной истории и наличии задолженностей соискателя"
+      ],
+      correct: 3,
+      article: "Статья 32 п. 6 Трудового кодекса РК",
+      quote: "«Работодатель не вправе требовать документы, не предусмотренные настоящим Кодексом и иными законами Республики Казахстан». Требование выписок о кредитах, личной переписке, справок о семейном статусе незаконно."
+    },
+
+    // --- ДЕНЬ 3: Рабочее время, режим работы и время отдыха ---
+    {
+      day: 3,
+      dayTitle: "День 3: Рабочее время и отпуска",
+      q: "Какова предельная нормальная продолжительность рабочего времени в неделю по Трудовому кодексу РК?",
+      opts: [
+        "Не более 36 часов",
+        "Не более 40 часов в неделю",
+        "Не более 48 часов в неделю",
+        "Законодательно ограничена только суточная норма в 8 часов"
+      ],
+      correct: 1,
+      article: "Статья 68 п. 1 Трудового кодекса РК",
+      quote: "«Нормальная продолжительность рабочего времени не должна превышать 40 часов в неделю». В трудовом договоре может предусматриваться меньшая продолжительность с оплатой как за нормальную норму."
+    },
+    {
+      day: 3,
+      dayTitle: "День 3: Рабочее время и отпуска",
+      q: "Какова сокращенная продолжительность рабочего времени для несовершеннолетних работников в возрасте от 16 до 18 лет?",
+      opts: [
+        "Не более 24 часов в неделю",
+        "Не более 36 часов в неделю",
+        "Не более 30 часов в неделю",
+        "Для них действует общая норма 40 часов"
+      ],
+      correct: 1,
+      article: "Статья 69 п. 2 Трудового кодекса РК",
+      quote: "«Для работников в возрасте от шестнадцати до восемнадцати лет устанавливается сокращенная продолжительность рабочего времени – не более 36 часов в неделю» (для лиц от 14 до 16 лет — не более 24 часов)."
+    },
+    {
+      day: 3,
+      dayTitle: "День 3: Рабочее время и отпуска",
+      q: "Каковы предельные нормы сверхурочных работ для одного работника согласно Трудовому кодексу РК?",
+      opts: [
+        "Не более 4 часов в день и 20 часов в месяц",
+        "Не более 2 часов в сутки (1 час на тяжелых работах) и не более 12 часов в месяц (120 часов в год)",
+        "Ограничений нет при условии двойной оплаты",
+        "Не более 10 часов в неделю без годового лимита"
+      ],
+      correct: 1,
+      article: "Статья 78 Трудового кодекса РК",
+      quote: "«Сверхурочные работы не должны превышать для каждого работника в течение суток два часа, а на тяжелых работах, работах с вредными условиями труда – один час. Общая продолжительность не должна превышать двенадцать часов в месяц и сто двадцать часов в год»."
+    },
+    {
+      day: 3,
+      dayTitle: "День 3: Рабочее время и отпуска",
+      q: "Какова минимальная гарантированная продолжительность основного ежегодного оплачиваемого трудового отпуска?",
+      opts: [
+        "14 календарных дней",
+        "21 календарный день",
+        "Не менее 24 календарных дней",
+        "30 календарных дней"
+      ],
+      correct: 2,
+      article: "Статья 88 Трудового кодекса РК",
+      quote: "«Основной оплачиваемый ежегодный трудовой отпуск работникам предоставляется продолжительностью не менее двадцати четырех календарных дней, если большее количество дней не предусмотрено нормативными правовыми актами, трудовым или коллективным договором»."
+    },
+
+    // --- ДЕНЬ 4: Оплата труда, дисциплинарная и материальная ответственность ---
+    {
+      day: 4,
+      dayTitle: "День 4: Оплата труда и дисциплина",
+      q: "В каком минимальном размере оплачивается работа в ночное время, праздничные дни и сверхурочные часы (при повременной оплате)?",
+      opts: [
+        "В одинарном размере с предоставлением отгула",
+        "Не ниже чем в полуторном (1,5) размере",
+        "Строго в двойном (2,0) размере",
+        "Не ниже чем в 1,25 размере от часовой ставки"
+      ],
+      correct: 1,
+      article: "Статьи 108, 109, 110 Трудового кодекса РК",
+      quote: "Каждый час работы в ночное время, сверхурочные часы, а также работа в выходные и праздничные дни оплачивается не ниже чем в полуторном размере исходя из дневной (часовой) ставки работника."
+    },
+    {
+      day: 4,
+      dayTitle: "День 4: Оплата труда и дисциплина",
+      q: "Не позже какого срока работодатель обязан выплачивать заработную плату работникам?",
+      opts: [
+        "Не реже одного раза в квартал",
+        "Не реже одного раза в месяц не позже первой декады следующего месяца (до 10 числа)",
+        "Строго 1-го числа текущего рабочего месяца авансом",
+        "В любой день месяца по одностороннему усмотрению бухгалтерии"
+      ],
+      correct: 1,
+      article: "Статья 113 п. 1 Трудового кодекса РК",
+      quote: "«Заработная плата выплачивается не реже одного раза в месяц не позже первой декады следующего месяца. Дата выплаты предусматривается трудовым, коллективным договорами»."
+    },
+    {
+      day: 4,
+      dayTitle: "День 4: Оплата труда и дисциплина",
+      q: "Какой исчерпывающий перечень дисциплинарных взысканий вправе налагать работодатель по ТК РК?",
+      opts: [
+        "Штраф, понижение в должности, увольнение",
+        "Замечание, выговор, строгий выговор, расторжение трудового договора",
+        "Лишение премии, замечание, строгий выговор с занесением в личное дело",
+        "Удержание 50% оклада, предупреждение, дисквалификация"
+      ],
+      correct: 1,
+      article: "Статья 64 п. 1 и п. 2 Трудового кодекса РК",
+      quote: "За нарушение трудовой дисциплины применяются только: 1) замечание; 2) выговор; 3) строгий выговор; 4) расторжение трудового договора. Применение дисциплинарных взысканий, не предусмотренных Кодексом (включая штрафы), не допускается."
+    },
+    {
+      day: 4,
+      dayTitle: "День 4: Оплата труда и дисциплина",
+      q: "В течение какого срока со дня обнаружения проступка может быть наложено дисциплинарное взыскание?",
+      opts: [
+        "Не позднее 1 месяца со дня обнаружения (и не позднее 6 месяцев со дня совершения)",
+        "Не позднее 3 месяцев со дня совершения",
+        "Не позднее 1 года вне зависимости от даты обнаружения",
+        "Срок давности по дисциплинарным проступкам законом не ограничен"
+      ],
+      correct: 0,
+      article: "Статья 66 п. 1 Трудового кодекса РК",
+      quote: "«Дисциплинарное взыскание на работника налагается непосредственно при обнаружении дисциплинарного проступка, но не позднее одного месяца со дня его обнаружения... и не может быть наложено позднее шести месяцев со дня совершения»."
+    }
+  ];
+
+  // ИГРОВОЙ ДВИЖОК
+  const game = {
+    currentIndex: 0,
+    score: 0,
+    combo: 1,
+    maxCombo: 1,
+    correctCount: 0,
+    dayStats: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    timer: 20,
+    timerInterval: null,
+    answered: false,
+
+    start() {
+      this.currentIndex = 0;
+      this.score = 0;
+      this.combo = 1;
+      this.maxCombo = 1;
+      this.correctCount = 0;
+      this.dayStats = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      document.getElementById('screen-start').classList.remove('active');
+      document.getElementById('screen-result').classList.remove('active');
+      document.getElementById('screen-game').classList.add('active');
+
+      this.loadQuestion();
+    },
+
+    loadQuestion() {
+      this.answered = false;
+      this.timer = 20;
+      clearInterval(this.timerInterval);
+
+      const q = quizQuestions[this.currentIndex];
+      const total = quizQuestions.length;
+
+      // Обновление шапки HUD
+      document.getElementById('hud-score').textContent = this.score;
+      document.getElementById('hud-question').textContent = `${this.currentIndex + 1}/${total}`;
+      document.getElementById('q-num').textContent = `Вопрос ${this.currentIndex + 1} из ${total}`;
+      document.getElementById('q-day').textContent = q.dayTitle;
+      document.getElementById('q-text').textContent = q.q;
+
+      // Общий прогресс-бар
+      const progPercent = Math.round((this.currentIndex / total) * 100);
+      document.getElementById('progress-bar').style.width = `${progPercent}%`;
+      document.getElementById('progress-percent').textContent = `${progPercent}%`;
+
+      // Сброс фидбека и кнопки "Далее"
+      document.getElementById('feedback-box').className = 'feedback-box';
+      document.getElementById('btn-next').style.display = 'none';
+
+      // Отрисовка вариантов ответов
+      const letters = ['A', 'B', 'C', 'D'];
+      const optBox = document.getElementById('options-box');
+      optBox.innerHTML = '';
+
+      q.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'neu-btn opt-btn';
+        btn.innerHTML = `<span class="opt-prefix">${letters[idx]}</span> <span>${optText}</span>`;
+        btn.onclick = () => this.handleAnswer(idx);
+        optBox.appendChild(btn);
+      });
+
+      this.updateComboUI();
+      this.startTimer();
+    },
+
+    startTimer() {
+      const timerVal = document.getElementById('hud-timer');
+      const timerBar = document.getElementById('timer-bar');
+      timerVal.textContent = `${this.timer}s`;
+      timerBar.style.width = '100%';
+      timerBar.classList.remove('timer-warning');
+
+      const totalTime = 20;
+      const stepMs = 100;
+      let elapsed = 0;
+
+      this.timerInterval = setInterval(() => {
+        elapsed += stepMs;
+        const remaining = Math.max(0, totalTime - (elapsed / 1000));
+        this.timer = Math.ceil(remaining);
+        timerVal.textContent = `${this.timer}s`;
+
+        const pct = (remaining / totalTime) * 100;
+        timerBar.style.width = `${pct}%`;
+
+        if (remaining <= 6) {
+          timerBar.classList.add('timer-warning');
+        }
+
+        if (remaining <= 0) {
+          clearInterval(this.timerInterval);
+          this.handleTimeout();
+        }
+      }, stepMs);
+    },
+
+    handleAnswer(chosenIndex) {
+      if (this.answered) return;
+      this.answered = true;
+      clearInterval(this.timerInterval);
+
+      const q = quizQuestions[this.currentIndex];
+      const optButtons = document.querySelectorAll('.opt-btn');
+      optButtons.forEach(b => b.disabled = true);
+
+      const isCorrect = (chosenIndex === q.correct);
+
+      if (isCorrect) {
+        soundFX.correct();
+        optButtons[chosenIndex].classList.add('correct');
+
+        // Подсчет очков: Базовые 100 + Скорость (до 200) * Множитель комбо
+        const speedBonus = this.timer * 10;
+        const points = Math.round((100 + speedBonus) * this.combo);
+        this.score += points;
+        this.correctCount++;
+        this.dayStats[q.day]++;
+
+        this.combo = Math.min(2.0, Number((this.combo + 0.2).toFixed(1)));
+        if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+
+        this.showFeedback(true, q, points);
+      } else {
+        soundFX.wrong();
+        if (chosenIndex !== null) {
+          optButtons[chosenIndex].classList.add('wrong');
+        }
+        optButtons[q.correct].classList.add('correct');
+        this.combo = 1.0;
+        this.showFeedback(false, q, 0);
+      }
+
+      this.updateComboUI(isCorrect);
+      document.getElementById('hud-score').textContent = this.score;
+      document.getElementById('btn-next').style.display = 'block';
+    },
+
+    handleTimeout() {
+      if (this.answered) return;
+      this.answered = true;
+
+      const q = quizQuestions[this.currentIndex];
+      const optButtons = document.querySelectorAll('.opt-btn');
+      optButtons.forEach(b => b.disabled = true);
+      optButtons[q.correct].classList.add('correct');
+
+      soundFX.wrong();
+      this.combo = 1.0;
+      this.updateComboUI(false);
+
+      this.showFeedback(false, q, 0, true);
+      document.getElementById('btn-next').style.display = 'block';
+    },
+
+    showFeedback(isCorrect, q, pointsWon, isTimeout = false) {
+      const fbBox = document.getElementById('feedback-box');
+      const head = document.getElementById('feedback-head');
+      const quote = document.getElementById('feedback-quote');
+      const art = document.getElementById('feedback-article');
+
+      if (isCorrect) {
+        fbBox.className = 'feedback-box active status-correct';
+        head.innerHTML = `<span>✔ ВЕРНО! (+${pointsWon} PTS)</span>`;
+        head.style.color = 'var(--accent-green)';
+      } else {
+        fbBox.className = 'feedback-box active status-wrong';
+        head.innerHTML = `<span>✖ ${isTimeout ? 'ВРЕМЯ ВЫШЛО!' : 'НЕВЕРНО!'}</span>`;
+        head.style.color = 'var(--accent-red)';
+      }
+
+      quote.textContent = q.quote;
+      art.textContent = `Норма: ${q.article}`;
+    },
+
+    updateComboUI(bump = false) {
+      const comboBadge = document.getElementById('hud-combo');
+      comboBadge.textContent = `x${this.combo.toFixed(1)}`;
+
+      if (bump && this.combo > 1.0) {
+        comboBadge.classList.add('combo-pulse');
+        setTimeout(() => comboBadge.classList.remove('combo-pulse'), 300);
+      }
+    },
+
+    nextQuestion() {
+      this.currentIndex++;
+      if (this.currentIndex < quizQuestions.length) {
+        this.loadQuestion();
+      } else {
+        this.finishGame();
+      }
+    },
+
+    finishGame() {
+      clearInterval(this.timerInterval);
+      document.getElementById('screen-game').classList.remove('active');
+      document.getElementById('screen-result').classList.add('active');
+
+      const total = quizQuestions.length;
+      const accuracy = Math.round((this.correctCount / total) * 100);
+
+      document.getElementById('res-score').textContent = this.score;
+      document.getElementById('res-accuracy').textContent = `${accuracy}% (${this.correctCount}/${total})`;
+      document.getElementById('res-maxcombo').textContent = `x${this.maxCombo.toFixed(1)}🔥`;
+
+      // Присвоение звания
+      const badge = document.getElementById('res-badge');
+      const title = document.getElementById('res-title');
+      const subtitle = document.getElementById('res-subtitle');
+
+      if (accuracy >= 90) {
+        badge.textContent = "🥇";
+        title.textContent = "Главный правовой инспектор ТК РК";
+        subtitle.textContent = "Идеальное знание норм законодательства, сроков и процедур!";
+      } else if (accuracy >= 70) {
+        badge.textContent = "⚖️";
+        title.textContent = "Эксперт кадровой службы / HR-Lead";
+        subtitle.textContent = "Отличная ориентированность в трудовых спорах и гарантиях работников.";
+      } else if (accuracy >= 50) {
+        badge.textContent = "📘";
+        title.textContent = "Практикующий специалист";
+        subtitle.textContent = "База усвоена хорошо, но стоит закрепить тонкости ограничений и расчетов.";
+      } else {
+        badge.textContent = "🎓";
+        title.textContent = "Стажер юридического департамента";
+        subtitle.textContent = "Рекомендуется повторить статьи Трудового кодекса 1-го блока.";
+      }
+
+      // Заполнение прогресс-баров по Дням 1–4
+      for (let day = 1; day <= 4; day++) {
+        const correct = this.dayStats[day];
+        const pct = Math.round((correct / 4) * 100);
+        document.getElementById(`day${day}-stat`).textContent = `${correct}/4 (${pct}%)`;
+        document.getElementById(`day${day}-bar`).style.width = `${pct}%`;
+      }
+    }
+  };
+</script>
+
+</body>
+</html>

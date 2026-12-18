@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>День 10: Управление системой образования РК — Интерактивный тренажёр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic feedback tokens */
+      --positive: #00703c;
+      --positive-container: #e6f2ec;
+      --on-positive-container: #004d29;
+      --warning: #944d00;
+      --warning-container: #fdf2e6;
+      --on-warning-container: #5c3000;
+      --error-container: #fbeae7;
+      --on-error-container: #8c1d0b;
+
+      /* Focus */
+      --focus-yellow: #ffdd00;
+      --focus: #ffdd00;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (Cyrillic-safe Noto Sans paired with Public Sans) */
+      --font-headline: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Public Sans', sans-serif;
+
+      /* Shape (Handbook square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-positive: 5px solid var(--positive);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Index Rule & Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .index-kicker {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .index-source {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .hero-block {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      max-width: 48ch;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      max-width: 66ch;
+    }
+
+    /* KPI / Progress Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+    }
+
+    .inset--error {
+      border-left: var(--inset-rule-error);
+    }
+
+    .inset--warning {
+      border-left: var(--inset-rule-warning);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .kpi-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    /* Buttons (Handbook grounded slab) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.2;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+    }
+
+    .button:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .button--danger-confirm {
+      background-color: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--button-ground);
+    }
+
+    .button--danger-confirm:hover:not(:disabled) {
+      background-color: var(--on-error-container);
+    }
+
+    /* Yellow focus treatment */
+    .button:focus-visible,
+    .tab-btn:focus-visible,
+    .case-pill:focus-visible,
+    .option-btn:focus-visible,
+    .preset-btn:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    input[type="checkbox"]:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Module Navigation */
+    .module-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 4px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--background);
+      border-color: var(--on-surface);
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .tab-meta {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .tab-btn.is-active .tab-meta {
+      color: var(--primary);
+    }
+
+    .tab-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.25;
+    }
+
+    /* Status Tags (square, pale blue or semantic) */
+    .status-tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-tag--positive {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--error {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .status-tag--warning {
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Panels */
+    .module-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .module-panel.is-active {
+      display: flex;
+      animation: fadeStep var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Two-column asymmetrical layout for trainer + reference/output */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workspace-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Case Trainer Box */
+    .case-trainer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border-top: 3px solid var(--primary);
+      padding-top: var(--space-md);
+    }
+
+    .case-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .case-pill {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .case-pill.is-current {
+      border-color: var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .case-pill.is-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .case-pill.is-wrong {
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .case-pill.is-current.is-correct {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+    }
+
+    .case-pill.is-current.is-wrong {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--on-surface);
+    }
+
+    .case-header-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .case-scenario {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .case-question {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .option-btn.is-selected {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .option-btn.is-eval-correct {
+      border-color: var(--positive);
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+      font-weight: 700;
+    }
+
+    .option-btn.is-eval-wrong {
+      border-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      font-weight: 700;
+    }
+
+    .option-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.8125rem;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-selected .option-marker {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-eval-correct .option-marker {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-eval-wrong .option-marker {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Feedback / Legal Rationale Box */
+    .feedback-box {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 5px solid var(--tertiary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-box.is-correct {
+      border-left-color: var(--positive);
+    }
+
+    .feedback-box.is-wrong {
+      border-left-color: var(--error);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+
+    .feedback-title--correct {
+      color: var(--on-positive-container);
+    }
+
+    .feedback-title--wrong {
+      color: var(--on-error-container);
+    }
+
+    .feedback-norm {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Inputs & Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .select-input {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    .preset-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Tables (Handbook: no vertical lines, crisp horizontal hairlines) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-weight: 800;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Summary Lists (key-value) */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .summary-key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .summary-val {
+      text-align: right;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Numbered Algorithm Steps */
+    .algo-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .algo-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--outline-variant);
+      cursor: pointer;
+    }
+
+    .checklist-item.is-checked {
+      border-left-color: var(--positive);
+      background-color: var(--positive-container);
+    }
+
+    .checklist-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checklist-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Tool card wrapper for container query */
+    .tool-box {
+      container-type: inline-size;
+      border-top: 3px solid var(--on-surface);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tool-output-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 480px) {
+      .tool-output-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Mobile adaptation */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .summary-row {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .summary-val {
+        text-align: left;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="index-header">
+        <span class="index-kicker">ДЕНЬ 10 · УПРАВЛЕНИЕ СИСТЕМОЙ ОБРАЗОВАНИЯ РК</span>
+        <span class="index-source">ПРАКТИЧЕСКИЙ ТРЕНАЖЁР · НОРМЫ НА 2026 ГОД</span>
+      </div>
+
+      <div class="hero-block">
+        <h1>Полномочия госорганов, лицензирование, госаттестация и проверки в сфере образования</h1>
+        <p class="lede">
+          Интерактивный тренажёр с 18 управленческими кейсами, определителем режима допуска, калькулятором сроков госаттестации и чек-листом руководителя при проверках по Закону РК «Об образовании».
+        </p>
+
+        <!-- LIVE STATE LEDGER -->
+        <div class="kpi-grid" aria-live="polite">
+          <div class="inset">
+            <span class="kpi-label">Решено кейсов</span>
+            <span class="kpi-value" id="kpi-solved">0 / 18</span>
+            <span class="kpi-hint" id="kpi-solved-hint">Выберите первый кейс ниже</span>
+          </div>
+          <div class="inset inset--positive">
+            <span class="kpi-label">Точность решений</span>
+            <span class="kpi-value" id="kpi-accuracy">—</span>
+            <span class="kpi-hint" id="kpi-accuracy-hint">Верных ответов: 0</span>
+          </div>
+          <div class="inset">
+            <span class="kpi-label">Чек-лист при проверке</span>
+            <span class="kpi-value" id="kpi-checklist">0 / 6</span>
+            <span class="kpi-hint">Контрольных шагов руководителя</span>
+          </div>
+          <div class="inset">
+            <span class="kpi-label">Уровень подготовки</span>
+            <span class="kpi-value" id="kpi-rank">Стажёр</span>
+            <span class="kpi-hint" id="kpi-rank-hint">До следующего уровня: 5 кейсов</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="button button--secondary" onclick="exportProgressReport()">
+            Экспорт отчёта (.txt)
+          </button>
+          <button type="button" class="button button--secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            Сбросить прогресс
+          </button>
+          <span class="inline-msg" id="global-status-msg" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODULE NAVIGATION -->
+    <nav class="module-nav" aria-label="Разделы тренажёра">
+      <button type="button" class="tab-btn is-active" id="tab-authorities" onclick="switchModule('authorities')">
+        <span class="tab-meta">
+          <span>РАЗДЕЛ 1</span>
+          <span class="status-tag" id="badge-authorities">0 / 6</span>
+        </span>
+        <span class="tab-title">Разграничение полномочий госорганов</span>
+      </button>
+
+      <button type="button" class="tab-btn" id="tab-licensing" onclick="switchModule('licensing')">
+        <span class="tab-meta">
+          <span>РАЗДЕЛ 2</span>
+          <span class="status-tag" id="badge-licensing">0 / 4</span>
+        </span>
+        <span class="tab-title">Лицензирование и уведомления</span>
+      </button>
+
+      <button type="button" class="tab-btn" id="tab-attestation" onclick="switchModule('attestation')">
+        <span class="tab-meta">
+          <span>РАЗДЕЛ 3</span>
+          <span class="status-tag" id="badge-attestation">0 / 3</span>
+        </span>
+        <span class="tab-title">Госаттестация и аккредитация</span>
+      </button>
+
+      <button type="button" class="tab-btn" id="tab-inspections" onclick="switchModule('inspections')">
+        <span class="tab-meta">
+          <span>РАЗДЕЛ 4</span>
+          <span class="status-tag" id="badge-inspections">0 / 5</span>
+        </span>
+        <span class="tab-title">Проверки и действия руководителя</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         MODULE 1: РАЗГРАНИЧЕНИЕ ПОЛНОМОЧИЙ
+         ========================================================= -->
+    <section class="module-panel is-active" id="panel-authorities" aria-label="Разграничение полномочий госорганов">
+      <div class="section-head">
+        <span class="section-kicker">СТАТЬИ 4, 5, 5-1, 5-3, 6, 6-1, 43, 44 ЗАКОНА РК «ОБ ОБРАЗОВАНИИ»</span>
+        <h2>Тренажёр: кто принимает решение?</h2>
+        <p>Определите уполномоченный орган по 6 практическим ситуациям, затем сверьтесь с интерактивной матрицей полномочий.</p>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Case Trainer -->
+        <div class="case-trainer" id="trainer-authorities"></div>
+
+        <!-- Quick Competency Matrix & Filter -->
+        <div class="tool-box">
+          <h3>Матрица компетенции органов</h3>
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="auth-filter-org">Фильтр по субъекту</label>
+              <select class="select-input" id="auth-filter-org" onchange="renderAuthorityMatrix()">
+                <option value="all">Все субъекты управления</option>
+                <option value="Правительство РК">Правительство РК (ст. 4)</option>
+                <option value="МП РК">Уполномоченный орган в обл. образования — МП РК (ст. 5)</option>
+                <option value="МНВО РК">Уполномоченный орган в обл. науки и ВО — МНВО РК (ст. 5-3)</option>
+                <option value="Силовые органы">Органы НБ, МВД, МЧС, Прокуратура, МО (ст. 5-1)</option>
+                <option value="Акимат">Местный исполнительный орган / Акимат (ст. 6 п. 2–3)</option>
+                <option value="Маслихат">Местный представительный орган / Маслихат (ст. 6 п. 1)</option>
+                <option value="Орг. образования">Организация образования и руководитель (ст. 43–44)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="auth-search">Поиск по функции</label>
+              <input type="text" class="text-input" id="auth-search" placeholder="Например: подвоз, экстернат, ротация…" oninput="renderAuthorityMatrix()">
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Функция / полномочие</th>
+                  <th>Орган</th>
+                  <th>Норма</th>
+                </tr>
+              </thead>
+              <tbody id="auth-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 2: ЛИЦЕНЗИРОВАНИЕ И УВЕДОМЛЕНИЯ
+         ========================================================= -->
+    <section class="module-panel" id="panel-licensing" aria-label="Лицензирование и уведомления">
+      <div class="section-head">
+        <span class="section-kicker">СТАТЬИ 36-1, 37-1, 40, 42, 57, 57-1 ЗАКОНА РК «ОБ ОБРАЗОВАНИИ»</span>
+        <h2>Алгоритмы получения лицензии и уведомительный порядок</h2>
+        <p>Подберите режим допуска для конкретного вида деятельности и отработайте 4 сложных кейса по срокам и санкциям.</p>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Licensing Cases -->
+        <div class="case-trainer" id="trainer-licensing"></div>
+
+        <!-- Licensing Mode & Algorithm Tool -->
+        <div class="tool-box">
+          <h3>Определитель режима допуска и алгоритма</h3>
+          <div class="field-group">
+            <label class="field-label" for="licensing-org-select">Вид образовательной деятельности</label>
+            <span class="field-hint">Выберите тип организации или формат обучения — алгоритм обновится мгновенно.</span>
+            <select class="select-input" id="licensing-org-select" onchange="updateLicensingTool(this.value)">
+              <option value="preschool">Дошкольное воспитание и обучение (детский сад)</option>
+              <option value="school">Среднее образование (школа: НОО, ООО, ОСО)</option>
+              <option value="tipo">Техническое и профессиональное, послесреднее (колледж ТиПО/ПО)</option>
+              <option value="higher">Высшее и послевузовское образование (вуз)</option>
+              <option value="extra_no_health">Дополнительное образование детей (гос. или с госзаказом, БЕЗ оздоровления)</option>
+              <option value="extra_health">Дополнительное образование детей С образовательно-оздоровительными услугами</option>
+              <option value="foreign_branch">Филиал зарубежного вуза / иностранное учебное заведение</option>
+              <option value="individual">Индивидуальная педагогическая деятельность (репетиторство)</option>
+            </select>
+          </div>
+
+          <div id="licensing-tool-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 3: ГОСАТТЕСТАЦИЯ И АККРЕДИТАЦИЯ
+         ========================================================= -->
+    <section class="module-panel" id="panel-attestation" aria-label="Госаттестация и аккредитация">
+      <div class="section-head">
+        <span class="section-kicker">СТАТЬИ 9-1 И 55-1 ЗАКОНА РК «ОБ ОБРАЗОВАНИИ» (ДЕЙСТВУЕТ С 01.02.2026)</span>
+        <h2>Калькулятор сроков госаттестации и кейсы</h2>
+        <p>Рассчитайте срок первой или очередной государственной аттестации, проверьте ведомственную подведомственность и отличия от аккредитации.</p>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Attestation Cases -->
+        <div class="case-trainer" id="trainer-attestation"></div>
+
+        <!-- Attestation Calculator -->
+        <div class="tool-box">
+          <h3>Калькулятор госаттестации (ст. 55-1)</h3>
+
+          <div class="field-group">
+            <span class="field-label">Быстрые сценарии</span>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="applyAttestationPreset('preschool', 'new', 2024)">Новый детсад (2024)</button>
+              <button type="button" class="preset-btn" onclick="applyAttestationPreset('school', 'new', 2023)">Новая школа (2023)</button>
+              <button type="button" class="preset-btn" onclick="applyAttestationPreset('tipo', 'new', 2025)">Колледж, 1-й выпуск (2025)</button>
+              <button type="button" class="preset-btn" onclick="applyAttestationPreset('school', 'existing', 2021)">Действующая школа (2021)</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="att-org-type">Тип организации</label>
+              <select class="select-input" id="att-org-type" onchange="calculateAttestation()">
+                <option value="preschool">Дошкольная организация</option>
+                <option value="school">Школа (НОО, ООО, ОСО)</option>
+                <option value="tipo">Колледж (ТиПО / ПО, общий профиль)</option>
+                <option value="tipo_med">Колледж ТиПО / ПО (здравоохранение)</option>
+                <option value="military_he">Военный / спец. вуз (ВПО / ПО)</option>
+                <option value="justice">Академия правосудия</option>
+                <option value="civil_he">Гражданский вуз (ОВПО)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="att-status">Статус организации</label>
+              <select class="select-input" id="att-status" onchange="calculateAttestation()">
+                <option value="new">Вновь созданная (первая госаттестация)</option>
+                <option value="existing">Действующая (периодическая, 1 раз в 5 лет)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="att-year" id="att-year-label">Год начала деятельности</label>
+            <span class="field-hint">Диапазон: 2015–2026 гг. (текущий год: 2026)</span>
+            <input type="number" class="text-input" id="att-year" min="2015" max="2026" value="2024" oninput="calculateAttestation()">
+          </div>
+
+          <div id="att-calc-output"></div>
+
+          <h3>Госаттестация vs Добровольная аккредитация</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Госаттестация (ст. 55-1)</th>
+                  <th>Аккредитация (ст. 9-1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Характер</strong></td>
+                  <td>Обязательная (1 раз в 5 лет)</td>
+                  <td>Добровольная (по выбору организации)</td>
+                </tr>
+                <tr>
+                  <td><strong>Кто проводит</strong></td>
+                  <td>Ведомство МП / МНВО / Минздрав / ВСС РК</td>
+                  <td>Признанный аккредитационный орган из реестра</td>
+                </tr>
+                <tr>
+                  <td><strong>Финансирование</strong></td>
+                  <td>Государственная процедура контроля</td>
+                  <td>За счёт средств организации образования</td>
+                </tr>
+                <tr>
+                  <td><strong>При непрохождении</strong></td>
+                  <td>Профилактический контроль с посещением (ПК РК)</td>
+                  <td>Отказ в статусе аккредитации</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODULE 4: ПРОВЕРКИ И ДЕЙСТВИЯ РУКОВОДИТЕЛЯ
+         ========================================================= -->
+    <section class="module-panel" id="panel-inspections" aria-label="Проверки и действия руководителя">
+      <div class="section-head">
+        <span class="section-kicker">СТАТЬИ 45, 59, 59-1, 60 ЗАКОНА «ОБ ОБРАЗОВАНИИ», ТК РК, ЗАКОН «О СТАТУСЕ ПЕДАГОГА»</span>
+        <h2>Симулятор: действия руководителя при проверке</h2>
+        <p>Отработайте 5 критических сценариев (недопуск проверяющих, анонимные жалобы, сроки обжалования и устранения нарушений, кадровые риски) и проверьте готовность по чек-листу.</p>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Inspection Cases -->
+        <div class="case-trainer" id="trainer-inspections"></div>
+
+        <!-- Interactive Checklist -->
+        <div class="tool-box">
+          <h3>Алгоритм действий руководителя при проверке</h3>
+          <p class="field-hint">Отмечайте выполненные контрольные действия — прогресс сохраняется автоматически.</p>
+          <div id="inspection-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCE FOOTER -->
+    <footer class="source-footer">
+      <strong>Нормативная база тренажёра:</strong>
+      <span>Закон Республики Казахстан от 27 июля 2007 года № 319-III «Об образовании» (в редакции по состоянию на 2026 г., вкл. ст. 55-1 о госаттестации и ст. 59-1 о госконтроле);</span>
+      <span>Трудовой кодекс Республики Казахстан от 23 ноября 2015 года № 414-V (ст. 12, 23, 26, 27); Закон РК «О статусе педагога» (ст. 16); Типовые правила деятельности организаций образования (Приказ МП РК № 385) и ГОСО (Приказ МП РК № 348).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: 18 PRACTICAL CASES ACROSS 4 MODULES (backtick template literals only)
+    // =========================================================================
+    var MODULES_DATA = {
+      authorities: [
+        {
+          id: `auth_1`,
+          title: `Подвоз детей из села без школы`,
+          scenario: `В одном из сёл области нет собственной общеобразовательной школы, и 18 учеников вынуждены ежедневно добираться в соседний посёлок за 12 км. Родители обратились с требованием организовать бесплатный школьный автобус.`,
+          question: `Какой орган обязан организовать бесплатный подвоз обучающихся до ближайшей школы и обратно?`,
+          options: [
+            `Министерство просвещения Республики Казахстан (уполномоченный орган в области образования)`,
+            `Местный исполнительный орган области (акимат)`,
+            `Областной маслихат (местный представительный орган)`,
+            `Директор ближайшей принимающей школы за счёт её сметы`
+          ],
+          correctIndex: 1,
+          norm: `Подпункт 24-12) пункта 2 статьи 6 Закона РК «Об образовании»`,
+          explanation: `Организация бесплатного подвоза обучающихся до ближайшей школы и обратно в случае отсутствия школы в соответствующем поселке, селе, сельском округе относится к компетенции местного исполнительного органа (акимата). Маслихат же принимает решение о льготном проезде обучающихся на общественном транспорте (кроме такси).`
+        },
+        {
+          id: `auth_2`,
+          title: `Лицензирование нового колледжа и вуза`,
+          scenario: `Учредитель открывает две частные организации: колледж (программы ТиПО) и университет (программы бакалавриата). Подача заявлений на получение лицензии на образовательную деятельность идёт одновременно.`,
+          question: `Как разграничиваются полномочия по выдаче лицензии между центральными уполномоченными органами?`,
+          options: [
+            `Обе лицензии выдаёт исключительно Министерство просвещения РК`,
+            `Обе лицензии выдаёт акимат области по месту регистрации юридических лиц`,
+            `Лицензию колледжу ТиПО выдаёт уполномоченный орган в области образования (МП РК), а вузу — уполномоченный орган в области науки и высшего образования (МНВО РК)`,
+            `Колледж работает в уведомительном порядке, а лицензия нужна только вузу`
+          ],
+          correctIndex: 2,
+          norm: `Подпункт 19) статьи 5 и подпункт 6) статьи 5-3 Закона РК «Об образовании»`,
+          explanation: `Согласно ст. 5 пп. 19) лицензирование деятельности на предоставление среднего, ТиПО и послесреднего образования осуществляет уполномоченный орган в области образования (МП РК), а по ст. 5-3 пп. 6) высшее, послевузовское и духовное образование лицензирует уполномоченный орган в области науки и высшего образования (МНВО РК).`
+        },
+        {
+          id: `auth_3`,
+          title: `Назначение районного руководителя образования и ротация директоров`,
+          scenario: `В районе области освободилась должность руководителя районного отдела образования, а также требуется провести плановую ротацию директоров двух государственных школ одного города.`,
+          question: `Кто назначает руководителя районного органа управления образованием и кто проводит ротацию директоров школ?`,
+          options: [
+            `Руководителя райотдела назначает областной акимат единолично, а ротацию проводит попечительский совет`,
+            `Областной орган управления образованием назначает руководителя райотдела (по согласованию с МП РК), а ротацию первых руководителей госорганизаций проводит местный исполнительный орган (акимат) по правилам МП РК`,
+            `Оба решения принимает напрямую Министерство просвещения РК`,
+            `Оба решения принимает маслихат района`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 2 статьи 6-1, пп. 92) статьи 5, пп. 24-13) п. 2 ст. 6 и п. 5-1 ст. 44 Закона РК «Об образовании»`,
+          explanation: `Областные органы управления образованием назначают и освобождают первых руководителей органов управления образованием районов (городов областного значения) по ст. 6-1 п. 2, при этом назначение первых руководителей органов управления образованием согласовывается с уполномоченным органом в области образования (ст. 5 пп. 92). Ротацию первых руководителей госорганизаций в пределах одного населенного пункта проводит местный исполнительный орган (ст. 6 п. 2 пп. 24-13).`
+        },
+        {
+          id: `auth_4`,
+          title: `Льготный проезд студентов и школьников`,
+          scenario: `Общественный совет города предложил ввести 50-процентную скидку на проезд в городских автобусах для всех обучающихся школ и колледжей, кроме услуг такси.`,
+          question: `Какой орган вправе принять юридическое решение о льготном проезде обучающихся на общественном транспорте?`,
+          options: [
+            `Местный представительный орган (маслихат) по предложению акимата`,
+            `Министерство науки и высшего образования РК`,
+            `Совет директоров колледжей и школ города`,
+            `Акимат области без участия маслихата`
+          ],
+          correctIndex: 0,
+          norm: `Подпункт 2) пункта 1 статьи 6 и пп. 21) пункта 2 статьи 6 Закона РК «Об образовании»`,
+          explanation: `Местный исполнительный орган вносит предложения в маслихат о льготном проезде обучающихся на общественном транспорте (кроме такси), а само решение о льготном проезде принимает местный представительный орган (маслихат) согласно пп. 2) п. 1 ст. 6.`
+        },
+        {
+          id: `auth_5`,
+          title: `Утверждение правил внутреннего распорядка и рабочего учебного плана`,
+          scenario: `Перед началом учебного года в государственной гимназии необходимо утвердить рабочий учебный план на основе типового, правила внутреннего распорядка школы и назначить нового главного бухгалтера.`,
+          question: `Что из перечисленного организация образования делает самостоятельно, а что требует согласования?`,
+          options: [
+            `Всё три действия директор утверждает полностью самостоятельно`,
+            `Рабочие учебные планы и правила внутреннего распорядка утверждает сама школа, а главного бухгалтера руководитель госорганизации назначает по согласованию с органом госуправления`,
+            `Правила внутреннего распорядка утверждает акимат, а главного бухгалтера — педагогический совет`,
+            `Рабочие учебные планы каждого класса утверждает Министерство просвещения РК`
+          ],
+          correctIndex: 1,
+          norm: `Подпункты 1) и 2) пункта 3 статьи 43, пункт 6 статьи 44 Закона РК «Об образовании»`,
+          explanation: `По ст. 43 п. 3 организация образования самостоятельно разрабатывает и утверждает правила внутреннего распорядка, рабочие учебные планы и рабочие учебные программы. Однако по ст. 44 п. 6 руководитель государственной организации образования (кроме медицинских и фармацевтических) назначает и освобождает главного бухгалтера по согласованию с органом государственного управления.`
+        },
+        {
+          id: `auth_6`,
+          title: `Присвоение особого статуса вузу и создание госшколы`,
+          scenario: `Инициировано создание новой государственной республиканской организации образования за счёт бюджетных средств, а также ходатайство о присвоении ведущему университету особого статуса.`,
+          question: `К чьей компетенции относятся эти два решения?`,
+          options: [
+            `Правительство РК создаёт госорганизации по представлению органа госуправления и вносит представление Президенту РК о присвоении особого статуса ОВПО`,
+            `Оба вопроса решает Министр науки и высшего образования РК единолично`,
+            `Оба вопроса решает областной маслихат`,
+            `Особый статус присваивает аккредитационный орган, а госорганизацию создаёт Минфин`
+          ],
+          correctIndex: 0,
+          norm: `Подпункты 12) и 13) статьи 4 Закона РК «Об образовании»`,
+          explanation: `Правительство РК вносит представление Президенту РК о присвоении особого статуса организациям высшего и (или) послевузовского образования (и утверждает положение о нём), а также создаёт, реорганизует и ликвидирует по представлению органа госуправления государственные организации образования, финансируемые за счёт бюджетных средств.`
+        }
+      ],
+
+      licensing: [
+        {
+          id: `lic_1`,
+          title: `Таймер 6 месяцев после регистрации юрлица`,
+          scenario: `ТОО «ТехноКолледж» прошло государственную регистрацию как юридическое лицо 10 января 2026 года. Из-за ремонта здания документы на получение образовательной лицензии были поданы только 20 июня 2026 года. На 15 июля 2026 года уполномоченный орган всё ещё рассматривает материалы.`,
+          question: `Подлежит ли ТОО судебной ликвидации за неполучение лицензии в 6-месячный срок?`,
+          options: [
+            `Да, 10 июля истекли 6 месяцев, и компания подлежит безусловной ликвидации в судебном порядке`,
+            `Нет, течение 6-месячного срока приостанавливается на срок рассмотрения уполномоченным органом материалов о получении лицензии`,
+            `Нет, потому что колледжам даётся 12 месяцев на получение лицензии`,
+            `Нет, так как колледжи работают в уведомительном порядке без лицензии`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 2-1 статьи 40 Закона РК «Об образовании»`,
+          explanation: `По общему правилу ст. 40 п. 2-1 в случае неполучения лицензии в течение 6 месяцев с момента госрегистрации юрлица организация образования ликвидируется в судебном порядке. Но течение этого срока приостанавливается на период рассмотрения уполномоченным органом материалов о получении лицензии.`
+        },
+        {
+          id: `lic_2`,
+          title: `Приостановление действия лицензии в разгар учебного года`,
+          scenario: `В феврале у действующего колледжа по результатам проверки приостановлено действие приложения к лицензии по одной специальности сроком на 4 месяца до устранения кадровых нарушений. На 3-м курсе обучаются выпускники.`,
+          question: `Как колледж обязан поступить с текущим учебным процессом и выпускниками на время приостановления?`,
+          options: [
+            `Немедленно остановить занятия и распустить студентов в академический отпуск`,
+            `Продолжить учебный процесс, завершить учебный год с выдачей документа об образовании и одновременно устранять выявленные нарушения`,
+            `Перевести всех студентов в другой колледж в течение 3 рабочих дней без права завершения года`,
+            `Проводить занятия только платно без выдачи дипломов`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 5 статьи 57 Закона РК «Об образовании»`,
+          explanation: `Лицензиар вправе приостановить лицензию и (или) приложение на срок до 6 месяцев. В период приостановления лицензиат: 1) продолжает учебный процесс, 2) завершает учебный год обучения с выдачей документа об образовании и 3) устраняет нарушения, повлекшие приостановление. Принудительный перевод обязателен лишь при лишении лицензии или ликвидации (ст. 42 п. 2).`
+        },
+        {
+          id: `lic_3`,
+          title: `Частный детский сад и кружок программирования`,
+          scenario: `Предприниматель открывает два объекта: частный детский сад (общеобразовательные программы дошкольного воспитания) и детскую студию робототехники без оздоровительных услуг (с размещением госзаказа). Другой объект — летний детский лагерь с образовательно-оздоровительными услугами.`,
+          question: `Для каких объектов достаточно уведомительного порядка, а какому нужна лицензия?`,
+          options: [
+            `Лицензия нужна всем трём объектам`,
+            `Детский сад и студия робототехники (без оздоровительных услуг) работают в уведомительном порядке; лагерь с образовательно-оздоровительными услугами несовершеннолетним подлежит лицензированию`,
+            `Уведомление подаётся только для лагеря, а детскому саду нужна лицензия`,
+            `Ни один из объектов не требует ни лицензии, ни уведомления`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 1 статьи 57-1 и подпункт 1) пункта 3-1 статьи 57 Закона РК «Об образовании»`,
+          explanation: `Согласно ст. 57-1 п. 1 деятельность по дошкольному воспитанию и обучению, а также доп. образованию детей (для госорганизаций и организаций с госзаказом), не включающая образовательно-оздоровительные услуги, осуществляется в уведомительном порядке через территориальные подразделения. Организации доп. образования детей, предоставляющие образовательно-оздоровительные услуги несовершеннолетним, подлежат лицензированию (ст. 57 п. 3-1).`
+        },
+        {
+          id: `lic_4`,
+          title: `Исключение из реестра уведомлений после проверки`,
+          scenario: `По итогам государственной аттестации и повторной проверки частный детский сад не устранил выявленные грубые нарушения нормативов в установленный срок.`,
+          question: `Какая санкция применяется к организации, работающей по уведомлению?`,
+          options: [
+            `Территориальное подразделение ведомства МП РК исключает организацию из государственного цифрового реестра разрешений и уведомлений`,
+            `Акимат просто уменьшает размер госзаказа на 10%`,
+            `Назначается лишь повторная госаттестация через 5 лет`,
+            `Совет по педагогической этике выносит директору выговор`
+          ],
+          correctIndex: 0,
+          norm: `Пункт 4 статьи 57-1 Закона РК «Об образовании»`,
+          explanation: `При неустранении нарушений, выявленных в результате проверки и (или) государственной аттестации, территориальное подразделение ведомства уполномоченного органа в области образования исключает организацию из государственного цифрового реестра разрешений и уведомлений. До устранения нарушений и возобновления деятельности нельзя участвовать в конкурсе на госзаказ и работать.`
+        }
+      ],
+
+      attestation: [
+        {
+          id: `att_1`,
+          title: `Первая госаттестация вновь открытого колледжа`,
+          scenario: `Новый политехнический колледж получил лицензию и начал обучение студентов в сентябре 2023 года по 3-летней программе. Первый выпуск специалистов состоится в июне 2026 года.`,
+          question: `Когда должна быть проведена первая государственная аттестация этого колледжа по новым нормам ст. 55-1?`,
+          options: [
+            `В сентябре 2026 года — по истечении 3 лет с начала деятельности`,
+            `Не позже одного года с момента первого выпуска специалистов (до июня 2027 года)`,
+            `В сентябре 2027 года — по истечении 4 лет с начала деятельности`,
+            `Сразу после получения лицензии в течение 6 месяцев`
+          ],
+          correctIndex: 1,
+          norm: `Подпункт 3) пункта 4 статьи 55-1 Закона РК «Об образовании»`,
+          explanation: `По ст. 55-1 п. 4 первая госаттестация во вновь созданных организациях проводится: в дошкольных — через 3 года с начала деятельности; в школах — через 4 года; в организациях ТиПО и послесреднего образования — не позже 1 года с момента первого выпуска специалистов. Последующая госаттестация проводится 1 раз в 5 лет.`
+        },
+        {
+          id: `att_2`,
+          title: `Принуждение к аккредитации и её оплата`,
+          scenario: `Территориальный департамент предписал частной школе за свой счёт пройти институциональную аккредитацию в конкретном названном ведомством аккредитационном агентстве вместо государственной аттестации.`,
+          question: `Какие две нормы Закона нарушены в этом требовании?`,
+          options: [
+            `Аккредитация обязательна только для государственных школ, а не для частных`,
+            `Аккредитация является добровольной и организация сама выбирает аккредитационный орган из реестра признанных (и она не заменяет обязательную госаттестацию раз в 5 лет)`,
+            `Аккредитация всегда оплачивается из местного бюджета, а не за счёт школы`,
+            `Нарушений нет, департамент вправе заменить госаттестацию аккредитацией`
+          ],
+          correctIndex: 1,
+          norm: `Пункты 1, 4, 5 статьи 9-1 и пункты 2–3 статьи 55-1 Закона РК «Об образовании»`,
+          explanation: `По ст. 9-1 аккредитация организации образования осуществляется исключительно на добровольной основе, организация самостоятельна в выборе органа из реестра признанных аккредитационных органов и оплачивает её за счёт собственных средств. При этом госаттестация школ по ст. 55-1 обязательна 1 раз в 5 лет независимо от формы собственности.`
+        },
+        {
+          id: `att_3`,
+          title: `Последствия непрохождения государственной аттестации`,
+          scenario: `По итогам комплексной оценки соответствия требованиям ГОСО государственная общеобразовательная школа признана не прошедшей государственную аттестацию.`,
+          question: `Какое правовое последствие наступает автоматически согласно ст. 55-1?`,
+          options: [
+            `Школа немедленно ликвидируется в судебном порядке`,
+            `В отношении школы проводится профилактический контроль с посещением субъекта (объекта) контроля по Предпринимательскому кодексу РК`,
+            `Все ученики переводятся на форму экстерната`,
+            `Никаких последствий нет до следующей плановой аттестации через 5 лет`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 5 статьи 55-1 Закона РК «Об образовании»`,
+          explanation: `Согласно ч. 2 п. 5 ст. 55-1 в отношении организаций образования, не прошедших государственную аттестацию, проводится профилактический контроль с посещением субъекта (объекта) контроля в соответствии с Предпринимательским кодексом Республики Казахстан.`
+        }
+      ],
+
+      inspections: [
+        {
+          id: `insp_1`,
+          title: `Неожиданный визит по анонимной жалобе`,
+          scenario: `В приёмную районного отдела образования (или подведомственного учреждения) явился сотрудник территориального подразделения. Он предъявил служебное удостоверение, но у него нет акта о назначении проверки. По его словам, проверка срочная — по анонимному сообщению в мессенджере.`,
+          question: `Как должен действовать руководитель субъекта контроля?`,
+          options: [
+            `Допустить к проверке немедленно, так как предъявлено служебное удостоверение`,
+            `Не допустить к проверке на объект на законных основаниях (отсутствие акта о назначении проверки) и учесть, что внеплановые проверки по анонимным обращениям не проводятся`,
+            `Разрешить проверку только устных объяснений без показа документов`,
+            `Вызвать попечительский совет для голосования о допуске`
+          ],
+          correctIndex: 1,
+          norm: `Пункты 9 и 25 статьи 59-1 Закона РК «Об образовании»`,
+          explanation: `По п. 9 ст. 59-1 внеплановые проверки не проводятся в случаях анонимных обращений. Кроме того, по пп. 1) п. 25 ст. 59-1 субъект контроля вправе не допускать должностных лиц к проверке при отсутствии акта о назначении проверки и (или) служебного удостоверения.`
+        },
+        {
+          id: `insp_2`,
+          title: `Видеофиксация и документы вне предмета проверки`,
+          scenario: `Во время законной плановой проверки проверяющий требует представить договоры аренды столовой, не включённые в предмет проверки, и требует выключить камеру видеофиксации, которую включил руководитель.`,
+          question: `Какая позиция руководителя соответствует Закону «Об образовании»?`,
+          options: [
+            `Руководитель обязан выключить камеру и выдать любые запрошенные документы`,
+            `Руководитель вправе не представлять сведения, не относящиеся к предмету проверки, и вправе фиксировать процесс проверки с помощью аудио- и видеотехники, не создавая препятствий работе должностного лица`,
+            `Видеосъёмка разрешена только с письменного согласия прокурора`,
+            `Руководитель вправе вообще прекратить проверку и выдворить комиссию`
+          ],
+          correctIndex: 1,
+          norm: `Подпункты 2) и 4) пункта 25, подпункт 2) пункта 24 статьи 59-1 Закона РК «Об образовании»`,
+          explanation: `Проверяющие не вправе требовать документы и информацию, не относящиеся к предмету проверки (п. 24 пп. 2). Субъекты контроля вправе не представлять такие сведения и фиксировать процесс проверки аудио- и видеотехникой, не создавая препятствий деятельности должностного лица (п. 25 пп. 2, 4).`
+        },
+        {
+          id: `insp_3`,
+          title: `Вручение заключения о проверке: календарь действий`,
+          scenario: `10 ноября проверяющие вручили субъекту контроля заключение о результатах проверки с перечнем выявленных нарушений. Руководитель не согласен с одним из выводов и должен организовать исполнение остальных пунктов.`,
+          question: `Какой порядок и сроки установлены статьей 59-1 для возражений, плана мер и исполнения заключения?`,
+          options: [
+            `Возражения подаются устно; на план мер даётся 30 дней, на устранение — 3 дня`,
+            `Замечания/возражения излагаются письменно (прилагаются к заключению); план мер со сроками представляется не позднее 3 рабочих дней со дня, следующего за вручением; срок устранения — не менее 10 календарных дней`,
+            `Заключение нужно исполнить на следующий день, иначе сразу выписывается штраф без согласования сроков`,
+            `Информацию об устранении нарушений направлять не нужно, внеплановая проверка всегда обязательна`
+          ],
+          correctIndex: 1,
+          norm: `Пункты 19 и 20 статьи 59-1 Закона РК «Об образовании»`,
+          explanation: `По п. 19 замечания/возражения излагаются руководителем в письменном виде и прилагаются к заключению. По п. 20 не позднее 3 рабочих дней со дня, следующего за днём вручения, направляется информация о мерах со сроками (согласовываются с руководителем тер. подразделения). Сроки исполнения определяются не менее 10 календарных дней. При своевременном отчёте с доказательствами внеплановая контрольная проверка не требуется.`
+        },
+        {
+          id: `insp_4`,
+          title: `Продление проверки и правки в документах`,
+          scenario: `В последний день проверки проверяющий устно сообщил, что проверка продлевается ещё на неделю «из-за большого объёма». Пока комиссия уехала на обед, заместитель директора предлагает дооформить пропущенные подписи в прошлогодних журналах.`,
+          question: `Какие два прямых нарушения закона здесь допущены?`,
+          options: [
+            `Проверку можно продлевать устно сколько угодно раз, но нельзя уходить на обед`,
+            `Продление оформляется доп. актом руководителя тер. подразделения (лишь один раз) с уведомлением субъекта за 1 рабочий день до продления; вносить изменения и дополнения в проверяемые документы в период проверки запрещено`,
+            `Продление согласуется с маслихатом; подписи в журналах можно дописывать только красной пастой`,
+            `Нарушений нет, если замдиректора подпишет приказ текущей датой`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 13 и подпункт 6) пункта 26 статьи 59-1 Закона РК «Об образовании»`,
+          explanation: `По п. 13 проверка может быть продлена только один раз руководителем тер. подразделения с обязательным оформлением дополнительного акта и уведомлением субъекта контроля за 1 рабочий день до продления. По п. 26 пп. 6) субъект контроля обязан не допускать внесения изменений и дополнений в проверяемые документы в период осуществления проверки.`
+        },
+        {
+          id: `insp_5`,
+          title: `Кадровый контроль и педагогическая этика`,
+          scenario: `В школе привлекли преподавателя информатики по гражданско-правовому договору (ГПХ), хотя он ведёт уроки по расписанию, подчиняется трудовому распорядку и получает ежемесячный оклад. Одновременно другой педагог нарушил дисциплину, и директор хочет наложить взыскание своим приказом, не вынося вопрос на совет по педагогической этике.`,
+          question: `Какова правовая оценка обоих решений директора?`,
+          options: [
+            `Оба решения законны: ГПХ экономит бюджет, а совет по этике обязателен только для увольнения`,
+            `Договор ГПХ при наличии признаков трудовых отношений запрещён (признаётся трудовым договором по ст. 26–27 ТК РК); решение о дисциплинарной ответственности педагога принимается актом руководителя с учётом рекомендации совета по педагогической этике (ст. 16 Закона «О статусе педагога»)`,
+            `ГПХ законно на срок до 1 года, а совет по этике принимает окончательный приказ вместо директора`,
+            `Дисциплинарную ответственность педагога утверждает местный исполнительный орган`
+          ],
+          correctIndex: 1,
+          norm: `Пункт 1-1 статьи 26 и статья 27 ТК РК; пункт 2 статьи 16 Закона РК «О статусе педагога»`,
+          explanation: `По п. 1-1 ст. 26 ТК РК запрещается заключение ГПХ с физлицом при наличии хотя бы одного признака трудового договора (личная трудовая функция, подчинение распорядку, зарплата). Такой договор признаётся трудовым. По ст. 16 Закона «О статусе педагога» решения совета по педагогической этике носят рекомендательный характер, но акт руководителя о привлечении педагога к дисциплинарной ответственности принимается с учётом рекомендации этого совета.`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // DATA: AUTHORITY MATRIX (MODULE 1 REFERENCE)
+    // =========================================================================
+    var AUTHORITY_MATRIX = [
+      { fn: `Внесение представления Президенту РК о присвоении особого статуса ОВПО`, org: `Правительство РК`, norm: `ст. 4 пп. 12)` },
+      { fn: `Создание, реорганизация, ликвидация госорганизаций образования из бюджета`, org: `Правительство РК`, norm: `ст. 4 пп. 13)` },
+      { fn: `Утверждение ГОСО всех уровней (кроме высшего и послевузовского)`, org: `МП РК`, norm: `ст. 5 пп. 14)` },
+      { fn: `Выдача лицензии для школ, ТиПО, ПО и оздоровительного доп. образования`, org: `МП РК`, norm: `ст. 5 пп. 19)` },
+      { fn: `Утверждение требований к обязательной школьной форме и правил профилактики буллинга`, org: `МП РК`, norm: `ст. 5 пп. 15), 20)` },
+      { fn: `Сроки начала/завершения учебного года и аттестации в школах`, org: `МП РК`, norm: `ст. 5 пп. 18)` },
+      { fn: `Согласование назначения первых руководителей областных и районных управлений образования`, org: `МП РК`, norm: `ст. 5 пп. 92)` },
+      { fn: `Выдача лицензии на высшее, послевузовское и духовное образование`, org: `МНВО РК`, norm: `ст. 5-3 пп. 6)` },
+      { fn: `Апостилирование официальных документов ОВПО и ранжирование вузов`, org: `МНВО РК`, norm: `ст. 5-3 пп. 7-3), 12)` },
+      { fn: `Правила приема и сроки учебного года в подведомственных военных/спец. учебных заведениях (кроме среднего)`, org: `Силовые органы`, norm: `ст. 5-1 пп. 9), 10)` },
+      { fn: `Решение о льготном проезде обучающихся на общественном транспорте (кроме такси)`, org: `Маслихат`, norm: `ст. 6 п. 1 пп. 2)` },
+      { fn: `Организация бесплатного подвоза обучающихся при отсутствии школы в селе/поселке`, org: `Акимат`, norm: `ст. 6 п. 2 пп. 24-12)` },
+      { fn: `Проведение ротации первых руководителей госорганизаций образования`, org: `Акимат`, norm: `ст. 6 п. 2 пп. 24-13)` },
+      { fn: `Выдача разрешения на обучение в форме экстерната`, org: `Акимат`, norm: `ст. 6 п. 2 пп. 24-4)` },
+      { fn: `Утверждение госзаказа на дошкольное воспитание и размера родительской платы`, org: `Акимат`, norm: `ст. 6 п. 2 пп. 7-3)` },
+      { fn: `Назначение и освобождение руководителей районных органов управления образованием (областным управлением)`, org: `Акимат`, norm: `ст. 6-1 п. 2` },
+      { fn: `Утверждение правил внутреннего распорядка, рабочих учебных планов и программ`, org: `Орг. образования`, norm: `ст. 43 п. 3 пп. 1), 2)` },
+      { fn: `Назначение главного бухгалтера госорганизации (по согласованию с органом госуправления)`, org: `Орг. образования`, norm: `ст. 44 п. 6` }
+    ];
+
+    // =========================================================================
+    // DATA: LICENSING TOOL PROFILES (MODULE 2)
+    // =========================================================================
+    var LICENSING_PROFILES = {
+      preschool: {
+        regime: `Уведомительный порядок`,
+        tagClass: `status-tag--positive`,
+        authority: `Территориальное подразделение ведомства уполномоченного органа в области образования (МП РК)`,
+        unit: `Общеобразовательные программы дошкольного воспитания и обучения`,
+        norm: `ст. 57-1 п. 1–2, ст. 40 п. 2 пп. 3)`,
+        steps: [
+          `Государственная регистрация юридического лица и подготовка материально-технической базы по нормам.`,
+          `Подача уведомления о начале осуществления деятельности в государственный цифровой реестр разрешений и уведомлений.`,
+          `Возникновение права на деятельность с момента подачи уведомления (получение лицензии не требуется).`,
+          `Первая государственная аттестация — по истечении 3 лет с момента начала деятельности (ст. 55-1 п. 4 пп. 1).`
+        ],
+        risk: `При неустранении нарушений по итогам проверки или госаттестации организация исключается из реестра уведомлений (ст. 57-1 п. 4) и теряет право участвовать в конкурсе на госзаказ.`
+      },
+      school: {
+        regime: `Лицензирование`,
+        tagClass: `status-tag`,
+        authority: `Уполномоченный орган в области образования (МП РК) / территориальное подразделение`,
+        unit: `Уровни среднего образования (начальное, основное среднее, общее среднее) и формы обучения`,
+        norm: `ст. 5 пп. 19), ст. 40 п. 2-1, ст. 57, Приказ МП РК № 473`,
+        steps: [
+          `Регистрация юридического лица и приведение базы в соответствие с квалификационными требованиями (Приказ МП РК № 473).`,
+          `Подача заявления на получение лицензии и приложения к лицензии (срок на получение — 6 месяцев с даты госрегистрации юрлица).`,
+          `Коллегиальное рассмотрение консультативно-совещательным органом лицензиара (ст. 57 п. 3); на время рассмотрения 6-месячный срок приостанавливается.`,
+          `Выдача лицензии, право на выдачу документов об образовании гособразца после итоговой аттестации и прохождения госаттестации (ст. 39 п. 3).`
+        ],
+        risk: `Неполучение лицензии в течение 6 месяцев с момента регистрации юрлица влечёт его судебную ликвидацию (ст. 40 п. 2-1).`
+      },
+      tipo: {
+        regime: `Лицензирование по специальностям`,
+        tagClass: `status-tag`,
+        authority: `Уполномоченный орган в области образования (МП РК)`,
+        unit: `Специальности, включенные в реестр образовательных программ (для военных/спец. — группы специальностей)`,
+        norm: `ст. 5 пп. 19), ст. 57 п. 2, ст. 57 п. 5`,
+        steps: [
+          `Включение образовательной программы в реестр образовательных программ ТиПО/ПО (ст. 5 пп. 43).`,
+          `Подготовка материальной, кадровой базы и баз практики по квалификационным требованиям (Приказ МП РК № 473).`,
+          `Получение лицензии и приложения по конкретной специальности (в 6-месячный срок с регистрации юрлица).`,
+          `Первая госаттестация проводится не позже 1 года с момента первого выпуска специалистов (ст. 55-1 п. 4 пп. 3).`
+        ],
+        risk: `При приостановлении лицензии (до 6 месяцев) колледж продолжает учебный процесс, завершает учебный год с выдачей дипломов и устраняет нарушения (ст. 57 п. 5).`
+      },
+      higher: {
+        regime: `Лицензирование по направлениям подготовки`,
+        tagClass: `status-tag`,
+        authority: `Уполномоченный орган в области науки и высшего образования (МНВО РК)`,
+        unit: `Направления подготовки кадров (код, наименование по классификатору) и формы обучения`,
+        norm: `ст. 5-3 пп. 6), ст. 57 п. 2`,
+        steps: [
+          `Регистрация организации и соответствие квалификационным требованиям к ВПО/ПО.`,
+          `Подача заявления в МНВО РК; в приложении к лицензии фиксируется код, срок действия и наименование направления подготовки кадров.`,
+          `При реорганизации коммерческого вуза в некоммерческую организацию применяется Закон «О некоммерческих организациях» (ст. 42).`,
+          `Для гражданских вузов госаттестация по ст. 55-1 не проводится — качество подтверждается добровольной аккредитацией и госконтролем.`
+        ],
+        risk: `Нарушение условий лицензии ведёт к приостановлению (до 6 месяцев) или лишению лицензии с обязанностью учредителя перевести студентов в другие вузы (ст. 42 п. 2).`
+      },
+      extra_no_health: {
+        regime: `Уведомительный порядок`,
+        tagClass: `status-tag--positive`,
+        authority: `Территориальное подразделение ведомства уполномоченного органа в области образования`,
+        unit: `Дополнительное образование детей (госорганизации и организации с госзаказом), не включающее оздоровительных услуг`,
+        norm: `ст. 5 пп. 21), ст. 57-1 п. 1–4`,
+        steps: [
+          `Регистрация юридического лица и утверждение образовательных программ дополнительного образования.`,
+          `Подача уведомления о начале деятельности через государственный цифровой реестр разрешений и уведомлений.`,
+          `Начало работы и право участия в конкурсах на размещение госзаказа (при соблюдении требований).`
+        ],
+        risk: `При неустранении нарушений по итогам проверки организация исключается из реестра уведомлений до устранения нарушений и возобновления деятельности.`
+      },
+      extra_health: {
+        regime: `Лицензирование`,
+        tagClass: `status-tag--warning`,
+        authority: `Уполномоченный орган в области образования (МП РК)`,
+        unit: `Дополнительное образование для детей, предоставляющее образовательно-оздоровительные услуги несовершеннолетним`,
+        norm: `ст. 57 п. 3-1 пп. 1)`,
+        steps: [
+          `Подготовка санитарных, медицинских, кадровых и инфраструктурных условий с учётом круглосуточного/оздоровительного пребывания детей.`,
+          `Прохождение разрешительного контроля на соответствие квалификационным требованиям.`,
+          `Получение лицензии / переоформление лицензии до начала заезда несовершеннолетних.`
+        ],
+        risk: `Уведомительный порядок здесь не действует! Наличие образовательно-оздоровительного компонента для детей прямо требует лицензии.`
+      },
+      foreign_branch: {
+        regime: `Спецрежим признания + аккредитация`,
+        tagClass: `status-tag`,
+        authority: `МНВО РК / Правила признания; межправительственные соглашения`,
+        unit: `Филиал зарубежной ОВПО или иностранное учебное заведение`,
+        norm: `ст. 36-1 п. 2–3, ст. 42 п. 5, ст. 59 п. 11-1`,
+        steps: [
+          `Решение МНВО РК или международный договор РК об открытии филиала/иностранного учебного заведения (ст. 42 п. 5).`,
+          `Наличие 3 обязательных документов по ст. 36-1 п. 3: разрешительный документ головной ОВПО в стране регистрации + аккредитация аккредитационного органа + решение головной ОВПО о выдаче выпускникам эквивалентного документа.`,
+          `Соблюдение правил признания, утверждённых МНВО РК.`
+        ],
+        risk: `Филиалы зарубежных ОВПО и иностранные учебные заведения подлежат проверке и профилактическому контролю с посещением по Предпринимательскому кодексу РК (ст. 59 п. 11-1).`
+      },
+      individual: {
+        regime: `Не лицензируется`,
+        tagClass: `status-tag--positive`,
+        authority: `Лицензирующий орган не требуется (налоговый учёт при предпринимательской деятельности)`,
+        unit: `Индивидуальная педагогическая деятельность`,
+        norm: `пункт 2 статьи 37-1 Закона РК «Об образовании»`,
+        steps: [
+          `Индивидуальная педагогическая деятельность прямо освобождена от лицензирования согласно п. 2 ст. 37-1.`,
+          `Оформление статуса ИП (или иного налогового режима) при систематическом оказании платных услуг.`,
+          `Выдача документов об образовании государственного образца при индивидуальной деятельности не осуществляется.`
+        ],
+        risk: `Если создано юридическое лицо и нанимаются педагоги для реализации школьных программ — льгота ст. 37-1 п. 2 перестаёт действовать, требуется лицензия.`
+      }
+    };
+
+    // =========================================================================
+    // DATA: INSPECTION CHECKLIST (MODULE 4)
+    // =========================================================================
+    var INSPECTION_CHECKLIST = [
+      {
+        id: `chk_1`,
+        time: `ДО НАЧАЛА ПРОВЕРКИ`,
+        title: `Проверить основания допуска проверяющих (ст. 59-1 п. 25)`,
+        desc: `Сверить акт о назначении проверки, служебные удостоверения (ID-карты), полномочия лиц, соблюдение временного интервала плановой проверки (раз в 3 года для органов управления) и отсутствие анонимного повода (п. 9).`
+      },
+      {
+        id: `chk_2`,
+        time: `В ХОДЕ ПРОВЕРКИ`,
+        title: `Запретить правки в документах и ограничить запрос предметом (ст. 59-1 п. 24, 26)`,
+        desc: `Предоставить доступ к объекту и документам по предмету проверки; строго запретить сотрудникам вносить исправления/дополнения в проверяемые документы; при необходимости вести аудио-/видеофиксацию, не мешая проверке.`
+      },
+      {
+        id: `chk_3`,
+        time: `ПРИ ПРОДЛЕНИИ СРОКОВ`,
+        title: `Контролировать процедуру продления проверки (ст. 59-1 п. 13)`,
+        desc: `Убедиться, что продление происходит не более одного раза, оформлено дополнительным актом руководителя тер. подразделения и уведомление получено не менее чем за 1 рабочий день до продления.`
+      },
+      {
+        id: `chk_4`,
+        time: `В ДЕНЬ ОКОНЧАНИЯ`,
+        title: `Получить заключение и приложить письменные возражения (ст. 59-1 п. 18, 19)`,
+        desc: `Сделать отметку о получении заключения в день окончания проверки; при несогласии — изложить замечания и возражения в письменном виде для обязательного приобщения к заключению.`
+      },
+      {
+        id: `chk_5`,
+        time: `В ТЕЧЕНИЕ 3 РАБОЧИХ ДНЕЙ`,
+        title: `Направить план мер по устранению нарушений (ст. 59-1 п. 20)`,
+        desc: `Не позднее 3 рабочих дней со дня, следующего за вручением заключения, представить информацию о мерах по устранению нарушений и согласовать сроки (не менее 10 календарных дней) с руководителем тер. подразделения.`
+      },
+      {
+        id: `chk_6`,
+        time: `ПО ИСТЕЧЕНИИ СРОКА`,
+        title: `Предоставить отчёт с доказательствами устранения (ст. 59-1 п. 20)`,
+        desc: `Вовремя направить отчёт с подтверждающими материалами: это исключит необходимость назначения внеплановой контрольной проверки.`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (PERSISTED VIA notebookAppApi)
+    // =========================================================================
+    var appState = {
+      activeTab: `authorities`,
+      caseAnswers: {},
+      currentCaseIndex: {
+        authorities: 0,
+        licensing: 0,
+        attestation: 0,
+        inspections: 0
+      },
+      selectedOptionDraft: {},
+      licensingToolType: `preschool`,
+      attestationCalc: {
+        orgType: `preschool`,
+        status: `new`,
+        year: 2024
+      },
+      checklist: []
+    };
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================================
+    // MODULE SWITCHING
+    // =========================================================================
+    function switchModule(modKey) {
+      var validKeys = [`authorities`, `licensing`, `attestation`, `inspections`];
+      if (validKeys.indexOf(modKey) === -1) return;
+      appState.activeTab = modKey;
+
+      for (var i = 0; i < validKeys.length; i++) {
+        var k = validKeys[i];
+        var tab = document.getElementById(`tab-` + k);
+        var panel = document.getElementById(`panel-` + k);
+        if (tab) {
+          if (k === modKey) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+        if (panel) {
+          if (k === modKey) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // CASE TRAINER ENGINE
+    // =========================================================================
+    function renderModuleTrainer(modKey) {
+      var container = document.getElementById(`trainer-` + modKey);
+      if (!container) return;
+
+      var cases = MODULES_DATA[modKey] || [];
+      if (cases.length === 0) return;
+
+      var idx = appState.currentCaseIndex[modKey] || 0;
+      if (idx < 0 || idx >= cases.length) idx = 0;
+      var c = cases[idx];
+      var saved = appState.caseAnswers[c.id] || null;
+      var draftIdx = typeof appState.selectedOptionDraft[c.id] === `number` ? appState.selectedOptionDraft[c.id] : null;
+      var activeSelection = saved ? saved.selectedIdx : draftIdx;
+
+      var stepperHtml = `<div class="case-stepper" role="group" aria-label="Выбор кейса">`;
+      for (var i = 0; i < cases.length; i++) {
+        var item = cases[i];
+        var ans = appState.caseAnswers[item.id];
+        var cls = `case-pill`;
+        if (i === idx) cls += ` is-current`;
+        if (ans) {
+          cls += ans.isCorrect ? ` is-correct` : ` is-wrong`;
+        }
+        stepperHtml += `<button type="button" class="` + cls + `" onclick="selectCaseIndex('` + modKey + `', ` + i + `)" aria-label="Кейс ` + (i + 1) + `">` + (i + 1) + `</button>`;
+      }
+      stepperHtml += `</div>`;
+
+      var optionsHtml = `<div class="options-list">`;
+      var letters = [`А`, `Б`, `В`, `Г`];
+      for (var j = 0; j < c.options.length; j++) {
+        var optCls = `option-btn`;
+        var disabledAttr = saved ? ` disabled` : ``;
+        if (saved) {
+          if (j === c.correctIndex) optCls += ` is-eval-correct`;
+          else if (j === saved.selectedIdx && !saved.isCorrect) optCls += ` is-eval-wrong`;
+        } else if (activeSelection === j) {
+          optCls += ` is-selected`;
+        }
+        optionsHtml += `<button type="button" class="` + optCls + `" onclick="chooseOption('` + modKey + `', '` + c.id + `', ` + j + `)"` + disabledAttr + `>` +
+          `<span class="option-marker">` + letters[j] + `</span>` +
+          `<span>` + escapeHtml(c.options[j]) + `</span>` +
+          `</button>`;
+      }
+      optionsHtml += `</div>`;
+
+      var actionHtml = `<div class="case-actions">`;
+      if (!saved) {
+        actionHtml += `<button type="button" class="button" onclick="submitCaseAnswer('` + modKey + `', '` + c.id + `')">Проверить решение</button>`;
+      } else {
+        if (idx < cases.length - 1) {
+          actionHtml += `<button type="button" class="button" onclick="selectCaseIndex('` + modKey + `', ` + (idx + 1) + `)">Следующий кейс</button>`;
+        } else {
+          actionHtml += `<button type="button" class="button" onclick="selectCaseIndex('` + modKey + `', 0)">Начать раздел заново</button>`;
+        }
+        actionHtml += `<button type="button" class="button button--secondary" onclick="retrySingleCase('` + modKey + `', '` + c.id + `')">Перерешать этот кейс</button>`;
+      }
+      actionHtml += `<span class="inline-msg" id="msg-` + c.id + `" role="status" aria-live="polite"></span>`;
+      actionHtml += `</div>`;
+
+      var feedbackHtml = ``;
+      if (saved) {
+        var fbCls = saved.isCorrect ? `feedback-box is-correct` : `feedback-box is-wrong`;
+        var fbTitleCls = saved.isCorrect ? `feedback-title feedback-title--correct` : `feedback-title feedback-title--wrong`;
+        var fbStatus = saved.isCorrect ? `Верное управленческое решение` : `Неверный выбор — разбор ошибки`;
+        feedbackHtml = `<div class="` + fbCls + `" aria-live="polite">` +
+          `<div class="` + fbTitleCls + `">` + fbStatus + `</div>` +
+          `<div class="feedback-norm">Нормативное основание: ` + escapeHtml(c.norm) + `</div>` +
+          `<p>` + escapeHtml(c.explanation) + `</p>` +
+          `</div>`;
+      }
+
+      container.innerHTML =
+        stepperHtml +
+        `<div class="case-header-row">` +
+        `<span class="step-badge">` + (idx + 1) + `</span>` +
+        `<h3>` + escapeHtml(c.title) + `</h3>` +
+        `</div>` +
+        `<div class="case-scenario">` +
+        `<p>` + escapeHtml(c.scenario) + `</p>` +
+        `<p class="case-question">` + escapeHtml(c.question) + `</p>` +
+        `</div>` +
+        optionsHtml +
+        actionHtml +
+        feedbackHtml;
+    }
+
+    function selectCaseIndex(modKey, idx) {
+      appState.currentCaseIndex[modKey] = idx;
+      renderModuleTrainer(modKey);
+      saveState();
+    }
+
+    function chooseOption(modKey, caseId, optIdx) {
+      if (appState.caseAnswers[caseId]) return;
+      appState.selectedOptionDraft[caseId] = optIdx;
+      renderModuleTrainer(modKey);
+    }
+
+    function submitCaseAnswer(modKey, caseId) {
+      var cases = MODULES_DATA[modKey] || [];
+      var target = null;
+      for (var i = 0; i < cases.length; i++) {
+        if (cases[i].id === caseId) {
+          target = cases[i];
+          break;
+        }
+      }
+      if (!target) return;
+
+      var sel = appState.selectedOptionDraft[caseId];
+      if (typeof sel !== `number`) {
+        var msg = document.getElementById(`msg-` + caseId);
+        if (msg) msg.textContent = `Выберите один из вариантов ответа перед проверкой.`;
+        return;
+      }
+
+      appState.caseAnswers[caseId] = {
+        selectedIdx: sel,
+        isCorrect: sel === target.correctIndex
+      };
+      delete appState.selectedOptionDraft[caseId];
+
+      renderModuleTrainer(modKey);
+      updateKpis();
+      saveState();
+    }
+
+    function retrySingleCase(modKey, caseId) {
+      delete appState.caseAnswers[caseId];
+      delete appState.selectedOptionDraft[caseId];
+      renderModuleTrainer(modKey);
+      updateKpis();
+      saveState();
+    }
+
+    // =========================================================================
+    // MODULE 1: AUTHORITY MATRIX FILTER
+    // =========================================================================
+    function renderAuthorityMatrix() {
+      var orgFilterEl = document.getElementById(`auth-filter-org`);
+      var searchEl = document.getElementById(`auth-search`);
+      var tbody = document.getElementById(`auth-matrix-body`);
+      if (!tbody) return;
+
+      var orgVal = orgFilterEl ? orgFilterEl.value : `all`;
+      var query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      var rows = [];
+      for (var i = 0; i < AUTHORITY_MATRIX.length; i++) {
+        var item = AUTHORITY_MATRIX[i];
+        var matchOrg = orgVal === `all` || item.org === orgVal;
+        var matchQuery = !query ||
+          item.fn.toLowerCase().indexOf(query) !== -1 ||
+          item.org.toLowerCase().indexOf(query) !== -1 ||
+          item.norm.toLowerCase().indexOf(query) !== -1;
+        if (matchOrg && matchQuery) {
+          rows.push(
+            `<tr>` +
+            `<td>` + escapeHtml(item.fn) + `</td>` +
+            `<td><span class="status-tag">` + escapeHtml(item.org) + `</span></td>` +
+            `<td class="num-col">` + escapeHtml(item.norm) + `</td>` +
+            `</tr>`
+          );
+        }
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">Совпадений не найдено. Попробуйте очистить поисковый запрос или выбрать «Все субъекты управления».</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.join(``);
+      }
+    }
+
+    // =========================================================================
+    // MODULE 2: LICENSING TOOL
+    // =========================================================================
+    function updateLicensingTool(typeKey) {
+      appState.licensingToolType = typeKey;
+      var selectEl = document.getElementById(`licensing-org-select`);
+      if (selectEl && selectEl.value !== typeKey) selectEl.value = typeKey;
+
+      var out = document.getElementById(`licensing-tool-output`);
+      if (!out) return;
+
+      var p = LICENSING_PROFILES[typeKey] || LICENSING_PROFILES.preschool;
+      var stepsHtml = `<div class="algo-steps">`;
+      for (var i = 0; i < p.steps.length; i++) {
+        stepsHtml += `<div class="algo-step">` +
+          `<span class="step-badge">` + (i + 1) + `</span>` +
+          `<span>` + escapeHtml(p.steps[i]) + `</span>` +
+          `</div>`;
+      }
+      stepsHtml += `</div>`;
+
+      out.innerHTML =
+        `<div class="inset">` +
+        `<span class="kpi-label">Требуемый правовой режим</span>` +
+        `<div><span class="status-tag ` + p.tagClass + `">` + escapeHtml(p.regime) + `</span></div>` +
+        `<div class="kpi-hint">Норма: ` + escapeHtml(p.norm) + `</div>` +
+        `</div>` +
+        `<div class="summary-list">` +
+        `<div class="summary-row"><span class="summary-key">Орган-адресат</span><span class="summary-val">` + escapeHtml(p.authority) + `</span></div>` +
+        `<div class="summary-row"><span class="summary-key">Объект допуска</span><span class="summary-val">` + escapeHtml(p.unit) + `</span></div>` +
+        `</div>` +
+        `<div><strong>Пошаговый алгоритм:</strong></div>` +
+        stepsHtml +
+        `<div class="inset inset--warning">` +
+        `<span class="kpi-label">Ключевой правовой риск</span>` +
+        `<span>` + escapeHtml(p.risk) + `</span>` +
+        `</div>`;
+
+      saveState();
+    }
+
+    // =========================================================================
+    // MODULE 3: ATTESTATION CALCULATOR
+    // =========================================================================
+    function applyAttestationPreset(orgType, status, year) {
+      var typeEl = document.getElementById(`att-org-type`);
+      var statusEl = document.getElementById(`att-status`);
+      var yearEl = document.getElementById(`att-year`);
+      if (typeEl) typeEl.value = orgType;
+      if (statusEl) statusEl.value = status;
+      if (yearEl) yearEl.value = year;
+      calculateAttestation();
+    }
+
+    function calculateAttestation() {
+      var typeEl = document.getElementById(`att-org-type`);
+      var statusEl = document.getElementById(`att-status`);
+      var yearEl = document.getElementById(`att-year`);
+      var yearLabel = document.getElementById(`att-year-label`);
+      var out = document.getElementById(`att-calc-output`);
+      if (!typeEl || !statusEl || !yearEl || !out) return;
+
+      var orgType = typeEl.value;
+      var status = statusEl.value;
+      var rawYear = parseInt(yearEl.value, 10);
+
+      // Update dynamic year label
+      if (yearLabel) {
+        if (status === `existing`) {
+          yearLabel.textContent = `Год прохождения последней госаттестации`;
+        } else if (orgType === `tipo` || orgType === `tipo_med` || orgType === `military_he` || orgType === `justice`) {
+          yearLabel.textContent = `Год первого выпуска специалистов`;
+        } else {
+          yearLabel.textContent = `Год начала образовательной деятельности`;
+        }
+      }
+
+      appState.attestationCalc = {
+        orgType: orgType,
+        status: status,
+        year: isNaN(rawYear) ? 2024 : rawYear
+      };
+
+      if (isNaN(rawYear) || rawYear < 2015 || rawYear > 2026) {
+        out.innerHTML = `<div class="inset inset--error"><span class="kpi-label">Ошибка ввода</span><span>Укажите корректный год в диапазоне от 2015 до 2026.</span></div>`;
+        return;
+      }
+
+      if (orgType === `civil_he`) {
+        out.innerHTML =
+          `<div class="inset inset--warning">` +
+          `<span class="kpi-label">Статус по ст. 55-1 Закона РК «Об образовании»</span>` +
+          `<span class="kpi-value">Госаттестация НЕ применяется</span>` +
+          `<span>Гражданские организации высшего и послевузовского образования не входят в перечень ст. 55-1 п. 2. Оценка качества проводится через добровольную аккредитацию (ст. 9-1) и госконтроль МНВО РК (ст. 59).</span>` +
+          `</div>`;
+        saveState();
+        return;
+      }
+
+      var authorityMap = {
+        preschool: `Ведомство уполномоченного органа в области образования (МП РК) и его территориальные подразделения`,
+        school: `Ведомство уполномоченного органа в области образования (МП РК) и его территориальные подразделения`,
+        tipo: `Ведомство уполномоченного органа в области образования (МП РК) и его территориальные подразделения`,
+        tipo_med: `Уполномоченный орган в области здравоохранения`,
+        military_he: `Ведомство уполномоченного органа в области науки и высшего образования (МНВО РК)`,
+        justice: `Высший Судебный Совет Республики Казахстан`
+      };
+
+      var targetYear = rawYear;
+      var ruleNote = ``;
+
+      if (status === `existing`) {
+        targetYear = rawYear + 5;
+        ruleNote = `Очередная государственная аттестация проводится 1 раз в 5 лет (п. 3 ст. 55-1).`;
+      } else {
+        if (orgType === `preschool`) {
+          targetYear = rawYear + 3;
+          ruleNote = `Первая госаттестация вновь созданной дошкольной организации — по истечении 3 лет с начала деятельности (п. 4 пп. 1 ст. 55-1).`;
+        } else if (orgType === `school`) {
+          targetYear = rawYear + 4;
+          ruleNote = `Первая госаттестация вновь созданной школы — по истечении 4 лет с начала деятельности (п. 4 пп. 2 ст. 55-1).`;
+        } else {
+          targetYear = rawYear + 1;
+          ruleNote = `Первая госаттестация вновь созданной организации ТиПО, ПО или спец./военного ВПО — не позже 1 года с момента первого выпуска специалистов (п. 4 пп. 3 ст. 55-1).`;
+        }
+      }
+
+      var currentYear = 2026;
+      var timingTag = ``;
+      if (targetYear < currentYear) {
+        timingTag = `<span class="status-tag status-tag--error">Срок уже наступил (` + targetYear + ` г. или ранее)</span>`;
+      } else if (targetYear === currentYear) {
+        timingTag = `<span class="status-tag status-tag--warning">Текущий год (` + targetYear + ` г.)</span>`;
+      } else {
+        timingTag = `<span class="status-tag status-tag--positive">Плановый срок: ` + targetYear + ` г.</span>`;
+      }
+
+      out.innerHTML =
+        `<div class="inset">` +
+        `<span class="kpi-label">Расчётный срок госаттестации</span>` +
+        `<span class="kpi-value">` + targetYear + ` год</span>` +
+        `<div>` + timingTag + `</div>` +
+        `<span>` + escapeHtml(ruleNote) + `</span>` +
+        `</div>` +
+        `<div class="summary-list">` +
+        `<div class="summary-row"><span class="summary-key">Кто проводит</span><span class="summary-val">` + escapeHtml(authorityMap[orgType]) + `</span></div>` +
+        `<div class="summary-row"><span class="summary-key">При непрохождении</span><span class="summary-val">Профилактический контроль с посещением (п. 5 ст. 55-1)</span></div>` +
+        `</div>`;
+
+      saveState();
+    }
+
+    // =========================================================================
+    // MODULE 4: INSPECTION CHECKLIST
+    // =========================================================================
+    function renderInspectionChecklist() {
+      var container = document.getElementById(`inspection-checklist`);
+      if (!container) return;
+
+      var html = `<div class="algo-steps">`;
+      for (var i = 0; i < INSPECTION_CHECKLIST.length; i++) {
+        var item = INSPECTION_CHECKLIST[i];
+        var checked = appState.checklist.indexOf(item.id) !== -1;
+        var cls = checked ? `checklist-item is-checked` : `checklist-item`;
+        html += `<label class="` + cls + `" for="` + item.id + `">` +
+          `<input type="checkbox" class="checklist-box" id="` + item.id + `"` + (checked ? ` checked` : ``) + ` onchange="toggleChecklistItem('` + item.id + `')">` +
+          `<div class="checklist-body">` +
+          `<span class="status-tag">` + escapeHtml(item.time) + `</span>` +
+          `<strong>` + escapeHtml(item.title) + `</strong>` +
+          `<span>` + escapeHtml(item.desc) + `</span>` +
+          `</div>` +
+          `</label>`;
+      }
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function toggleChecklistItem(itemId) {
+      var idx = appState.checklist.indexOf(itemId);
+      if (idx === -1) appState.checklist.push(itemId);
+      else appState.checklist.splice(idx, 1);
+
+      renderInspectionChecklist();
+      updateKpis();
+      saveState();
+    }
+
+    // =========================================================================
+    // KPI & PROGRESS TRACKING
+    // =========================================================================
+    function updateKpis() {
+      var modKeys = [`authorities`, `licensing`, `attestation`, `inspections`];
+      var totalCases = 0;
+      var totalSolved = 0;
+      var totalCorrect = 0;
+
+      for (var i = 0; i < modKeys.length; i++) {
+        var mk = modKeys[i];
+        var cases = MODULES_DATA[mk] || [];
+        var modSolved = 0;
+        totalCases += cases.length;
+
+        for (var j = 0; j < cases.length; j++) {
+          var ans = appState.caseAnswers[cases[j].id];
+          if (ans) {
+            modSolved++;
+            totalSolved++;
+            if (ans.isCorrect) totalCorrect++;
+          }
+        }
+
+        var badge = document.getElementById(`badge-` + mk);
+        if (badge) {
+          badge.textContent = modSolved + ` / ` + cases.length;
+          badge.className = modSolved === cases.length ? `status-tag status-tag--positive` : `status-tag`;
+        }
+      }
+
+      var kpiSolved = document.getElementById(`kpi-solved`);
+      var kpiSolvedHint = document.getElementById(`kpi-solved-hint`);
+      if (kpiSolved) kpiSolved.textContent = totalSolved + ` / ` + totalCases;
+      if (kpiSolvedHint) {
+        kpiSolvedHint.textContent = totalSolved === totalCases
+          ? `Все кейсы пройдены!`
+          : `Осталось кейсов: ` + (totalCases - totalSolved);
+      }
+
+      var kpiAcc = document.getElementById(`kpi-accuracy`);
+      var kpiAccHint = document.getElementById(`kpi-accuracy-hint`);
+      if (kpiAcc) {
+        kpiAcc.textContent = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) + `%` : `—`;
+      }
+      if (kpiAccHint) {
+        kpiAccHint.textContent = `Верных ответов: ` + totalCorrect;
+      }
+
+      var kpiChk = document.getElementById(`kpi-checklist`);
+      if (kpiChk) kpiChk.textContent = appState.checklist.length + ` / ` + INSPECTION_CHECKLIST.length;
+
+      var kpiRank = document.getElementById(`kpi-rank`);
+      var kpiRankHint = document.getElementById(`kpi-rank-hint`);
+      var rank = `Стажёр`;
+      var rankHint = `Решите 5 кейсов для повышения`;
+      if (totalCorrect >= 15) {
+        rank = `Эксперт НПА`;
+        rankHint = `Высокий уровень правовой грамотности`;
+      } else if (totalCorrect >= 10) {
+        rank = `Руководитель-практик`;
+        rankHint = `До «Эксперт НПА»: ` + (15 - totalCorrect) + ` верн.`;
+      } else if (totalCorrect >= 5) {
+        rank = `Специалист`;
+        rankHint = `До «Руководитель-практик»: ` + (10 - totalCorrect) + ` верн.`;
+      } else {
+        rankHint = `До «Специалист»: ` + (5 - totalCorrect) + ` верн.`;
+      }
+      if (kpiRank) kpiRank.textContent = rank;
+      if (kpiRankHint) kpiRankHint.textContent = rankHint;
+    }
+
+    // =========================================================================
+    // EXPORT & TWO-STEP RESET (NO confirm()/alert())
+    // =========================================================================
+    function exportProgressReport() {
+      var modKeys = [`authorities`, `licensing`, `attestation`, `inspections`];
+      var modNames = {
+        authorities: `1. Разграничение полномочий`,
+        licensing: `2. Лицензирование и уведомления`,
+        attestation: `3. Госаттестация и аккредитация`,
+        inspections: `4. Проверки и действия руководителя`
+      };
+
+      var lines = [
+        `ОТЧЁТ О ПРОХОЖДЕНИИ ТРЕНАЖЁРА: ДЕНЬ 10 — УПРАВЛЕНИЕ СИСТЕМОЙ ОБРАЗОВАНИЯ РК`,
+        `=========================================================================`,
+        ``
+      ];
+
+      var solved = 0;
+      var correct = 0;
+
+      for (var i = 0; i < modKeys.length; i++) {
+        var mk = modKeys[i];
+        var cases = MODULES_DATA[mk];
+        lines.push(modNames[mk]);
+        for (var j = 0; j < cases.length; j++) {
+          var c = cases[j];
+          var ans = appState.caseAnswers[c.id];
+          var status = `Не решён`;
+          if (ans) {
+            solved++;
+            if (ans.isCorrect) {
+              correct++;
+              status = `Верно`;
+            } else {
+              status = `Ошибка`;
+            }
+          }
+          lines.push(`  - ` + c.title + `: ` + status + ` (` + c.norm + `)`);
+        }
+        lines.push(``);
+      }
+
+      lines.push(`ИТОГО РЕШЕНО: ` + solved + ` из 18 | ВЕРНО: ` + correct);
+      lines.push(`ЧЕК-ЛИСТ РУКОВОДИТЕЛЯ ПРИ ПРОВЕРКЕ: ` + appState.checklist.length + ` из ` + INSPECTION_CHECKLIST.length);
+
+      var content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `day10_education_governance_report.txt`
+        });
+        var msg = document.getElementById(`global-status-msg`);
+        if (msg) msg.textContent = `Отчёт сформирован и сохранён.`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        btn.classList.add(`button--danger-confirm`);
+        btn.classList.remove(`button--secondary`);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      btn.classList.remove(`button--danger-confirm`);
+      btn.classList.add(`button--secondary`);
+
+      appState.caseAnswers = {};
+      appState.selectedOptionDraft = {};
+      appState.currentCaseIndex = { authorities: 0, licensing: 0, attestation: 0, inspections: 0 };
+      appState.checklist = [];
+
+      renderAll();
+      saveState();
+
+      var msg = document.getElementById(`global-status-msg`);
+      if (msg) msg.textContent = `Прогресс сброшен.`;
+    }
+
+    // =========================================================================
+    // HELPERS & INITIALIZATION
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderAll() {
+      renderModuleTrainer(`authorities`);
+      renderModuleTrainer(`licensing`);
+      renderModuleTrainer(`attestation`);
+      renderModuleTrainer(`inspections`);
+      renderAuthorityMatrix();
+      updateLicensingTool(appState.licensingToolType);
+      applyAttestationPreset(
+        appState.attestationCalc.orgType,
+        appState.attestationCalc.status,
+        appState.attestationCalc.year
+      );
+      renderInspectionChecklist();
+      updateKpis();
+      switchModule(appState.activeTab);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.caseAnswers) appState.caseAnswers = saved.caseAnswers;
+            if (saved.currentCaseIndex) appState.currentCaseIndex = saved.currentCaseIndex;
+            if (saved.licensingToolType) appState.licensingToolType = saved.licensingToolType;
+            if (saved.attestationCalc) appState.attestationCalc = saved.attestationCalc;
+            if (Array.isArray(saved.checklist)) appState.checklist = saved.checklist;
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default initial state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

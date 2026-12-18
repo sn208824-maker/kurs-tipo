@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>День 12: Содержание образования и образовательные программы — Закон РК «Об образовании»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e4efe9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-container: #f9e6e6;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Derived Charter mixes */
+      --band-kicker: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --band-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --band-muted: color-mix(in srgb, var(--on-primary) 24%, var(--primary));
+      --band-border: color-mix(in srgb, var(--outline) 45%, var(--primary));
+
+      /* Fonts (Cyrillic-capable families listed first) */
+      --font-headline: 'Source Serif 4', 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Inter', monospace;
+
+      /* Shape (Charter sharp 2px geometry) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 3px solid var(--outline);
+      outline-offset: 2px;
+    }
+
+    /* Charter Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md) var(--space-xl);
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--band-kicker);
+      margin-bottom: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: var(--band-lede);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .band-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--band-muted);
+      color: var(--on-primary);
+      border: 1px solid var(--band-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .band-btn:hover {
+      background: color-mix(in srgb, var(--outline) 22%, var(--primary));
+      border-color: var(--outline);
+    }
+
+    .band-btn[aria-pressed="true"] {
+      background: var(--outline);
+      color: var(--primary);
+      border-color: var(--outline);
+      font-weight: 600;
+    }
+
+    .band-btn.armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--on-error);
+    }
+
+    /* Main Grid Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reference Drawer */
+    .reference-drawer {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: none;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .reference-drawer.open {
+      display: block;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .ref-item {
+      background: var(--background);
+      border-top: var(--brass-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .ref-item h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .ref-item p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* KPI / Status Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.85rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-value.rank-value {
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Stage Stepper Bar */
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-sm) 0;
+    }
+
+    .stage-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .stage-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--outline);
+    }
+
+    .stage-tab-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .stage-tab.active .stage-tab-code {
+      color: var(--band-kicker);
+    }
+
+    .stage-tab-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .stage-tab-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 1px 5px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .stage-tab.done .stage-tab-badge {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .stage-tab.active .stage-tab-badge {
+      background: var(--band-muted);
+      color: var(--on-primary);
+    }
+
+    /* Main Workspace Split (Asymmetric Grid) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Primary Interactive Stage Card */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      container-type: inline-size;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .section-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .stage-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .task-dots {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .task-dot {
+      min-width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .task-dot:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .task-dot.current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    .task-dot.correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .task-dot.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Scenario Box */
+    .scenario-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .stamp-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      background: transparent;
+    }
+
+    .task-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .scenario-text {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    /* Choice Options */
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 52px;
+      width: 100%;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .option-btn.is-correct {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+
+    .option-key {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct .option-key {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive Matrix Mechanic (Stage 1.1) */
+    .matrix-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .chip-pool {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .doc-chip {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .doc-chip:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .doc-chip.active-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+
+    .doc-chip.placed {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .matrix-slot {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .slot-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .slot-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .slot-drop {
+      min-height: 68px;
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .slot-drop:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .slot-drop.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-surface);
+      font-weight: 500;
+      text-align: left;
+      justify-content: flex-start;
+    }
+
+    .slot-drop.slot-correct {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .slot-drop.slot-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Interactive Dual-Ratio Simulator (Stage 3.1) & Inclusion Calculator (Stage 4.3) */
+    .simulator-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .sim-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .input-group label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .input-group input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .input-group input[type="number"], .input-group select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 28px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--primary);
+      margin: var(--space-sm) 0;
+    }
+
+    .ratio-practice {
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    .ratio-theory {
+      background: var(--primary-container);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    .sim-readout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Multi-select checkboxes */
+    .multi-check-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Primary & Secondary Action Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 86%, var(--outline));
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    /* Legal Feedback Callout */
+    .legal-feedback {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-container);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .legal-feedback.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .feedback-verdict {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+    }
+
+    .legal-feedback.is-error .feedback-verdict {
+      color: var(--error);
+    }
+
+    .feedback-citation {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 8px;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    .feedback-body {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    /* Right Aside: Legal Dossier & Mastery Tracker */
+    .dossier-aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .aside-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .aside-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--primary);
+    }
+
+    .norm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .norm-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-high);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--brass-rule);
+    }
+
+    .norm-table td {
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    .norm-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .rank-ladder {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .rank-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.83rem;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+    }
+
+    .rank-step.active-rank {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .rank-step.unlocked-rank {
+      color: var(--secondary);
+    }
+
+    /* Final Summary View */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stage-breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .stage-breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .inline-msg {
+      font-size: 0.85rem;
+      color: var(--error);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      min-height: 1.25em;
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @container (max-width: 520px) {
+      .sim-controls-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-nav {
+        grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-md);
+      }
+      .title-band-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .stage-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="kicker">
+          <i data-lucide="scale" width="14" height="14" aria-hidden="true"></i>
+          <span>ДЕНЬ 12 · ЗАКОН РЕСПУБЛИКИ КАЗАХСТАН «ОБ ОБРАЗОВАНИИ» (СТ. 13–20)</span>
+        </div>
+        <h1>Содержание образования и образовательные программы</h1>
+        <p class="lede">
+          Интерактивный правовой тренажер по иерархии стандартов ГОСО, ступеням среднего образования, дуальному обучению в ТиПО, прикладному бакалавриату и инклюзивным гарантиям.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-sound" class="band-btn" aria-pressed="true" onclick="toggleSound()">
+          <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+          <span id="sound-label">Звук: вкл</span>
+        </button>
+        <button type="button" id="btn-ref" class="band-btn" aria-expanded="false" onclick="toggleReferenceDrawer()">
+          <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+          <span>Памятка ст. 13–20</span>
+        </button>
+        <button type="button" id="btn-reset" class="band-btn" data-armed="false" onclick="handleReset(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Сбросить прогресс</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Collapsible Law Reference Drawer -->
+    <section id="reference-drawer" class="reference-drawer" aria-label="Справочник по статьям 13–20 Закона РК Об образовании">
+      <div class="section-head">
+        <div>
+          <div class="stage-kicker">НОРМАТИВНАЯ БАЗА · ГЛАВА 4 «СОДЕРЖАНИЕ ОБРАЗОВАНИЯ»</div>
+          <h2>Ключевые нормы статей 13–20 Закона РК «Об образовании»</h2>
+        </div>
+        <button type="button" class="btn-secondary" onclick="toggleReferenceDrawer()">Скрыть памятку</button>
+      </div>
+      <div class="ref-grid">
+        <article class="ref-item">
+          <h4>Ст. 13 и 56 · Содержание и ГОСО</h4>
+          <p>Содержание образования определяется программами на основе ГОСО. ГОСО обязательны для всех организаций образования независимо от форм собственности и разрабатываются с учетом инклюзии.</p>
+        </article>
+        <article class="ref-item">
+          <h4>Ст. 14 · Образовательные программы</h4>
+          <p>Подразделяются на общеобразовательные (типовые, рабочие), профессиональные (типовые, рабочие) и дополнительные. ТиПО и ПО разрабатывают рабочие планы на основе программ и модулей ООД.</p>
+        </article>
+        <article class="ref-item">
+          <h4>Ст. 15–16 · Дошкольное и среднее</h4>
+          <p>Дошкольное обеспечивает преемственность с начальным. Основное среднее длится 5 лет (предпрофильная подготовка); общее среднее — 2 года (дифференциация, интеграция и профильное обучение).</p>
+        </article>
+        <article class="ref-item">
+          <h4>Ст. 17 и 20 · ТиПО, дуальное и ПО</h4>
+          <p>ТиПО готовит квалифицированных рабочих и специалистов среднего звена; при дуальном обучении практика на предприятии составляет не менее 60%. ПО (высшие колледжи, училища) готовит прикладных бакалавров.</p>
+        </article>
+        <article class="ref-item">
+          <h4>Ст. 18 · Специализированные программы</h4>
+          <p>Разрабатываются на базе программ основного и общего среднего образования для углубленного освоения наук, культуры, искусства, спорта и военного дела (одаренные дети и допризывная подготовка).</p>
+        </article>
+        <article class="ref-item">
+          <h4>Ст. 19 · Специальные программы</h4>
+          <p>Учитывают психофизические особенности детей с ограниченными возможностями и рекомендации ПМПК. Реализуются в спецогранизациях, детсадах, школах, ТиПО или на дому.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid" aria-label="Показатели прохождения и рейтинг">
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>ПРОГРЕСС ПРОХОЖДЕНИЯ</span>
+          <i data-lucide="compass" width="14" height="14" aria-hidden="true"></i>
+        </div>
+        <div class="figure-value" id="kpi-progress">0 / 16</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="figure-delta" id="kpi-progress-sub">Готово: 0% · 4 игровых этапа</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>НАБРАНО БАЛЛОВ</span>
+          <i data-lucide="award" width="14" height="14" aria-hidden="true"></i>
+        </div>
+        <div class="figure-value" id="kpi-score">0 / 1600</div>
+        <div class="figure-delta positive" id="kpi-streak">Текущая серия: 0 · Бонус активен</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>ТОЧНОСТЬ РЕШЕНИЙ</span>
+          <i data-lucide="check-circle-2" width="14" height="14" aria-hidden="true"></i>
+        </div>
+        <div class="figure-value" id="kpi-accuracy">—</div>
+        <div class="figure-delta" id="kpi-accuracy-sub">Верных с первой попытки: 0</div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-label">
+          <span>РЕЙТИНГ ГРАМОТНОСТИ</span>
+          <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
+        </div>
+        <div class="figure-value rank-value" id="kpi-rank">Стажер-правовед</div>
+        <div class="figure-delta" id="kpi-rank-next">До следующего уровня: 300 б.</div>
+      </div>
+    </section>
+
+    <!-- 4-Stage Navigation + Summary -->
+    <nav class="stage-nav" aria-label="Игровые этапы">
+      <button type="button" class="stage-tab active" id="tab-0" onclick="switchStage(0)">
+        <span class="stage-tab-code"><span>ЭТАП 01</span><span class="stage-tab-badge" id="badge-0">0/4</span></span>
+        <span class="stage-tab-name">Архитектор стандартов</span>
+      </button>
+      <button type="button" class="stage-tab" id="tab-1" onclick="switchStage(1)">
+        <span class="stage-tab-code"><span>ЭТАП 02</span><span class="stage-tab-badge" id="badge-1">0/4</span></span>
+        <span class="stage-tab-name">Ступени общего образования</span>
+      </button>
+      <button type="button" class="stage-tab" id="tab-2" onclick="switchStage(2)">
+        <span class="stage-tab-code"><span>ЭТАП 03</span><span class="stage-tab-badge" id="badge-2">0/4</span></span>
+        <span class="stage-tab-name">Навигатор ТиПО и ПО</span>
+      </button>
+      <button type="button" class="stage-tab" id="tab-3" onclick="switchStage(3)">
+        <span class="stage-tab-code"><span>ЭТАП 04</span><span class="stage-tab-badge" id="badge-3">0/4</span></span>
+        <span class="stage-tab-name">Инклюзивный эксперт</span>
+      </button>
+      <button type="button" class="stage-tab" id="tab-summary" onclick="switchStage(4)">
+        <span class="stage-tab-code"><span>ИТОГИ</span><span class="stage-tab-badge" id="badge-summary">Отчет</span></span>
+        <span class="stage-tab-name">Сертификат и разбор</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace + Right Legal Dossier -->
+    <div class="workspace-grid">
+      <section id="stage-canvas" class="stage-panel" aria-live="polite">
+        <!-- Rendered dynamically by JS -->
+      </section>
+
+      <aside class="dossier-aside" aria-label="Сводка нормативов и шкала рейтинга">
+        <div class="aside-card">
+          <h3>Ключевые ориентиры Закона</h3>
+          <table class="norm-table">
+            <thead>
+              <tr>
+                <th>Норма / Показатель</th>
+                <th>Значение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Прием в 1 класс (ст. 31)</td>
+                <td class="num">с 6 лет</td>
+              </tr>
+              <tr>
+                <td>Оценивание в нач. школе</td>
+                <td class="num">со 2 кл.</td>
+              </tr>
+              <tr>
+                <td>Основное среднее (ст. 16)</td>
+                <td class="num">5 лет</td>
+              </tr>
+              <tr>
+                <td>Общее среднее (ст. 16)</td>
+                <td class="num">2 года</td>
+              </tr>
+              <tr>
+                <td>Практика в дуальном (ст. 17)</td>
+                <td class="num">≥ 60%</td>
+              </tr>
+              <tr>
+                <td>Снижение на 1 уч. ООП (ГОСО)</td>
+                <td class="num">−3 чел.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aside-card">
+          <h3>Шкала правовой грамотности</h3>
+          <ol class="rank-ladder" id="rank-ladder">
+            <li class="rank-step active-rank" data-min="0"><span>1. Стажер-правовед</span><span>0+</span></li>
+            <li class="rank-step" data-min="300"><span>2. Методист-практик</span><span>300+</span></li>
+            <li class="rank-step" data-min="700"><span>3. Юрист-эксперт</span><span>700+</span></li>
+            <li class="rank-step" data-min="1100"><span>4. Советник по ГОСО</span><span>1100+</span></li>
+            <li class="rank-step" data-min="1400"><span>5. Архитектор права</span><span>1400+</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer-note">
+      <span>Источники: Закон РК от 27.07.2007 № 319-III «Об образовании» (ст. 1, 5, 8, 12, 13–20, 28, 31–33, 43, 56), ГОСО РК (Приказ МП РК № 348), Типовые правила № 385, Трудовой кодекс РК (ст. 118–119).</span>
+      <span>Состояние сохраняется автоматически.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. DATA MODEL: 4 STAGES × 4 LEGAL TASKS (16 TOTAL)
+       ============================================================ */
+    const STAGES = [
+      {
+        id: 0,
+        code: `ЭТАП 01`,
+        title: `Архитектор стандартов`,
+        subtitle: `Распределение понятий ГОСО, ТУП, РУП и порядка их утверждения (ст. 5, 13, 14, 43, 56)`,
+        tasks: [
+          {
+            id: `s1_t1`,
+            type: `matrix`,
+            tag: `Интерактивное распределение · Ст. 5, 13, 14, 43, 56`,
+            title: `Соберите вертикаль: от государственного стандарта до рабочего плана`,
+            scenario: `Нажмите на карточку документа или полномочия, затем выберите соответствующий уровень регулирования (ГОСО, ТУП / Типовая программа или РУП / Рабочая программа), чтобы выстроить точную правовую архитектуру.`,
+            chips: [
+              { id: `c1`, text: `Определяет требования к результатам обучения, макс. нагрузке, уровню подготовки и срокам (утверждается МП РК)` },
+              { id: `c2`, text: `Регламентирует перечень предметов, объем инвариантного и вариативного компонентов нагрузки (утв. уполномоченный орган)` },
+              { id: `c3`, text: `Разрабатывается и утверждается самой организацией образования; включает вариативную часть с учетом специфики школы` }
+            ],
+            slots: [
+              { id: `goso`, title: `ГОСО`, sub: `Ст. 56 Закона РК «Об образовании»`, expectedChip: `c1` },
+              { id: `tup`, title: `Типовой учебный план (ТУП)`, sub: `Ст. 1, ст. 5 пп. 39, ГОСО № 348`, expectedChip: `c2` },
+              { id: `rup`, title: `Рабочий учебный план (РУП)`, sub: `Ст. 14 п. 1, ст. 43 п. 3 пп. 2`, expectedChip: `c3` }
+            ],
+            citation: `Ст. 13, 14 п. 1, ст. 43 п. 3 пп. 2, ст. 56 Закона РК «Об образовании»`,
+            explanation: `Вертикаль образовательного права в Казахстане строго иерархична: ГОСО (ст. 56) задает базовые требования к содержанию, максимальному объему учебной нагрузки, уровню подготовки и сроку обучения. Типовые учебные планы и программы (ст. 5 пп. 39, п. 14 Приложения 2 к Приказу № 348) утверждаются уполномоченным органом и фиксируют перечень дисциплин, инвариантный и вариативный компоненты. На их основе каждая организация образования самостоятельно разрабатывает и утверждает рабочие учебные планы и рабочие программы (ст. 14 п. 1, ст. 43 п. 3 пп. 2).`
+          },
+          {
+            id: `s1_t2`,
+            type: `choice`,
+            tag: `Правовой кейс · Ст. 13 и 56`,
+            title: `Обязательность ГОСО для частного лицея`,
+            scenario: `Частный лицей, работающий на коммерческой основе, решил отказаться от части обязательных предметов ГОСО, заменив их собственными авторскими курсами и увеличив недельную учебную нагрузку сверх норматива. Администрация ссылается на академическую самостоятельность (ст. 43). Законны ли действия лицея?`,
+            options: [
+              { key: `A`, text: `Да, частные организации образования вправе не применять ГОСО, если родители подписали договор` },
+              { key: `B`, text: `Нет, ГОСО обязательны для всех организаций образования независимо от типов, видов и форм собственности` },
+              { key: `C`, text: `Законно только в части превышения максимальной учебной нагрузки, но не в части перечня предметов` },
+              { key: `D`, text: `Законно, если лицей прошел международную аккредитацию вместо государственной аттестации` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 13, ст. 56 п. 1–2 Закона РК «Об образовании»`,
+            explanation: `Пункт 2 статьи 56 прямо устанавливает: государственные общеобязательные стандарты соответствующих уровней образования обязательны для всех организаций образования независимо от типов и видов (и форм собственности). Статья 13 закрепляет, что содержание образования определяется программами, разработанными именно на основе ГОСО, включая соблюдение предельной учебной нагрузки.`
+          },
+          {
+            id: `s1_t3`,
+            type: `choice`,
+            tag: `Классификация программ · Ст. 14`,
+            title: `Как делятся образовательные программы и кто утверждает типовые модули ООД для ТиПО?`,
+            scenario: `Методист колледжа готовит документацию к новому учебному году и проверяет классификацию образовательных программ по пункту 1 статьи 14 Закона РК «Об образовании», а также орган, утверждающий типовые учебные программы цикла общеобразовательных дисциплин для ТиПО.`,
+            options: [
+              { key: `A`, text: `Школьные, вузовские и корпоративные; программу ООД для ТиПО утверждает директор колледжа` },
+              { key: `B`, text: `Базовые, профильные и элективные; программу ООД для ТиПО утверждает акимат области` },
+              { key: `C`, text: `Общеобразовательные (типовые, рабочие), профессиональные (типовые, рабочие) и дополнительные; типовые программы цикла (модуля) ООД для ТиПО утверждает уполномоченный орган в области образования` },
+              { key: `D`, text: `Обязательные, факультативные и экспериментальные; программу ООД утверждает работодатель` }
+            ],
+            correctIndex: 2,
+            citation: `Ст. 14 п. 1, ст. 5 пп. 40 Закона РК «Об образовании»`,
+            explanation: `Согласно пункту 1 статьи 14 образовательные программы подразделяются на три вида: 1) общеобразовательные (типовые, рабочие); 2) профессиональные (типовые, рабочие); 3) дополнительные. При этом рабочие учебные планы и рабочие программы в ТиПО и ПО разрабатываются самими организациями на основе образовательных программ и типовых программ цикла или модуля общеобразовательных дисциплин, которые по подпункту 40) статьи 5 утверждает уполномоченный орган в области образования.`
+          },
+          {
+            id: `s1_t4`,
+            type: `choice`,
+            tag: `Механизм разработки · Ст. 14 и Типовые правила № 385`,
+            title: `Вариативная часть рабочего учебного плана и реестр программ`,
+            scenario: `Педагогический совет общеобразовательной школы разрабатывает программы курсов по выбору для вариативной части базисного учебного плана, а колледж выводит новую программу ТиПО. Как распределяются полномочия?`,
+            options: [
+              { key: `A`, text: `Школа самостоятельно разрабатывает рабочий учебный план и программы вариативной части, обеспечивая соответствие ТУП и ГОСО; программы ТиПО (кроме военных, медицинских и фармацевтических) включаются в реестр образовательных программ` },
+              { key: `B`, text: `Вариативную часть школьного плана утверждает исключительно Министерство просвещения индивидуально для каждой школы` },
+              { key: `C`, text: `Колледжи не вправе разрабатывать рабочие учебные программы — они используют только единые программы школ` },
+              { key: `D`, text: `Реестр образовательных программ применяется только для детских садов` }
+            ],
+            correctIndex: 0,
+            citation: `Ст. 14 п. 1, ст. 17, ст. 43 п. 3 пп. 2 Закона; п. 28 Типовых правил № 385; п. 5 ГОСО ТиПО`,
+            explanation: `По пункту 28 Типовых правил деятельности организаций среднего образования (Приказ № 385) разработку рабочего учебного плана и программ по предметам вариативной части школа осуществляет самостоятельно, обеспечивая их соответствие ТУП и ГОСО. Организации ТиПО и ПО разрабатывают образовательные программы (включенные в реестр образовательных программ, за исключением военных, медицинских и фармацевтических специальностей) и на их основе утверждают рабочие планы и программы (ст. 14 п. 1, ст. 43 п. 3 пп. 2-5).`
+          }
+        ]
+      },
+      {
+        id: 1,
+        code: `ЭТАП 02`,
+        title: `Ступени общего образования`,
+        subtitle: `Кейсы по дошкольному, начальному, основному среднему и общему среднему образованию (ст. 12, 15, 16, 28, 31)`,
+        tasks: [
+          {
+            id: `s2_t1`,
+            type: `choice`,
+            tag: `Прием и оценивание · Ст. 31, ГОСО Приложение 2`,
+            title: `Входное тестирование в 1 класс и бальные оценки первоклассников`,
+            scenario: `Школа-гимназия объявила конкурсный отбор с тестовым экзаменом по чтению и математике для приема шестилетних детей в 1 класс, а также ввела балльное промежуточное оценивание с 1 класса. Какие два нарушения допущены?`,
+            options: [
+              { key: `A`, text: `В 1 класс принимают только с 7 лет, а балльное оценивание начинается в 5 классе` },
+              { key: `B`, text: `Нарушений нет: гимназии имеют право на конкурс в 1 класс и оценивание с 1 класса` },
+              { key: `C`, text: `Прием в 1 класс с 6 лет должен проводиться без тестовых и конкурсных процедур; оценивание на уровне начального образования начинается со 2 класса (формативное и промежуточное)` },
+              { key: `D`, text: `Конкурсный отбор запрещен только для сельских школ, а оценивание в 1 классе допустимо при согласии родителей` }
+            ],
+            correctIndex: 2,
+            citation: `Ст. 31 п. 1 Закона РК «Об образовании»; п. 42–43 ГОСО начального образования (ред. 16.09.2026)`,
+            explanation: `Пункт 1 статьи 31 прямо запрещает отбор при поступлении в школу: на обучение в 1 класс дети принимаются с шести лет без применения тестовых или конкурсных процедур. Кроме того, согласно пунктам 42–43 ГОСО начального образования (в редакции Приказа от 16.09.2026 № 258-НҚ), оценка учебных достижений осуществляется в форме формативного и промежуточного оценивания начиная только со 2 класса.`
+          },
+          {
+            id: `s2_t2`,
+            type: `matrix`,
+            tag: `Соотнесение уровней · Ст. 15, 16, ГОСО № 348`,
+            title: `Сопоставьте уровни образования со сроками освоения и целевым назначением`,
+            scenario: `Распределите три законодательных профиля по уровням образования: выберите карточку и назначьте ее соответствующей ступени.`,
+            chips: [
+              { id: `d1`, text: `Срок типовой программы — 5 лет (по 1 году в группе); обеспечивает преемственность и непрерывность с начальным образованием (ст. 15)` },
+              { id: `d2`, text: `Срок освоения — 5 лет; базисные основы наук, предпрофильная подготовка, завершение изучения содержания каждого предмета (ст. 16 п. 2)` },
+              { id: `d3`, text: `Срок освоения — 2 года; дифференциация, интеграция и профориентация с введением профильного обучения (ст. 16 п. 3)` }
+            ],
+            slots: [
+              { id: `preschool`, title: `Дошкольное воспитание и обучение`, sub: `Ст. 15 Закона, п. 26 ГОСО`, expectedChip: `d1` },
+              { id: `basic_mid`, title: `Основное среднее образование`, sub: `5–9 классы · Ст. 16 п. 2`, expectedChip: `d2` },
+              { id: `gen_mid`, title: `Общее среднее образование`, sub: `10–11 (12) классы · Ст. 16 п. 3`, expectedChip: `d3` }
+            ],
+            citation: `Ст. 15, ст. 16 п. 2–3 Закона РК «Об образовании»; ГОСО № 348`,
+            explanation: `Статья 15 закрепляет принцип преемственности дошкольного и начального образования (типовая программа дошкольного уровня рассчитана на 5 лет). Статья 16 п. 2 устанавливает 5-летний срок основного среднего образования, где завершается изучение базисных основ каждого предмета и ведется предпрофильная подготовка. Статья 16 п. 3 устанавливает 2-летний срок общего среднего образования, построенного на дифференциации, интеграции и профильном обучении.`
+          },
+          {
+            id: `s2_t3`,
+            type: `choice`,
+            tag: `Система уровней · Ст. 12 и 28`,
+            title: `Структура уровня «среднее образование» и итоговая аттестация`,
+            scenario: `Учащийся после 9 класса поступает в колледж вместо перехода в 10 класс. Родители спрашивают, считается ли обучение в колледже получением среднего образования и требуется ли итоговая аттестация на уровне основного среднего образования.`,
+            options: [
+              { key: `A`, text: `Нет, среднее образование — это только 10–11 классы школы; итоговая аттестация в 9 классе не проводится` },
+              { key: `B`, text: `Среднее образование включает общее среднее и техническое и профессиональное образование (ТиПО); освоение основного среднего, общего среднего и ТиПО завершается обязательной итоговой аттестацией` },
+              { key: `C`, text: `Колледж относится к послесреднему образованию, а аттестация после 9 класса проводится по желанию ученика` },
+              { key: `D`, text: `Итоговая аттестация обязательна только для выпускников 11 класса и вузов` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 12 пп. 4, ст. 17 п. 1, ст. 28 п. 8 Закона РК «Об образовании»`,
+            explanation: `По подпункту 4) статьи 12 уровень среднего образования состоит из двух ветвей: общего среднего образования и технического и профессионального образования (ТиПО), что подтверждает и пункт 1 статьи 17. Согласно пункту 8 статьи 28 освоение образовательных программ основного среднего, общего среднего, ТиПО, послесреднего, высшего и послевузовского образования завершается обязательной итоговой аттестацией обучающихся.`
+          },
+          {
+            id: `s2_t4`,
+            type: `choice`,
+            tag: `Профили и нагрузка · ГОСО ОСО и ООО`,
+            title: `Направления профильного обучения и предельная недельная нагрузка в 9 классе`,
+            scenario: `Школа формирует учебные планы для 9 и 10 классов. Какие два профильных направления предусматривает ГОСО для общего среднего образования и какова предельная недельная нагрузка для ученика 9 класса?`,
+            options: [
+              { key: `A`, text: `Техническое и педагогическое направления; в 9 классе — не более 40 часов в неделю` },
+              { key: `B`, text: `Военное и творческое направления; в 9 классе — не более 28 часов в неделю` },
+              { key: `C`, text: `Естественно-математическое и общественно-гуманитарное направления; максимальная недельная нагрузка в 9 классе — не более 36 часов` },
+              { key: `D`, text: `Аграрное и IT-направления; нагрузка в 9 классе законом не ограничивается` }
+            ],
+            correctIndex: 2,
+            citation: `Ст. 16 п. 3, ст. 56 Закона; п. 40 ГОСО ООО и п. 35–36 ГОСО ОСО (Приказ № 348)`,
+            explanation: `Согласно пунктам 35–36 ГОСО общего среднего образования профильное обучение на старшей ступени реализуется по естественно-математическому и общественно-гуманитарному направлениям (в рамках политики трехъязычного образования). А пункт 40 ГОСО основного среднего образования строго ограничивает максимальный объем недельной учебной нагрузки: в 5–6 классах — 30,5 ч, в 7 классе — 33,5 ч, в 8 классе — 34,5 ч, в 9 классе — не более 36 часов.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: `ЭТАП 03`,
+        title: `Навигатор ТиПО и ПО`,
+        subtitle: `Дуальное обучение, соотношение теории и практики, прикладной бакалавриат (ст. 1, 17, 20, 32, 33, 45-1)`,
+        tasks: [
+          {
+            id: `s3_t1`,
+            type: `dual_sim`,
+            tag: `Интерактивный симулятор · Ст. 17 п. 6 Закона РК «Об образовании»`,
+            title: `Настройте законную пропорцию дуального обучения`,
+            scenario: `Колледж и завод запускают программу дуального обучения. Настройте на регуляторе долю производственного обучения и профессиональной практики на базе предприятия от объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей так, чтобы выполнить минимальное требование Закона.`,
+            minAllowed: 60,
+            defaultValue: 40,
+            citation: `Ст. 17 п. 6 Закона РК «Об образовании»; ГОСО ТиПО и ПО`,
+            explanation: `Согласно пункту 6 статьи 17 Закона РК «Об образовании» (а также ГОСО ТиПО и ГОСО ПО), образовательные программы с использованием дуального обучения должны предусматривать теоретическое обучение в организациях образования и производственное обучение в форме профессиональной практики на базе предприятия (организации) НЕ МЕНЕЕ 60% от объема учебного времени общепрофессиональных, специальных дисциплин и (или) базовых, профессиональных модулей.`
+          },
+          {
+            id: `s3_t2`,
+            type: `choice`,
+            tag: `Квалификация и типы организаций · Ст. 20, 33, 43`,
+            title: `Присвоение квалификации «прикладной бакалавр»`,
+            scenario: `Обычный колледж, реализующий только программы общего среднего и ТиПО, объявил набор абитуриентов с обещанием выдать по окончании обучения диплом с квалификацией «прикладной бакалавр» по результатам промежуточной аттестации. Какие два положения закона нарушены?`,
+            options: [
+              { key: `A`, text: `Квалификация «прикладной бакалавр» присуждается только университетами после 4 лет обучения` },
+              { key: `B`, text: `Программы послесреднего образования реализуются только в высших колледжах или училищах, а квалификация «прикладной бакалавр» присваивается после прохождения итоговой аттестации` },
+              { key: `C`, text: `В колледжах квалификация «прикладной бакалавр» присваивается только на базе 9 класса без итоговой аттестации` },
+              { key: `D`, text: `Нарушений нет, любой колледж вправе присуждать квалификацию прикладного бакалавра` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 1 пп. 38-2, ст. 20 п. 1, ст. 33, ст. 43 п. 3 пп. 5-1 Закона РК «Об образовании»`,
+            explanation: `Статья 33 прямо определяет: образовательные программы послесреднего образования реализуются в высших колледжах или училищах (поступают граждане, имеющие общее среднее или ТиПО образование). Квалификация «прикладной бакалавр» присваивается обучающемуся только после прохождения итоговой аттестации по освоению программы послесреднего образования. По итогам промежуточной аттестации в рамках одной рабочей квалификации выдается лишь свидетельство о профессиональной подготовке (ст. 39 п. 5).`
+          },
+          {
+            id: `s3_t3`,
+            type: `choice`,
+            tag: `Архитектура программ ПО · Ст. 20 и ГОСО ПО`,
+            title: `Из чего складывается содержание программы послесреднего образования?`,
+            scenario: `Методическое объединение высшего колледжа проектирует образовательную программу послесреднего образования (прикладной бакалавриат). Какое сочетание элементов требует статья 20 Закона?`,
+            options: [
+              { key: `A`, text: `Только общеобразовательные предметы 10–11 классов без производственной практики` },
+              { key: `B`, text: `Полная программа магистратуры, переведенная на дистанционный формат` },
+              { key: `C`, text: `Изучение интегрированных в модули программ ТиПО с включением отдельных модулей или дисциплин программ бакалавриата (с внесением программы в реестр)` },
+              { key: `D`, text: `Исключительно факультативные курсы (Minor) без обязательных профессиональных модулей` }
+            ],
+            correctIndex: 2,
+            citation: `Ст. 20 п. 2 Закона РК «Об образовании»; ГОСО ПО (Приказ № 348)`,
+            explanation: `Пункт 2 статьи 20 устанавливает: содержание образовательных программ послесреднего образования предусматривает изучение интегрированных в модули образовательных программ ТиПО с включением отдельных модулей или дисциплин образовательных программ бакалавриата. Такие программы обязательно содержатся в реестре образовательных программ, а при поступлении на базе ТиПО или высшего образования ранее полученные результаты признаются автоматически с сокращением сроков (п. 20 ГОСО ПО).`
+          },
+          {
+            id: `s3_t4`,
+            type: `choice`,
+            tag: `Трудовой кодекс и Закон · Ст. 1 пп. 19-1, 32, ТК РК ст. 118–119`,
+            title: `Трёхсторонний договор, наставник и компенсационные выплаты при дуальном обучении`,
+            scenario: `Предприятие-партнер отказалось заключать договор о дуальном обучении, платить студенту компенсационную выплату и назначать наставника, заявив, что полную ответственность за практиканта несет только колледж. Верна ли позиция предприятия?`,
+            options: [
+              { key: `A`, text: `Да, предприятие лишь предоставляет цех и не несет правовой ответственности` },
+              { key: `B`, text: `Нет: дуальное обучение строится на трехстороннем договоре с равной ответственностью предприятия, учебного заведения и обучающегося, закреплением наставника и компенсационной выплатой` },
+              { key: `C`, text: `Наставника назначает сам студент, а компенсационную выплату всегда оплачивает школа` },
+              { key: `D`, text: `Договор о дуальном обучении заключается только после окончания колледжа` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 1 пп. 19-1, ст. 32 п. 1 Закона РК «Об образовании»; ст. 118–119 ТК РК; п. 36 Правил ТиПО`,
+            explanation: `Подпункт 19-1) статьи 1 Закона «Об образовании» и статья 118 Трудового кодекса РК определяют дуальное обучение как подготовку кадров с предоставлением рабочих мест и компенсационной выплатой обучающимся при равной ответственности предприятия (организации), учебного заведения и обучающегося. Договор о дуальном обучении трехсторонний (ст. 118–119 ТК РК), и на его основе предприятие закрепляет за студентом наставника (п. 36 Правил ТиПО, ст. 32 п. 1 Закона).`
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: `ЭТАП 04`,
+        title: `Инклюзивный эксперт`,
+        subtitle: `Специализированные программы для одаренных детей и специальные условия для обучающихся с ООП (ст. 1, 8, 14, 18, 19, 31, 43)`,
+        tasks: [
+          {
+            id: `s4_t1`,
+            type: `choice`,
+            tag: `Одаренные дети и профиль · Ст. 18, Правила № 385`,
+            title: `Назначение и база специализированных общеобразовательных программ`,
+            scenario: `На базе какой образовательной ступени разрабатываются специализированные общеобразовательные учебные программы (ст. 18) и какие цели они преследуют?`,
+            options: [
+              { key: `A`, text: `На базе дошкольного воспитания; направлены исключительно на коррекцию речи` },
+              { key: `B`, text: `На основе программ основного среднего и общего среднего образования; направлены на углубленное освоение наук, культуры, искусства, спорта, военного дела, развитие дарований (в спецорганизациях для одаренных детей и с углубленной допризывной подготовкой)` },
+              { key: `C`, text: `На базе программ магистратуры; направлены на переподготовку взрослых специалистов` },
+              { key: `D`, text: `Разрабатываются произвольно без опоры на ГОСО и не допускают дополнительного финансирования внеурочных часов` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 18 Закона РК «Об образовании» (ред. с 01.01.2026); п. 15 Типовых правил спец. организаций № 385`,
+            explanation: `Статья 18 устанавливает, что специализированные общеобразовательные учебные программы разрабатываются на основе программ основного среднего и общего среднего образования и направлены на углубленное освоение основ наук, культуры, искусства, спорта, военного дела, развитие творческого потенциала и дарований. Они реализуются в специализированных организациях для одаренных детей и организациях с углубленной допризывной подготовкой (им дополнительно выделяется 4 часа в неделю на класс по профилирующему предмету и 0,25 ставки учителя на исследовательскую работу — п. 15 Правил № 385).`
+          },
+          {
+            id: `s4_t2`,
+            type: `multiselect`,
+            tag: `Множественный выбор · Ст. 1 пп. 7-4, ст. 14, 19, 43`,
+            title: `Какие элементы входят в законные «специальные условия» и обязанности школы для ребенка с ООП?`,
+            scenario: `Отметьте ВСЕ верные правовые меры, которые организация образования обязана обеспечить обучающимся с особыми образовательными потребностями (ООП) и ограниченными возможностями (выберите 3 верных пункта из 4).`,
+            options: [
+              { id: `m1`, text: `Адаптация образовательных программ и разработка индивидуально развивающих программ с учетом особенностей развития (ст. 14 п. 2, ст. 43 п. 3 пп. 2-3, 2-4)` },
+              { id: `m2`, text: `Обеспечение специальных методов обучения, технических средств (в т.ч. шрифта Брайля, универсального дизайна/пандусов) и психолого-педагогического сопровождения (ст. 1 пп. 7-4, Правила № 385)` },
+              { id: `m3`, text: `Учет заключений и рекомендаций психолого-медико-педагогической консультации (ПМПК) при разработке специальных учебных программ (ст. 19 п. 1)` },
+              { id: `m4`, text: `Обязательное оставление детей с нарушением интеллекта на второй год при невыполнении нормативов обычного ГОСО` }
+            ],
+            correctIds: [`m1`, `m2`, `m3`],
+            citation: `Ст. 1 пп. 7-4, ст. 14 п. 2, ст. 19 п. 1, ст. 43 п. 3 Закона; п. 35, 38, 67, 82 Правил № 385`,
+            explanation: `Закон гарантирует лицам с ООП создание специальных условий (ст. 1 пп. 7-4, ст. 43 п. 3 пп. 13-1): адаптированные и индивидуально развивающие программы (ст. 14 п. 2, ст. 43), психолого-педагогическое сопровождение, технические средства, доступную среду универсального дизайна (п. 35 Правил № 385) и учет рекомендаций ПМПК (ст. 19 п. 1). Утверждение 4 неверно: обучение детей с нарушением интеллекта строится по специальным программам, не ориентированным на ГОСО (п. 38), и на второй год такие обучающиеся не оставляются (п. 82).`
+          },
+          {
+            id: `s4_t3`,
+            type: `inclusion_calc`,
+            tag: `Интерактивный расчет · ГОСО ООО Приложение 3, п. 45`,
+            title: `Норматив деления класса на группы в инклюзивной школе`,
+            scenario: `В 6 классе общеобразовательной школы обучаются 24 ученика, среди которых по заключению ПМПК учатся 2 ребенка с особыми образовательными потребностями (ООП). На уроках казахского/иностранного языка или информатики класс делится на группы. Посчитайте, на сколько человек уменьшается расчетное общее количество обучающихся при делении такого класса на группы?`,
+            childrenCount: 2,
+            perChildReduction: 3,
+            correctReduction: 6,
+            citation: `П. 45 ГОСО основного среднего образования (Приложение 3 к Приказу № 348)`,
+            explanation: `Согласно пункту 45 ГОСО основного среднего образования в рамках инклюзивного образования деление класса на группы осуществляется при уменьшении общего количества обучающихся на 3 (три) человека в расчете на каждого ребенка с особыми образовательными потребностями. При наличии 2 детей с ООП порог снижается на 2 × 3 = 6 человек (т.е. класс из 24 учеников при делении учитывается с пониженным порогом, обеспечивая более доступное деление на малые подгруппы).`
+          },
+          {
+            id: `s4_t4`,
+            type: `choice`,
+            tag: `Полномочия ВКК и ПМПК · Ст. 8, 19, 31`,
+            title: `Обучение на дому и продленные сроки для детей с ограниченными возможностями`,
+            scenario: `Ребенок из-за длительного заболевания не может посещать школу, а другой ребенок с ограниченными возможностями поступает в 1 класс в возрасте 8 лет. Каков законный порядок в обоих случаях?`,
+            options: [
+              { key: `A`, text: `Обучение на дому платное, а прием в 1 класс строго закрыт после 7 лет` },
+              { key: `B`, text: `Индивидуальное бесплатное обучение на дому организуется по заключению врачебно-консультативной комиссии (ВКК); дети с ограниченными возможностями принимаются в школу с 6–10 лет, при этом начальное и основное среднее образование длится не менее 10 лет` },
+              { key: `C`, text: `Обучение на дому назначает директор школы без медицинских документов, а срок обучения сокращается до 6 лет` },
+              { key: `D`, text: `Ребенка с ООП запрещено переводить на обучение на дому даже по медицинским показаниям` }
+            ],
+            correctIndex: 1,
+            citation: `Ст. 8 п. 5, ст. 19 п. 3, ст. 31 п. 1 Закона РК «Об образовании»; п. 11 Правил № 385`,
+            explanation: `По пункту 5 статьи 8 и пункту 11 Типовых правил № 385 для граждан, которые по состоянию здоровья длительно не посещают школу, организуется индивидуальное БЕСПЛАТНОЕ обучение на дому или в стационаре на основании заключения врачебно-консультативной комиссии (ВКК). По пункту 1 статьи 31 дети с ограниченными возможностями могут приниматься в школу в возрасте с 6 до 10 лет с учетом оценки ООП, при этом продолжительность получения начального и основного среднего образования должна составлять не менее 10 лет.`
+          }
+        ]
+      }
+    ];
+
+    const RANKS = [
+      { min: 0, name: `Стажер-правовед` },
+      { min: 300, name: `Методист-практик` },
+      { min: 700, name: `Юрист-эксперт образования` },
+      { min: 1100, name: `Советник по стандартам ГОСО` },
+      { min: 1400, name: `Архитектор образовательного права` }
+    ];
+
+    /* ============================================================
+       2. APPLICATION STATE & PERSISTENCE
+       ============================================================ */
+    let appState = {
+      currentStage: 0,
+      taskIndexByStage: [0, 0, 0, 0],
+      answers: {},
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      soundEnabled: true,
+      matrixDraft: {},
+      selectedChip: null,
+      dualSliderVal: 40,
+      inclusionInputVal: 3,
+      multiDraft: []
+    };
+
+    const TOTAL_TASKS = 16;
+    const MAX_SCORE = 1600;
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient host persistence error */
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.taskIndexByStage) || appState.taskIndexByStage.length !== 4) {
+              appState.taskIndexByStage = [0, 0, 0, 0];
+            }
+            if (!appState.answers || typeof appState.answers !== 'object') {
+              appState.answers = {};
+            }
+            if (!appState.matrixDraft || typeof appState.matrixDraft !== 'object') {
+              appState.matrixDraft = {};
+            }
+            if (!Array.isArray(appState.multiDraft)) {
+              appState.multiDraft = [];
+            }
+          }
+        } catch (e) {
+          /* Fallback to fresh state */
+        }
+      }
+    }
+
+    /* ============================================================
+       3. WEB AUDIO API SYNTHESIZER
+       ============================================================ */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!appState.soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, delay, gainPeak) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const start = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainPeak || 0.12, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playClick() {
+      playTone(540, 0.06, 'triangle', 0, 0.06);
+    }
+
+    function playSuccess(streak) {
+      if (streak >= 3) {
+        playTone(523.25, 0.16, 'triangle', 0, 0.11);
+        playTone(659.25, 0.16, 'triangle', 0.07, 0.11);
+        playTone(783.99, 0.18, 'triangle', 0.14, 0.11);
+        playTone(1046.5, 0.28, 'sine', 0.21, 0.13);
+      } else {
+        playTone(523.25, 0.15, 'triangle', 0, 0.1);
+        playTone(659.25, 0.18, 'triangle', 0.07, 0.11);
+        playTone(783.99, 0.25, 'sine', 0.14, 0.11);
+      }
+    }
+
+    function playError() {
+      playTone(230, 0.14, 'sawtooth', 0, 0.07);
+      playTone(185, 0.22, 'sawtooth', 0.11, 0.07);
+    }
+
+    function playStageFanfare() {
+      playTone(440, 0.18, 'triangle', 0, 0.1);
+      playTone(554.37, 0.18, 'triangle', 0.08, 0.1);
+      playTone(659.25, 0.22, 'triangle', 0.16, 0.11);
+      playTone(880, 0.36, 'sine', 0.24, 0.13);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButton();
+      if (appState.soundEnabled) playClick();
+      saveState();
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('btn-sound');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', appState.soundEnabled ? 'true' : 'false');
+      const iconName = appState.soundEnabled ? 'volume-2' : 'volume-x';
+      const labelText = appState.soundEnabled ? 'Звук: вкл' : 'Звук: выкл';
+      btn.innerHTML = `<i data-lucide="${iconName}" width="16" height="16" aria-hidden="true"></i><span id="sound-label">${labelText}</span>`;
+      refreshIcons();
+    }
+
+    /* ============================================================
+       4. HEADER & DRAWER CONTROLS
+       ============================================================ */
+    function toggleReferenceDrawer() {
+      playClick();
+      const drawer = document.getElementById('reference-drawer');
+      const btn = document.getElementById('btn-ref');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        playClick();
+        btn.dataset.armed = 'true';
+        btn.classList.add('armed');
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>Подтвердить сброс?</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('armed');
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+            refreshIcons();
+          }
+        }, 4500);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.classList.remove('armed');
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+      appState = {
+        currentStage: 0,
+        taskIndexByStage: [0, 0, 0, 0],
+        answers: {},
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        soundEnabled: appState.soundEnabled,
+        matrixDraft: {},
+        selectedChip: null,
+        dualSliderVal: 40,
+        inclusionInputVal: 3,
+        multiDraft: []
+      };
+      playClick();
+      saveState();
+      renderAll();
+    }
+
+    /* ============================================================
+       5. SCORING, RANKS & KPI UPDATES
+       ============================================================ */
+    function getCurrentRank(score) {
+      let current = RANKS[0];
+      let next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (score >= RANKS[i].min) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      return { current: current, next: next };
+    }
+
+    function updateKPIs() {
+      const answeredKeys = Object.keys(appState.answers);
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+      for (let i = 0; i < answeredKeys.length; i++) {
+        if (appState.answers[answeredKeys[i]].isCorrect) correctCount++;
+      }
+
+      const pct = Math.round((answeredCount / TOTAL_TASKS) * 100);
+      const kpiProg = document.getElementById('kpi-progress');
+      const kpiProgSub = document.getElementById('kpi-progress-sub');
+      const barFill = document.getElementById('progress-bar-fill');
+      if (kpiProg) kpiProg.textContent = `${answeredCount} / ${TOTAL_TASKS}`;
+      if (kpiProgSub) kpiProgSub.textContent = `Готово: ${pct}% · 4 игровых этапа`;
+      if (barFill) barFill.style.width = `${pct}%`;
+
+      const kpiScore = document.getElementById('kpi-score');
+      const kpiStreak = document.getElementById('kpi-streak');
+      if (kpiScore) kpiScore.textContent = `${appState.score} / ${MAX_SCORE}`;
+      if (kpiStreak) kpiStreak.textContent = `Серия: ${appState.streak} · Рекорд серии: ${appState.maxStreak}`;
+
+      const kpiAcc = document.getElementById('kpi-accuracy');
+      const kpiAccSub = document.getElementById('kpi-accuracy-sub');
+      if (kpiAcc) kpiAcc.textContent = answeredCount > 0 ? `${Math.round((correctCount / answeredCount) * 100)}%` : `—`;
+      if (kpiAccSub) kpiAccSub.textContent = `Верных ответов: ${correctCount} из ${answeredCount}`;
+
+      const rankInfo = getCurrentRank(appState.score);
+      const kpiRank = document.getElementById('kpi-rank');
+      const kpiRankNext = document.getElementById('kpi-rank-next');
+      if (kpiRank) kpiRank.textContent = rankInfo.current.name;
+      if (kpiRankNext) {
+        kpiRankNext.textContent = rankInfo.next
+          ? `До ранга «${rankInfo.next.name}»: ${rankInfo.next.min - appState.score} б.`
+          : `Достигнут высший уровень правовой грамотности`;
+      }
+
+      /* Update stage tabs */
+      for (let s = 0; s < STAGES.length; s++) {
+        const tab = document.getElementById(`tab-${s}`);
+        const badge = document.getElementById(`badge-${s}`);
+        let doneInStage = 0;
+        for (let t = 0; t < STAGES[s].tasks.length; t++) {
+          if (appState.answers[STAGES[s].tasks[t].id]) doneInStage++;
+        }
+        if (badge) badge.textContent = `${doneInStage}/${STAGES[s].tasks.length}`;
+        if (tab) {
+          tab.classList.toggle('active', appState.currentStage === s);
+          tab.classList.toggle('done', doneInStage === STAGES[s].tasks.length);
+        }
+      }
+      const sumTab = document.getElementById('tab-summary');
+      if (sumTab) sumTab.classList.toggle('active', appState.currentStage === 4);
+
+      /* Update rank ladder */
+      const ladderItems = document.querySelectorAll('#rank-ladder .rank-step');
+      ladderItems.forEach(function(item) {
+        const minVal = parseInt(item.getAttribute('data-min') || '0', 10);
+        item.classList.remove('active-rank', 'unlocked-rank');
+        if (rankInfo.current.min === minVal) {
+          item.classList.add('active-rank');
+        } else if (appState.score >= minVal) {
+          item.classList.add('unlocked-rank');
+        }
+      });
+    }
+
+    function recordAnswer(task, isCorrect, userSummary) {
+      if (appState.answers[task.id]) return;
+      let earned = 0;
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.maxStreak) appState.maxStreak = appState.streak;
+        earned = 100;
+        appState.score = Math.min(MAX_SCORE, appState.score + earned);
+        playSuccess(appState.streak);
+      } else {
+        appState.streak = 0;
+        playError();
+      }
+
+      appState.answers[task.id] = {
+        isCorrect: isCorrect,
+        earned: earned,
+        userSummary: userSummary
+      };
+
+      /* Check if stage just finished */
+      const stage = STAGES[appState.currentStage];
+      if (stage) {
+        let allDone = true;
+        for (let i = 0; i < stage.tasks.length; i++) {
+          if (!appState.answers[stage.tasks[i].id]) allDone = false;
+        }
+        if (allDone && isCorrect) {
+          setTimeout(function() { playStageFanfare(); }, 280);
+        }
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    /* ============================================================
+       6. STAGE & TASK NAVIGATION
+       ============================================================ */
+    function switchStage(stageIndex) {
+      playClick();
+      appState.currentStage = stageIndex;
+      appState.selectedChip = null;
+      saveState();
+      renderAll();
+    }
+
+    function selectTask(taskIdx) {
+      playClick();
+      if (appState.currentStage < 4) {
+        appState.taskIndexByStage[appState.currentStage] = taskIdx;
+        appState.selectedChip = null;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function nextStep() {
+      playClick();
+      if (appState.currentStage >= 4) return;
+      const stage = STAGES[appState.currentStage];
+      const curIdx = appState.taskIndexByStage[appState.currentStage];
+      if (curIdx < stage.tasks.length - 1) {
+        appState.taskIndexByStage[appState.currentStage] = curIdx + 1;
+      } else if (appState.currentStage < STAGES.length - 1) {
+        appState.currentStage += 1;
+      } else {
+        appState.currentStage = 4;
+      }
+      appState.selectedChip = null;
+      saveState();
+      renderAll();
+    }
+
+    /* ============================================================
+       7. TASK INTERACTION HANDLERS
+       ============================================================ */
+    function submitChoice(optionIdx) {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      const isCorrect = optionIdx === task.correctIndex;
+      recordAnswer(task, isCorrect, optionIdx);
+    }
+
+    /* Stage 1 & 2 Matrix Handler */
+    function pickMatrixChip(chipId) {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      playClick();
+      appState.selectedChip = (appState.selectedChip === chipId) ? null : chipId;
+      renderStagePanel();
+    }
+
+    function assignMatrixSlot(slotId) {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+
+      if (!appState.matrixDraft[task.id]) appState.matrixDraft[task.id] = {};
+      const draft = appState.matrixDraft[task.id];
+
+      if (appState.selectedChip) {
+        /* Remove chip if already assigned elsewhere */
+        const keys = Object.keys(draft);
+        for (let i = 0; i < keys.length; i++) {
+          if (draft[keys[i]] === appState.selectedChip) delete draft[keys[i]];
+        }
+        draft[slotId] = appState.selectedChip;
+        appState.selectedChip = null;
+        playClick();
+        saveState();
+        renderStagePanel();
+      } else if (draft[slotId]) {
+        /* Clicking a filled slot clears it */
+        delete draft[slotId];
+        playClick();
+        saveState();
+        renderStagePanel();
+      } else {
+        const msg = document.querySelector('#stage-canvas [data-role="inline-msg"]');
+        if (msg) msg.textContent = `Сначала выберите карточку сверху, затем нажмите на нужную ячейку.`;
+      }
+    }
+
+    function submitMatrix() {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      const draft = appState.matrixDraft[task.id] || {};
+      if (Object.keys(draft).length < task.slots.length) {
+        const msg = document.querySelector('#stage-canvas [data-role="inline-msg"]');
+        if (msg) msg.textContent = `Заполните все ${task.slots.length} ячейки перед проверкой.`;
+        playError();
+        return;
+      }
+      let allMatch = true;
+      for (let i = 0; i < task.slots.length; i++) {
+        if (draft[task.slots[i].id] !== task.slots[i].expectedChip) allMatch = false;
+      }
+      recordAnswer(task, allMatch, draft);
+    }
+
+    /* Stage 3 Dual Simulator Dedicated Dual-Input Handlers */
+    function syncDualFromSlider(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.dualSliderVal = num;
+      const inputNum = document.querySelector('#stage-canvas [data-role="dual-number"]');
+      if (inputNum) inputNum.value = num;
+      updateDualVisuals(num);
+    }
+
+    function syncDualFromNumber(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.dualSliderVal = num;
+      const inputSlider = document.querySelector('#stage-canvas [data-role="dual-slider"]');
+      if (inputSlider) inputSlider.value = num;
+      updateDualVisuals(num);
+    }
+
+    function updateDualVisuals(practicePct) {
+      const theoryPct = 100 - practicePct;
+      const barP = document.querySelector('#stage-canvas [data-role="dual-bar-practice"]');
+      const barT = document.querySelector('#stage-canvas [data-role="dual-bar-theory"]');
+      const readout = document.querySelector('#stage-canvas [data-role="dual-readout-text"]');
+      const btnText = document.querySelector('#stage-canvas [data-role="dual-submit-label"]');
+      if (barP) {
+        barP.style.width = `${practicePct}%`;
+        barP.textContent = practicePct >= 14 ? `Практика: ${practicePct}%` : ``;
+      }
+      if (barT) {
+        barT.style.width = `${theoryPct}%`;
+        barT.textContent = theoryPct >= 14 ? `Теория: ${theoryPct}%` : ``;
+      }
+      if (readout) {
+        readout.textContent = `На предприятии: ${practicePct}% · В колледже: ${theoryPct}%`;
+      }
+      if (btnText) {
+        btnText.textContent = `Утвердить учебный план (${practicePct}%)`;
+      }
+    }
+
+    function submitDualSim() {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      const val = appState.dualSliderVal;
+      const isCorrect = val >= task.minAllowed;
+      recordAnswer(task, isCorrect, val);
+    }
+
+    /* Stage 4 Multi-select */
+    function toggleMultiOption(optId) {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      playClick();
+      const idx = appState.multiDraft.indexOf(optId);
+      if (idx === -1) {
+        appState.multiDraft.push(optId);
+      } else {
+        appState.multiDraft.splice(idx, 1);
+      }
+      saveState();
+      renderStagePanel();
+    }
+
+    function submitMultiSelect() {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      if (appState.multiDraft.length === 0) {
+        const msg = document.querySelector('#stage-canvas [data-role="inline-msg"]');
+        if (msg) msg.textContent = `Выберите хотя бы один вариант ответа.`;
+        playError();
+        return;
+      }
+      const selectedSorted = appState.multiDraft.slice().sort().join(',');
+      const expectedSorted = task.correctIds.slice().sort().join(',');
+      recordAnswer(task, selectedSorted === expectedSorted, appState.multiDraft.slice());
+    }
+
+    /* Stage 4 Inclusion Calculator */
+    function updateInclusionInput(val) {
+      const num = Math.max(0, Math.min(24, parseInt(val, 10) || 0));
+      appState.inclusionInputVal = num;
+      const preview = document.querySelector('#stage-canvas [data-role="inc-preview"]');
+      if (preview) preview.textContent = `Итоговый расчетный порог класса: ${24 - num} чел. (снижение на ${num} чел.)`;
+    }
+
+    function submitInclusionCalc() {
+      const stage = STAGES[appState.currentStage];
+      if (!stage) return;
+      const task = stage.tasks[appState.taskIndexByStage[appState.currentStage]];
+      if (!task || appState.answers[task.id]) return;
+      const isCorrect = appState.inclusionInputVal === task.correctReduction;
+      recordAnswer(task, isCorrect, appState.inclusionInputVal);
+    }
+
+    /* Export Report */
+    function exportReport() {
+      playClick();
+      const rankInfo = getCurrentRank(appState.score);
+      const lines = [
+        `ОТЧЕТ О ПРОХОЖДЕНИИ ПРАВОВОГО ТРЕНАЖЕРА`,
+        `Тема: День 12 — Содержание образования и образовательные программы (Закон РК «Об образовании», ст. 13–20)`,
+        `Баллы: ${appState.score} / ${MAX_SCORE}`,
+        `Рейтинг правовой грамотности: ${rankInfo.current.name}`,
+        `Максимальная серия верных ответов: ${appState.maxStreak}`,
+        ``,
+        `РЕЗУЛЬТАТЫ ПО ЭТАПАМ:`
+      ];
+
+      for (let s = 0; s < STAGES.length; s++) {
+        const st = STAGES[s];
+        let stCorrect = 0;
+        let stAnswered = 0;
+        for (let t = 0; t < st.tasks.length; t++) {
+          const ans = appState.answers[st.tasks[t].id];
+          if (ans) {
+            stAnswered++;
+            if (ans.isCorrect) stCorrect++;
+          }
+        }
+        lines.push(`${st.code} — ${st.title}: верно ${stCorrect} из ${st.tasks.length} (отвечено ${stAnswered})`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'otchet-zakon-ob-obrazovanii-st13-20.txt'
+        });
+      }
+    }
+
+    /* ============================================================
+       8. RENDERING
+       ============================================================ */
+    function renderAll() {
+      updateSoundButton();
+      updateKPIs();
+      renderStagePanel();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderStagePanel() {
+      const container = document.getElementById('stage-canvas');
+      if (!container) return;
+
+      if (appState.currentStage === 4) {
+        container.innerHTML = buildSummaryHTML();
+        return;
+      }
+
+      const stage = STAGES[appState.currentStage];
+      const taskIdx = appState.taskIndexByStage[appState.currentStage] || 0;
+      const task = stage.tasks[taskIdx];
+      const savedAns = appState.answers[task.id] || null;
+
+      let dotsHTML = ``;
+      for (let i = 0; i < stage.tasks.length; i++) {
+        const t = stage.tasks[i];
+        const a = appState.answers[t.id];
+        let cls = `task-dot`;
+        if (i === taskIdx) cls += ` current`;
+        if (a) cls += a.isCorrect ? ` correct` : ` wrong`;
+        dotsHTML += `<button type="button" class="${cls}" onclick="selectTask(${i})" aria-label="Задание ${i + 1}">${i + 1}</button>`;
+      }
+
+      let bodyHTML = ``;
+      if (task.type === `choice`) {
+        bodyHTML = buildChoiceHTML(task, savedAns);
+      } else if (task.type === `matrix`) {
+        bodyHTML = buildMatrixHTML(task, savedAns);
+      } else if (task.type === `dual_sim`) {
+        bodyHTML = buildDualSimHTML(task, savedAns);
+      } else if (task.type === `multiselect`) {
+        bodyHTML = buildMultiSelectHTML(task, savedAns);
+      } else if (task.type === `inclusion_calc`) {
+        bodyHTML = buildInclusionCalcHTML(task, savedAns);
+      }
+
+      const feedbackHTML = savedAns ? buildFeedbackHTML(task, savedAns, taskIdx, stage.tasks.length) : ``;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <div>
+            <div class="stage-kicker">${stage.code} · ЗАДАНИЕ ${taskIdx + 1} ИЗ ${stage.tasks.length}</div>
+            <h2>${stage.title}</h2>
+          </div>
+          <div class="task-dots" role="tablist" aria-label="Задания этапа">${dotsHTML}</div>
+        </div>
+        <div class="scenario-meta">
+          <span class="stamp-tag">${task.tag}</span>
+        </div>
+        <h3 class="task-title">${task.title}</h3>
+        <p class="scenario-text">${task.scenario}</p>
+        ${bodyHTML}
+        <div data-role="inline-msg" class="inline-msg" role="status"></div>
+        ${feedbackHTML}
+      `;
+    }
+
+    function buildChoiceHTML(task, savedAns) {
+      let html = `<div class="options-list">`;
+      for (let i = 0; i < task.options.length; i++) {
+        const opt = task.options[i];
+        let cls = `option-btn`;
+        if (savedAns) {
+          if (i === task.correctIndex) cls += ` is-correct`;
+          else if (i === savedAns.userSummary && !savedAns.isCorrect) cls += ` is-wrong`;
+        }
+        html += `
+          <button type="button" class="${cls}" onclick="submitChoice(${i})" ${savedAns ? `disabled` : ``}>
+            <span class="option-key">${opt.key}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function buildMatrixHTML(task, savedAns) {
+      const draft = savedAns ? savedAns.userSummary : (appState.matrixDraft[task.id] || {});
+      const placedIds = Object.values(draft);
+
+      let chipsHTML = ``;
+      for (let i = 0; i < task.chips.length; i++) {
+        const chip = task.chips[i];
+        const isPlaced = placedIds.indexOf(chip.id) !== -1;
+        let cls = `doc-chip`;
+        if (appState.selectedChip === chip.id) cls += ` active-chip`;
+        if (isPlaced) cls += ` placed`;
+        chipsHTML += `
+          <button type="button" class="${cls}" onclick="pickMatrixChip('${chip.id}')" ${savedAns ? `disabled` : ``}>
+            ${chip.text}
+          </button>
+        `;
+      }
+
+      let slotsHTML = ``;
+      for (let i = 0; i < task.slots.length; i++) {
+        const slot = task.slots[i];
+        const assignedChipId = draft[slot.id];
+        let assignedText = `Нажмите сюда, чтобы поместить выбранную карточку`;
+        let dropCls = `slot-drop`;
+        if (assignedChipId) {
+          dropCls += ` filled`;
+          for (let c = 0; c < task.chips.length; c++) {
+            if (task.chips[c].id === assignedChipId) assignedText = task.chips[c].text;
+          }
+          if (savedAns) {
+            dropCls += (assignedChipId === slot.expectedChip) ? ` slot-correct` : ` slot-wrong`;
+          }
+        }
+        slotsHTML += `
+          <div class="matrix-slot">
+            <div class="slot-title">${slot.title}</div>
+            <div class="slot-sub">${slot.sub}</div>
+            <button type="button" class="${dropCls}" onclick="assignMatrixSlot('${slot.id}')" ${savedAns ? `disabled` : ``}>
+              ${assignedText}
+            </button>
+          </div>
+        `;
+      }
+
+      const actionHTML = savedAns ? `` : `
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="submitMatrix()">
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+            <span>Проверить распределение</span>
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="matrix-workspace">
+          <div class="chip-pool" aria-label="Карточки понятий и полномочий">${chipsHTML}</div>
+          <div class="slots-grid" aria-label="Уровни регулирования">${slotsHTML}</div>
+        </div>
+        ${actionHTML}
+      `;
+    }
+
+    function buildDualSimHTML(task, savedAns) {
+      const val = savedAns ? savedAns.userSummary : appState.dualSliderVal;
+      const theory = 100 - val;
+      const actionHTML = savedAns ? `` : `
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="submitDualSim()">
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+            <span data-role="dual-submit-label">Утвердить учебный план (${val}%)</span>
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="simulator-box">
+          <div class="sim-controls-row">
+            <div class="input-group">
+              <label for="dual-slider">ДОЛЯ ПРОИЗВОДСТВЕННОГО ОБУЧЕНИЯ И ПРАКТИКИ НА ПРЕДПРИЯТИИ (%)</label>
+              <input type="range" id="dual-slider" data-role="dual-slider" min="10" max="90" step="5" value="${val}" oninput="syncDualFromSlider(this.value)" ${savedAns ? `disabled` : ``}>
+            </div>
+            <div class="input-group">
+              <label for="dual-number">ПРОЦЕНТ (%)</label>
+              <input type="number" id="dual-number" data-role="dual-number" min="10" max="90" step="5" value="${val}" oninput="syncDualFromNumber(this.value)" ${savedAns ? `disabled` : ``}>
+            </div>
+          </div>
+          <div class="ratio-bar" role="img" aria-label="Соотношение практики и теории">
+            <div class="ratio-practice" data-role="dual-bar-practice" style="width: ${val}%;">${val >= 14 ? `Практика: ${val}%` : ``}</div>
+            <div class="ratio-theory" data-role="dual-bar-theory" style="width: ${theory}%;">${theory >= 14 ? `Теория: ${theory}%` : ``}</div>
+          </div>
+          <div class="sim-readout">
+            <span data-role="dual-readout-text">На предприятии: ${val}% · В колледже: ${theory}%</span>
+            <span>Норматив ст. 17 п. 6: порог ≥ 60%</span>
+          </div>
+        </div>
+        ${actionHTML}
+      `;
+    }
+
+    function buildMultiSelectHTML(task, savedAns) {
+      const selected = savedAns ? savedAns.userSummary : appState.multiDraft;
+      let html = `<div class="multi-check-grid">`;
+      for (let i = 0; i < task.options.length; i++) {
+        const opt = task.options[i];
+        const isChecked = selected.indexOf(opt.id) !== -1;
+        let cls = `option-btn`;
+        if (!savedAns && isChecked) cls += ` selected`;
+        if (savedAns) {
+          const isTrueOpt = task.correctIds.indexOf(opt.id) !== -1;
+          if (isTrueOpt) cls += ` is-correct`;
+          else if (isChecked && !isTrueOpt) cls += ` is-wrong`;
+        }
+        html += `
+          <button type="button" class="${cls}" onclick="toggleMultiOption('${opt.id}')" ${savedAns ? `disabled` : ``}>
+            <span class="option-key">${isChecked ? `✓` : `${i + 1}`}</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }
+      html += `</div>`;
+      if (!savedAns) {
+        html += `
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="submitMultiSelect()">
+              <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+              <span>Проверить выбранные меры</span>
+            </button>
+          </div>
+        `;
+      }
+      return html;
+    }
+
+    function buildInclusionCalcHTML(task, savedAns) {
+      const val = savedAns ? savedAns.userSummary : appState.inclusionInputVal;
+      const actionHTML = savedAns ? `` : `
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="submitInclusionCalc()">
+            <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+            <span>Подтвердить расчет</span>
+          </button>
+        </div>
+      `;
+
+      return `
+        <div class="simulator-box">
+          <div class="sim-controls-row">
+            <div class="input-group">
+              <label for="inc-select">ВЫБЕРИТЕ ВЕЛИЧИНУ УМЕНЬШЕНИЯ ОБЩЕГО ЧИСЛА УЧЕНИКОВ ДЛЯ 2 ДЕТЕЙ С ООП</label>
+              <select id="inc-select" onchange="updateInclusionInput(this.value)" ${savedAns ? `disabled` : ``}>
+                <option value="2" ${val === 2 ? `selected` : ``}>На 2 человека (по 1 на каждого ребенка с ООП)</option>
+                <option value="3" ${val === 3 ? `selected` : ``}>На 3 человека (фиксированно на весь класс)</option>
+                <option value="4" ${val === 4 ? `selected` : ``}>На 4 человека (по 2 на каждого ребенка с ООП)</option>
+                <option value="6" ${val === 6 ? `selected` : ``}>На 6 человек (по 3 на каждого ребенка с ООП)</option>
+                <option value="10" ${val === 10 ? `selected` : ``}>На 10 человек (по 5 на каждого ребенка с ООП)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>ДЕТЕЙ С ООП</label>
+              <input type="number" value="${task.childrenCount}" disabled>
+            </div>
+          </div>
+          <div class="sim-readout" data-role="inc-preview">
+            Итоговый расчетный порог класса: ${24 - val} чел. (снижение на ${val} чел.)
+          </div>
+        </div>
+        ${actionHTML}
+      `;
+    }
+
+    function buildFeedbackHTML(task, savedAns, taskIdx, totalInStage) {
+      const cls = savedAns.isCorrect ? `legal-feedback` : `legal-feedback is-error`;
+      const icon = savedAns.isCorrect ? `check-circle-2` : `alert-circle`;
+      const verdict = savedAns.isCorrect
+        ? `Верно (+${savedAns.earned} баллов)`
+        : `Правовая неточность (0 баллов)`;
+
+      const nextLabel = (taskIdx < totalInStage - 1)
+        ? `Следующее задание`
+        : (appState.currentStage < STAGES.length - 1 ? `Перейти к следующему этапу` : `Открыть итоговый сертификат`);
+
+      return `
+        <div class="${cls}">
+          <div class="feedback-head">
+            <span class="feedback-verdict">
+              <i data-lucide="${icon}" width="18" height="18" aria-hidden="true"></i>
+              <span>${verdict}</span>
+            </span>
+            <span class="feedback-citation">${task.citation}</span>
+          </div>
+          <p class="feedback-body">${task.explanation}</p>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="nextStep()">
+              <span>${nextLabel}</span>
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSummaryHTML() {
+      const rankInfo = getCurrentRank(appState.score);
+      const answeredCount = Object.keys(appState.answers).length;
+      let totalCorrect = 0;
+      let stageRowsHTML = ``;
+      let reviewItems = [];
+
+      for (let s = 0; s < STAGES.length; s++) {
+        const st = STAGES[s];
+        let stCorrect = 0;
+        let stAnswered = 0;
+        for (let t = 0; t < st.tasks.length; t++) {
+          const task = st.tasks[t];
+          const ans = appState.answers[task.id];
+          if (ans) {
+            stAnswered++;
+            if (ans.isCorrect) {
+              stCorrect++;
+              totalCorrect++;
+            } else {
+              reviewItems.push({ stage: st.title, title: task.title, citation: task.citation });
+            }
+          } else {
+            reviewItems.push({ stage: st.title, title: `${task.title} (не пройдено)`, citation: task.citation });
+          }
+        }
+        stageRowsHTML += `
+          <div class="stage-breakdown-row">
+            <div>
+              <strong>${st.code} · ${st.title}</strong>
+              <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${st.subtitle}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span class="stamp-tag">${stCorrect} / ${st.tasks.length} верно</span>
+              <button type="button" class="btn-secondary" onclick="switchStage(${s})">Открыть</button>
+            </div>
+          </div>
+        `;
+      }
+
+      let reviewHTML = ``;
+      if (reviewItems.length === 0) {
+        reviewHTML = `<p style="color: var(--secondary); font-weight: 600;">Все 16 правовых ситуаций решены безупречно. Вы полностью освоили нормы статей 13–20 Закона РК «Об образовании».</p>`;
+      } else {
+        reviewHTML = `<p style="color: var(--on-surface-variant);">Рекомендуемые темы для повторного разбора:</p><ul>`;
+        for (let i = 0; i < Math.min(reviewItems.length, 6); i++) {
+          reviewHTML += `<li><strong>${reviewItems[i].stage}:</strong> ${reviewItems[i].title} (${reviewItems[i].citation})</li>`;
+        }
+        reviewHTML += `</ul>`;
+      }
+
+      return `
+        <div class="section-head">
+          <div>
+            <div class="stage-kicker">ИТОГОВАЯ АТТЕСТАЦИЯ ТРЕНАЖЕРА · ДЕНЬ 12</div>
+            <h2>Итоги и рейтинг правовой грамотности</h2>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="figure-card">
+            <div class="figure-label">ПРИСВОЕННЫЙ РЕЙТИНГ</div>
+            <div class="figure-value rank-value">${rankInfo.current.name}</div>
+            <div class="figure-delta positive">Баллы: ${appState.score} / ${MAX_SCORE}</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">ВЫПОЛНЕНО ЗАДАНИЙ</div>
+            <div class="figure-value">${answeredCount} / ${TOTAL_TASKS}</div>
+            <div class="figure-delta">Верных решений: ${totalCorrect}</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">МАКСИМАЛЬНАЯ СЕРИЯ</div>
+            <div class="figure-value">${appState.maxStreak}</div>
+            <div class="figure-delta">Подряд без ошибок</div>
+          </div>
+        </div>
+
+        <h3 class="task-title">Результаты по 4 игровым этапам</h3>
+        <div style="margin-bottom: var(--space-lg);">${stageRowsHTML}</div>
+
+        <h3 class="task-title">Правовой разбор и рекомендации</h3>
+        <div style="margin-bottom: var(--space-lg);">${reviewHTML}</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="exportReport()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>Скачать отчет (.txt)</span>
+          </button>
+          <button type="button" class="btn-secondary" onclick="switchStage(0)">
+            <span>Вернуться к этапам</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /* ============================================================
+       9. BOOTSTRAP
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', async function() {
+      await loadState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

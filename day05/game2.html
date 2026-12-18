@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Структура противодействия коррупции в Республике Казахстан</title>
+  <style>
+    :root {
+      --primary: #00828a;
+      --primary-dark: #005f65;
+      --secondary: #e5a93c;
+      --zone1-bg: #eef8f9;
+      --zone1-border: #00828a;
+      --zone2-bg: #fff8eb;
+      --zone2-border: #d97706;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      color: var(--text-main);
+      padding: 20px 14px 60px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #005f65 0%, #00828a 70%, #0299a3 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #e0f2fe;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .instructions {
+      background: #ffffff;
+      border-left: 5px solid var(--secondary);
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .game-arena {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .game-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zone {
+      background: #ffffff;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .zone.dragover {
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+    }
+
+    .zone-header {
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .zone-1-header {
+      color: var(--primary);
+    }
+
+    .zone-2-header {
+      color: #b45309;
+    }
+
+    .zone-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .zone-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .zone-counter {
+      background: #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      color: var(--text-muted);
+    }
+
+    .cards-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 180px;
+    }
+
+    /* Пул исходных карточек */
+    .pool-section {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .pool-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pool-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      min-height: 90px;
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: grab;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      user-select: none;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .card.dragging {
+      opacity: 0.4;
+    }
+
+    .card.selected {
+      border: 2px solid #0284c7;
+      background: #f0f9ff;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Панель управления */
+    .control-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-check {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-check:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-reset:hover {
+      background: #cbd5e1;
+    }
+
+    /* Блок проверки и результатов */
+    .results-panel {
+      display: none;
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    .results-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .score-text h3 {
+      font-size: 1.3rem;
+      color: var(--text-main);
+    }
+
+    .score-badge {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .law-section {
+      margin-top: 20px;
+    }
+
+    .law-section h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .law-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .law-card {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+
+    .law-card.correct {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .law-card.wrong {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .law-card-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .law-article {
+      color: var(--primary-dark);
+      font-weight: 700;
+      background: #e6fffa;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .mobile-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="pill">Закон РК «О противодействии коррупции»</span>
+    <h1>Структура противодействия коррупции в РК</h1>
+    <p>Распределите представленные карточки между субъектами антикоррупционной деятельности и мерами профилактики и пресечения</p>
+  </header>
+
+  <div class="instructions">
+    <div>
+      <strong>Как играть:</strong> перетаскивайте карточки в нужную игровую зону. <em>(На смартфонах и планшетах: нажмите на карточку, затем нажмите на поле нужной зоны).</em>
+    </div>
+    <div id="stat-progress" style="font-weight: 700; color: var(--primary);">
+      Распределено: <span id="placed-count">0</span> из 10
+    </div>
+  </div>
+
+  <!-- Игровая зона: 2 корзины -->
+  <div class="game-arena">
+    <!-- Зона 1: Субъекты -->
+    <div class="zone" id="zone-1" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'zone-1')" onclick="handleZoneTap('zone-1')">
+      <div class="zone-header">
+        <div>
+          <div class="zone-title zone-1-header">Зона 1: Субъекты противодействия</div>
+          <div class="zone-sub">Кто реализует: госорганы, квазигоссектор, институты гражданского общества, граждане</div>
+        </div>
+        <span class="zone-counter" id="cnt-zone-1">0</span>
+      </div>
+      <div class="cards-box" id="box-zone-1"></div>
+    </div>
+
+    <!-- Зона 2: Меры -->
+    <div class="zone" id="zone-2" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'zone-2')" onclick="handleZoneTap('zone-2')">
+      <div class="zone-header">
+        <div>
+          <div class="zone-title zone-2-header">Зона 2: Меры профилактики и пресечения</div>
+          <div class="zone-sub">Что предпринимается: мониторинг, анализ рисков, ограничения, финконтроль, культура</div>
+        </div>
+        <span class="zone-counter" id="cnt-zone-2">0</span>
+      </div>
+      <div class="cards-box" id="box-zone-2"></div>
+    </div>
+  </div>
+
+  <!-- Пул нераспределенных карточек -->
+  <div class="pool-section" onclick="handleZoneTap('pool')">
+    <div class="pool-title">
+      <span>Нераспределенные карточки</span>
+      <span class="zone-counter" id="cnt-pool">10</span>
+    </div>
+    <div class="pool-cards" id="box-pool" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'pool')"></div>
+  </div>
+
+  <!-- Кнопки управления -->
+  <div class="control-bar">
+    <button class="btn btn-check" onclick="checkResults()">✔ Проверить распределение</button>
+    <button class="btn btn-reset" onclick="initGame()">↺ Начать заново</button>
+  </div>
+
+  <!-- Панель разбора и проверки законодательства -->
+  <div class="results-panel" id="results-panel">
+    <div class="score-banner">
+      <div class="score-text">
+        <h3 id="score-title">Результаты проверки</h3>
+        <p id="score-desc" style="color: var(--text-muted); font-size: 0.92rem;">Подробный юридический разбор на основе Закона Республики Казахстан № 410-V ЗРК.</p>
+      </div>
+      <div class="score-badge" id="score-value">0 / 10</div>
+    </div>
+
+    <div class="law-section">
+      <h4>📖 Юридический анализ карточек по статьям Закона</h4>
+      <div class="law-list" id="law-analysis-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // База данных 10 карточек с конкретными примерами и статьями Закона РК «О противодействии коррупции»
+  const cardsData = [
+    {
+      id: "c1",
+      target: "zone-1",
+      title: "Агентство РК по противодействию коррупции (Антикор)",
+      desc: "Специализированный государственный орган, подчиненный и подотчетный Президенту РК.",
+      article: "Статья 18 Закона РК",
+      lawDetails: "Определяет правовой статус Агентства как единого уполномоченного органа по противодействию коррупции, формирующего и реализующего антикоррупционную политику государства."
+    },
+    {
+      id: "c2",
+      target: "zone-1",
+      title: "Министерства, ведомства и акиматы областей",
+      desc: "Органы исполнительной власти, противодействующие коррупции в пределах своих полномочий.",
+      article: "Статья 19 Закона РК",
+      lawDetails: "Закрепляет обязанность всех государственных органов и должностных лиц противодействовать коррупции, проводить анализ рисков и устранять причины правонарушений."
+    },
+    {
+      id: "c3",
+      target: "zone-1",
+      title: "Антикоррупционные комплаенс-службы в АО «Самрук-Қазына»",
+      desc: "Подразделения субъектов квазигосударственного сектора, следящие за соблюдением этики и стандартов добропорядочности.",
+      article: "Статьи 1 и 16 Закона РК",
+      lawDetails: "Обязывает субъекты квазигосударственного сектора создавать независимые антикоррупционные комплаенс-службы для предотвращения нарушений закона."
+    },
+    {
+      id: "c4",
+      target: "zone-1",
+      title: "Общественное объединение «Әділдік жолы» (НПО)",
+      desc: "Неправительственная организация, осуществляющая общественный мониторинг госзакупок и обращений.",
+      article: "Статья 20 Закона РК",
+      lawDetails: "Регулирует участие институтов гражданского общества (НПО, профсоюзов, СМИ) в разработке мер и общественном контроле в антикоррупционной сфере."
+    },
+    {
+      id: "c5",
+      target: "zone-1",
+      title: "Гражданин, сообщивший о коррупционном факте на номер 1424",
+      desc: "Физическое лицо, содействующее органам в выявлении и пресечении правонарушений.",
+      article: "Статьи 21 и 24 Закона РК",
+      lawDetails: "Устанавливает статус граждан как субъектов противодействия коррупции и гарантирует государственную защиту, тайну обращения и единовременное денежное вознаграждение."
+    },
+    {
+      id: "c6",
+      target: "zone-2",
+      title: "Антикоррупционный мониторинг госзакупок и СМИ",
+      desc: "Сбор и обобщение информации о правоприменительной практике и жалобах граждан.",
+      article: "Статья 7 Закона РК",
+      lawDetails: "Определяет мониторинг как превентивную меру для комплексной оценки правоприменительной практики, выявления системных проблем и факторов правонарушений."
+    },
+    {
+      id: "c7",
+      target: "zone-2",
+      title: "Внутренний анализ коррупционных рисков в госоргане",
+      desc: "Проверка нормативно-правовых актов и организационно-управленческих процессов ведомства.",
+      article: "Статья 8 Закона РК",
+      lawDetails: "Предусматривает выявление причин и условий, создающих коррупционные лазейки в административных процедурах, регламентах и нормативных актах госорганов."
+    },
+    {
+      id: "c8",
+      target: "zone-2",
+      title: "Всеобщее финансовое декларирование (ФНО 250, 270)",
+      desc: "Обязательный контроль доходов, имущества, ценных бумаг и банковских счетов служащих.",
+      article: "Статья 11 Закона РК",
+      lawDetails: "Закрепляет институт мер финансового контроля: подачу деклараций об активах и обязательствах лицами, занимающими ответственные государственные должности, и их супругами."
+    },
+    {
+      id: "c9",
+      target: "zone-2",
+      title: "Запрет совместной службы родственников и занятия бизнесом",
+      desc: "Установление прямых правовых табу и запретов для лиц, выполняющих госфункции.",
+      article: "Статья 12 Закона РК",
+      lawDetails: "Устанавливает систему антикоррупционных ограничений: запрет на занятие коммерческой деятельностью, открытие счетов в зарубежных банках, принятие подарков и совместную службу близких родственников."
+    },
+    {
+      id: "c10",
+      target: "zone-2",
+      title: "Формирование культуры честности и проект «Адал азамат»",
+      desc: "Антикоррупционное воспитание, просвещение в школах и вузах, продвижение ценностей добропорядочности.",
+      article: "Статья 9 Закона РК",
+      lawDetails: "Регулирует комплексную деятельность по формированию антикоррупционной культуры посредством информационных, обучающих кампаний и привития стойкого иммунитета к коррупции."
+    }
+  ];
+
+  // Состояние карточек: cardId -> containerId ('pool', 'zone-1', 'zone-2')
+  let state = {};
+  let selectedCardId = null;
+
+  // Инициализация
+  function initGame() {
+    state = {};
+    selectedCardId = null;
+    document.getElementById('results-panel').classList.remove('active');
+
+    // Перемешивание карточек
+    const shuffled = [...cardsData].sort(() => Math.random() - 0.5);
+    shuffled.forEach(c => {
+      state[c.id] = 'pool';
+    });
+
+    render();
+  }
+
+  // Отрисовка состояния
+  function render() {
+    const boxPool = document.getElementById('box-pool');
+    const boxZ1 = document.getElementById('box-zone-1');
+    const boxZ2 = document.getElementById('box-zone-2');
+
+    boxPool.innerHTML = '';
+    boxZ1.innerHTML = '';
+    boxZ2.innerHTML = '';
+
+    let cntPool = 0, cntZ1 = 0, cntZ2 = 0;
+
+    cardsData.forEach(card => {
+      const loc = state[card.id];
+      const el = createCardElement(card);
+
+      if (loc === 'zone-1') {
+        boxZ1.appendChild(el);
+        cntZ1++;
+      } else if (loc === 'zone-2') {
+        boxZ2.appendChild(el);
+        cntZ2++;
+      } else {
+        boxPool.appendChild(el);
+        cntPool++;
+      }
+    });
+
+    document.getElementById('cnt-pool').textContent = cntPool;
+    document.getElementById('cnt-zone-1').textContent = cntZ1;
+    document.getElementById('cnt-zone-2').textContent = cntZ2;
+    document.getElementById('placed-count').textContent = cntZ1 + cntZ2;
+  }
+
+  function createCardElement(card) {
+    const div = document.createElement('div');
+    div.className = 'card' + (selectedCardId === card.id ? ' selected' : '');
+    div.id = `card-el-${card.id}`;
+    div.draggable = true;
+
+    div.innerHTML = `
+      <div>${card.title}</div>
+      <div class="card-meta">
+        <span>${card.desc}</span>
+      </div>
+    `;
+
+    // Drag-and-drop события
+    div.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', card.id);
+      div.classList.add('dragging');
+    });
+
+    div.addEventListener('dragend', () => {
+      div.classList.remove('dragging');
+    });
+
+    // Мобильный клик/тап для выделения
+    div.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (selectedCardId === card.id) {
+        selectedCardId = null;
+      } else {
+        selectedCardId = card.id;
+      }
+      render();
+    });
+
+    return div;
+  }
+
+  // Обработчики Drag-and-Drop
+  function handleDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('dragover');
+  }
+
+  function handleDragLeave(e) {
+    e.currentTarget.classList.remove('dragover');
+  }
+
+  function handleDrop(e, targetZoneId) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('dragover');
+    const cardId = e.dataTransfer.getData('text/plain');
+    if (cardId) {
+      state[cardId] = targetZoneId;
+      selectedCardId = null;
+      render();
+    }
+  }
+
+  // Обработчик тапа по зоне для смартфонов/планшетов
+  function handleZoneTap(targetZoneId) {
+    if (selectedCardId) {
+      state[selectedCardId] = targetZoneId;
+      selectedCardId = null;
+      render();
+    }
+  }
+
+  // Проверка и формирование юридического отчета
+  function checkResults() {
+    let unplaced = 0;
+    for (const id in state) {
+      if (state[id] === 'pool') unplaced++;
+    }
+
+    if (unplaced > 0) {
+      alert(`Пожалуйста, распределите все карточки по зонам! Осталось нераспределенных: ${unplaced}.`);
+      return;
+    }
+
+    let score = 0;
+    const analysisList = document.getElementById('law-analysis-list');
+    analysisList.innerHTML = '';
+
+    cardsData.forEach(card => {
+      const userChoice = state[card.id];
+      const isCorrect = userChoice === card.target;
+      if (isCorrect) score++;
+
+      const zoneNameTarget = card.target === 'zone-1' ? '«Субъекты противодействия»' : '«Меры профилактики и пресечения»';
+      const zoneNameUser = userChoice === 'zone-1' ? '«Субъекты противодействия»' : '«Меры профилактики и пресечения»';
+
+      const cardDiv = document.createElement('div');
+      cardDiv.className = `law-card ${isCorrect ? 'correct' : 'wrong'}`;
+
+      cardDiv.innerHTML = `
+        <div class="law-card-head">
+          <span>${isCorrect ? '✔ Правильно' : '✖ Ошибка'}</span> — <strong>${card.title}</strong>
+        </div>
+        <div style="margin: 4px 0;">
+          ${!isCorrect ? `Ваш выбор: <span style="text-decoration: line-through;">${zoneNameUser}</span>. ` : ''}
+          Правильная категория: <strong>${zoneNameTarget}</strong>.
+        </div>
+        <div style="color: #334155; margin-top: 4px;">
+          ${card.lawDetails}
+        </div>
+        <span class="law-article">${card.article}</span>
+      `;
+      analysisList.appendChild(cardDiv);
+    });
+
+    // Обновление счетчика
+    document.getElementById('score-value').textContent = `${score} / 10`;
+    const scoreTitle = document.getElementById('score-title');
+    if (score === 10) {
+      scoreTitle.textContent = "Превосходно! Абсолютное знание законодательства РК 🥇";
+    } else if (score >= 7) {
+      scoreTitle.textContent = "Хороший результат! Вы уверенно ориентируетесь в нормах права 👍";
+    } else {
+      scoreTitle.textContent = "Требуется повторение. Ознакомьтесь с нормами статей Закона 📖";
+    }
+
+    const panel = document.getElementById('results-panel');
+    panel.classList.add('active');
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Запуск при старте
+  initGame();
+</script>
+</body>
+</html>

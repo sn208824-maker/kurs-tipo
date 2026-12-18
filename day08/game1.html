@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>День 8: Материальное обеспечение и этика педагога</title>
+  
+  <!-- Typography: Public Sans (Style: Handbook) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces - Handbook Style */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+      --positive: #00703c;
+      --on-positive: #ffffff;
+      --warning: #b55400;
+      --on-warning: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-label: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Shapes: square edges per Handbook specification */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Type scale */
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: 1.0625rem;
+      --label-size: 0.8125rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Accessibility focus */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Container */
+    .app-container {
+      max-width: 1140px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--space-md);
+      padding-right: var(--space-md);
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Top index rule header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      background: var(--background);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .top-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    .top-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .main-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-xs);
+      letter-spacing: -0.01em;
+    }
+
+    .lead-text {
+      color: var(--on-surface-variant);
+      font-size: 1.0625rem;
+      max-width: 80ch;
+    }
+
+    /* Progress & HUD Bar */
+    .hud-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .hud-stat-box {
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hud-value {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-rank-badge {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .progress-track {
+      background: var(--surface-container);
+      height: 10px;
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      background-color: var(--tertiary);
+      height: 100%;
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs-wrapper {
+      margin-bottom: var(--space-xl);
+      border-bottom: 3px solid var(--primary);
+      overflow-x: auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+      min-width: max-content;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-bottom: none;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-tab-btn.active .tab-badge {
+      background-color: var(--background);
+      color: var(--primary);
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Section layout elements */
+    .section-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-desc {
+      color: var(--on-surface-variant);
+      max-width: 75ch;
+    }
+
+    /* Inset callout rule per Handbook */
+    .inset-callout {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .inset-callout-title {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      line-height: 1.2;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+
+    .btn-primary:hover {
+      background-color: #0f2038;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+
+    /* Case Study Grid & Cards */
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .case-card {
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      position: relative;
+    }
+
+    .case-header {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .case-number-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--background);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .case-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary-container);
+    }
+
+    .case-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: var(--space-xs);
+      line-height: 1.3;
+      color: var(--on-primary);
+      width: 100%;
+    }
+
+    .case-body {
+      padding: var(--space-md);
+    }
+
+    .case-situation {
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 1rem;
+    }
+
+    .case-situation strong {
+      color: var(--primary);
+    }
+
+    .case-question {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--background);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-item:hover {
+      border-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background-color: #f0f4f9;
+    }
+
+    .option-item.correct-revealed {
+      border-color: var(--positive);
+      background-color: #eaf5ee;
+    }
+
+    .option-item.incorrect-revealed {
+      border-color: var(--error);
+      background-color: #faeded;
+    }
+
+    .option-radio {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .case-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+    }
+
+    .case-feedback.revealed {
+      display: block;
+    }
+
+    .case-feedback.is-correct {
+      border-color: var(--positive);
+      background-color: #eaf5ee;
+    }
+
+    .case-feedback.is-incorrect {
+      border-color: var(--error);
+      background-color: #faeded;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .feedback-title.success {
+      color: var(--positive);
+    }
+
+    .feedback-title.failure {
+      color: var(--error);
+    }
+
+    .feedback-rationale {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .legal-cite-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      padding: 2px 6px;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* Calculator Layout */
+    .calc-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-lg);
+    }
+
+    @media (max-width: 840px) {
+      .calc-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .form-select, .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      border-radius: var(--rounded);
+    }
+
+    .form-select:focus, .form-input:focus {
+      outline: var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 540px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .checkbox-label input {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Calculator Results Panel */
+    .calc-results-card {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .calc-results-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .calc-results-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .calc-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    .calc-summary-table td {
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .calc-summary-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-total-box {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .calc-total-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    .calc-total-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .guarantee-badges-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .guarantee-badge-box {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .guarantee-badge-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+
+    .guarantee-badge-text {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* Blitz Quiz */
+    .quiz-container {
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+      padding: var(--space-lg);
+    }
+
+    .quiz-question-box {
+      display: none;
+    }
+
+    .quiz-question-box.active {
+      display: block;
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-count-badge {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .quiz-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--tertiary);
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: #eaf5ee;
+      border-color: var(--positive);
+      color: #044222;
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: #faeded;
+      border-color: var(--error);
+      color: #7d0d00;
+      font-weight: 700;
+    }
+
+    .quiz-explanation {
+      display: none;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9375rem;
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Legal Navigator Table & Filter */
+    .filter-bar {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-chip {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .filter-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .law-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--outline);
+      background-color: var(--background);
+    }
+
+    .law-table th {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .law-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .law-table tr:hover td {
+      background-color: #f7f9fb;
+    }
+
+    .law-article-badge {
+      display: inline-block;
+      background-color: var(--surface-container);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-left: 3px solid var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Certificate & Audit view */
+    .certificate-frame {
+      border: 6px double var(--primary);
+      padding: var(--space-xl);
+      background-color: #fffdf9;
+      position: relative;
+      margin-top: var(--space-lg);
+    }
+
+    .cert-seal {
+      width: 80px;
+      height: 80px;
+      border: 3px dashed var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .cert-heading {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+    }
+
+    .cert-subheading {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xl);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .cert-recipient {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      border-bottom: 2px solid var(--outline);
+      max-width: 500px;
+      margin: 0 auto var(--space-md) auto;
+      padding-bottom: 4px;
+    }
+
+    .cert-score-summary {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .index-header, .hud-card, .nav-tabs-wrapper, .hud-actions, .filter-bar, .btn {
+        display: none !important;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #tab-cert {
+        display: block !important;
+      }
+      .certificate-frame {
+        border-width: 4px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Heavy top index rule & category header (Handbook requirement) -->
+    <header class="index-header">
+      <div class="top-meta-row">
+        <span class="top-tag">Законодательство РК • Тренажер-симулятор</span>
+        <span class="top-ref">Закон РК «О статусе педагога» • Трудовой кодекс РК</span>
+      </div>
+      <h1 class="main-title">День 8: Материальное обеспечение и этика педагога</h1>
+      <p class="lead-text">
+        Интерактивный учебный тренажер по выплатным коэффициентам, доплатам за наставничество и ученые степени, 56-дневному трудовому отпуску, жестким ограничениям доступа к преподаванию, курсам повышения квалификации раз в 3 года и компетенциям Совета по этике.
+      </p>
+    </header>
+
+    <!-- Real-time HUD and Legal Competency Status -->
+    <div class="hud-card">
+      <div class="hud-grid">
+        <div class="hud-stat-box">
+          <span class="hud-label">Рейтинг правовой грамотности</span>
+          <div class="hud-value" id="hud-score-display">0 / 100</div>
+          <span class="hud-rank-badge" id="hud-rank-title">Начальный уровень • Стажер</span>
+        </div>
+
+        <div class="hud-stat-box">
+          <span class="hud-label">Практические кейсы</span>
+          <div class="hud-value" id="hud-cases-count">0 / 6</div>
+          <span style="font-size:0.8rem; color:var(--on-surface-variant)">решено практических задач</span>
+        </div>
+
+        <div class="hud-stat-box">
+          <span class="hud-label">Блиц-тестирование</span>
+          <div class="hud-value" id="hud-quiz-count">0 / 10</div>
+          <span style="font-size:0.8rem; color:var(--on-surface-variant)">ответов на нормы закона</span>
+        </div>
+
+        <div>
+          <span class="hud-label">Общий прогресс тренажера</span>
+          <div class="progress-track" aria-label="Прогресс тренажера">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+          </div>
+          <div class="hud-actions" style="margin-top: var(--space-sm);">
+            <button class="btn btn-secondary btn-sm" onclick="resetAllProgress()">
+              <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Сброс
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="saveAppStateDirectly()">
+              <i data-lucide="save" style="width:14px;height:14px;"></i> Сохранить
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Handbook step buttons) -->
+    <nav class="nav-tabs-wrapper" aria-label="Разделы тренажера">
+      <ul class="nav-tabs">
+        <li>
+          <button class="nav-tab-btn active" id="tab-btn-cases" onclick="switchTab('cases')">
+            <span class="tab-badge">1</span> Кейс-лаборатория (6 инцидентов)
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" id="tab-btn-calc" onclick="switchTab('calc')">
+            <span class="tab-badge">2</span> Калькулятор выплат и отпуска
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">
+            <span class="tab-badge">3</span> Блиц-аттестация (10 норм)
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" id="tab-btn-guide" onclick="switchTab('guide')">
+            <span class="tab-badge">4</span> Правовой навигатор и статьи
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" id="tab-btn-cert" onclick="switchTab('cert')">
+            <span class="tab-badge">5</span> Итоговый аудит и сертификат
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- TAB 1: SITUATIONAL CASES -->
+    <section id="tab-cases" class="tab-panel active">
+      <div class="section-intro">
+        <h2 class="section-heading">Лаборатория практических ситуаций (Школа, Колледж, Село)</h2>
+        <p class="section-desc">
+          Разберите 6 реальных инцидентов из правоприменительной практики в организациях образования Республики Казахстан. Выберите законный алгоритм действий с опорой на Закон РК «О статусе педагога» и Трудовой кодекс РК.
+        </p>
+      </div>
+
+      <div class="case-list" id="cases-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE CALCULATOR -->
+    <section id="tab-calc" class="tab-panel">
+      <div class="section-intro">
+        <h2 class="section-heading">Калькулятор гарантий, доплат и отпускных дней</h2>
+        <p class="section-desc">
+          Смоделируйте условия труда педагога согласно нормам статьи 8 (учебная нагрузка и доплаты за степень/спортсекции), статьи 12 (56 дней отпуска, оздоровительное пособие, сельские +25%) и статьи 13 (наставничество).
+        </p>
+      </div>
+
+      <div class="calc-container">
+        <!-- Inputs Form -->
+        <div class="calc-form">
+          <div class="form-group">
+            <label class="form-label" for="calc-org-type">Тип организации образования (ст. 8 п. 3)</label>
+            <select class="form-select" id="calc-org-type" onchange="recalcValues()">
+              <option value="school" selected>Организация среднего образования (школа, лицей, гимназия) — норма 16 ч/нед</option>
+              <option value="tipo">Организация ТиПО / Послесреднее / Доп. образование — норма 18 ч/нед</option>
+              <option value="preschool">Дошкольная организация / Предшкола / ДЮСШ — норма 24 ч/нед</option>
+              <option value="internat">Воспитатель интерната / общежития / лагеря отдыха — норма 30 ч/нед</option>
+              <option value="special">Воспитатель спец. организации / для детей-сирот — норма 25 ч/нед</option>
+            </select>
+            <span class="form-hint" id="calc-norm-hint">Нормативная учебная нагрузка для исчисления оклада: 16 часов в неделю.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="calc-hours">Фактическая нагрузка (часов в неделю)</label>
+              <input type="number" class="form-input" id="calc-hours" value="16" min="1" max="40" step="1" oninput="recalcValues()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-base-salary">Базовый должностной оклад (тенге)</label>
+              <input type="number" class="form-input" id="calc-base-salary" value="230000" min="50000" step="5000" oninput="recalcValues()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="calc-mrp-year">Расчетный показатель МРП (ст. 8 п. 4-6)</label>
+              <select class="form-select" id="calc-mrp-year" onchange="recalcValues()">
+                <option value="3692">2024 год (1 МРП = 3 692 ₸)</option>
+                <option value="3932">2025 год (1 МРП = 3 932 ₸)</option>
+                <option value="4100" selected>2026 год (1 МРП = 4 100 ₸ - ориентир)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="calc-degree">Академическая / Ученая степень</label>
+              <select class="form-select" id="calc-degree" onchange="recalcValues()">
+                <option value="none" selected>Без ученой степени (0 МРП)</option>
+                <option value="master">Магистр научно-пед. направления (10 МРП, школы и методцентры)</option>
+                <option value="kand">Кандидат наук (17 МРП)</option>
+                <option value="phd">Доктор философии PhD / доктор по профилю (17 МРП)</option>
+                <option value="dokt">Доктор наук (34 МРП)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Особые условия и стимулирующие надбавки:</label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="calc-rural" onchange="recalcValues()">
+              <span>Работа в сельском населенном пункте (+25% к окладу и ставкам по ст. 12 п. 5 пп. 1)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="calc-mentor" onchange="recalcValues()">
+              <span>Наставничество молодого специалиста (ст. 13 Закон РК)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="calc-sport" onchange="recalcValues()">
+              <span>Ведение внеурочных спортивных занятий (+100% БДО по ст. 8 п. 4)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="calc-olympiad" onchange="recalcValues()">
+              <span>Подготовка призера/победителя межд. олимпиады (единовременно 3 ДО по ст. 9 п. 3)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Output Calculation Summary -->
+        <div class="calc-results-card">
+          <div>
+            <div class="calc-results-header">
+              <h3 class="calc-results-title">
+                <i data-lucide="calculator" style="width:20px;height:20px;"></i>
+                Сводный расчет выплат и гарантий
+              </h3>
+            </div>
+
+            <table class="calc-summary-table">
+              <tbody>
+                <tr>
+                  <td>Коэффициент учебной нагрузки:</td>
+                  <td id="res-rate-coef">1.00 ставки</td>
+                </tr>
+                <tr>
+                  <td>Тарифная ставка по нагрузке:</td>
+                  <td id="res-rate-salary">230 000 ₸</td>
+                </tr>
+                <tr>
+                  <td>Сельская надбавка (+25%):</td>
+                  <td id="res-rural-pay">0 ₸</td>
+                </tr>
+                <tr>
+                  <td>Доплата за ученую / акад. степень:</td>
+                  <td id="res-degree-pay">0 ₸</td>
+                </tr>
+                <tr>
+                  <td>Доплата за наставничество:</td>
+                  <td id="res-mentor-pay">0 ₸</td>
+                </tr>
+                <tr>
+                  <td>Внеурочные спортивные занятия:</td>
+                  <td id="res-sport-pay">0 ₸</td>
+                </tr>
+                <tr id="res-olympiad-row" style="display:none; color:var(--tertiary);">
+                  <td>Премия за олимпиаду (единовременно):</td>
+                  <td id="res-olympiad-pay">0 ₸</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="calc-total-box">
+              <div class="calc-total-label">Ежемесячное начисление (расчетно):</div>
+              <div class="calc-total-number" id="res-total-monthly">230 000 ₸</div>
+            </div>
+
+            <div class="guarantee-badges-grid">
+              <div class="guarantee-badge-box">
+                <div class="guarantee-badge-num">56 дней</div>
+                <div class="guarantee-badge-text">Оплачиваемый ежегодный отпуск (ст. 12 п. 1 пп. 3)</div>
+              </div>
+              <div class="guarantee-badge-box">
+                <div class="guarantee-badge-num" id="res-health-bonus">≥ 1 оклада</div>
+                <div class="guarantee-badge-text">Пособие на оздоровление при отпуске (ст. 12 п. 1 пп. 4)</div>
+              </div>
+            </div>
+            
+            <div class="inset-callout" style="margin-top:var(--space-md); margin-bottom:0; font-size:0.85rem;">
+              <strong>Ключевая норма ст. 8 п. 4 ТК РК:</strong> Положения соглашений, коллективных и трудовых договоров не могут ухудшать положение педагога по сравнению с Законом «О статусе педагога».
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BLITZ TESTING -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-intro">
+        <h2 class="section-heading">Блиц-аттестация по нормам Закона (10 контрольных вопросов)</h2>
+        <p class="section-desc">
+          Проверьте знание жестких законодательных ограничений: Совет по этике, повышение квалификации раз в 3 года vs аттестация раз в 5 лет, запрет несвойственных функций, судимости и права на отпуск.
+        </p>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-meta-row">
+          <span class="quiz-count-badge" id="quiz-progress-text">Вопрос 1 из 10</span>
+          <span style="font-size:0.85rem; color:var(--on-surface-variant);" id="quiz-score-badge">Правильных: 0</span>
+        </div>
+
+        <div id="quiz-box-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="quiz-nav-row">
+          <button class="btn btn-secondary btn-sm" id="btn-quiz-prev" onclick="prevQuizQuestion()" disabled>
+            <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Назад
+          </button>
+          <span style="font-size:0.8rem; font-weight:700; color:var(--on-surface-variant);">1 вопрос = 4 балла в общий рейтинг</span>
+          <button class="btn btn-primary btn-sm" id="btn-quiz-next" onclick="nextQuizQuestion()">
+            Вперед <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LEGAL NAVIGATOR & ETHICS CODE -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="section-intro">
+        <h2 class="section-heading">Правовой навигатор и Кодекс педагогической этики</h2>
+        <p class="section-desc">
+          Быстрый реестр норм прямого действия Закона РК «О статусе педагога» и Трудового кодекса РК. Используйте фильтр для поиска точных формулировок и правовых обоснований.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-chip active" onclick="filterLegalGuide('all', this)">Все статьи</button>
+        <button class="filter-chip" onclick="filterLegalGuide('salary', this)">Оплата и доплаты (ст. 8, 9)</button>
+        <button class="filter-chip" onclick="filterLegalGuide('ethics', this)">Этика и Совет (ст. 5, 16)</button>
+        <button class="filter-chip" onclick="filterLegalGuide('limits', this)">Ограничения доступа (ст. 11)</button>
+        <button class="filter-chip" onclick="filterLegalGuide('social', this)">Отпуск и соцгарантии (ст. 12)</button>
+        <button class="filter-chip" onclick="filterLegalGuide('qualification', this)">Повышение квалификации (ст. 14, 18)</button>
+        <button class="filter-chip" onclick="filterLegalGuide('functions', this)">Несвойственные функции (ст. 6)</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="law-table" id="guide-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Статья и источник</th>
+              <th style="width:28%;">Ключевая законодательная норма</th>
+              <th style="width:54%;">Практическое значение и защита прав педагога</th>
+            </tr>
+          </thead>
+          <tbody id="guide-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: CERTIFICATE AND AUDIT -->
+    <section id="tab-cert" class="tab-panel">
+      <div class="section-intro">
+        <h2 class="section-heading">Итоговый аудит правовой грамотности и Сертификат</h2>
+        <p class="section-desc">
+          Сводная оценка ваших результатов по материалам темы «День 8: Материальное обеспечение, социальные гарантии, ограничение доступа, повышение квалификации и педагогическая этика».
+        </p>
+      </div>
+
+      <div class="certificate-frame">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;">
+          <div class="cert-seal">
+            РК<br>ЗРК №293-VI<br>АТТЕСТАТ
+          </div>
+          <div style="text-align:right; font-size:0.8rem; color:var(--on-surface-variant); font-family:var(--font-label);">
+            ДАТА: <span id="cert-date">08.11.2026</span><br>
+            СЕРИЯ: СП-2026-ДЕНЬ8-<span id="cert-code">9421</span>
+          </div>
+        </div>
+
+        <h3 class="cert-heading">Сертификат правовой грамотности</h3>
+        <p class="cert-subheading">По закону Республики Казахстан «О статусе педагога» и ТК РК</p>
+
+        <div style="text-align:center; font-size:0.85rem; color:var(--on-surface-variant); margin-bottom:var(--space-xs);">
+          Настоящим подтверждается, что педагог:
+        </div>
+        <div class="cert-recipient" contenteditable="true" id="cert-name" title="Нажмите, чтобы ввести ваши Ф.И.О.">
+          Учитель / Преподаватель РК
+        </div>
+        <div style="text-align:center; font-size:0.8rem; color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+          (нажмите на имя, чтобы отредактировать Ф.И.О. перед печатью)
+        </div>
+
+        <div class="cert-score-summary">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; color:var(--on-surface-variant);">Итоговый рейтинг:</div>
+            <div style="font-size:1.75rem; font-weight:800; color:var(--primary);" id="cert-total-score">0 / 100</div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; color:var(--on-surface-variant);">Практические кейсы:</div>
+            <div style="font-size:1.75rem; font-weight:800; color:var(--tertiary);" id="cert-cases-score">0 / 60</div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; color:var(--on-surface-variant);">Тестирование норм:</div>
+            <div style="font-size:1.75rem; font-weight:800; color:var(--tertiary);" id="cert-quiz-score">0 / 40</div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; color:var(--on-surface-variant);">Статус квалификации:</div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--positive);" id="cert-rank-name">В процессе прохождения</div>
+          </div>
+        </div>
+
+        <div class="inset-callout" id="cert-recommendation-box">
+          <div class="inset-callout-title">
+            <i data-lucide="award" style="width:16px;height:16px;"></i> Экспертное заключение:
+          </div>
+          <p id="cert-recommendation-text" style="font-size:0.95rem;">
+            Для получения максимальной категории пройдите все 6 практических ситуационных кейсов и ответьте на 10 блиц-вопросов.
+          </p>
+        </div>
+
+        <div class="cert-footer">
+          <div>
+            <div style="font-weight:700; font-size:0.85rem;">Тренажер образовательного права РК</div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant);">Раздел: День 8 — Материальное обеспечение и этика педагога</div>
+          </div>
+          <div style="display:flex; gap:var(--space-sm);">
+            <button class="btn btn-secondary btn-sm" onclick="window.print()">
+              <i data-lucide="printer" style="width:14px;height:14px;"></i> Распечатать сертификат
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="exportAuditReport()">
+              <i data-lucide="download" style="width:14px;height:14px;"></i> Скачать отчет (TXT)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- API Shim for Gemini Notebook Persistence -->
+  <api-shim></api-shim>
+
+  <script>
+    /* ==========================================================================
+       DATA & CONSTANTS
+       ========================================================================== */
+
+    const APP_STORAGE_KEY = 'pedagogue_status_day8_state';
+
+    const CASES_DATA = [
+      {
+        id: 'case-1',
+        category: 'Материальное обеспечение и нагрузка',
+        title: 'Учитель средней школы с дипломом магистра и 20 часами',
+        situation: `Учитель физики общеобразовательной школы в г. Астане имеет степень магистра по научно-педагогическому направлению. Он ведет уроки в 10–11 классах с недельной нагрузкой 20 часов. Администрация рассчитывает ставку из нормы 18 часов в неделю и отказывает в выплате доплаты за степень магистра, заявляя: «Данная надбавка предусмотрена только для преподавателей университетов, а школьным учителям не положена».`,
+        question: `Каковы действительные законные права учителя согласно Закону РК «О статусе педагога»?`,
+        options: [
+          {
+            id: 'c1-o1',
+            text: 'Администрация права: в среднем образовании нормативная нагрузка составляет 18 часов, а доплата за магистра начисляется только в вузах.',
+            isCorrect: false
+          },
+          {
+            id: 'c1-o2',
+            text: 'Нормативная нагрузка в средней школе составляет 16 часов в неделю (ст. 8 п. 3 пп. 1), а за степень магистра по научно-педагогическому направлению положена доплата 10 МРП (ст. 8 п. 5). Бухгалтерия грубо нарушает закон.',
+            isCorrect: true
+          },
+          {
+            id: 'c1-o3',
+            text: 'Норма составляет 16 часов, но доплата за степень магистра выплачивается только при условии победы учеников на республиканских олимпиадах.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 8 пункты 3 и 5 Закона РК «О статусе педагога»',
+        explanation: `Согласно ст. 8 п. 3 пп. 1 Закона РК «О статусе педагога», для исчисления заработной платы педагогов организаций среднего образования нормативная учебная нагрузка в неделю составляет ровно 16 ЧАСОВ (а не 18!). Кроме того, по п. 5 ст. 8 педагогу государственной организации среднего образования по основному месту работы гарантирована доплата за степень магистра по научно-педагогическому направлению в размере 10-кратного МРП!`
+      },
+      {
+        id: 'case-2',
+        category: 'Институт наставничества и оплата',
+        title: 'Приказ о наставничестве «на общественных началах без доплаты»',
+        situation: `В сельскую среднюю школу поступил молодой специалист — учитель математики, впервые приступивший к преподаванию. Директор издал приказ о закреплении за ним опытного педагога-исследователя в качестве наставника на 1 учебный год, но внес пункт: «В связи с дефицитом фонда оплаты труда наставничество осуществляется на общественных началах без установления стимулирующей доплаты».`,
+        question: `Законны ли действия директора школы?`,
+        options: [
+          {
+            id: 'c2-o1',
+            text: 'Законны, если такое решение согласовано с попечительским советом школы и оформлено протоколом.',
+            isCorrect: false
+          },
+          {
+            id: 'c2-o2',
+            text: 'Категорически незаконны: за осуществление наставничества педагогу ОБЯЗАТЕЛЬНО выплачивается доплата (ст. 13 п. 1). Дефицит фонда не дает права отменять императивную норму закона.',
+            isCorrect: true
+          },
+          {
+            id: 'c2-o3',
+            text: 'Законны, так как наставничество является почетной добровольной обязанностью любого опытного педагога.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 13 Закона РК «О статусе педагога»',
+        explanation: `Статья 13 Закона РК «О статусе педагога» гласит: за педагогом, впервые приступившим к профессиональной деятельности в организации среднего образования, на период одного учебного года закрепляется наставник. Часть 2 пункта 1 императивно устанавливает: «За осуществление наставничества педагогу выплачивается доплата в порядке, установленном законодательством РК». Никакие ссылки на нехватку бюджета не могут лишить наставника положенной выплаты!`
+      },
+      {
+        id: 'case-3',
+        category: 'Социальные гарантии и отпуск',
+        title: 'Предоставление 30 дней отпуска вместо 56 и урезание оздоровительного пособия',
+        situation: `Учитель начальных классов обратился с заявлением о предоставлении очередного трудового отпуска. Руководитель подписал приказ о предоставлении 30 календарных дней отпуска (сославшись на общую норму п. 10 ст. 139 ТК РК для гражданских служащих) и заявил, что лечебное пособие на оздоровление составит 50% от оклада в целях экономии бюджетных средств.`,
+        question: `Какую правовую оценку следует дать действиям работодателя?`,
+        options: [
+          {
+            id: 'c3-o1',
+            text: 'Действия законны, так как школа имеет статус государственного учреждения и подчиняется Трудовому кодексу.',
+            isCorrect: false
+          },
+          {
+            id: 'c3-o2',
+            text: 'Грубейшее правонарушение: педагогам гарантирован отпуск 56 календарных дней (ст. 12 п. 1 пп. 3) и пособие на оздоровление в размере НЕ МЕНЕЕ одного должностного оклада один раз в год (ст. 12 п. 1 пп. 4).',
+            isCorrect: true
+          },
+          {
+            id: 'c3-o3',
+            text: 'Отпуск действительно составляет 56 дней, но пособие на оздоровление выплачивается только при наличии стажа более 10 лет.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 12 п. 1 пп. 3 и 4 Закона РК «О статусе педагога»',
+        explanation: `Специальная норма Закона «О статусе педагога» (ст. 12 п. 1) имеет приоритет над общими нормами ТК РК: педагогам гарантирован оплачиваемый ежегодный трудовой отпуск продолжительностью 56 календарных дней и пособие на оздоровление в размере не менее ОДНОГО должностного оклада 1 раз в календарном году при предоставлении отпуска. Согласно ст. 8 п. 4 ТК РК, иные законы и акты не могут снижать уровень прав и гарантий работников!`
+      },
+      {
+        id: 'case-4',
+        category: 'Ограничение доступа к профессии',
+        title: 'Кандидат с погашенной судимостью за причинение тяжкого вреда здоровью',
+        situation: `В организацию образования для детей-сирот и оставшихся без попечения родителей на должность воспитателя устраивается специалист с высшим педагогическим образованием. При проверке справки об уголовных правонарушениях выявлено, что лицо имело судимость по статье «Умышленное причинение тяжкого вреда здоровью», однако судимость была погашена 5 лет назад. Директор считает, что погашенная судимость аннулирует правовые последствия и препятствий для приема нет.`,
+        question: `Имеет ли право директор заключить трудовой договор с данным кандидатом?`,
+        options: [
+          {
+            id: 'c4-o1',
+            text: 'Да, так как судимость погашена, а Конституция гарантирует право на свободу труда.',
+            isCorrect: false
+          },
+          {
+            id: 'c4-o2',
+            text: 'Нет, категорически запрещено: лица, имеющие ИЛИ ИМЕВШИЕ судимость за умышленное причинение вреда здоровью, пожизненно не допускаются к работе в организациях с участием несовершеннолетних (ст. 11 Закона, ст. 26 ТК РК).',
+            isCorrect: true
+          },
+          {
+            id: 'c4-o3',
+            text: 'Да, но только на условиях гражданско-правового договора (ГПХ) без включения в штат.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 11 Закона РК «О статусе педагога», статья 26 ТК РК',
+        explanation: `Согласно ст. 11 Закона РК «О статусе педагога» и ст. 26 п. 2 пп. 3 Трудового кодекса РК, в организации в сфере образования, воспитания, отдыха и оздоровления детей НЕ ДОПУСКАЮТСЯ лица, имеющие ИЛИ ИМЕВШИЕ судимость, подвергающиеся или подвергавшиеся уголовному преследованию за убийство, умышленное причинение вреда здоровью, преступления против половой неприкосновенности, экстремизм и др. Факт погашения судимости в данном случае НЕ СНИМАЕТ запрета! Кроме того, ст. 26 п. 1-1 ТК РК прямо запрещает заключение ГПХ договора при наличии признаков трудового договора.`
+      },
+      {
+        id: 'case-5',
+        category: 'Педагогическая этика и Совет по этике',
+        title: 'Увольнение Советом по этике и разглашение дела в соцсетях',
+        situation: `Родитель пожаловался на учителя за отказ отвечать на звонки в нерабочее время (в 22:00 в воскресенье). Директор созвал Совет по педагогической этике. Совет принял «решение об увольнении учителя за грубое нарушение педагогической этики» и опубликовал протокол заседания с указанием Ф.И.О. учителя на официальной странице школы в Instagram для «воспитательного эффекта».`,
+        question: `Какие грубые нарушения законодательства допущены Советом и администрацией?`,
+        options: [
+          {
+            id: 'c5-o1',
+            text: 'Нарушений нет, Совет по этике является высшим дисциплинарным органом школы и обязан информировать общественность.',
+            isCorrect: false
+          },
+          {
+            id: 'c5-o2',
+            text: 'Допущено нарушение: решения Совета носят исключительно рекомендательный характер (ст. 16 п. 2), а разбирательства и решения могут быть преданы гласности ТОЛЬКО С СОГЛАСИЯ ПЕДАГОГА (ст. 16 п. 4).',
+            isCorrect: true
+          },
+          {
+            id: 'c5-o3',
+            text: 'Нарушена только дата заседания, публикация в соцсетях разрешена без согласия.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 16 пункты 2 и 4 Закона РК «О статусе педагога»',
+        explanation: `Согласно ст. 16 п. 2 Закона РК «О статусе педагога», решения Совета по педагогической этике носят ИСКЛЮЧИТЕЛЬНО РЕКОМЕНДАТЕЛЬНЫЙ ХАРАКТЕР. Решение о дисциплинарном взыскании принимает только руководитель организации своим актом! Более того, пункт 4 ст. 16 прямо запрещает публичность: «Разбирательства в отношении педагога и принятые на их основании решения могут быть преданы гласности ТОЛЬКО С ЕГО СОГЛАСИЯ». Публикация в Instagram — грубейшее правонарушение!`
+      },
+      {
+        id: 'case-6',
+        category: 'Защита от несвойственных функций',
+        title: 'Принудительный обход квартир, покупка билетов и дублирование отчетов',
+        situation: `Руководство школы обязало учителей во время каникул производить подомовой обход микрорайона для переписи несовершеннолетних, приобрести за свой счет билеты на концерт для выполнения плана городского отдела культуры, а также вести бумажный журнал параллельно с выставлением оценок в цифровую систему «Күнделік».`,
+        question: `Правомерны ли указанные распоряжения администрации?`,
+        options: [
+          {
+            id: 'c6-o1',
+            text: 'Правомерны, так как во время каникул учитель обязан выполнять любые поручения руководства в пределах рабочего времени.',
+            isCorrect: false
+          },
+          {
+            id: 'c6-o2',
+            text: 'Все три требования абсолютно незаконны: ст. 6 запрещает привлечение к несвойственным работам (пп. 1), дублирование отчетности на бумаге и в цифре (пп. 2) и возложение обязанности по приобретению товаров и услуг (пп. 4).',
+            isCorrect: true
+          },
+          {
+            id: 'c6-o3',
+            text: 'Незаконна только покупка билетов, а перепись детей и бумажный дубликат обязательны для отчетности перед акиматом.',
+            isCorrect: false
+          }
+        ],
+        legalCite: 'Статья 6 Закона РК «О статусе педагога»',
+        explanation: `Статья 6 Закона РК «О статусе педагога» является фундаментом защиты достоинства учителя. Она прямо запрещает: 1) привлечение к видам работ, не связанным с профессиональными обязанностями (обход домов); 2) возложение обязанности по ведению документов одновременно на бумажном носителе и в электронной форме; 3) возложение обязанности по приобретению товаров и услуг. Нарушение этих норм влечет ответственность руководителя по КоАП РК!`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        id: 'q-1',
+        title: 'Какова нормативная учебная нагрузка в неделю для исчисления зарплаты учителя общеобразовательной школы?',
+        options: [
+          '18 часов в неделю',
+          '16 часов в неделю',
+          '20 часов в неделю',
+          '24 часа в неделю'
+        ],
+        correctIndex: 1,
+        explanation: 'Согласно ст. 8 п. 3 пп. 1 Закона РК «О статусе педагога», нормативная учебная нагрузка для организаций среднего образования установлена в объеме 16 часов в неделю.'
+      },
+      {
+        id: 'q-2',
+        title: 'С какой периодичностью педагог обязан проходить курсы повышения квалификации?',
+        options: [
+          'Не реже одного раза в 5 лет',
+          'Не реже одного раза в 3 года',
+          'Ежегодно перед началом учебного года',
+          'Только по усмотрению директора'
+        ],
+        correctIndex: 1,
+        explanation: 'Статья 7 п. 1 пп. 12 и ст. 18 п. 1 Закона: педагог проходит курсы повышения квалификации не реже одного раза в три года с бесплатным посткурсовым сопровождением.'
+      },
+      {
+        id: 'q-3',
+        title: 'С какой периодичностью педагог обязан повышать (подтверждать) уровень квалификационной категории?',
+        options: [
+          'Не реже одного раза в 3 года',
+          'Не реже одного раза в 5 лет',
+          'Не реже одного раза в 7 лет',
+          'Один раз за всю карьеру'
+        ],
+        correctIndex: 1,
+        explanation: 'По ст. 15 п. 1 пп. 3 Закона, педагог обязан повышать (подтверждать) уровень квалификационной категории не реже одного раза в пять лет.'
+      },
+      {
+        id: 'q-4',
+        title: 'Какова установленная законом продолжительность оплачиваемого ежегодного отпуска педагога?',
+        options: [
+          '30 календарных дней',
+          '42 календарных дня',
+          '56 календарных дней',
+          '60 календарных дней'
+        ],
+        correctIndex: 2,
+        explanation: 'Согласно ст. 12 п. 1 пп. 3 Закона РК «О статусе педагога», педагогам гарантируется оплачиваемый ежегодный трудовой отпуск продолжительностью 56 календарных дней.'
+      },
+      {
+        id: 'q-5',
+        title: 'В каком размере выплачивается пособие на оздоровление при предоставлении очередного отпуска?',
+        options: [
+          'В размере не менее одного должностного оклада 1 раз в календарном году',
+          'В размере 50% от должностного оклада',
+          'В размере 10 МРП',
+          'Только при наличии экономии средств школы'
+        ],
+        correctIndex: 0,
+        explanation: 'Статья 12 п. 1 пп. 4: педагогу гарантировано пособие на оздоровление в размере не менее одного должностного оклада один раз в календарном году при предоставлении отпуска.'
+      },
+      {
+        id: 'q-6',
+        title: 'Какой юридический статус имеют решения Совета по педагогической этике?',
+        options: [
+          'Обязательны для немедленного исполнения судом',
+          'Являются окончательным дисциплинарным актом',
+          'Носят исключительно рекомендательный характер',
+          'Подлежат согласованию с профсоюзом'
+        ],
+        correctIndex: 2,
+        explanation: 'По ст. 16 п. 2 Закона РК «О статусе педагога», решения совета по педагогической этике носят рекомендательный характер. Дисциплинарное взыскание налагает руководитель своим актом.'
+      },
+      {
+        id: 'q-7',
+        title: 'При каком условии разбирательства в отношении педагога могут быть преданы гласности?',
+        options: [
+          'По требованию родительского комитета',
+          'По решению директора организации',
+          'Только с согласия самого педагога',
+          'Если жалоба подана через социальные сети'
+        ],
+        correctIndex: 2,
+        explanation: 'Статья 16 п. 4: «Разбирательства в отношении педагога и принятые на их основании решения могут быть преданы гласности только с его согласия».'
+      },
+      {
+        id: 'q-8',
+        title: 'Какой размер доплаты установлен учителю школы по основному месту работы за степень магистра научно-педагогического направления?',
+        options: [
+          '5 МРП',
+          '10 МРП',
+          '17 МРП',
+          '25 МРП'
+        ],
+        correctIndex: 1,
+        explanation: 'По ст. 8 п. 5 Закона РК «О статусе педагога», педагогу государственной организации среднего образования и методического центра установлена ежемесячная доплата за степень магистра по научно-педагогическому направлению в размере 10 МРП.'
+      },
+      {
+        id: 'q-9',
+        title: 'Какая минимальная доплата к окладу гарантирована педагогам, работающим в сельских населенных пунктах?',
+        options: [
+          'Повышенные не менее чем на 25% оклады и тарифные ставки',
+          'Повышенные на 10% оклады',
+          'Фиксированная выплата 20 000 тенге',
+          'Только компенсация оплаты угля'
+        ],
+        correctIndex: 0,
+        explanation: 'Согласно ст. 12 п. 5 пп. 1 Закона РК «О статусе педагога», педагогам в сельской местности устанавливаются повышенные не менее чем на 25 процентов оклады и тарифные ставки.'
+      },
+      {
+        id: 'q-10',
+        title: 'В какой период педагог несет юридическую ответственность за жизнь и здоровье обучающихся?',
+        options: [
+          'Круглосуточно, если ученик совершил проступок в микрорайоне школы',
+          'Исключительно в период осуществления профессиональной деятельности в рамках образовательного процесса',
+          'Во время школьных каникул и выходных дней',
+          'С момента зачисления ребенка в школу до получения аттестата'
+        ],
+        correctIndex: 1,
+        explanation: 'Статья 6 п. 4 Закона (в ред. 2026 г.): «Педагог и (или) руководитель несут ответственность за происшествия с обучающимися исключительно в период осуществления профессиональной деятельности, связанной с образовательной деятельностью».'
+      }
+    ];
+
+    const GUIDE_DATA = [
+      {
+        tag: 'salary',
+        article: 'Закон «О статусе педагога», ст. 8 п. 3',
+        sourceName: 'Нормативная учебная нагрузка',
+        norm: '16 ч/нед — среднее образование; 18 ч/нед — ТиПО, послесреднее, спец. и доп. образование; 24 ч/нед — дошкольные, предшколы, ДЮСШ; 30 ч/нед — воспитатели интернатов/лагерей; 25 ч/нед — воспитатели спец. организаций/детдомов.',
+        details: 'Основа для расчета тарификации. Любые часы сверх нормы оплачиваются пропорционально ставке.'
+      },
+      {
+        tag: 'salary',
+        article: 'Закон «О статусе педагога», ст. 8 п. 4, 5',
+        sourceName: 'Доплаты за степени и спортсекции',
+        norm: 'Доктор философии (PhD) / доктор по профилю — 17 МРП; кандидат наук — 17 МРП; доктор наук — 34 МРП; магистр научно-пед. направления (в средних школах и методцентрах) — 10 МРП; внеурочные спортзанятия — 100% от БДО.',
+        details: 'Выплачивается по основному месту работы при наличии диплома государственного образца.'
+      },
+      {
+        tag: 'salary',
+        article: 'Закон «О статусе педагога», ст. 9 п. 2, 3',
+        sourceName: 'Поощрения и особые звания',
+        norm: '«Қазақстанның еңбек сіңірген ұстазы» — 1000 МРП единоразово; подготовка победителя/призера межд. олимпиад — 3 должностных оклада; звание «Лучший педагог» — грант из республиканского бюджета.',
+        details: 'Материальное стимулирование высоких достижений в обучении и педагогическом мастерстве.'
+      },
+      {
+        tag: 'social',
+        article: 'Закон «О статусе педагога», ст. 12 п. 1',
+        sourceName: 'Отпуск и оздоровление',
+        norm: 'Оплачиваемый ежегодный трудовой отпуск продолжительностью 56 календарных дней + пособие на оздоровление не менее одного должностного оклада 1 раз в год при выходе в отпуск.',
+        details: 'Прямая гарантия, имеющая приоритет перед 30 днями ТК РК. Запрещено дробить или урезать размер пособия.'
+      },
+      {
+        tag: 'social',
+        article: 'Закон «О статусе педагога», ст. 12 п. 3, 5, 6',
+        sourceName: 'Сельские льготы и детсады',
+        norm: 'Первоочередное предоставление мест в детсадах детям педагогов. В селе: оклады выше не менее чем на 25%, подъемные пособия, льготы на жилье, приоритет на участки под ИЖС.',
+        details: 'Комплексная защита условий жизни педагогических работников и их семей.'
+      },
+      {
+        tag: 'limits',
+        article: 'Закон «О статусе педагога», ст. 11 + ст. 26 ТК РК',
+        sourceName: 'Ограничения допуска к профессии',
+        norm: 'Запрет работы: по приговору суда, недееспособность, медпротивопоказания (псих/нарко), отсутствие документов об образовании; судимость/преследование за насильственные преступления, против детей, экстремизм.',
+        details: 'Погашение или снятие судимости по тяжким и насильственным статьям НЕ СНИМАЕТ бессрочного запрета на работу с детьми.'
+      },
+      {
+        tag: 'qualification',
+        article: 'Закон «О статусе педагога», ст. 7, 14, 18',
+        sourceName: 'Повышение квалификации и аттестация',
+        norm: 'Курсы повышения квалификации — не реже 1 раза в 3 года (бесплатное посткурсовое сопровождение). Повышение (подтверждение) категории — не реже 1 раза в 5 лет.',
+        details: 'Право на стажировку по «Болашак». Запрет принуждения к покупке платных курсов за свой счет.'
+      },
+      {
+        tag: 'ethics',
+        article: 'Закон «О статусе педагога», ст. 5, 16',
+        sourceName: 'Совет по педагогической этике',
+        norm: 'Решения Совета носят РЕКОМЕНДАТЕЛЬНЫЙ характер. Взыскание налагает только руководитель приказом. Гласность — ИСКЛЮЧИТЕЛЬНО с согласия педагога. Право на защиту и обжалование.',
+        details: 'Защита от публичной травли, произвола администрации и незаконных дисциплинарных взысканий.'
+      },
+      {
+        tag: 'functions',
+        article: 'Закон «О статусе педагога», ст. 6',
+        sourceName: 'Запрет несвойственных функций',
+        norm: 'Запрещено: привлекать к непедагогическим работам; требовать дублирования бумажных и электронных отчетов; принуждать к покупке билетов/подписок; проводить внеплановые незаконные проверки.',
+        details: 'Педагог отвечает за безопасность детей ТОЛЬКО в период официального образовательного процесса.'
+      }
+    ];
+
+    /* ==========================================================================
+       APPLICATION STATE
+       ========================================================================== */
+
+    let appState = {
+      casesAnswers: {}, // { 'case-1': 'c1-o2' }
+      quizAnswers: {},  // { 0: 1 }
+      currentQuizIndex: 0,
+      calcValues: {
+        orgType: 'school',
+        hours: 16,
+        baseSalary: 230000,
+        mrp: 4100,
+        degree: 'none',
+        isRural: false,
+        isMentor: false,
+        isSport: false,
+        isOlympiad: false
+      },
+      userName: 'Учитель Республики Казахстан'
+    };
+
+    /* ==========================================================================
+       INITIALIZATION & SHIM INTEGRATION
+       ========================================================================== */
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      // Initialize Lucide icons
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      // Restore state if available
+      await loadPersistedState();
+
+      // Render components
+      renderCases();
+      renderQuizQuestion();
+      renderLegalGuide('all');
+      recalcValues();
+      updateHUD();
+      updateCertificateData();
+
+      // Notify App Ready if shim is present
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const remoteState = await window.notebookAppApi.getAppState();
+          if (remoteState && typeof remoteState === 'object') {
+            appState = Object.assign(appState, remoteState);
+            restoreUIFromState();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Persistence loader note:', err);
+      }
+    }
+
+    async function saveAppStateDirectly() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        showNotification('Прогресс успешно сохранен!');
+      } catch (err) {
+        console.error('State save error:', err);
+      }
+    }
+
+    function restoreUIFromState() {
+      if (appState.userName) {
+        const certNameElem = document.getElementById('cert-name');
+        if (certNameElem) certNameElem.innerText = appState.userName;
+      }
+      if (appState.calcValues) {
+        const c = appState.calcValues;
+        const orgElem = document.getElementById('calc-org-type');
+        if (orgElem && c.orgType) orgElem.value = c.orgType;
+        const hoursElem = document.getElementById('calc-hours');
+        if (hoursElem && c.hours) hoursElem.value = c.hours;
+        const baseElem = document.getElementById('calc-base-salary');
+        if (baseElem && c.baseSalary) baseElem.value = c.baseSalary;
+        const mrpElem = document.getElementById('calc-mrp-year');
+        if (mrpElem && c.mrp) mrpElem.value = c.mrp;
+        const degElem = document.getElementById('calc-degree');
+        if (degElem && c.degree) degElem.value = c.degree;
+        const rElem = document.getElementById('calc-rural');
+        if (rElem) rElem.checked = !!c.isRural;
+        const mElem = document.getElementById('calc-mentor');
+        if (mElem) mElem.checked = !!c.isMentor;
+        const sElem = document.getElementById('calc-sport');
+        if (sElem) sElem.checked = !!c.isSport;
+        const oElem = document.getElementById('calc-olympiad');
+        if (oElem) oElem.checked = !!c.isOlympiad;
+      }
+    }
+
+    function resetAllProgress() {
+      if (confirm('Сбросить все результаты кейсов и блиц-тестирования?')) {
+        appState.casesAnswers = {};
+        appState.quizAnswers = {};
+        appState.currentQuizIndex = 0;
+        renderCases();
+        renderQuizQuestion();
+        recalcValues();
+        updateHUD();
+        updateCertificateData();
+        saveAppStateDirectly();
+      }
+    }
+
+    function showNotification(msg) {
+      alert(msg);
+    }
+
+    /* ==========================================================================
+       TAB NAVIGATION
+       ========================================================================== */
+
+    function switchTab(tabId) {
+      const tabs = ['cases', 'calc', 'quiz', 'guide', 'cert'];
+      tabs.forEach(function(t) {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (panel) panel.classList.remove('active');
+        if (btn) btn.classList.remove('active');
+      });
+
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activePanel) activePanel.classList.add('active');
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (tabId === 'cert') {
+        updateCertificateData();
+      }
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ==========================================================================
+       CASES MODULE
+       ========================================================================== */
+
+    function renderCases() {
+      const container = document.getElementById('cases-container');
+      if (!container) return;
+
+      let html = '';
+      CASES_DATA.forEach(function(item, index) {
+        const isAnswered = appState.casesAnswers.hasOwnProperty(item.id);
+        const selectedOptId = isAnswered ? appState.casesAnswers[item.id] : null;
+        const selectedOption = item.options.find(function(o) { return o.id === selectedOptId; });
+        const isCorrect = selectedOption ? selectedOption.isCorrect : false;
+
+        let optionsHtml = '';
+        item.options.forEach(function(opt) {
+          let itemClass = 'option-item';
+          let checkedAttr = '';
+          if (selectedOptId === opt.id) {
+            itemClass += ' selected';
+            checkedAttr = 'checked';
+            if (isAnswered) {
+              itemClass += opt.isCorrect ? ' correct-revealed' : ' incorrect-revealed';
+            }
+          } else if (isAnswered && opt.isCorrect) {
+            itemClass += ' correct-revealed';
+          }
+
+          optionsHtml += `
+            <label class="${itemClass}" onclick="handleCaseOptionSelect('${item.id}', '${opt.id}')">
+              <input type="radio" class="option-radio" name="radio-${item.id}" value="${opt.id}" ${checkedAttr} ${isAnswered ? 'disabled' : ''}>
+              <span class="option-text">${opt.text}</span>
+            </label>
+          `;
+        });
+
+        let feedbackHtml = '';
+        if (isAnswered) {
+          feedbackHtml = `
+            <div class="case-feedback revealed ${isCorrect ? 'is-correct' : 'is-incorrect'}">
+              <div class="feedback-title ${isCorrect ? 'success' : 'failure'}">
+                <i data-lucide="${isCorrect ? 'check-circle' : 'alert-triangle'}" style="width:18px;height:18px;"></i>
+                ${isCorrect ? 'Верное правовое решение (+10 баллов)' : 'Ошибка в правоприменении (0 баллов)'}
+              </div>
+              <div class="feedback-rationale">${item.explanation}</div>
+              <div class="legal-cite-tag">${item.legalCite}</div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="case-card" id="case-card-${item.id}">
+            <div class="case-header">
+              <span class="case-number-badge">Кейс #${index + 1}</span>
+              <span class="case-category">${item.category}</span>
+              <h3 class="case-title">${item.title}</h3>
+            </div>
+            <div class="case-body">
+              <div class="case-situation">
+                <strong>Ситуация:</strong> ${item.situation}
+              </div>
+              <p class="case-question">
+                <i data-lucide="help-circle" style="width:18px;height:18px;display:inline;vertical-align:text-bottom;color:var(--tertiary);"></i>
+                ${item.question}
+              </p>
+              <div class="options-group">
+                ${optionsHtml}
+              </div>
+              ${feedbackHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleCaseOptionSelect(caseId, optionId) {
+      if (appState.casesAnswers.hasOwnProperty(caseId)) return; // already answered
+
+      appState.casesAnswers[caseId] = optionId;
+      renderCases();
+      updateHUD();
+      updateCertificateData();
+      saveAppStateDirectly();
+    }
+
+    /* ==========================================================================
+       CALCULATOR MODULE
+       ========================================================================== */
+
+    function recalcValues() {
+      const orgTypeElem = document.getElementById('calc-org-type');
+      const hoursElem = document.getElementById('calc-hours');
+      const baseSalaryElem = document.getElementById('calc-base-salary');
+      const mrpElem = document.getElementById('calc-mrp-year');
+      const degreeElem = document.getElementById('calc-degree');
+      const ruralElem = document.getElementById('calc-rural');
+      const mentorElem = document.getElementById('calc-mentor');
+      const sportElem = document.getElementById('calc-sport');
+      const olympiadElem = document.getElementById('calc-olympiad');
+
+      if (!orgTypeElem || !hoursElem || !baseSalaryElem) return;
+
+      const orgType = orgTypeElem.value;
+      const hours = Math.max(1, parseFloat(hoursElem.value) || 16);
+      const baseSalary = Math.max(0, parseFloat(baseSalaryElem.value) || 230000);
+      const mrp = parseFloat(mrpElem ? mrpElem.value : 4100);
+      const degree = degreeElem ? degreeElem.value : 'none';
+      const isRural = ruralElem ? ruralElem.checked : false;
+      const isMentor = mentorElem ? mentorElem.checked : false;
+      const isSport = sportElem ? sportElem.checked : false;
+      const isOlympiad = olympiadElem ? olympiadElem.checked : false;
+
+      // Update state
+      appState.calcValues = {
+        orgType: orgType,
+        hours: hours,
+        baseSalary: baseSalary,
+        mrp: mrp,
+        degree: degree,
+        isRural: isRural,
+        isMentor: isMentor,
+        isSport: isSport,
+        isOlympiad: isOlympiad
+      };
+
+      // Determine norm hours based on org type (Art 8, para 3)
+      let normHours = 16;
+      let hintText = '';
+      switch (orgType) {
+        case 'school':
+          normHours = 16;
+          hintText = 'Среднее образование: 16 часов в неделю (ст. 8 п. 3 пп. 1).';
+          break;
+        case 'tipo':
+          normHours = 18;
+          hintText = 'ТиПО, послесреднее, спец. и доп. образование: 18 часов в неделю (ст. 8 п. 3 пп. 2).';
+          break;
+        case 'preschool':
+          normHours = 24;
+          hintText = 'Дошкольные группы, предшкола, ДЮСШ: 24 часа в неделю (ст. 8 п. 3 пп. 3).';
+          break;
+        case 'internat':
+          normHours = 30;
+          hintText = 'Воспитатели интернатов, лагерей отдыха, общежитий: 30 часов в неделю (ст. 8 п. 3 пп. 4).';
+          break;
+        case 'special':
+          normHours = 25;
+          hintText = 'Воспитатели спец. организаций и для детей-сирот: 25 часов в неделю (ст. 8 п. 3 пп. 5).';
+          break;
+      }
+
+      const hintElem = document.getElementById('calc-norm-hint');
+      if (hintElem) hintElem.innerText = hintText;
+
+      // Rate coefficient
+      const rateCoef = hours / normHours;
+      const rateSalary = Math.round(baseSalary * rateCoef);
+
+      // Rural bonus (+25% to salary/rate per Art 12, para 5)
+      const ruralBonus = isRural ? Math.round(rateSalary * 0.25) : 0;
+
+      // Degree supplement in MRP (Art 8, para 4 & 5)
+      let degreeMrpCount = 0;
+      switch (degree) {
+        case 'master':
+          degreeMrpCount = (orgType === 'school') ? 10 : 0;
+          break;
+        case 'kand':
+          degreeMrpCount = 17;
+          break;
+        case 'phd':
+          degreeMrpCount = 17;
+          break;
+        case 'dokt':
+          degreeMrpCount = 34;
+          break;
+        default:
+          degreeMrpCount = 0;
+      }
+      const degreePay = Math.round(degreeMrpCount * mrp);
+
+      // Mentorship bonus (approx standard tariff ~100% of BDO = 17 697 ₸ or equivalent fixed standard ~20 000 ₸)
+      const bdo = 17697; // Базовый должностной оклад в РК
+      const mentorPay = isMentor ? Math.round(bdo * 1.0) : 0;
+
+      // Sports section bonus: 100% of BDO (Art 8, para 4)
+      const sportPay = isSport ? Math.round(bdo * 1.0) : 0;
+
+      // Olympiad reward (one-off 3 official salaries per Art 9, para 3)
+      const olympiadPay = isOlympiad ? Math.round(baseSalary * 3) : 0;
+
+      // Monthly total
+      const totalMonthly = rateSalary + ruralBonus + degreePay + mentorPay + sportPay;
+
+      // Update UI elements
+      const coefElem = document.getElementById('res-rate-coef');
+      if (coefElem) coefElem.innerText = `${rateCoef.toFixed(2)} ставки (${hours}/${normHours} ч)`;
+
+      const rateElem = document.getElementById('res-rate-salary');
+      if (rateElem) rateElem.innerText = formatMoney(rateSalary);
+
+      const ruralResElem = document.getElementById('res-rural-pay');
+      if (ruralResElem) ruralResElem.innerText = formatMoney(ruralBonus);
+
+      const degreeResElem = document.getElementById('res-degree-pay');
+      if (degreeResElem) {
+        let labelSuffix = degreeMrpCount > 0 ? ` (${degreeMrpCount} МРП)` : '';
+        if (degree === 'master' && orgType !== 'school') {
+          labelSuffix = ' (только для средних школ)';
+        }
+        degreeResElem.innerText = `${formatMoney(degreePay)}${labelSuffix}`;
+      }
+
+      const mentorResElem = document.getElementById('res-mentor-pay');
+      if (mentorResElem) mentorResElem.innerText = formatMoney(mentorPay);
+
+      const sportResElem = document.getElementById('res-sport-pay');
+      if (sportResElem) sportResElem.innerText = formatMoney(sportPay);
+
+      const oRow = document.getElementById('res-olympiad-row');
+      const oPayElem = document.getElementById('res-olympiad-pay');
+      if (oRow && oPayElem) {
+        if (isOlympiad) {
+          oRow.style.display = 'table-row';
+          oPayElem.innerText = formatMoney(olympiadPay);
+        } else {
+          oRow.style.display = 'none';
+        }
+      }
+
+      const totalMonthlyElem = document.getElementById('res-total-monthly');
+      if (totalMonthlyElem) totalMonthlyElem.innerText = formatMoney(totalMonthly);
+
+      const healthBonusElem = document.getElementById('res-health-bonus');
+      if (healthBonusElem) healthBonusElem.innerText = formatMoney(baseSalary);
+    }
+
+    function formatMoney(num) {
+      return num.toLocaleString('ru-RU') + ' ₸';
+    }
+
+    /* ==========================================================================
+       BLITZ QUIZ MODULE
+       ========================================================================== */
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quiz-box-container');
+      const progressText = document.getElementById('quiz-progress-text');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      const prevBtn = document.getElementById('btn-quiz-prev');
+      const nextBtn = document.getElementById('btn-quiz-next');
+
+      if (!container) return;
+
+      const idx = appState.currentQuizIndex;
+      const question = QUIZ_DATA[idx];
+      const isAnswered = appState.quizAnswers.hasOwnProperty(idx);
+      const chosenOpt = isAnswered ? appState.quizAnswers[idx] : null;
+
+      if (progressText) progressText.innerText = `Вопрос ${idx + 1} из ${QUIZ_DATA.length}`;
+      if (prevBtn) prevBtn.disabled = (idx === 0);
+      if (nextBtn) {
+        nextBtn.innerText = (idx === QUIZ_DATA.length - 1) ? 'Завершить блиц' : 'Вперед';
+      }
+
+      // Count correct answers
+      let correctCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        if (appState.quizAnswers[k] === QUIZ_DATA[k].correctIndex) {
+          correctCount++;
+        }
+      });
+      if (scoreBadge) scoreBadge.innerText = `Правильных: ${correctCount} / ${Object.keys(appState.quizAnswers).length}`;
+
+      let optionsHtml = '';
+      question.options.forEach(function(optText, optIndex) {
+        let btnClass = 'quiz-opt-btn';
+        if (isAnswered) {
+          if (optIndex === question.correctIndex) {
+            btnClass += ' correct';
+          } else if (optIndex === chosenOpt) {
+            btnClass += ' wrong';
+          }
+        }
+
+        optionsHtml += `
+          <button class="${btnClass}" onclick="handleQuizAnswer(${idx}, ${optIndex})" ${isAnswered ? 'disabled' : ''}>
+            <strong>${['A', 'B', 'C', 'D'][optIndex]}.</strong> ${optText}
+          </button>
+        `;
+      });
+
+      let explanationHtml = '';
+      if (isAnswered) {
+        const isRight = (chosenOpt === question.correctIndex);
+        explanationHtml = `
+          <div class="quiz-explanation" style="display:block;">
+            <strong>${isRight ? '✓ Совершенно верно!' : '✗ Неверно.'}</strong>
+            <p style="margin-top:4px;">${question.explanation}</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="quiz-question-box active">
+          <h3 class="quiz-title">${question.title}</h3>
+          <div class="quiz-options">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        </div>
+      `;
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function handleQuizAnswer(questionIndex, optionIndex) {
+      if (appState.quizAnswers.hasOwnProperty(questionIndex)) return;
+
+      appState.quizAnswers[questionIndex] = optionIndex;
+      renderQuizQuestion();
+      updateHUD();
+      updateCertificateData();
+      saveAppStateDirectly();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.currentQuizIndex > 0) {
+        appState.currentQuizIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (appState.currentQuizIndex < QUIZ_DATA.length - 1) {
+        appState.currentQuizIndex++;
+        renderQuizQuestion();
+      } else {
+        switchTab('cert');
+      }
+    }
+
+    /* ==========================================================================
+       LEGAL GUIDE & FILTER
+       ========================================================================== */
+
+    function renderLegalGuide(filterTag) {
+      const tbody = document.getElementById('guide-tbody');
+      if (!tbody) return;
+
+      let html = '';
+      GUIDE_DATA.forEach(function(item) {
+        if (filterTag !== 'all' && item.tag !== filterTag) {
+          return;
+        }
+
+        html += `
+          <tr>
+            <td>
+              <div class="law-article-badge">${item.article}</div>
+              <div style="font-weight:700; margin-top:4px; font-size:0.85rem; color:var(--primary);">${item.sourceName}</div>
+            </td>
+            <td>
+              <div style="font-weight:600; line-height:1.4;">${item.norm}</div>
+            </td>
+            <td>
+              <div style="color:var(--on-surface-variant); font-size:0.9rem;">${item.details}</div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function filterLegalGuide(tag, btnElem) {
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function(c) { c.classList.remove('active'); });
+      if (btnElem) btnElem.classList.add('active');
+      renderLegalGuide(tag);
+    }
+
+    /* ==========================================================================
+       HUD & SCORING CALCULATIONS
+       ========================================================================== */
+
+    function computeScores() {
+      // 6 cases: 10 points each = 60 max
+      let casesScore = 0;
+      let casesSolvedCount = 0;
+      CASES_DATA.forEach(function(c) {
+        if (appState.casesAnswers.hasOwnProperty(c.id)) {
+          casesSolvedCount++;
+          const selectedId = appState.casesAnswers[c.id];
+          const opt = c.options.find(function(o) { return o.id === selectedId; });
+          if (opt && opt.isCorrect) {
+            casesScore += 10;
+          }
+        }
+      });
+
+      // 10 quiz questions: 4 points each = 40 max
+      let quizScore = 0;
+      let quizSolvedCount = 0;
+      Object.keys(appState.quizAnswers).forEach(function(qIdx) {
+        quizSolvedCount++;
+        if (appState.quizAnswers[qIdx] === QUIZ_DATA[qIdx].correctIndex) {
+          quizScore += 4;
+        }
+      });
+
+      const totalScore = casesScore + quizScore; // Max 100
+
+      // Total progress percentage (6 cases + 10 questions = 16 tasks)
+      const totalTasks = CASES_DATA.length + QUIZ_DATA.length;
+      const completedTasks = casesSolvedCount + quizSolvedCount;
+      const progressPercent = Math.round((completedTasks / totalTasks) * 100);
+
+      // Rank title
+      let rankTitle = 'Стажер • Требуется переподготовка';
+      if (totalScore >= 90) {
+        rankTitle = 'Эксперт образовательного права РК (Высший уровень)';
+      } else if (totalScore >= 75) {
+        rankTitle = 'Старший наставник по трудовому праву';
+      } else if (totalScore >= 50) {
+        rankTitle = 'Педагог-практик (Базовый уровень)';
+      }
+
+      return {
+        casesScore: casesScore,
+        casesSolvedCount: casesSolvedCount,
+        quizScore: quizScore,
+        quizSolvedCount: quizSolvedCount,
+        totalScore: totalScore,
+        progressPercent: progressPercent,
+        rankTitle: rankTitle
+      };
+    }
+
+    function updateHUD() {
+      const s = computeScores();
+
+      const scoreDisplay = document.getElementById('hud-score-display');
+      if (scoreDisplay) scoreDisplay.innerText = `${s.totalScore} / 100`;
+
+      const rankBadge = document.getElementById('hud-rank-title');
+      if (rankBadge) rankBadge.innerText = s.rankTitle;
+
+      const casesCount = document.getElementById('hud-cases-count');
+      if (casesCount) casesCount.innerText = `${s.casesSolvedCount} / ${CASES_DATA.length}`;
+
+      const quizCount = document.getElementById('hud-quiz-count');
+      if (quizCount) quizCount.innerText = `${s.quizSolvedCount} / ${QUIZ_DATA.length}`;
+
+      const progressFill = document.getElementById('hud-progress-fill');
+      if (progressFill) progressFill.style.width = `${s.progressPercent}%`;
+    }
+
+    function updateCertificateData() {
+      const s = computeScores();
+
+      const certScore = document.getElementById('cert-total-score');
+      if (certScore) certScore.innerText = `${s.totalScore} / 100`;
+
+      const certCases = document.getElementById('cert-cases-score');
+      if (certCases) certCases.innerText = `${s.casesScore} / 60`;
+
+      const certQuiz = document.getElementById('cert-quiz-score');
+      if (certQuiz) certQuiz.innerText = `${s.quizScore} / 40`;
+
+      const certRank = document.getElementById('cert-rank-name');
+      if (certRank) certRank.innerText = s.rankTitle;
+
+      const recText = document.getElementById('cert-recommendation-text');
+      if (recText) {
+        if (s.totalScore >= 90) {
+          recText.innerText = 'Отличный результат! Вы безупречно владеете нормами материального обеспечения (ст. 8, 9), социальными гарантиями (ст. 12), ограничениями допуска к педагогической деятельности (ст. 11), процедурами Совета по педагогической этике (ст. 16) и защитой от несвойственных функций (ст. 6).';
+        } else if (s.totalScore >= 70) {
+          recText.innerText = 'Хороший уровень правовой защищенности. Рекомендуется повторить детали разграничения полномочий Совета по этике (рекомендательный характер) и точные нормы учебной нагрузки (16 часов для среднего образования, 18 часов для ТиПО).';
+        } else {
+          recText.innerText = 'Рекомендуется более детально проработать практические кейсы в Разделе 1 и ознакомиться со статьями прямого действия в Разделе 4. Обратите внимание на пожизненный запрет допуска лиц с судимостью за насилие и запрет ГПХ договоров.';
+        }
+      }
+
+      // Track name changes
+      const certNameElem = document.getElementById('cert-name');
+      if (certNameElem) {
+        certNameElem.onblur = function() {
+          const raw = certNameElem.textContent || certNameElem.innerText || '';
+          appState.userName = raw.trim() || 'Педагог РК';
+          saveAppStateDirectly();
+        };
+      }
+    }
+
+    /* ==========================================================================
+       FILE EXPORT / REPORT
+       ========================================================================== */
+
+    function exportAuditReport() {
+      const s = computeScores();
+      const certElem = document.getElementById('cert-name');
+      const rawName = certElem ? (certElem.textContent || certElem.innerText || '') : '';
+      const userName = rawName.trim() || 'Педагог РК';
+      const currentDate = '08.11.2026';
+
+      let reportText = `=================================================================\n`;
+      reportText += `ОТЧЕТ ПО АТТЕСТАЦИОННОМУ ТРЕНАЖЕРУ ПРАВОВОЙ ГРАМОТНОСТИ\n`;
+      reportText += `«День 8: Материальное обеспечение и этика педагога»\n`;
+      reportText += `Закон Республики Казахстан «О статусе педагога» / Трудовой кодекс РК\n`;
+      reportText += `=================================================================\n\n`;
+      reportText += `Ф.И.О. педагога: ${userName}\n`;
+      reportText += `Дата прохождения: ${currentDate}\n`;
+      reportText += `Итоговый рейтинг: ${s.totalScore} из 100 баллов\n`;
+      reportText += `Присвоенный статус: ${s.rankTitle}\n\n`;
+      reportText += `Детализация:\n`;
+      reportText += `- Практические кейсы: ${s.casesScore} / 60 баллов (решено ${s.casesSolvedCount} из 6)\n`;
+      reportText += `- Блиц-тестирование норм: ${s.quizScore} / 40 баллов (отвечено ${s.quizSolvedCount} из 10)\n\n`;
+      reportText += `КЛЮЧЕВЫЕ ЮРИДИЧЕСКИЕ ВЫВОДЫ:\n`;
+      reportText += `1. Норма учебной нагрузки учителей школ: 16 часов в неделю (ст. 8 п. 3).\n`;
+      reportText += `2. Доплата за степень магистра научно-пед. направления в школах: 10 МРП (ст. 8 п. 5).\n`;
+      reportText += `3. Доплата за PhD / доктора по профилю / кандидата наук: 17 МРП (ст. 8 п. 4).\n`;
+      reportText += `4. Оплачиваемый ежегодный трудовой отпуск: 56 календарных дней (ст. 12 п. 1 пп. 3).\n`;
+      reportText += `5. Пособие на оздоровление: не менее 1 должностного оклада 1 раз в год (ст. 12 п. 1 пп. 4).\n`;
+      reportText += `6. Доплата за наставничество: обязательна по ст. 13 Закона.\n`;
+      reportText += `7. Курсы повышения квалификации: не реже 1 раза в 3 года (ст. 18 п. 1).\n`;
+      reportText += `8. Аттестация и подтверждение категории: не реже 1 раза в 5 лет (ст. 15 п. 1 пп. 3).\n`;
+      reportText += `9. Совет по педагогической этике: решения носят рекомендательный характер, гласность только с согласия педагога (ст. 16).\n`;
+      reportText += `10. Запрет несвойственных функций: запрет обхода домов, дублирования бумажных отчетов и покупки билетов (ст. 6).\n`;
+      reportText += `\nСертификат действителен для самопроверки и подготовки к аттестации педагогов РК.`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: 'text/plain',
+          encoding: 'utf-8',
+          filename: 'Otchet_Status_Pedagoga_Den8.txt'
+        });
+      } else if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        try {
+          const blob = new Blob([reportText], { type: 'text/plain;charset=utf-8' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'Otchet_Status_Pedagoga_Den8.txt';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          if (typeof URL.revokeObjectURL === 'function') {
+            URL.revokeObjectURL(link.href);
+          }
+        } catch (downloadErr) {
+          console.warn('Download simulation warning:', downloadErr);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
